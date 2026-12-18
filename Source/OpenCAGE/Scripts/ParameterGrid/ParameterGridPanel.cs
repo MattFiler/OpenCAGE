@@ -36,6 +36,19 @@ namespace OpenCAGE
         private readonly List<TypeGroup> _groups = new List<TypeGroup>();
         private bool _suppressTabChange = false;
 
+        //One walk of the breadcrumb's aliases per selection, even for a large multi-edit.
+        private Dictionary<ShortGuid, Dictionary<ShortGuid, InstanceOverride>> _overrides;
+
+        internal Dictionary<ShortGuid, InstanceOverride> OverridesFor(Entity entity)
+        {
+            if (entity == null || Inspector == null || Inspector.Composite != Composite)
+                return null;
+            if (_overrides == null)
+                _overrides = EntityParameterProxy.InstanceOverrides(Inspector.CompositeDisplay?.Path, Composite,
+                    _groups.SelectMany(group => group.Proxies).Select(proxy => proxy.Entity));
+            return _overrides.TryGetValue(entity.shortGUID, out var values) ? values : null;
+        }
+
         public EntityInspector Inspector { get; private set; }
         public LevelContent Content { get; private set; }
         public Composite Composite { get; private set; }
@@ -72,6 +85,15 @@ namespace OpenCAGE
             Controls.Add(_grid);
             Controls.Add(_tabs);
 
+            //The hidden help and commands panes otherwise have no HWND until
+            //first accessed. Give them the grid's UI thread even when invisible.
+            _grid.HandleCreated += (s, e) =>
+            {
+                foreach (Control child in _grid.Controls)
+                    if (!child.Visible && !child.IsHandleCreated)
+                        _ = child.Handle;
+            };
+            _grid.DisabledItemForeColor = _grid.ViewForeColor;
             HookNumericScrolling();
             HookColourDoubleClick();
             //A font change puts the grid's own (shorter) row height back
@@ -90,7 +112,7 @@ namespace OpenCAGE
             };
 
             _resetParam = new ToolStripMenuItem("Reset to Default");
-            _resetParam.Click += ResetParam_Click;
+            _resetParam.Click += ResetOrJump_Click;
             _showAliases = new ToolStripMenuItem("Show Aliases");
             _showAliases.Click += ShowAliases_Click;
             _treatAsColour = new ToolStripMenuItem("Treat As Colour");
@@ -104,6 +126,10 @@ namespace OpenCAGE
             _menu.Items.AddRange(new ToolStripItem[] { _resetParam, _showAliases, _treatAsColour, _valueSeparator, _copyValue, _pasteValue });
             _menu.Opening += Menu_Opening;
             _grid.ContextMenuStrip = _menu;
+#if DEBUG
+            WatchHandleCreation(this);
+            WatchHandleCreation(_menu);
+#endif
         }
 
         /* Show the given entities in the grid, grouped by type into tabs */
@@ -158,6 +184,7 @@ namespace OpenCAGE
             Composite = composite;
             FilterPinParameters = filterPinParameters;
 
+            _overrides = null;
             _groups.Clear();
             if (entities != null)
             {
@@ -198,6 +225,7 @@ namespace OpenCAGE
 
         public void ClearEntities()
         {
+            _overrides = null;
             _groups.Clear();
             _suppressTabChange = true;
             ClearTabPages();
@@ -220,6 +248,39 @@ namespace OpenCAGE
             }
         }
 
+#if DEBUG
+        //InvokeRequired can return false after a parent loses its handle during shutdown.
+        //Remember the inspector thread and report the original call site of a misplaced HWND.
+        private readonly int _ownerThread = Environment.CurrentManagedThreadId;
+
+        private void WatchHandleCreation(Control control)
+        {
+            control.HandleCreated += CheckHandleThread;
+            control.ControlAdded += WatchAddedControl;
+            foreach (Control child in control.Controls)
+                WatchHandleCreation(child);
+        }
+
+        private void WatchAddedControl(object sender, ControlEventArgs e) => WatchHandleCreation(e.Control);
+
+        private void CheckHandleThread(object sender, EventArgs e)
+        {
+            if (Environment.CurrentManagedThreadId != _ownerThread || Singleton.Editor?.InvokeRequired == true)
+                System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: {sender.GetType().FullName} handle created on thread " +
+                    $"{Environment.CurrentManagedThreadId}, panel constructed on {_ownerThread}.\n{Environment.StackTrace}");
+        }
+
+        //Log hidden framework frames too. Returning false leaves the debugger and exception handling intact.
+        private bool TraceDisposalFailure(InvalidOperationException error)
+        {
+            foreach (Control child in _grid.Controls)
+                System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: {child.GetType().Name}, handle={child.IsHandleCreated}, invokeRequired={child.InvokeRequired}");
+            System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: disposing on thread {Environment.CurrentManagedThreadId}, " +
+                $"constructed on {_ownerThread}.\n{error}\n{Environment.StackTrace}");
+            return false;
+        }
+#endif
+
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -227,12 +288,18 @@ namespace OpenCAGE
                 //Current is static: left on a closed inspector's panel, it kept that panel's entities and level content
                 if (Current == this)
                     Current = null;
+                _overrides = null;
                 _groups.Clear();
                 Inspector = null;
                 Content = null;
                 Composite = null;
             }
+#if DEBUG
+            try { base.Dispose(disposing); }
+            catch (InvalidOperationException error) when (TraceDisposalFailure(error)) { throw; }
+#else
             base.Dispose(disposing);
+#endif
         }
 
         /* Re-read values from the entity data (e.g. after a viewer gizmo move or popup edit) */
@@ -264,6 +331,7 @@ namespace OpenCAGE
         /* Rebuild all parameter rows (e.g. after a parameter was added/removed externally) */
         public void RebuildProperties()
         {
+            _overrides = null;
             foreach (TypeGroup group in _groups)
                 foreach (EntityParameterProxy proxy in group.Proxies)
                     proxy.InvalidateProperties();
@@ -768,6 +836,9 @@ namespace OpenCAGE
                     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
 
                 _gridEditBox.MouseWheel += GridEditBox_MouseWheel;
+                _gridEditBox.VisibleChanged += UpdateEditColour;
+                _gridEditBox.BackColorChanged += UpdateEditColour;
+                _grid.SelectedGridItemChanged += UpdateEditColour;
                 _gridView.MouseDown += GridView_MouseDown;
                 //The grid view paints itself without raising Paint, so its paint message is watched instead
                 new TransformRowPaintHook(this, _gridView);
@@ -933,6 +1004,21 @@ namespace OpenCAGE
             return -1;
         }
 
+        internal Color ValueTextColour => _grid.ViewForeColor;
+
+        //PropertyGrid reuses one textbox and resets its background on selection.
+        private void UpdateEditColour(object sender, EventArgs e)
+        {
+            if (Disposing || IsDisposed || _gridEditBox == null || !_gridEditBox.Visible)
+                return;
+            var descriptor = _grid.SelectedGridItem?.PropertyDescriptor as ParameterGridDescriptor;
+            ParameterStatus status = descriptor?.Status ?? ParameterStatus.None;
+            Color colour = status == ParameterStatus.None ? _grid.ViewBackColor
+                : ParameterStatusEditor.ColourFor(status, ValueTextColour);
+            if (_gridEditBox.BackColor != colour)
+                _gridEditBox.BackColor = colour;
+        }
+
         private void GridEditBox_MouseWheel(object sender, MouseEventArgs e)
         {
             //Only step when the cursor is over the edit box itself - wheeling elsewhere keeps scrolling the grid
@@ -943,7 +1029,7 @@ namespace OpenCAGE
 
             GridItem item = _grid.SelectedGridItem;
             Type type = item?.PropertyDescriptor?.PropertyType;
-            if (type != typeof(float) && type != typeof(int))
+            if ((type != typeof(float) && type != typeof(int)) || GetSelectedParameterDescriptor()?.IsReadOnly == true)
                 return;
 
             //We're handling the wheel - don't let the grid scroll underneath the edit
@@ -1109,10 +1195,17 @@ namespace OpenCAGE
             _resetParam.Text = isOverride
                 ? "Reset '" + descriptor.Name + "' (remove override)"
                 : "Reset '" + descriptor.Name + "' to default";
-            _resetParam.Enabled = CanReset(descriptor);
+            if (descriptor is InstanceOverrideDescriptor inherited)
+            {
+                _resetParam.Text = "Go to overriding alias in " + EditorUtils.GetCompositeName(inherited.Source.Holder).Replace("&", "&&");
+                _resetParam.Enabled = true;
+            }
+            else
+                _resetParam.Enabled = CanReset(descriptor);
 
             //Jump to the aliases overriding this parameter
-            _showAliases.Visible = !isOverride && descriptor.Status == ParameterStatus.AliasOverride;
+            _showAliases.Visible = !isOverride && (descriptor.Status == ParameterStatus.AliasOverride
+                || descriptor.Proxy.HasOverrideReference(descriptor.Parameter.name));
 
             //A composite's vector parameter, on its instances or itself, can be shown as a colour - or as a vector again
             _treatAsColour.Visible = ColourTargets(descriptor).Count != 0;
@@ -1121,7 +1214,7 @@ namespace OpenCAGE
 
             bool copyable = descriptor.Parameter.content is cTransform || descriptor.Parameter.content is cVector3;
             _copyValue.Visible = copyable;
-            _pasteValue.Visible = copyable;
+            _pasteValue.Visible = copyable && !descriptor.IsReadOnly;
             _valueSeparator.Visible = copyable; //don't leave a divider dangling at the end of the menu
         }
 
@@ -1230,12 +1323,33 @@ namespace OpenCAGE
             _crossRefsDialog.OnFlowgraphSelected += Inspector.CompositeDisplay.SelectEntityOnFlowgraph;
         }
 
-        private void ResetParam_Click(object sender, EventArgs e)
+        private void ResetOrJump_Click(object sender, EventArgs e)
         {
             ParameterGridDescriptor descriptor = GetSelectedParameterDescriptor();
             TypeGroup group = ActiveGroup;
             if (descriptor == null || group == null)
                 return;
+
+            if (descriptor is InstanceOverrideDescriptor inherited)
+            {
+                //Use the breadcrumb, not a fresh browser open: the holder can itself
+                //be instanced several times. Check again in case the menu outlived an edit.
+                CompositeDisplay display = Inspector?.CompositeDisplay;
+                InstanceOverride source = inherited.Source;
+                if (display == null || display.Composite != descriptor.Proxy.Composite)
+                    return;
+                var current = EntityParameterProxy.InstanceOverrides(display.Path, display.Composite, new[] { descriptor.Proxy.Entity });
+                if (!current.TryGetValue(descriptor.Proxy.Entity.shortGUID, out var values)
+                    || !values.TryGetValue(descriptor.Parameter.name, out InstanceOverride match)
+                    || match.Alias != source.Alias || match.Holder != source.Holder || match.Depth != source.Depth)
+                {
+                    RebuildProperties();
+                    return;
+                }
+                if (source.Depth == display.Path.AllEntities.Count || display.StepUpToPathSegment(source.Depth))
+                    display.LoadEntity(source.Alias, true);
+                return;
+            }
 
             bool structuralChange = false;
             IDisposable undoGroup = UndoStack.Current.BeginGroup("Reset " + descriptor.Name);
@@ -1311,6 +1425,7 @@ namespace OpenCAGE
             if (descriptor == null || group == null)
                 return;
 
+            if (descriptor.IsReadOnly) return;
             string clipboard = Clipboard.GetText();
             cTransform transform = null;
             cVector3 vector = null;

@@ -291,7 +291,19 @@ namespace OpenCAGE.DockPanels
                 return;
             bool shown = _entity == entity || (_multiEntities != null && _multiEntities.Contains(entity));
             if (!shown)
+            {
+                //Undo or a viewport edit may replace an ancestor's override while
+                //the inspector is still showing the entity it points to.
+                if (entity is AliasEntity alias && alias.alias?.path != null)
+                {
+                    ShortGuid target = alias.alias.GetPointedEntityID();
+                    bool ShowsTarget(Entity item) => item?.shortGUID == target ||
+                        (item is AliasEntity reference && reference.alias?.path != null && reference.alias.GetPointedEntityID() == target);
+                    if (ShowsTarget(_entity) || _multiEntities?.Any(ShowsTarget) == true)
+                        _gridPanel.RebuildProperties();
+                }
                 return;
+            }
             if (rowsChanged)
                 _gridPanel.RebuildProperties();
             else

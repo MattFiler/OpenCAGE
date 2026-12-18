@@ -743,7 +743,7 @@ namespace OpenCAGE.Theming
             grid.CommandsBackColor = ThemeColours.Raised;
             grid.CommandsForeColor = ThemeColours.Text;
             grid.CommandsBorderColor = ThemeColours.Border;
-            grid.DisabledItemForeColor = ThemeColours.TextDisabled;
+            grid.DisabledItemForeColor = grid.Parent is ParameterGridPanel ? grid.ViewForeColor : ThemeColours.TextDisabled;
             grid.SelectedItemWithFocusBackColor = ThemeColours.Selection;
             grid.SelectedItemWithFocusForeColor = ThemeColours.Text;
         }

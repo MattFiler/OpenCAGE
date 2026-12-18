@@ -136,6 +136,51 @@ namespace OpenCAGE
         }
     }
 
+    internal sealed class InstanceOverride
+    {
+        public readonly Composite Holder;
+        public readonly int Depth;
+        public readonly AliasEntity Alias;
+        public readonly Parameter Value;
+
+        public InstanceOverride(Composite holder, int depth, AliasEntity alias, Parameter value)
+        {
+            Holder = holder;
+            Depth = depth;
+            Alias = alias;
+            Value = value;
+        }
+    }
+
+    //Reuse the typed row's display conversion (including enum labels and expandable
+    //transforms), but expose neither its setter nor its popup editor to the grid.
+    internal sealed class InstanceOverrideDescriptor : ParameterGridDescriptor
+    {
+        private readonly ParameterGridDescriptor _value;
+        public InstanceOverride Source { get; }
+
+        public InstanceOverrideDescriptor(ParameterGridDescriptor value, InstanceOverride source)
+            : base(value.Proxy, value.Parameter, value.Name, value.Attributes.Cast<Attribute>().ToArray())
+        {
+            _value = value;
+            Source = source;
+        }
+
+        public override bool IsReadOnly => true;
+        public override Type PropertyType => _value.PropertyType;
+        public override TypeConverter Converter => _value.Converter;
+        public override object GetValue(object component) => _value.GetValue(component);
+        public override void SetValue(object component, object value) { }
+
+        //Retain the checkbox and colour swatch when painting the read-only value.
+        protected override UITypeEditor CreateValueEditor()
+        {
+            if (_value is BoolParameterDescriptor) return new BoolCheckboxEditor();
+            if (_value is ColourParameterDescriptor) return new ColourPickerEditor();
+            return null;
+        }
+    }
+
     #region Simple data types
     public class BoolParameterDescriptor : ParameterGridDescriptor
     {
@@ -806,11 +851,12 @@ namespace OpenCAGE
 
         public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context)
         {
+            if (_descriptor.IsReadOnly) return UITypeEditorEditStyle.None;
             return _inner?.GetEditStyle(context) ?? UITypeEditorEditStyle.None;
         }
         public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
         {
-            return _inner != null ? _inner.EditValue(context, provider, value) : value;
+            return !_descriptor.IsReadOnly && _inner != null ? _inner.EditValue(context, provider, value) : value;
         }
         public override bool GetPaintValueSupported(ITypeDescriptorContext context)
         {
@@ -826,7 +872,7 @@ namespace OpenCAGE
             //The graphics clip keeps the fill within the row even though the width overshoots.
             if (status != ParameterStatus.None)
             {
-                Color colour = ColourFor(status);
+                Color colour = ColourFor(status, _descriptor.Proxy.Host.ValueTextColour);
                 using (SolidBrush brush = new SolidBrush(colour))
                     e.Graphics.FillRectangle(brush, e.Bounds.X - 2, e.Bounds.Y - 2, 4000, e.Bounds.Height + 4);
             }
@@ -834,9 +880,36 @@ namespace OpenCAGE
             //Draw the row's own visual (checkbox/colour swatch) on top of the highlight
             if (_inner != null && _inner.GetPaintValueSupported(e.Context))
                 _inner.PaintValue(e);
+
+            //Framework PropertyGrid draws the string with GDI after PaintValue.
+            //An opaque text background would stamp ViewBackColor over the highlight.
+            if (status != ParameterStatus.None)
+            {
+                IntPtr dc = e.Graphics.GetHdc();
+                try { SetBkMode(dc, 1 /* TRANSPARENT */); }
+                finally { e.Graphics.ReleaseHdc(dc); }
+            }
         }
 
-        private static Color ColourFor(ParameterStatus status)
+        [System.Runtime.InteropServices.DllImport("gdi32.dll")]
+        private static extern int SetBkMode(IntPtr dc, int mode);
+
+        internal static Color ColourFor(ParameterStatus status, Color text)
+        {
+            //The native grid draws with ViewForeColor in both themes.
+            if (text.GetBrightness() > 0.5f)
+            {
+                switch (status)
+                {
+                    case ParameterStatus.LinkedInput: return Color.FromArgb(41, 79, 125);
+                    case ParameterStatus.Animated: return Color.FromArgb(91, 59, 128);
+                    default: return Color.FromArgb(131, 72, 14);
+                }
+            }
+            return LightColourFor(status);
+        }
+
+        private static Color LightColourFor(ParameterStatus status)
         {
             switch (status)
             {

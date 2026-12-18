@@ -41,7 +41,13 @@ namespace OpenCAGE
         //Parameter context highlights: params fed by flowgraph links (blue), params overridden by
         //aliases (orange), and params a CAGEAnimation drives (purple)
         private readonly HashSet<ShortGuid> _linkedInputParams = new HashSet<ShortGuid>();
-        private readonly HashSet<ShortGuid> _aliasOverriddenParams = new HashSet<ShortGuid>();
+        //Show Aliases can still find overrides on other placements. Only this
+        //placement supplies values. Proxies remain runtime-dependent highlights.
+        private readonly HashSet<ShortGuid> _referencedParams = new HashSet<ShortGuid>();
+        private readonly HashSet<ShortGuid> _proxyOverrides = new HashSet<ShortGuid>();
+        private Dictionary<ShortGuid, InstanceOverride> _instanceOverrides;
+
+        internal bool HasOverrideReference(ShortGuid name) => _referencedParams.Contains(name) || _proxyOverrides.Contains(name);
         private readonly HashSet<ShortGuid> _animatedParams = new HashSet<ShortGuid>();
         private bool _statusesComputed = false;
 
@@ -82,7 +88,7 @@ namespace OpenCAGE
             //On an alias, rows with a real override are orange - virtual rows just show the target's value, and so
             //does an empty name row (the alias shows the name it inherits). The same rule decides bold.
             if (Entity.variant == EntityVariant.ALIAS)
-                return ParameterGridDescriptor.IsModified(Composite, Entity, parameter) ? ParameterStatus.AliasOverride : ParameterStatus.None;
+                return _instanceOverrides?.ContainsKey(parameter) == true || ParameterGridDescriptor.IsModified(Composite, Entity, parameter) ? ParameterStatus.AliasOverride : ParameterStatus.None;
 
             //A proxy's rows for the entity it stands for go the same way: what it carries overrides that entity (issue 742)
             if (ProxyParameters.IsOverride(Entity, parameter))
@@ -95,7 +101,7 @@ namespace OpenCAGE
             //A flowgraph-fed pin means the inspector value is ignored entirely, so it wins over alias overrides
             if (_linkedInputParams.Contains(parameter))
                 return ParameterStatus.LinkedInput;
-            if (_aliasOverriddenParams.Contains(parameter))
+            if (_instanceOverrides?.ContainsKey(parameter) == true || _proxyOverrides.Contains(parameter))
                 return ParameterStatus.AliasOverride;
 
             return ParameterStatus.None;
@@ -163,6 +169,86 @@ namespace OpenCAGE
             return !previous.SetEquals(_animatedParams);
         }
 
+        //An alias is relative to the composite holding it. Match every placement from
+        //there down, not just the final entity (shared by all instances of its composite).
+        internal static Dictionary<ShortGuid, Dictionary<ShortGuid, InstanceOverride>> InstanceOverrides(
+            CompositePath path, Composite current, IEnumerable<Entity> selection)
+        {
+            var result = new Dictionary<ShortGuid, Dictionary<ShortGuid, InstanceOverride>>();
+            if (path == null || current == null)
+                return result;
+            //A pasted reference has its own ID, but its virtual rows describe the
+            //same target as the ancestor alias. Match the remaining path as well.
+            var references = new List<AliasEntity>();
+            foreach (Entity target in selection)
+            {
+                if (target == null || target is ProxyEntity) continue;
+                if (target is AliasEntity reference)
+                {
+                    if (PathLength(reference.alias?.path) == 0) continue;
+                    references.Add(reference);
+                }
+                result[target.shortGUID] = new Dictionary<ShortGuid, InstanceOverride>();
+            }
+            if (result.Count == 0)
+                return result;
+
+            //CathodeLib applies local aliases before inherited ones. Walk from the
+            //outside in and take the first value for each parameter independently.
+            List<CompositePath.CompAndEnt> steps = path.GetPathRich(current);
+            for (int depth = 0; depth < steps.Count; depth++)
+            {
+                Composite holder = steps[depth].Composite;
+                foreach (AliasEntity alias in holder.aliases)
+                {
+                    ShortGuid[] ids = alias.alias?.path;
+                    if (ids == null || alias.parameters.Count == 0)
+                        continue;
+                    int length = PathLength(ids);
+                    int prefix = steps.Count - depth - 1;
+                    if (length <= prefix) continue;
+                    int index = 0;
+                    while (index < prefix && ids[index] == steps[depth + index].Entity.shortGUID)
+                        index++;
+                    if (index != prefix) continue;
+
+                    void AddValues(Dictionary<ShortGuid, InstanceOverride> values, AliasEntity reference)
+                    {
+                        foreach (Parameter parameter in alias.parameters)
+                        {
+                            if (parameter?.content == null || values.ContainsKey(parameter.name)
+                                || !ParameterGridDescriptor.IsModified(holder, alias, parameter.name))
+                                continue;
+                            //Keep the definition editable, including its own name.
+                            if (reference != null && (parameter.name == ShortGuids.name || reference.GetParameter(parameter.name) != null))
+                                continue;
+                            values.Add(parameter.name, new InstanceOverride(holder, depth, alias, parameter));
+                        }
+                    }
+
+                    if (length == prefix + 1 && result.TryGetValue(ids[prefix], out var direct))
+                        AddValues(direct, null);
+                    if (prefix == 0) continue;
+                    foreach (AliasEntity reference in references)
+                    {
+                        ShortGuid[] suffix = reference.alias.path;
+                        if (length - prefix != PathLength(suffix)) continue;
+                        int i = 0;
+                        while (i < length - prefix && ids[prefix + i] == suffix[i]) i++;
+                        if (i == length - prefix)
+                            AddValues(result[reference.shortGUID], reference);
+                    }
+                }
+            }
+            return result;
+        }
+
+        private static int PathLength(ShortGuid[] ids)
+        {
+            int length = ids?.Length ?? 0;
+            return length > 0 && ids[length - 1] == ShortGuid.Invalid ? length - 1 : length;
+        }
+
         /* Recompute all contextual statuses (linked pins + alias overrides + animated) */
         public void RefreshParameterStatuses()
         {
@@ -170,7 +256,9 @@ namespace OpenCAGE
             RefreshLinkedPinStatuses();
             RefreshAnimatedStatuses();
 
-            _aliasOverriddenParams.Clear();
+            _referencedParams.Clear();
+            _proxyOverrides.Clear();
+            _instanceOverrides = Host?.OverridesFor(Entity);
             if (Host == null || Host.IsMultiEditing || Entity == null || Composite == null)
                 return;
             if (Entity.variant == EntityVariant.ALIAS)
@@ -184,7 +272,7 @@ namespace OpenCAGE
             {
                 foreach (AliasEntity alias in composite.aliases)
                 {
-                    if (alias.parameters.Count == 0)
+                    if (alias.alias?.path == null || alias.parameters.Count == 0)
                         continue;
                     //Fast pre-filter on the pointed entity ID before doing the full resolution walk
                     if (alias.alias.GetPointedEntityID() != Entity.shortGUID)
@@ -195,8 +283,8 @@ namespace OpenCAGE
 
                     //Only what the alias really overrides: the empty name row the inspector gives an alias it shows isn't
                     foreach (Parameter parameter in alias.parameters)
-                        if (ParameterGridDescriptor.IsModified(composite, alias, parameter.name))
-                            _aliasOverriddenParams.Add(parameter.name);
+                        if (parameter?.content != null && ParameterGridDescriptor.IsModified(composite, alias, parameter.name))
+                            _referencedParams.Add(parameter.name);
                 }
 
                 //An enabled proxy applies what it carries to this entity too (issue 742): those rows are overridden elsewhere as well
@@ -209,7 +297,7 @@ namespace OpenCAGE
                         continue;
                     foreach (Parameter parameter in proxy.parameters)
                         if (parameter?.content != null && ProxyParameters.IsOverride(proxy, parameter.name))
-                            _aliasOverriddenParams.Add(parameter.name);
+                            _proxyOverrides.Add(parameter.name);
                 }
             }
         }
@@ -302,6 +390,16 @@ namespace OpenCAGE
                 displayParameters = Entity.parameters;
             }
 
+            //An alias can supply a value the base entity doesn't store. Show it
+            //without adding a parameter to the shared definition.
+            if (_instanceOverrides != null && _instanceOverrides.Count != 0 && !Host.IsMultiEditing)
+            {
+                displayParameters = new List<Parameter>(displayParameters);
+                foreach (InstanceOverride source in _instanceOverrides.Values)
+                    if (!displayParameters.Any(p => p?.name == source.Value.name) && GetParameterStatus(source.Value.name) == ParameterStatus.AliasOverride)
+                        displayParameters.Add(source.Value);
+            }
+
             Dictionary<ShortGuid, string> parameterGroups = ParameterGroupProvider.HasGroups(Entity)
                 ? ParameterGroupProvider.GetGroups(Entity, Composite, commands)
                 : null;
@@ -322,6 +420,22 @@ namespace OpenCAGE
                 //A row that cannot be built is left out, not the whole grid
                 try
                 {
+                    //Keep the stored parameter untouched. Descriptor construction can normalise
+                    //the type of a texture or mapping, so give it its own display parameter.
+                    if (_instanceOverrides != null && _instanceOverrides.TryGetValue(parameter.name, out InstanceOverride source))
+                    {
+                        //A merged property edits every member. Leave it out if any
+                        //member would write through an override to the shared base.
+                        if (Host.IsMultiEditing) continue;
+                        if (GetParameterStatus(parameter.name) == ParameterStatus.AliasOverride)
+                        {
+                            var shown = new Parameter(parameter.name, source.Value.content, parameter.variant);
+                            var value = CreateDescriptor(shown, parameterGroups, commands);
+                            descriptors.Add(new InstanceOverrideDescriptor(value, source));
+                            continue;
+                        }
+                    }
+
                     //Use our metadata to update any wrongly typed cEnumStrings to get the nice UI
                     if (parameter.content.dataType == DataType.STRING)
                     {
@@ -452,7 +566,7 @@ namespace OpenCAGE
             return result.OrderBy(o => o.name.ToString()).ToList();
         }
 
-        private PropertyDescriptor CreateDescriptor(Parameter parameter, Dictionary<ShortGuid, string> parameterGroups, Commands commands)
+        private ParameterGridDescriptor CreateDescriptor(Parameter parameter, Dictionary<ShortGuid, string> parameterGroups, Commands commands)
         {
             string paramName = parameter.name.ToString();
             Attribute[] attributes = BuildAttributes(parameter, parameterGroups);
