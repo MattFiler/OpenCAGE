@@ -470,6 +470,10 @@ namespace OpenCAGE
             }
             if (Entity is FunctionEntity function)
             {
+                if (function.function == FunctionType.SwitchLevel && parameter.content is cString &&
+                    string.Equals(paramName, "next_level_movie_playlist", StringComparison.OrdinalIgnoreCase))
+                    return new PlaylistParameterDescriptor(this, parameter, paramName, attributes);
+
                 //A texture named by its path: picked in the texture editor
                 if (IsTexturePathParameter(function, paramName, out bool environmentMapsOnly))
                 {

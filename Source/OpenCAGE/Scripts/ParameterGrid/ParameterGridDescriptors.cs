@@ -691,6 +691,23 @@ namespace OpenCAGE
         protected override UITypeEditor CreateValueEditor() => new TexturePopupEditor();
     }
 
+    public class PlaylistParameterDescriptor : StringParameterDescriptor
+    {
+        public PlaylistParameterDescriptor(EntityParameterProxy proxy, Parameter parameter, string name, Attribute[] attributes)
+            : base(proxy, parameter, name, attributes) { }
+
+        public override TypeConverter Converter => new PlaylistConverter();
+
+        private sealed class PlaylistConverter : StringConverter
+        {
+            public override bool GetStandardValuesSupported(ITypeDescriptorContext context) => true;
+            public override bool GetStandardValuesExclusive(ITypeDescriptorContext context) => false;
+            public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context)
+                => new StandardValuesCollection(LevelLaunchSettings.Playlists(Singleton.PathToAI)
+                    .OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToList());
+        }
+    }
+
     /// <summary>An inventory item's name (InventoryItem "item"/"itemName", PickupSpawner "item_name") - typed, or picked from the items the Item &amp; Inventory editor lists.</summary>
     public class InventoryItemParameterDescriptor : StringParameterDescriptor
     {
