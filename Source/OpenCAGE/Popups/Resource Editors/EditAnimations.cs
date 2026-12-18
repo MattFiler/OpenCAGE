@@ -388,7 +388,7 @@ namespace OpenCAGE
         {
             if (_animations == null) return;
 
-            string search = setSearchBox.Text.Trim();
+            var search = new EditorSearch(setSearchBox.Text);
             CathodeLib.Animation.AnimationSet previous = _set;
 
             _filling = true;
@@ -409,7 +409,7 @@ namespace OpenCAGE
              * that have a "reload" in them without burying the one called "FEMALE". */
             List<CathodeLib.Animation.AnimationSet> listed = candidates;
             bool widened = false;
-            if (search.Length != 0)
+            if (!search.IsEmpty)
             {
                 listed = candidates.Where(x => NameMatches(x, search)).ToList();
                 if (listed.Count == 0)
@@ -452,32 +452,22 @@ namespace OpenCAGE
         }
 
         /// <summary>What the set itself is called, and what it's rigged to.</summary>
-        private static bool NameMatches(CathodeLib.Animation.AnimationSet set, string search)
+        private static bool NameMatches(CathodeLib.Animation.AnimationSet set, EditorSearch search)
         {
-            return Holds(set.Name, search) || Holds(set.Skeleton, search);
+            return search.Matches(set.Name) || search.Matches(set.Skeleton);
         }
 
-        private static bool SetMatches(CathodeLib.Animation.AnimationSet set, string search)
+        private static bool SetMatches(CathodeLib.Animation.AnimationSet set, EditorSearch search)
         {
             return NameMatches(set, search)
                 || set.Contexts.Any(x => x != null
-                                      && (Holds(x.Name, search)
+                                      && (search.Matches(x.Name)
                                        || (x.Clips != null && x.Clips.Any(c => ClipMatches(c, search)))));
         }
 
-        private static bool ClipMatches(CathodeLib.Animation.ClipReference clip, string search)
+        private static bool ClipMatches(CathodeLib.Animation.ClipReference clip, EditorSearch search)
         {
-            return clip != null && (Holds(clip.Name, search) || Holds(clip.Path, search));
-        }
-
-        /* Searching must never be able to take the window down. A name that came back null is a
-         * defect in the file being read, and this window is the tool someone opens to find out what
-         * is wrong with that file - so it treats a missing name as matching nothing and carries on.
-         * One such name, on a context no entry in the hash table pointed at, was crashing the whole
-         * window the moment a search widened to look inside the sets. */
-        private static bool Holds(string value, string search)
-        {
-            return value != null && value.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
+            return clip != null && (search.Matches(clip.Name) || search.Matches(clip.Path));
         }
 
         private void Reselect(CathodeLib.Animation.AnimationSet set)
@@ -558,7 +548,7 @@ namespace OpenCAGE
         #region CLIPS
         private void FillClips()
         {
-            string search = clipSearchBox.Text.Trim();
+            var search = new EditorSearch(clipSearchBox.Text);
             clipList.BeginUpdate();
             clipList.Items.Clear();
 
@@ -566,7 +556,7 @@ namespace OpenCAGE
              * showing. 116 of the game's 403 sets have more than one context and some have 25, so
              * searching inside one hides most of what the set holds - and a set that the list above
              * found *by* a clip name would then show nothing at all, which looks like a broken box. */
-            bool acrossSet = search.Length != 0 && _set != null && _set.Contexts.Count > 1;
+            bool acrossSet = !search.IsEmpty && _set != null && _set.Contexts.Count > 1;
 
             if (acrossSet)
             {
@@ -578,7 +568,7 @@ namespace OpenCAGE
             {
                 foreach (CathodeLib.Animation.ClipReference clip in _context.Clips.OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase))
                 {
-                    if (search.Length != 0 && !ClipMatches(clip, search)) continue;
+                    if (!search.IsEmpty && !ClipMatches(clip, search)) continue;
                     clipList.Items.Add(Row(clip));
                 }
             }

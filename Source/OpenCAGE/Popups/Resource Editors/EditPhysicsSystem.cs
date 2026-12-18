@@ -95,7 +95,7 @@ namespace OpenCAGE
 
         private void ApplyFilter()
         {
-            string filter = (searchBox.Text ?? "").Trim();
+            var filter = new EditorSearch(searchBox.Text);
             systemList.BeginUpdate();
             systemList.Items.Clear();
 
@@ -103,10 +103,10 @@ namespace OpenCAGE
             {
                 string name = system.Name ?? "";
                 string idx = system.SystemIndex.ToString();
-                if (filter.Length > 0)
+                if (!filter.IsEmpty)
                 {
                     string haystack = idx + " " + name;
-                    if (haystack.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+                    if (!filter.Matches(haystack))
                         continue;
                 }
 

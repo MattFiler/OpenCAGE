@@ -162,7 +162,7 @@ namespace OpenCAGE
          * the game asks for them and how anyone looking for one will think of it. */
         private void BuildTree()
         {
-            string search = searchBox.Text.Trim();
+            var search = new EditorSearch(searchBox.Text);
             GlobalAnimClipDB.BlendSet chosen = _set;
 
             setTree.BeginUpdate();
@@ -193,11 +193,11 @@ namespace OpenCAGE
             statusLabel.Text = _animations.ClipIndex.BlendSets.Count + " blend set(s)" + (_dirty ? "   —   unsaved changes" : "");
         }
 
-        private static bool Matches(GlobalAnimClipDB.BlendSet set, string search)
+        private static bool Matches(GlobalAnimClipDB.BlendSet set, EditorSearch search)
         {
-            if (search.Length == 0) return true;
-            return set.ToString().IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
-                || set.Clips.Any(x => (x.Name ?? "").IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
+            if (search.IsEmpty) return true;
+            return search.Matches(set.ToString())
+                || set.Clips.Any(x => search.Matches(x.Name));
         }
 
         private void Select(GlobalAnimClipDB.BlendSet set)

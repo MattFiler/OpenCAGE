@@ -143,14 +143,14 @@ namespace OpenCAGE
 
         private void FillSounds()
         {
-            string wanted = search.Text.Trim().ToUpperInvariant();
+            var query = new EditorSearch(search.Text);
             LevelSoundImportDialog.Candidate before = SelectedSound();
             sounds.BeginUpdate();
             sounds.Items.Clear();
             List<ListViewItem> items = new List<ListViewItem>();
             foreach (LevelSoundImportDialog.Candidate candidate in _candidates)
             {
-                if (wanted.Length != 0 && candidate.Search.IndexOf(wanted, StringComparison.Ordinal) < 0)
+                if (!query.Matches(candidate.Search))
                     continue;
                 if (candidate.Item == null)
                     candidate.Item = new ListViewItem(new[] { candidate.Name, candidate.SourceId.ToString(), candidate.KeptIn }) { Tag = candidate };

@@ -48,13 +48,13 @@ namespace OpenCAGE.Scripts
 
             ResultRows rows = new ResultRows(entityList);
 
-            string normalizedName = name.ToUpper().Replace(" ", "");
+            var query = new EditorSearch(name);
             string idSearch = name.Replace("-", "");
             foreach (Composite comp in GetCompositesInScope(content, scope))
             {
                 List<Entity> ents = comp.GetEntities().FindAll(o =>
-                    content.Level.Commands.Utils.GetEntityName(comp, o).ToUpper().Replace(" ", "").Contains(normalizedName)
-                    || (showId && o.shortGUID.ToByteString().Replace("-", "").Contains(idSearch)));
+                    query.Matches(content.Level.Commands.Utils.GetEntityName(comp, o))
+                    || (showId && idSearch.Length != 0 && o.shortGUID.ToByteString().Replace("-", "").IndexOf(idSearch, StringComparison.OrdinalIgnoreCase) >= 0));
 
                 if (ents.Count == 0)
                     continue;

@@ -186,7 +186,7 @@ namespace OpenCAGE
         private void RebuildModelFileTree(Models.CS2.Component.LOD selectedLOD = null, string filter = null)
         {
             if (Content?.Level?.Models == null || treeHelper == null) return;
-            string trimmedFilter = string.IsNullOrWhiteSpace(filter) ? null : filter.Trim();
+            var query = new EditorSearch(filter);
             List<string> allModelFileNames = new List<string>();
             List<Models.CS2.Component.LOD> allModelTagsModels = new List<Models.CS2.Component.LOD>();
 
@@ -195,7 +195,7 @@ namespace OpenCAGE
                 foreach (Models.CS2 mesh in Content.Level.Models.Entries)
                 {
                     if (_modelFilter != null && !_modelFilter(mesh)) continue;
-                    if (trimmedFilter != null && (mesh.Name ?? "").IndexOf(trimmedFilter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (!query.Matches(mesh.Name)) continue;
 
                     //the tree keys off the path, so naming the leaf after the .cs2 stops it at the model
                     Models.CS2.Component.LOD lod = mesh.Components
@@ -224,9 +224,7 @@ namespace OpenCAGE
                         continue;
 
                     string tag = CreateTagForMesh(mesh, lod0, component);
-                    if (trimmedFilter != null &&
-                        tag.IndexOf(trimmedFilter, StringComparison.OrdinalIgnoreCase) < 0 &&
-                        (string.IsNullOrEmpty(mesh.Name) || mesh.Name.IndexOf(trimmedFilter, StringComparison.OrdinalIgnoreCase) < 0))
+                    if (!query.Matches(tag) && !query.Matches(mesh.Name))
                         continue;
 
                     allModelFileNames.Add(tag);

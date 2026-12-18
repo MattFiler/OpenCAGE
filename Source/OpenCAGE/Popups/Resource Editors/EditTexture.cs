@@ -94,11 +94,11 @@ namespace OpenCAGE
         private void RebuildTextureTree()
         {
             List<string> names = GetAllTextureNames();
-            string q = textureSearchBox?.Text?.Trim() ?? "";
-            if (q.Length > 0)
+            var query = new EditorSearch(textureSearchBox?.Text);
+            if (!query.IsEmpty)
             {
                 names = names
-                    .Where(n => n.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .Where(query.Matches)
                     .ToList();
             }
             _treeHelper.UpdateFileTree(names, null);

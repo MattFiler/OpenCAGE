@@ -1379,12 +1379,13 @@ namespace OpenCAGE.Popups.UserControls
             }
             else
             {
+                var query = new EditorSearch(_currentSearch);
                 for (int i = 0; i < allEntities.Count; i++)
                 {
                     ListViewItem item = Content.GenerateListViewItem(allEntities[i], _composite);
                     for (int x = 0; x < item.SubItems.Count; x++)
                     {
-                        if (!item.SubItems[x].Text.ToUpper().Replace(" ", "").Contains(_currentSearch.ToUpper().Replace(" ", "")))
+                        if (!query.Matches(item.SubItems[x].Text))
                             continue;
 
                         //If entity IDs column is hidden, we should ignore it in the search

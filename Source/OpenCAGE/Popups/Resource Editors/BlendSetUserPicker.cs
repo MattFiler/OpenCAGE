@@ -59,7 +59,7 @@ namespace OpenCAGE
          * to belong to, and the list is 400 long otherwise. */
         private void Build()
         {
-            string search = _search.Text.Trim();
+            var search = new EditorSearch(_search.Text);
             _tree.BeginUpdate();
             _tree.Nodes.Clear();
 
@@ -68,7 +68,7 @@ namespace OpenCAGE
 
             foreach (AnimClipDB database in _animations.ClipDatabases.OrderBy(x => x.Character, StringComparer.OrdinalIgnoreCase))
             {
-                if (search.Length != 0 && (database.Character ?? "").IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (!search.Matches(database.Character)) continue;
 
                 bool uses = database.BlendSets.Count != 0 || database.Contexts.Any(x => x.BlendSets.Count != 0);
                 TreeNode node = (uses ? carrying : rest).Nodes.Add(database.Character);

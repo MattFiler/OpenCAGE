@@ -118,13 +118,13 @@ namespace AlienPAK
 
         private void Populate()
         {
-            string filter = searchBox.Text?.Trim() ?? "";
+            var filter = new EditorSearch(searchBox.Text);
             skeletonList.BeginUpdate();
             skeletonList.Items.Clear();
 
             foreach (Candidate candidate in _candidates)
             {
-                if (filter.Length != 0 && candidate.Entry.Name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (!filter.Matches(candidate.Entry.Name)) continue;
 
                 ListViewItem item = new ListViewItem(candidate.Entry.Name) { Tag = candidate };
                 item.SubItems.Add(candidate.Skeleton.Bones.Count.ToString());

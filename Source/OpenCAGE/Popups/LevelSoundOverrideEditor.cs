@@ -313,18 +313,18 @@ namespace OpenCAGE
         /// <summary>The rows matching the search: a soundbank shows when it or any sound changed in it matches, and its sounds with it.</summary>
         private void Fill()
         {
-            string wanted = search.Text.Trim().ToUpperInvariant();
+            var query = new EditorSearch(search.Text);
             HashSet<string> selected = new HashSet<string>(Selected().Select(Key));
 
             list.BeginUpdate();
             list.Items.Clear();
             foreach (Row row in _rows)
             {
-                if (wanted.Length != 0 && row.Search.IndexOf(wanted, StringComparison.Ordinal) < 0)
+                if (!query.Matches(row.Search))
                 {
                     //A sound in a soundbank stays with its bank when the bank matched by name
                     Row bank = row.Kind == RowKind.BankSound || row.Kind == RowKind.TunedEvent ? _rows.FirstOrDefault(o => o.Kind == RowKind.Bank && o.Item == row.Item) : null;
-                    if (bank == null || (bank.Name + " " + bank.File).ToUpperInvariant().IndexOf(wanted, StringComparison.Ordinal) < 0)
+                    if (bank == null || !query.Matches(bank.Name + " " + bank.File))
                         continue;
                 }
 

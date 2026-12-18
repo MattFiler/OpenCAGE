@@ -116,10 +116,11 @@ namespace OpenCAGE
         {
             entity_list.BeginUpdate();
             entity_list.Items.Clear();
+            var query = new EditorSearch(_entitySearch);
             for (int i = 0; i < _sequence.Count; i++)
             {
                 string name = Content.Level.Commands.Utils.GetResolvedAsString(Content.Level.Commands.Utils.ResolveEntityPath(_sequence[i].connectedEntity.path, _entityDisplay.Composite), SettingsManager.GetBool(Settings.ShowShortGuids));
-                if (IsFiltered && !name.ToUpper().Replace(" ", "").Contains(_entitySearch))
+                if (!query.Matches(name))
                     continue;
 
                 ListViewItem item = new ListViewItem();
@@ -146,7 +147,7 @@ namespace OpenCAGE
 
         private void entitySearchBox_TextChanged(object sender, EventArgs e)
         {
-            string newSearch = entitySearchBox.Text.ToUpper().Replace(" ", "");
+            string newSearch = entitySearchBox.Text.Trim();
             if (newSearch == _entitySearch)
                 return;
 

@@ -103,9 +103,9 @@ namespace OpenCAGE.ConfigEditors
 
         private void ApplySearchFilter()
         {
-            string needle = (textSearchFilter.Text ?? string.Empty).Trim();
+            var query = new EditorSearch(textSearchFilter.Text);
             List<LocalisedText> visible;
-            if (needle.Length == 0)
+            if (query.IsEmpty)
             {
                 visible = _allEnglishStrings;
             }
@@ -114,13 +114,7 @@ namespace OpenCAGE.ConfigEditors
                 visible = new List<LocalisedText>();
                 foreach (LocalisedText t in _allEnglishStrings)
                 {
-                    if (t.TextID.IndexOf(needle, StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        visible.Add(t);
-                        continue;
-                    }
-                    string english = t.TextValue ?? string.Empty;
-                    if (english.IndexOf(needle, StringComparison.OrdinalIgnoreCase) >= 0)
+                    if (query.Matches(t.TextID) || query.Matches(t.TextValue))
                         visible.Add(t);
                 }
             }

@@ -370,25 +370,13 @@ namespace OpenCAGE.Popups.UserControls
                 /* Made off the view and handed to it in one go. Built inside it, every node was inserted, then
                    taken out and put back once for each folder above it as the folders were sorted: a search of a
                    big level (HAB_AIRPORT, 2,500 composites) hung the window for seconds (issue 721). */
+                var query = new EditorSearch(_filter);
                 TreeNode top = new TreeNode();
                 Dictionary<string, TreeNode> folders = new Dictionary<string, TreeNode>(StringComparer.OrdinalIgnoreCase);
                 foreach (Item item in _items.Values.OrderBy(o => o.Name, StringComparer.OrdinalIgnoreCase))
                 {
                     string name = item.Name ?? "";
-                    if (_filter.Length != 0)
-                    {
-                        bool match = true;
-                        string[] filterParts = _filter.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        foreach (string filterPart in filterParts)
-                        {
-                            if (name.IndexOf(filterPart, StringComparison.OrdinalIgnoreCase) < 0)
-                            {
-                                match = false;
-                                break;
-                            }
-                        }
-                        if (!match) continue;
-                    }
+                    if (!query.Matches(name)) continue;
 
                     string[] parts = name.Replace('/', '\\').Split(new[] { '\\' }, StringSplitOptions.RemoveEmptyEntries);
                     if (parts.Length == 0)

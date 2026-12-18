@@ -181,13 +181,13 @@ namespace OpenCAGE
 
         private void Populate()
         {
-            string filter = searchBox.Text?.Trim() ?? "";
+            var filter = new EditorSearch(searchBox.Text);
             skeletonList.BeginUpdate();
             skeletonList.Items.Clear();
 
             foreach (Candidate candidate in _candidates)
             {
-                if (filter.Length != 0 && candidate.Name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (!filter.Matches(candidate.Name)) continue;
 
                 ListViewItem item = new ListViewItem(candidate.Name) { Tag = candidate };
                 item.SubItems.Add(candidate.Skeleton.Bones.Count.ToString());

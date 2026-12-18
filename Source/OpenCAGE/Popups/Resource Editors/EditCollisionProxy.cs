@@ -91,7 +91,7 @@ namespace OpenCAGE
 
         private void ApplyFilter()
         {
-            string filter = (searchBox.Text ?? "").Trim();
+            var filter = new EditorSearch(searchBox.Text);
             compoundList.BeginUpdate();
             compoundList.Items.Clear();
 
@@ -102,10 +102,10 @@ namespace OpenCAGE
                 string instances = compound.Instances?.Count.ToString() ?? "0";
                 string offset = "0x" + compound.DataOffset.ToString("X");
 
-                if (filter.Length > 0)
+                if (!filter.IsEmpty)
                 {
                     string haystack = proxy + " " + instances + " " + offset + " " + role;
-                    if (haystack.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+                    if (!filter.Matches(haystack))
                         continue;
                 }
 

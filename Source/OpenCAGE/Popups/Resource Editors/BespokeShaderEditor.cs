@@ -241,13 +241,13 @@ namespace OpenCAGE
         private void FillList()
         {
             if (ShaderFile == null) return;
-            string filter = searchTxt.Text.Trim();
+            var filter = new EditorSearch(searchTxt.Text);
             shaderList.BeginUpdate();
             shaderList.Items.Clear();
             for (int i = 0; i < ShaderFile.Entries.Count; i++)
             {
                 Shaders.Shader shader = ShaderFile.Entries[i];
-                if (filter.Length != 0 && (shader.Technique ?? "").IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+                if (!filter.Matches(shader.Technique))
                     continue;
                 ListViewItem item = new ListViewItem(i.ToString()) { Tag = i };
                 item.SubItems.Add(shader.Technique ?? "");

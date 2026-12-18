@@ -236,10 +236,10 @@ namespace OpenCAGE.AnimTrees
                 return;
             }
 
-            string filter = (treeSearchBox.Text ?? "").Trim();
+            var filter = new EditorSearch(treeSearchBox.Text);
             IEnumerable<AnimationTree> trees = _selectedDb.Entries.OrderBy(o => o.Name);
-            if (!string.IsNullOrEmpty(filter))
-                trees = trees.Where(t => t.Name != null && t.Name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
+            if (!filter.IsEmpty)
+                trees = trees.Where(t => filter.Matches(t.Name));
 
             animTrees.BeginUpdate();
             animTrees.Items.Clear();

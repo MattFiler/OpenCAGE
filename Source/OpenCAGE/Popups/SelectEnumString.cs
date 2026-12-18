@@ -397,11 +397,11 @@ namespace OpenCAGE
                 return; //Nothing listed for this type
 
             //Matched on the value and on every column beside it (a sound event's soundbanks and its text, say)
-            string wanted = search_box.Text.ToUpper().Replace(" ", "");
+            var query = new EditorSearch(search_box.Text);
             strings.BeginUpdate();
             strings.SuspendLayout();
             strings.Items.Clear();
-            strings.Items.AddRange(_filteredItems.Where(o => o.SubItems.Cast<ListViewItem.ListViewSubItem>().Any(s => s.Text.ToUpper().Replace(" ", "").Contains(wanted))).ToArray());
+            strings.Items.AddRange(_filteredItems.Where(o => o.SubItems.Cast<ListViewItem.ListViewSubItem>().Any(s => query.Matches(s.Text))).ToArray());
             strings.EndUpdate();
         }
 

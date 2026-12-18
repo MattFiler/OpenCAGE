@@ -535,8 +535,8 @@ namespace OpenCAGE
 
             if (!string.IsNullOrWhiteSpace(filter))
             {
-                string trimmedFilter = filter.Trim();
-                source = source.Where(m => materialNames[m].IndexOf(trimmedFilter, StringComparison.OrdinalIgnoreCase) >= 0);
+                var query = new EditorSearch(filter);
+                source = source.Where(m => query.Matches(materialNames[m]));
             }
 
             _sortedMaterials.AddRange(source);

@@ -116,7 +116,7 @@ namespace OpenCAGE.Popups
            that's left with nothing in it. */
         private void ShowOptions()
         {
-            string search = findBox.Text.Trim();
+            var search = new EditorSearch(findBox.Text);
 
             //A pin still listed after the search changes stays selected, so Enter still picks it
             ListViewItem selected = listView1.SelectedItems.Count == 0 ? null : listView1.SelectedItems[0];
@@ -128,7 +128,7 @@ namespace OpenCAGE.Popups
             listView1.Items.Clear();
             foreach (PinOption pin in _options)
             {
-                if (search.Length != 0 && pin.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0)
+                if (!search.Matches(pin.Name))
                     continue;
 
                 ListViewItem item = new ListViewItem(pin.Name);

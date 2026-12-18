@@ -110,11 +110,11 @@ namespace OpenCAGE.Popups.UserControls
             functionTree.BeginUpdate();
             functionTree.Nodes.Clear();
 
-            string normalizedSearch = searchText.Text.ToUpper().Replace(" ", "");
-            bool hasFilter = normalizedSearch.Length > 0;
+            var query = new EditorSearch(searchText.Text);
+            bool hasFilter = !query.IsEmpty;
 
             // Filter leaves — match on function name OR any segment of the category path
-            List<LeafEntry> visible = hasFilter ? _allLeaves.Where(e => e.Name.ToUpper().Replace(" ", "").Contains(normalizedSearch) || e.Category.ToUpper().Replace(" ", "").Contains(normalizedSearch)).ToList() : _allLeaves;
+            List<LeafEntry> visible = hasFilter ? _allLeaves.Where(e => query.Matches(e.Name) || query.Matches(e.Category)).ToList() : _allLeaves;
 
             // Group by category path, then build tree
             // Category "Rendering/Lights" becomes two levels: Rendering → Lights

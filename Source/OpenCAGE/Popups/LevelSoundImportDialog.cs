@@ -297,7 +297,7 @@ namespace OpenCAGE
 
         private void Fill()
         {
-            string wanted = search.Text.Trim().ToUpperInvariant();
+            var query = new EditorSearch(search.Text);
             bool narrow = _bankMedia != null && onlyBank.Checked;
             Candidate before = Selected();
             uint? keep = _preselect ?? (before != null ? before.SourceId : (uint?)null);
@@ -310,7 +310,7 @@ namespace OpenCAGE
             {
                 if (narrow && !_bankMedia.Contains(candidate.SourceId))
                     continue;
-                if (wanted.Length != 0 && candidate.Search.IndexOf(wanted, StringComparison.Ordinal) < 0)
+                if (!query.Matches(candidate.Search))
                     continue;
 
                 if (candidate.Item == null)

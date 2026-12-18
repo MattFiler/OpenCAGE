@@ -478,7 +478,7 @@ namespace OpenCAGE.DockPanels
                 }
                 hash = hash * 31 + System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Content.Level.Commands.EntryPoints[0]);
                 hash = hash * 31 + DirtyTracker.Modifications;
-                hash = hash * 31 + _currentSearch.GetHashCode();
+                hash = hash * 31 + _currentSearch.Text.GetHashCode();
                 hash = hash * 31 + (int)_mode;
                 hash = hash * 31 + (_currentDisplayFolderPath?.GetHashCode() ?? 0);
                 hash = hash * 31 + (SettingsManager.GetBool(Settings.CompNameOnlyOpt) ? 1 : 2);
@@ -505,7 +505,7 @@ namespace OpenCAGE.DockPanels
 
         private void ClearCompositeTreeSearch()
         {
-            _currentSearch = "";
+            _currentSearch = new EditorSearch("");
             entity_search_box.Text = "";
         }
 
@@ -673,7 +673,7 @@ namespace OpenCAGE.DockPanels
             Content.EnsureEditorUtils();
             if (updateListViewToo)
             {
-                _treeUtility.UpdateFileTree(GetCompositeNamesForTree(), expandAll: _currentSearch.Length != 0);
+                _treeUtility.UpdateFileTree(GetCompositeNamesForTree(), expandAll: !_currentSearch.IsEmpty);
                 _listReloads++;
             }
 
@@ -706,7 +706,7 @@ namespace OpenCAGE.DockPanels
             _suppressTreeSelectionDebounce = true;
             try
             {
-                _treeUtility.UpdateFileTree(GetCompositeNamesForTree(), expandAll: _currentSearch.Length != 0, inPlace: true);
+                _treeUtility.UpdateFileTree(GetCompositeNamesForTree(), expandAll: !_currentSearch.IsEmpty, inPlace: true);
             }
             finally
             {
@@ -1566,7 +1566,7 @@ namespace OpenCAGE.DockPanels
             CompositeDisplay?.Reload();
         }
 
-        private string _currentSearch = "";
+        private EditorSearch _currentSearch = new EditorSearch("");
         /* Searched from the Search button, or Enter in the box, not as each key is typed: a search walks the
          * whole composite list and rebuilds the tree (and the flat list), which on a big level is thousands
          * of entries (issue 721). Emptying the box - the X, Escape, or deleting it all - shows everything again. */
@@ -1574,7 +1574,7 @@ namespace OpenCAGE.DockPanels
         {
             LayoutTreeSearchRow();      //shows or hides the clear button, and resizes the box round it
 
-            if (entity_search_box.Text.Replace(" ", "").Length == 0)
+            if (string.IsNullOrWhiteSpace(entity_search_box.Text))
                 RunCompositeSearch();
         }
 
@@ -1594,13 +1594,13 @@ namespace OpenCAGE.DockPanels
         {
             if (Content?.Level?.Commands == null) return;
 
-            string newSearch = entity_search_box.Text.Replace('\\', '/').ToUpper().Replace(" ", "");
-            if (newSearch == _currentSearch) return;
+            var newSearch = new EditorSearch(entity_search_box.Text);
+            if (newSearch.Text == _currentSearch.Text) return;
 
             _currentSearch = newSearch;
             Cursor cursor = Cursor.Current;
             Cursor.Current = Cursors.WaitCursor;
-            if (_currentSearch.Length != 0)
+            if (!_currentSearch.IsEmpty)
                 ShowSearchMatches();
             else
                 ReloadList();
@@ -1627,7 +1627,7 @@ namespace OpenCAGE.DockPanels
                 return;
 
             CompositeSearchOption.ApplyHint(_searchTip, entity_search_btn);
-            if (_currentSearch.Length != 0 && Content?.Level?.Commands != null)
+            if (!_currentSearch.IsEmpty && Content?.Level?.Commands != null)
                 ShowSearchMatches();
         }
 
@@ -1635,16 +1635,7 @@ namespace OpenCAGE.DockPanels
            and the folders count unless the option says only the composite's own name does */
         private bool MatchesSearch(Composite composite, bool namesOnly)
         {
-            if (_currentSearch.Length == 0)
-                return true;
-
-            string name = (composite.name ?? "").Replace('\\', '/');
-            if (namesOnly)
-            {
-                string[] nameSplit = name.Split('/');
-                name = nameSplit[nameSplit.Length - 1];
-            }
-            return name.ToUpper().Replace(" ", "").Contains(_currentSearch);
+            return _currentSearch.MatchesComposite(composite.name, namesOnly);
         }
 
         /* File Browser Context Menu */

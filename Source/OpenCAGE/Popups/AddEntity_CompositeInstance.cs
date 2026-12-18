@@ -110,13 +110,13 @@ namespace OpenCAGE
 
         private void searchText_TextChanged(object sender, EventArgs e)
         {
-            if (searchText.Text.Replace(" ", "").Length == 0)
+            if (string.IsNullOrWhiteSpace(searchText.Text))
                 Search();
         }
 
         private void Search()
         {
-            string search = searchText.Text.Replace('\\', '/').Replace(" ", "").ToUpper();
+            string search = searchText.Text.Trim();
             if (search == _currentSearch)
                 return;
             _currentSearch = search;
@@ -128,27 +128,15 @@ namespace OpenCAGE
 
         private void ShowSearchMatches()
         {
-            string search = _currentSearch;
+            var query = new EditorSearch(_currentSearch);
             bool nameOnly = SettingsManager.GetBool(Settings.CompNameOnlyOpt);
             List<string> filteredCompositeNames = new List<string>();
-            List<Composite> filteredComposites = new List<Composite>();
-            for (int i = 0; i < Content.Level.Commands.Entries.Count; i++)
+            foreach (Composite composite in Content.Level.Commands.Entries)
             {
-                string name = Content.Level.Commands.Entries[i].name.Replace('\\', '/');
-
-                if (nameOnly)
-                {
-                    string[] nameSplit = name.Split('/');
-                    name = nameSplit[nameSplit.Length - 1];
-                }
-
-                if (!name.ToUpper().Replace(" ", "").Contains(search))
-                    continue;
-
-                filteredCompositeNames.Add(Content.Level.Commands.Entries[i].name.Replace('\\', '/'));
-                filteredComposites.Add(Content.Level.Commands.Entries[i]);
+                if (query.MatchesComposite(composite.name, nameOnly))
+                    filteredCompositeNames.Add(composite.name.Replace('\\', '/'));
             }
-            _treeUtility.UpdateFileTree(filteredCompositeNames, expandAll: search != "");
+            _treeUtility.UpdateFileTree(filteredCompositeNames, expandAll: !query.IsEmpty);
             UpdatePreview();
         }
 

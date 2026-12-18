@@ -34,11 +34,12 @@ namespace OpenCAGE
         {
             listEntries.BeginUpdate();
             listEntries.Items.Clear();
+            var query = new EditorSearch(searchTxt.Text);
             foreach (PAK2.File entry in _archive.Entries.OrderBy(e => e.Filename, StringComparer.OrdinalIgnoreCase))
             {
                 if (_hideOwned && UiMovieOverrides.IsOwnedEntry(entry.Filename))
                     continue;
-                if (searchTxt.Text != "" && NormalisePath(entry.Filename.ToUpper().Replace(" ", "")).Contains(NormalisePath(searchTxt.Text.Replace(" ", "").ToUpper())) == false)
+                if (!query.Matches(entry.Filename))
                     continue;
 
                 int len = entry.Content?.Length ?? 0;

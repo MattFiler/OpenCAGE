@@ -1693,6 +1693,7 @@
     <Compile Include="Popups\AddOrEditResource.Designer.cs">
       <DependentUpon>AddOrEditResource.cs</DependentUpon>
     </Compile>
+    <Compile Include="Scripts\EditorSearch.cs" />
     <Compile Include="Scripts\EditorUtils.cs" />
     <Compile Include="Scripts\ShaderTools\D3DCompiler.cs" />
     <Compile Include="Scripts\ShaderTools\DxbcAssembly.cs" />

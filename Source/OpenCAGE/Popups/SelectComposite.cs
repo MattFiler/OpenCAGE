@@ -66,16 +66,8 @@ namespace OpenCAGE
             if (_currentSearch != "")
             {
                 bool nameOnly = SettingsManager.GetBool(Settings.CompNameOnlyOpt);
-                names = names.FindAll(o =>
-                {
-                    string toMatch = o.Replace('\\', '/');
-                    if (nameOnly)
-                    {
-                        string[] split = toMatch.Split('/');
-                        toMatch = split[split.Length - 1];
-                    }
-                    return toMatch.ToUpper().Replace(" ", "").Contains(_currentSearch);
-                });
+                var query = new EditorSearch(_currentSearch);
+                names = names.FindAll(o => query.MatchesComposite(o, nameOnly));
             }
 
             _treeHelper.UpdateFileTree(names, expandAll: _currentSearch != "");
@@ -103,13 +95,13 @@ namespace OpenCAGE
 
         private void searchBox_TextChanged(object sender, EventArgs e)
         {
-            if (searchBox.Text.Replace(" ", "").Length == 0)
+            if (string.IsNullOrWhiteSpace(searchBox.Text))
                 ApplySearch();
         }
 
         private void ApplySearch()
         {
-            string newSearch = searchBox.Text.Replace('\\', '/').ToUpper().Replace(" ", "");
+            string newSearch = searchBox.Text.Trim();
             if (newSearch == _currentSearch)
                 return;
 

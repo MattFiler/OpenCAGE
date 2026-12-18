@@ -273,7 +273,7 @@ namespace OpenCAGE.Popups
            nothing in it. */
         private void ShowLinks()
         {
-            string search = findBox.Text.Trim();
+            var search = new EditorSearch(findBox.Text);
 
             //A link still listed after a search or an update stays selected, so Enter still goes to it
             Link selected = linkList.SelectedItems.Count == 0 ? null : linkList.SelectedItems[0].Tag as Link;
@@ -283,7 +283,7 @@ namespace OpenCAGE.Popups
             linkList.Items.Clear();
             foreach (Link link in _links)
             {
-                if (search.Length != 0 && !Matches(link, search))
+                if (!Matches(link, search))
                     continue;
 
                 ListViewItem item = new ListViewItem(new string[] { link.PinName, OrderText(link), link.NodeName, link.OtherPinName });
@@ -375,12 +375,12 @@ namespace OpenCAGE.Popups
             }
         }
 
-        private static bool Matches(Link link, string search)
+        private static bool Matches(Link link, EditorSearch search)
         {
-            return link.PinName.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
-                || link.NodeName.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
-                || link.NodeType.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0
-                || link.OtherPinName.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
+            return search.Matches(link.PinName)
+                || search.Matches(link.NodeName)
+                || search.Matches(link.NodeType)
+                || search.Matches(link.OtherPinName);
         }
 
         private void findBox_TextChanged(object sender, EventArgs e)
