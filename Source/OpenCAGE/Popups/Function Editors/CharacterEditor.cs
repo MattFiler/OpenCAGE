@@ -15,6 +15,9 @@ namespace OpenCAGE
 {
     public partial class CharacterEditor : BaseWindow
     {
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
+        private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
         private List<EntityPath> _hierarchies = new List<EntityPath>();
         private CharacterAccessorySets.CharacterAttributes _accessories;
 
@@ -25,6 +28,18 @@ namespace OpenCAGE
         {
             _entityDisplay = editor;
             InitializeComponent();
+            characterInstances.DropDown += (s, e) =>
+            {
+                int extent = characterInstances.Items.Cast<string>()
+                    .Select(path => System.Windows.Forms.TextRenderer.MeasureText(path, characterInstances.Font,
+                        System.Drawing.Size.Empty, System.Windows.Forms.TextFormatFlags.NoPrefix).Width)
+                    .DefaultIfEmpty(0).Max();
+                int available = System.Windows.Forms.Screen.FromControl(characterInstances).WorkingArea.Width;
+                characterInstances.DropDownWidth = Math.Max(characterInstances.Width,
+                    Math.Min(available, extent + System.Windows.Forms.SystemInformation.VerticalScrollBarWidth + 4));
+                // CB_SETHORIZONTALEXTENT lets the native list scroll paths wider than the monitor.
+                SendMessage(characterInstances.Handle, 0x015E, (IntPtr)extent, IntPtr.Zero);
+            };
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/character-editor/");
 
             //Accessory sets are edited in place from a lot of handlers, so instead of marking the level as
