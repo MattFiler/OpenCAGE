@@ -78,6 +78,7 @@ namespace OpenCAGE
 
         private void UpdateTitle()
         {
+            scopeLabel.Text = "Scope: " + _scopeController.Scope.ScopeLabel();
             this.Text = "Find References In " + _scopeController.Scope.ToDisplayName();
         }
 
@@ -101,6 +102,12 @@ namespace OpenCAGE
 
         private void OnScopeChanged()
         {
+            if (IsDisposed || Disposing) return;
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(OnScopeChanged));
+                return;
+            }
             RebuildEntityRefs();
             UpdateTitle();
             UpdateUI(_currentDisplay);

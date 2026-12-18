@@ -45,6 +45,7 @@
             this.EntityName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.EntityType = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.showFlowgraphs = new System.Windows.Forms.Button();
+            this.scopeLabel = new System.Windows.Forms.Label();
             this.scopeSettingsBtn = new System.Windows.Forms.Button();
             this.flowgraphList = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -174,6 +175,13 @@
             // 
             // scopeSettingsBtn
             // 
+            this.scopeLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.scopeLabel.AutoEllipsis = true;
+            this.scopeLabel.Location = new System.Drawing.Point(46, 416);
+            this.scopeLabel.Name = "scopeLabel";
+            this.scopeLabel.Size = new System.Drawing.Size(290, 25);
+            this.scopeLabel.Text = "Search scope";
+            this.scopeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.scopeSettingsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.scopeSettingsBtn.Location = new System.Drawing.Point(12, 416);
             this.scopeSettingsBtn.Name = "scopeSettingsBtn";
@@ -256,6 +264,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(882, 448);
             this.Controls.Add(this.flowgraphList);
+            this.Controls.Add(this.scopeLabel);
             this.Controls.Add(this.scopeSettingsBtn);
             this.Controls.Add(this.showFlowgraphs);
             this.Controls.Add(this.entityList);
@@ -286,6 +295,7 @@
         private System.Windows.Forms.ColumnHeader EntityName;
         private System.Windows.Forms.ColumnHeader EntityType;
         private System.Windows.Forms.Button showFlowgraphs;
+        private System.Windows.Forms.Label scopeLabel;
         private System.Windows.Forms.Button scopeSettingsBtn;
         private System.Windows.Forms.ListView flowgraphList;
         private System.Windows.Forms.ColumnHeader columnHeader1;

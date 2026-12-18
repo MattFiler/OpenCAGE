@@ -18,6 +18,17 @@ namespace OpenCAGE.Scripts
 
     public static class GlobalEntitySearchScopeExtensions
     {
+        public static string ScopeLabel(this GlobalEntitySearchScope scope)
+        {
+            switch (scope)
+            {
+                case GlobalEntitySearchScope.RootCompositeAndNested: return "From root composite";
+                case GlobalEntitySearchScope.CurrentComposite: return "Current composite only";
+                case GlobalEntitySearchScope.CurrentCompositeAndNested: return "Current composite + nested";
+                default: return "All composites";
+            }
+        }
+
         /// <summary>
         /// Human-readable name for a scope, suitable for window/title bars (e.g. "Current Composite And Nested").
         /// </summary>

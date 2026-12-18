@@ -87,6 +87,7 @@ namespace OpenCAGE.DockPanels
                 return;
 
             Watch(Visible);
+            if (Visible) UpdateScopeLabel();
             if (Visible && HasActiveQuery())
                 QueueRefresh();
         }
@@ -331,6 +332,7 @@ namespace OpenCAGE.DockPanels
         private void ApplyMode(SearchMode mode, bool runSearch)
         {
             _currentMode = mode;
+            UpdateScopeLabel();
 
             nameSearchBox.Visible = mode == SearchMode.ByName;
             clearSearchBtn.Visible = mode == SearchMode.ByName && !string.IsNullOrEmpty(_currentNameSearch);
@@ -364,9 +366,23 @@ namespace OpenCAGE.DockPanels
         private void OnEntityRenamed(Entity entity, string name) => QueueRefresh();
         private void OnCompositesModified(IReadOnlyList<Composite> composites) => QueueRefresh();
 
+        private void UpdateScopeLabel()
+        {
+            bool fixedScope = _currentMode == SearchMode.ByComposite;
+            scopeSettingsBtn.Enabled = !fixedScope;
+            scopeLabel.Text = fixedScope ? "Scope: All composites (fixed)" : "Scope: " + GlobalEntitySearchScopeSettings.Scope.ScopeLabel();
+        }
+
         private void OnSearchScopeChanged()
         {
-            if (IsDisposed || Content == null || !HasActiveQuery() || _currentMode == SearchMode.ByComposite)
+            if (IsDisposed || Disposing) return;
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(OnSearchScopeChanged));
+                return;
+            }
+            UpdateScopeLabel();
+            if (Content == null || !HasActiveQuery() || _currentMode == SearchMode.ByComposite)
                 return;
 
             QueueRefresh();

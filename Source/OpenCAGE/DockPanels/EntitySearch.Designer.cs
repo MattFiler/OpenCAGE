@@ -19,6 +19,7 @@ namespace OpenCAGE.DockPanels
             System.ComponentModel.ComponentResourceManager entityListResources = new System.ComponentModel.ComponentResourceManager(typeof(OpenCAGE.Popups.UserControls.CompositeEntityList));
             this.searchHeaderPanel = new System.Windows.Forms.Panel();
             this.modeCombo = new System.Windows.Forms.ComboBox();
+            this.scopeLabel = new System.Windows.Forms.Label();
             this.scopeSettingsBtn = new System.Windows.Forms.Button();
             this.nameSearchBox = new System.Windows.Forms.TextBox();
             this.clearSearchBtn = new System.Windows.Forms.Button();
@@ -35,6 +36,7 @@ namespace OpenCAGE.DockPanels
             // searchHeaderPanel
             // 
             this.searchHeaderPanel.Controls.Add(this.modeCombo);
+            this.searchHeaderPanel.Controls.Add(this.scopeLabel);
             this.searchHeaderPanel.Controls.Add(this.scopeSettingsBtn);
             this.searchHeaderPanel.Controls.Add(this.nameSearchBox);
             this.searchHeaderPanel.Controls.Add(this.clearSearchBtn);
@@ -44,7 +46,7 @@ namespace OpenCAGE.DockPanels
             this.searchHeaderPanel.Controls.Add(this.browseCompositeButton);
             this.searchHeaderPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.searchHeaderPanel.Name = "searchHeaderPanel";
-            this.searchHeaderPanel.Size = new System.Drawing.Size(365, 48);
+            this.searchHeaderPanel.Size = new System.Drawing.Size(365, 70);
             this.searchHeaderPanel.TabIndex = 0;
             // 
             // modeCombo
@@ -60,6 +62,13 @@ namespace OpenCAGE.DockPanels
             // 
             // scopeSettingsBtn
             // 
+            this.scopeLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.scopeLabel.AutoEllipsis = true;
+            this.scopeLabel.Location = new System.Drawing.Point(0, 48);
+            this.scopeLabel.Name = "scopeLabel";
+            this.scopeLabel.Size = new System.Drawing.Size(365, 20);
+            this.scopeLabel.Text = "Search scope";
+            this.scopeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.scopeSettingsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.scopeSettingsBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.scopeSettingsBtn.Location = new System.Drawing.Point(345, 2);
@@ -181,6 +190,7 @@ namespace OpenCAGE.DockPanels
 
         private System.Windows.Forms.Panel searchHeaderPanel;
         private System.Windows.Forms.ComboBox modeCombo;
+        private System.Windows.Forms.Label scopeLabel;
         private System.Windows.Forms.Button scopeSettingsBtn;
         private System.Windows.Forms.TextBox nameSearchBox;
         private System.Windows.Forms.Button clearSearchBtn;
