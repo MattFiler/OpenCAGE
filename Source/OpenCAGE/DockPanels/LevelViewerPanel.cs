@@ -72,6 +72,8 @@ namespace OpenCAGE.DockPanels
         public LevelViewerPanel()
         {
             InitializeComponent();
+            FindReferencesItem.Image = (Image)new System.ComponentModel.ComponentResourceManager(typeof(Flowgraph))
+                .GetObject("findReferencesToolStripMenuItem.Image");
             Theming.ThemeManager.ApplyToForm(this);
             InitializeViewerToolbar();
 
@@ -80,6 +82,11 @@ namespace OpenCAGE.DockPanels
             AllowEndUserDocking = false;
             FormClosing += LevelViewerPanel_FormClosing;
             embeddedWindowHost.EmbedFailed += EmbeddedWindowHost_EmbedFailed;
+        }
+
+        private void FindReferencesItem_Click(object sender, EventArgs e)
+        {
+            Singleton.Editor?.CompositeDisplay?.EntityListPanel?.FindReferencesForSelection();
         }
 
         public void Launch(bool focusAfterEmbed = true)

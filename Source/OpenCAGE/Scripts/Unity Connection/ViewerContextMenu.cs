@@ -110,7 +110,10 @@ namespace OpenCAGE.UnityConnection
                 return false;
 
             Close();
-            EnsureMenu();
+            LevelViewerPanel panel = Singleton.Editor?.LevelViewerPanel;
+            if (panel == null || panel.IsDisposed)
+                return false;
+            EnsureMenu(panel);
 
             //Greyed as the viewer's own menu greyed them; Paste needs the clipboard too, which only this side knows
             _copy.Enabled = packet.context_menu_has_selection;
@@ -130,6 +133,7 @@ namespace OpenCAGE.UnityConnection
             /* The refactors act on the selection as the entity list holds it: the list follows a viewport pick
                at once, where the inspector (and so the packet's own selection) catches up a moment later. */
             List<Entity> selected = display.EntityListPanel?.List?.SelectedEntities ?? new List<Entity>();
+            panel.FindReferencesSeparator.Visible = panel.FindReferencesItem.Visible = selected.Count == 1;
             _openComposite.Visible = InstancedComposite(selected) != null;
             bool deinstance = CompositeRefactoring.CanDeinstance(selected, commands.Content.Level.Commands);
             bool variant = CompositeRefactoring.CanCreateVariant(selected, commands.Content.Level.Commands);
@@ -151,10 +155,8 @@ namespace OpenCAGE.UnityConnection
             /* Where the click landed, through the panel the viewer is embedded in - the viewer reports it as
                a fraction of its window, and that panel's client area IS that window. The cursor otherwise,
                which is where the click was a moment ago. */
-            LevelViewerPanel panel = Singleton.Editor?.LevelViewerPanel;
             Point at;
-            if (panel == null || panel.IsDisposed
-                || !panel.TryGetViewportScreenPoint(packet.context_menu_viewport_x, packet.context_menu_viewport_y, out at))
+            if (!panel.TryGetViewportScreenPoint(packet.context_menu_viewport_x, packet.context_menu_viewport_y, out at))
             {
                 at = Cursor.Position;
             }
@@ -213,12 +215,12 @@ namespace OpenCAGE.UnityConnection
 
         /* The same entries, order and shortcut text as the viewer's own menu had. Built once; the enabled
            states are set each time it opens. */
-        private static void EnsureMenu()
+        private static void EnsureMenu(LevelViewerPanel panel)
         {
-            if (_menu != null && !_menu.IsDisposed)
+            if (_menu == panel.ViewportContextMenu)
                 return;
 
-            _menu = new ContextMenuStrip() { Name = "ViewportContextMenu" };
+            _menu = panel.ViewportContextMenu;
             _menu.Closed += Menu_Closed;
 
             _copy = Item("Copy", "Ctrl+C", (sender, e) => RequestAsViewport(PacketEvent.ENTITY_CLIPBOARD_COPY));
@@ -270,6 +272,9 @@ namespace OpenCAGE.UnityConnection
             EditorIcons.Bind(_createVariant, EditorIcon.CompositeVariant);
             EditorIcons.Bind(_createComposite, EditorIcon.CreateCompositeFromSelected);
 
+            //Place the designer items between the brush and refactoring commands.
+            _menu.Items.Remove(panel.FindReferencesItem);
+            _menu.Items.Remove(panel.FindReferencesSeparator);
             _menu.Items.AddRange(new ToolStripItem[]
             {
                 _copy,
@@ -291,6 +296,8 @@ namespace OpenCAGE.UnityConnection
                 _editBrush,
                 _matchCollision,
                 _refactorSeparator,
+                panel.FindReferencesItem,
+                panel.FindReferencesSeparator,
                 _deinstance,
                 _createVariant,
                 _createComposite,

@@ -321,7 +321,9 @@ namespace OpenCAGE.DockPanels
         }
 
         ShowCrossRefs _crossRefsDialog = null;
-        private void findReferencesToolStripMenuItem_Click(object sender, EventArgs e)
+        private void findReferencesToolStripMenuItem_Click(object sender, EventArgs e) => FindReferencesForSelection();
+
+        internal void FindReferencesForSelection()
         {
             if (List.SelectedEntity == null)
                 return;
