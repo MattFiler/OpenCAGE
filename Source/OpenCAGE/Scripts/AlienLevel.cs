@@ -47,6 +47,11 @@ namespace OpenCAGE.Backups
 
         private int Version = 1;
 
+        public static string BackupDirectoryKey => Settings.BackupDirectoryPrefix +
+            Path.GetFullPath(Singleton.PathToAI).TrimEnd('\\').ToUpperInvariant();
+        public static string DefaultBackupDirectory => Path.GetFullPath(Path.Combine(Singleton.PathToAI, "DATA", "MODTOOLS", "BACKUPS"));
+        public static string BackupDirectory => SettingsManager.GetString(BackupDirectoryKey, DefaultBackupDirectory);
+
         public AlienLevel(string level)
         {
             _level = level;
@@ -54,7 +59,8 @@ namespace OpenCAGE.Backups
             LevelFolder = Singleton.PathToAI + "/DATA/ENV/" + level;
             if (level.Replace('\\', '/').StartsWith("PRODUCTION/DLC/BSPNOSTROMO", StringComparison.OrdinalIgnoreCase))
                 PatchFolder = LevelFolder + "_PATCH";
-            BackupFolder = Singleton.PathToAI + "/DATA/MODTOOLS/BACKUPS/" + level;
+            string root = BackupDirectory;
+            BackupFolder = root + "/" + level;
 
             // This is a bit of a hack - when this logic was used in the old external tool it always removed 'PRODUCTION' from the filepath.
             // As such, to support that old logic and avoid throwing away backups, lets try to trim it off.
@@ -62,7 +68,7 @@ namespace OpenCAGE.Backups
             {
                 if (level.ToUpper().StartsWith("PRODUCTION"))
                 {
-                    string altBackupFolder = Singleton.PathToAI + "/DATA/MODTOOLS/BACKUPS/" + level.Substring("PRODUCTION/".Length);
+                    string altBackupFolder = root + "/" + level.Substring("PRODUCTION/".Length);
                     if (Directory.Exists(altBackupFolder))
                         BackupFolder = altBackupFolder;
                 }

@@ -94,6 +94,7 @@ namespace OpenCAGE
         public const string DeleteEntityWithLastNode = "DeleteEntityWithLastNode";
         public const string ShowGamePlatform = "ShowPlatform";
         public const string LastSelectedLevel = "LastSelectedLevel";
+        public const string BackupDirectoryPrefix = "BackupDirectory:";
         public const string GameDirectories = "GameDirectories";
         public const string SaveCounter = "CS_SaveCounter";
         public const string EntityCounter = "CS_EntityCounter";

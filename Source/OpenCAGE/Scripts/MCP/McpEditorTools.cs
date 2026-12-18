@@ -286,7 +286,7 @@ namespace OpenCAGE.MCP
             {
                 Name = "create_backup",
                 Title = "Back up a level",
-                Description = "Back up a level's files as they are on disk now (unsaved changes are not included - save_level first). all_levels backs up every editable level (Backup All Levels Now), which takes a long time. Written to DATA/MODTOOLS/BACKUPS at once; an open Manage Backups window on the level is refreshed.",
+                Description = "Back up a level's files as they are on disk now (unsaved changes are not included - save_level first). all_levels backs up every editable level (Backup All Levels Now), which takes a long time. Written to the configured level backup folder at once; an open Manage Backups window on the level is refreshed.",
                 InputSchema = McpSchema.Object(
                     McpSchema.String("name", "A name for the backup (required unless all_levels, which names them as the backup manager does)."),
                     McpSchema.String("level", "The level (defaults to the open one)."),
@@ -472,7 +472,7 @@ namespace OpenCAGE.MCP
             {
                 Name = "delete_backups",
                 Title = "Delete level backups",
-                Description = "Permanently delete backups of a level (Manage Backups > Delete Checked Backups): their entries go, and stored file revisions no other backup uses are deleted from DATA/MODTOOLS/BACKUPS. Cannot be undone. list_backups gives the ids; an open Manage Backups window on the level is refreshed.",
+                Description = "Permanently delete backups of a level (Manage Backups > Delete Checked Backups): their entries go, and stored file revisions no other backup uses are deleted from the configured level backup folder. Cannot be undone. list_backups gives the ids; an open Manage Backups window on the level is refreshed.",
                 InputSchema = McpSchema.Object(
                     McpSchema.Array("ids", "The backups' ids, from list_backups.", new JObject() { ["type"] = "integer" }, required: true),
                     McpSchema.String("level", "The level (defaults to the open one).")),

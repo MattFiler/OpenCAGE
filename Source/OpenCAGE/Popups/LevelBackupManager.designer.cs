@@ -43,7 +43,55 @@
             this.backupAllNow = new System.Windows.Forms.Button();
             this.revertConfigs = new System.Windows.Forms.Button();
             this.backupProgress = new System.Windows.Forms.ProgressBar();
+            this.components = new System.ComponentModel.Container();
+            this.backupFolder = new System.Windows.Forms.Button();
+            this.folderMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.currentFolder = new System.Windows.Forms.ToolStripMenuItem();
+            this.chooseFolder = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetFolder = new System.Windows.Forms.ToolStripMenuItem();
+            this.folderPicker = new System.Windows.Forms.FolderBrowserDialog();
+            this.folderMenu.SuspendLayout();
             this.SuspendLayout();
+            //
+            // backupFolder
+            //
+            this.backupFolder.AccessibleName = "Backup directory";
+            this.backupFolder.Location = new System.Drawing.Point(360, 24);
+            this.backupFolder.Name = "backupFolder";
+            this.backupFolder.Size = new System.Drawing.Size(23, 23);
+            this.backupFolder.TabIndex = 14;
+            this.backupFolder.UseVisualStyleBackColor = true;
+            this.backupFolder.Click += new System.EventHandler(this.backupFolder_Click);
+            //
+            // folderMenu
+            //
+            this.folderMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.currentFolder,
+            this.chooseFolder,
+            this.resetFolder});
+            this.folderMenu.Name = "folderMenu";
+            //
+            // currentFolder
+            //
+            this.currentFolder.Enabled = false;
+            this.currentFolder.Name = "currentFolder";
+            this.currentFolder.Text = "Current folder";
+            //
+            // chooseFolder
+            //
+            this.chooseFolder.Name = "chooseFolder";
+            this.chooseFolder.Text = "Choose backup folder for this install...";
+            this.chooseFolder.Click += new System.EventHandler(this.chooseFolder_Click);
+            //
+            // resetFolder
+            //
+            this.resetFolder.Name = "resetFolder";
+            this.resetFolder.Text = "Use default folder";
+            this.resetFolder.Click += new System.EventHandler(this.resetFolder_Click);
+            //
+            // folderPicker
+            //
+            this.folderPicker.Description = "Choose a dedicated backup folder for this install. Existing backups stay in their original folder.";
             // 
             // deleteSelectedBackups
             // 
@@ -178,6 +226,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(903, 514);
+            this.Controls.Add(this.backupFolder);
             this.Controls.Add(this.backupProgress);
             this.Controls.Add(this.revertConfigs);
             this.Controls.Add(this.backupAllNow);
@@ -195,12 +244,19 @@
             this.Name = "LevelBackupManager";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Backup Manager";
+            this.folderMenu.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private System.Windows.Forms.Button backupFolder;
+        private System.Windows.Forms.ContextMenuStrip folderMenu;
+        private System.Windows.Forms.ToolStripMenuItem currentFolder;
+        private System.Windows.Forms.ToolStripMenuItem chooseFolder;
+        private System.Windows.Forms.ToolStripMenuItem resetFolder;
+        private System.Windows.Forms.FolderBrowserDialog folderPicker;
         private System.Windows.Forms.Button deleteSelectedBackups;
         private System.Windows.Forms.Button removeSelectedBackup;
         private System.Windows.Forms.ComboBox levelList;

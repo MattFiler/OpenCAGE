@@ -39,16 +39,59 @@ namespace OpenCAGE
                 CompareLevelsWindow.Open("backup:" + level.Backups[backupList.SelectedItems[0].Index].ID + "@" + level.Name, "level:" + level.Name, compare: true);
             };
             Controls.Add(compareBackup);
+
+            Scripts.GlobalEntitySearchScopeSettings.SetIconButtonImage(backupFolder, Properties.Resources.cog);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/backup-manager/");
             Theming.ThemeManager.ApplyToForm(this);
 
-            if (!Directory.Exists(Singleton.PathToAI + "/DATA/MODTOOLS/BACKUPS"))
+            if (!Directory.Exists(AlienLevel.BackupDirectory))
             {
                 MessageBox.Show("Welcome to the OpenCAGE Level Backup Manager! It is recommended to create a backup of all levels when they are in an unmodified state, to be able to revert back to later.", "Welcome!", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
             EditorUtils.PopulateLevelDropdown(levelList);
 
+            RefreshList();
+        }
+
+        private void backupFolder_Click(object sender, EventArgs e)
+        {
+            currentFolder.Text = AlienLevel.BackupDirectory.Replace("&", "&&");
+            resetFolder.Enabled = !string.Equals(AlienLevel.BackupDirectory, AlienLevel.DefaultBackupDirectory, StringComparison.OrdinalIgnoreCase);
+            folderMenu.Show(backupFolder, 0, backupFolder.Height);
+        }
+
+        private void chooseFolder_Click(object sender, EventArgs e) => ChangeBackupDirectory(false);
+        private void resetFolder_Click(object sender, EventArgs e) => ChangeBackupDirectory(true);
+
+        private void ChangeBackupDirectory(bool reset)
+        {
+            string path = AlienLevel.DefaultBackupDirectory;
+            if (!reset)
+            {
+                folderPicker.SelectedPath = AlienLevel.BackupDirectory;
+                if (folderPicker.ShowDialog(this) != DialogResult.OK) return;
+                path = Path.GetFullPath(folderPicker.SelectedPath);
+                //Restoring a level replaces its files. Never put the archives inside that tree.
+                string levels = Path.GetFullPath(Path.Combine(Singleton.PathToAI, "DATA", "ENV"));
+                if ((path.TrimEnd('\\') + "\\").StartsWith(levels + "\\", StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show(this, "Choose a folder outside DATA\\ENV so restoring a level cannot overwrite its backups.", "Backup folder");
+                    return;
+                }
+            }
+
+            if (_isBusy || Singleton.CurrentBackupState != Singleton.BackupState.NONE)
+            {
+                MessageBox.Show(this, "Wait for the current operation to finish before changing the backup folder.", "Backup folder");
+                return;
+            }
+            if (string.Equals(path, AlienLevel.DefaultBackupDirectory, StringComparison.OrdinalIgnoreCase))
+                SettingsManager.Unset(AlienLevel.BackupDirectoryKey);
+            else
+                SettingsManager.SetString(AlienLevel.BackupDirectoryKey, path);
+
+            level = levelList.SelectedItem == null ? null : OpenLevel(levelList.SelectedItem.ToString());
             RefreshList();
         }
 
