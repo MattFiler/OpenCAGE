@@ -130,6 +130,17 @@ namespace OpenCAGE
             this.renderPlanetsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.planarReflectionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hideNestedScriptEntitiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.showNavmeshMetadataToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.showCoverMetadataToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.hideBackstageNavmeshToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataOptionsToolStripSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.metadataRangeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataRange5ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataRange10ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataRange15ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataRange20ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataRange30ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.metadataRangeUnlimitedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.renderingOptionsToolStripSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.snapIncrementsToolStripSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.snapIncrementsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -944,6 +955,11 @@ namespace OpenCAGE
             this.showCameraPositionToolStripMenuItem,
             this.hideNestedScriptEntitiesToolStripMenuItem,
             this.highlightModeToolStripMenuItem,
+            this.metadataOptionsToolStripSeparator,
+            this.showNavmeshMetadataToolStripMenuItem,
+            this.showCoverMetadataToolStripMenuItem,
+            this.hideBackstageNavmeshToolStripMenuItem,
+            this.metadataRangeToolStripMenuItem,
             this.renderingOptionsToolStripSeparator,
             this.renderWireframeToolStripMenuItem,
             this.renderGalaxyToolStripMenuItem,
@@ -1077,6 +1093,97 @@ namespace OpenCAGE
             this.hideNestedScriptEntitiesToolStripMenuItem.ToolTipText = "Hide render previews for script entities defined in nested composites in the view" +
     "port. Model references are not affected.";
             this.hideNestedScriptEntitiesToolStripMenuItem.Click += new System.EventHandler(this.hideNestedScriptEntitiesToolStripMenuItem_Click);
+            //
+            // showNavmeshMetadataToolStripMenuItem
+            //
+            this.showNavmeshMetadataToolStripMenuItem.Name = "showNavmeshMetadataToolStripMenuItem";
+            this.showNavmeshMetadataToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
+            this.showNavmeshMetadataToolStripMenuItem.Text = "Show Navmesh Metadata";
+            this.showNavmeshMetadataToolStripMenuItem.ToolTipText = "Show polygon flags, character access and barrier IDs on the active navmesh overlay.";
+            this.showNavmeshMetadataToolStripMenuItem.Click += new System.EventHandler(this.showNavmeshMetadataToolStripMenuItem_Click);
+            //
+            // showCoverMetadataToolStripMenuItem
+            //
+            this.showCoverMetadataToolStripMenuItem.Name = "showCoverMetadataToolStripMenuItem";
+            this.showCoverMetadataToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
+            this.showCoverMetadataToolStripMenuItem.Text = "Show Cover Metadata";
+            this.showCoverMetadataToolStripMenuItem.ToolTipText = "Show cover IDs, height, peek directions and slots on the active cover overlay.";
+            this.showCoverMetadataToolStripMenuItem.Click += new System.EventHandler(this.showCoverMetadataToolStripMenuItem_Click);
+            //
+            // hideBackstageNavmeshToolStripMenuItem
+            //
+            this.hideBackstageNavmeshToolStripMenuItem.Name = "hideBackstageNavmeshToolStripMenuItem";
+            this.hideBackstageNavmeshToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
+            this.hideBackstageNavmeshToolStripMenuItem.Text = "Hide Backstage Navmesh";
+            this.hideBackstageNavmeshToolStripMenuItem.ToolTipText = "Hide purple backstage polygons and their labels on the navmesh overlay.";
+            this.hideBackstageNavmeshToolStripMenuItem.Click += new System.EventHandler(this.hideBackstageNavmeshToolStripMenuItem_Click);
+            //
+            // metadataOptionsToolStripSeparator
+            //
+            this.metadataOptionsToolStripSeparator.Name = "metadataOptionsToolStripSeparator";
+            this.metadataOptionsToolStripSeparator.Size = new System.Drawing.Size(223, 6);
+            //
+            // metadataRangeToolStripMenuItem
+            //
+            this.metadataRangeToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.metadataRange5ToolStripMenuItem,
+            this.metadataRange10ToolStripMenuItem,
+            this.metadataRange15ToolStripMenuItem,
+            this.metadataRange20ToolStripMenuItem,
+            this.metadataRange30ToolStripMenuItem,
+            this.metadataRangeUnlimitedToolStripMenuItem});
+            this.metadataRangeToolStripMenuItem.Name = "metadataRangeToolStripMenuItem";
+            this.metadataRangeToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
+            this.metadataRangeToolStripMenuItem.Text = "Metadata Range";
+            this.metadataRangeToolStripMenuItem.ToolTipText = "How far from the camera to show navmesh and cover labels.";
+            //
+            // metadataRange5ToolStripMenuItem
+            //
+            this.metadataRange5ToolStripMenuItem.Name = "metadataRange5ToolStripMenuItem";
+            this.metadataRange5ToolStripMenuItem.Size = new System.Drawing.Size(140, 22);
+            this.metadataRange5ToolStripMenuItem.Tag = "5";
+            this.metadataRange5ToolStripMenuItem.Text = "5 m";
+            this.metadataRange5ToolStripMenuItem.Click += new System.EventHandler(this.metadataRangeToolStripMenuItem_Click);
+            //
+            // metadataRange10ToolStripMenuItem
+            //
+            this.metadataRange10ToolStripMenuItem.Name = "metadataRange10ToolStripMenuItem";
+            this.metadataRange10ToolStripMenuItem.Size = new System.Drawing.Size(140, 22);
+            this.metadataRange10ToolStripMenuItem.Tag = "10";
+            this.metadataRange10ToolStripMenuItem.Text = "10 m";
+            this.metadataRange10ToolStripMenuItem.Click += new System.EventHandler(this.metadataRangeToolStripMenuItem_Click);
+            //
+            // metadataRange15ToolStripMenuItem
+            //
+            this.metadataRange15ToolStripMenuItem.Name = "metadataRange15ToolStripMenuItem";
+            this.metadataRange15ToolStripMenuItem.Size = new System.Drawing.Size(140, 22);
+            this.metadataRange15ToolStripMenuItem.Tag = "15";
+            this.metadataRange15ToolStripMenuItem.Text = "15 m";
+            this.metadataRange15ToolStripMenuItem.Click += new System.EventHandler(this.metadataRangeToolStripMenuItem_Click);
+            //
+            // metadataRange20ToolStripMenuItem
+            //
+            this.metadataRange20ToolStripMenuItem.Name = "metadataRange20ToolStripMenuItem";
+            this.metadataRange20ToolStripMenuItem.Size = new System.Drawing.Size(140, 22);
+            this.metadataRange20ToolStripMenuItem.Tag = "20";
+            this.metadataRange20ToolStripMenuItem.Text = "20 m";
+            this.metadataRange20ToolStripMenuItem.Click += new System.EventHandler(this.metadataRangeToolStripMenuItem_Click);
+            //
+            // metadataRange30ToolStripMenuItem
+            //
+            this.metadataRange30ToolStripMenuItem.Name = "metadataRange30ToolStripMenuItem";
+            this.metadataRange30ToolStripMenuItem.Size = new System.Drawing.Size(140, 22);
+            this.metadataRange30ToolStripMenuItem.Tag = "30";
+            this.metadataRange30ToolStripMenuItem.Text = "30 m";
+            this.metadataRange30ToolStripMenuItem.Click += new System.EventHandler(this.metadataRangeToolStripMenuItem_Click);
+            //
+            // metadataRangeUnlimitedToolStripMenuItem
+            //
+            this.metadataRangeUnlimitedToolStripMenuItem.Name = "metadataRangeUnlimitedToolStripMenuItem";
+            this.metadataRangeUnlimitedToolStripMenuItem.Size = new System.Drawing.Size(140, 22);
+            this.metadataRangeUnlimitedToolStripMenuItem.Tag = "-1";
+            this.metadataRangeUnlimitedToolStripMenuItem.Text = "Unlimited";
+            this.metadataRangeUnlimitedToolStripMenuItem.Click += new System.EventHandler(this.metadataRangeToolStripMenuItem_Click);
             //
             // renderingOptionsToolStripSeparator
             //
@@ -1773,6 +1880,17 @@ namespace OpenCAGE
         private System.Windows.Forms.ToolStripMenuItem renderPlanetsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem planarReflectionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hideNestedScriptEntitiesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem showNavmeshMetadataToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem showCoverMetadataToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem hideBackstageNavmeshToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator metadataOptionsToolStripSeparator;
+        private System.Windows.Forms.ToolStripMenuItem metadataRangeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem metadataRange5ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem metadataRange10ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem metadataRange15ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem metadataRange20ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem metadataRange30ToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem metadataRangeUnlimitedToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem highlightModeToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator renderingOptionsToolStripSeparator;
         private System.Windows.Forms.ToolStripSeparator snapIncrementsToolStripSeparator;

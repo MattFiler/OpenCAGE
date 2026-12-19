@@ -255,6 +255,10 @@ namespace OpenCAGE.UnityConnection
             packet.measure_mode = ViewerMeasureMode.Active;
             packet.show_navmesh_state = ViewerStateInfoMode.NavMeshState;
             packet.show_cover_state = ViewerStateInfoMode.CoverState;
+            packet.show_navmesh_metadata = SettingsManager.GetBool(Settings.ShowNavmeshMetadata);
+            packet.show_cover_metadata = SettingsManager.GetBool(Settings.ShowCoverMetadata);
+            packet.hide_backstage_navmesh = SettingsManager.GetBool(Settings.HideBackstageNavmesh);
+            packet.metadata_range = LevelViewerViewportDefinitions.NormalizeMetadataRange(SettingsManager.GetInteger(Settings.MetadataRange));
             packet.show_zones = SettingsManager.GetBool(Settings.ShowZones);
             packet.selection_highlight_mode = (int)LevelViewerViewportDefinitions.NormalizeHighlightMode(
                 SettingsManager.GetInteger(Settings.LevelViewerHighlightMode));
@@ -1160,6 +1164,10 @@ namespace OpenCAGE.UnityConnection
             p.scene_render_filters = RenderFilters.GetScenePacketFilters();
             p.show_navmesh_state = ViewerStateInfoMode.NavMeshState;
             p.show_cover_state = ViewerStateInfoMode.CoverState;
+            p.show_navmesh_metadata = SettingsManager.GetBool(Settings.ShowNavmeshMetadata);
+            p.show_cover_metadata = SettingsManager.GetBool(Settings.ShowCoverMetadata);
+            p.hide_backstage_navmesh = SettingsManager.GetBool(Settings.HideBackstageNavmesh);
+            p.metadata_range = LevelViewerViewportDefinitions.NormalizeMetadataRange(SettingsManager.GetInteger(Settings.MetadataRange));
             p.show_zones = SettingsManager.GetBool(Settings.ShowZones);
             p.selection_highlight_mode = (int)LevelViewerViewportDefinitions.NormalizeHighlightMode(
                 SettingsManager.GetInteger(Settings.LevelViewerHighlightMode));

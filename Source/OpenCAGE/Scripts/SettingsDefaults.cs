@@ -62,6 +62,10 @@ namespace OpenCAGE
             EnsureInteger(Settings.LevelViewerDrawDistance, (int)LevelViewerViewportDefinitions.DefaultDrawDistance);
             EnsureInteger(Settings.LevelViewerHighlightMode, (int)LevelViewerHighlightMode.Green);
             EnsureBool(Settings.HideNestedScriptEntities, false);
+            EnsureBool(Settings.ShowNavmeshMetadata, false);
+            EnsureBool(Settings.ShowCoverMetadata, false);
+            EnsureBool(Settings.HideBackstageNavmesh, false);
+            EnsureInteger(Settings.MetadataRange, LevelViewerViewportDefinitions.DefaultMetadataRange);
             EnsureBool(Settings.ResetRenderFilters, false);
             EnsureBool(Settings.AlwaysFullyRebuildRadiosity, false);
             EnsureBool(Settings.SkipRadiosityRebuild, false);

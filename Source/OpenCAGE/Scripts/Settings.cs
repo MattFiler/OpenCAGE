@@ -49,6 +49,10 @@ namespace OpenCAGE
         public const string FixCameraToSelected = "FixCameraToSelected";
         public const string RenderWireframe = "RenderWireframe";
         public const string HideNestedScriptEntities = "HideNestedScriptEntities";
+        public const string ShowNavmeshMetadata = "ShowNavmeshMetadata";
+        public const string ShowCoverMetadata = "ShowCoverMetadata";
+        public const string HideBackstageNavmesh = "HideBackstageNavmesh";
+        public const string MetadataRange = "MetadataRange";
         public const string HighlightAliases = "HighlightAliases";
         public const string HighlightProxies = "HighlightProxies";
         public const string LevelViewerDeepSelectMode = "LevelViewerDeepSelectMode";

@@ -2507,6 +2507,29 @@ namespace OpenCAGE
             ToggleBoolSetting(Settings.HideNestedScriptEntities);
         }
 
+        private void showNavmeshMetadataToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ToggleBoolSetting(Settings.ShowNavmeshMetadata);
+        }
+
+        private void showCoverMetadataToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ToggleBoolSetting(Settings.ShowCoverMetadata);
+        }
+
+        private void hideBackstageNavmeshToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ToggleBoolSetting(Settings.HideBackstageNavmesh);
+        }
+
+        private void metadataRangeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse((sender as ToolStripMenuItem)?.Tag as string, out int metres))
+                return;
+            SettingsManager.SetInteger(Settings.MetadataRange, metres);
+            ApplySettingEffects(new[] { Settings.MetadataRange });
+        }
+
         /* Which item stands for which mode. Held on the items themselves so the handler and the tick
            both read one thing, and a mode added later is a designer item plus a line here. */
         private void SetupHighlightModeMenu()
@@ -3048,6 +3071,10 @@ namespace OpenCAGE
             Settings.LevelViewerAntialiasMode,
             Settings.LevelViewerDrawDistance,
             Settings.HideNestedScriptEntities,
+            Settings.ShowNavmeshMetadata,
+            Settings.ShowCoverMetadata,
+            Settings.HideBackstageNavmesh,
+            Settings.MetadataRange,
             Settings.LevelViewerDeepSelectMode,
             Settings.LevelViewerGizmoMode,
             Settings.LevelViewerHighlightMode,
@@ -3137,6 +3164,18 @@ namespace OpenCAGE
                 ApplyRenderOptionGates();
             if (ShouldApplySetting(Settings.HideNestedScriptEntities, changedKeys))
                 hideNestedScriptEntitiesToolStripMenuItem.Checked = SettingsManager.GetBool(Settings.HideNestedScriptEntities);
+            if (ShouldApplySetting(Settings.ShowNavmeshMetadata, changedKeys))
+                showNavmeshMetadataToolStripMenuItem.Checked = SettingsManager.GetBool(Settings.ShowNavmeshMetadata);
+            if (ShouldApplySetting(Settings.ShowCoverMetadata, changedKeys))
+                showCoverMetadataToolStripMenuItem.Checked = SettingsManager.GetBool(Settings.ShowCoverMetadata);
+            if (ShouldApplySetting(Settings.HideBackstageNavmesh, changedKeys))
+                hideBackstageNavmeshToolStripMenuItem.Checked = SettingsManager.GetBool(Settings.HideBackstageNavmesh);
+            if (ShouldApplySetting(Settings.MetadataRange, changedKeys))
+            {
+                int range = LevelViewerViewportDefinitions.NormalizeMetadataRange(SettingsManager.GetInteger(Settings.MetadataRange));
+                foreach (ToolStripMenuItem item in metadataRangeToolStripMenuItem.DropDownItems)
+                    item.Checked = int.TryParse(item.Tag as string, out int metres) && metres == range;
+            }
             if (ShouldApplySetting(Settings.ResetRenderFilters, changedKeys))
                 resetRenderFiltersOnLoadToolStripMenuItem.Checked = SettingsManager.GetBool(Settings.ResetRenderFilters);
             if (ShouldApplySetting(Settings.AlwaysFullyRebuildRadiosity, changedKeys) || ShouldApplySetting(Settings.SkipRadiosityRebuild, changedKeys))
