@@ -59,7 +59,7 @@
             this._rx = new System.Windows.Forms.NumericUpDown();
             this._ry = new System.Windows.Forms.NumericUpDown();
             this._rz = new System.Windows.Forms.NumericUpDown();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttonRow = new System.Windows.Forms.FlowLayoutPanel();
             this._check = new System.Windows.Forms.Button();
             this._make = new System.Windows.Forms.Button();
@@ -499,10 +499,7 @@
             // _report
             //
             this._report.Location = new System.Drawing.Point(13, 257);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._report.Size = new System.Drawing.Size(680, 220);
             this._report.TabIndex = 7;
             //
@@ -619,7 +616,7 @@
         private System.Windows.Forms.NumericUpDown _rx;
         private System.Windows.Forms.NumericUpDown _ry;
         private System.Windows.Forms.NumericUpDown _rz;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttonRow;
         private System.Windows.Forms.Button _check;
         private System.Windows.Forms.Button _make;

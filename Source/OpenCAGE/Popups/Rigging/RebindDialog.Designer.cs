@@ -37,7 +37,7 @@
             this._foundByColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this._right = new System.Windows.Forms.SplitContainer();
             this._picture = new System.Windows.Forms.PictureBox();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttons = new System.Windows.Forms.FlowLayoutPanel();
             this._cancel = new System.Windows.Forms.Button();
             this._ok = new System.Windows.Forms.Button();
@@ -172,10 +172,7 @@
             //
             this._report.Dock = System.Windows.Forms.DockStyle.Fill;
             this._report.Location = new System.Drawing.Point(0, 0);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._report.Size = new System.Drawing.Size(755, 283);
             this._report.TabIndex = 0;
             //
@@ -384,7 +381,7 @@
             this._hint.Name = "_hint";
             this._hint.Size = new System.Drawing.Size(1007, 13);
             this._hint.TabIndex = 9;
-            this._hint.Text = "Each part of the body is a joint of the file, found from its name and the hierarchy: pick another in the right-hand column to fix one, or (none) to leave it out. The spine, neck and tail follow the joints between the parts.";
+            this._hint.Text = "Check the automatic joint matches in the right column. Choose a different joint to correct a match or (none) to skip it. The spine, neck and tail follow the joints between matches.";
             //
             // _debounce
             //
@@ -437,7 +434,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn _foundByColumn;
         private System.Windows.Forms.SplitContainer _right;
         private System.Windows.Forms.PictureBox _picture;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttons;
         private System.Windows.Forms.Button _cancel;
         private System.Windows.Forms.Button _ok;

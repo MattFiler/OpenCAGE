@@ -121,7 +121,7 @@ namespace OpenCAGE.Popups
             this._treeTip.Padding = new System.Windows.Forms.Padding(2, 4, 2, 0);
             this._treeTip.Size = new System.Drawing.Size(564, 36);
             this._treeTip.TabIndex = 1;
-            this._treeTip.Text = "Everything you've changed in the game is listed here. Untick anything that shouldn't go in the mod.";
+            this._treeTip.Text = "Select the changes to include in your mod.";
             // 
             // _meta
             // 

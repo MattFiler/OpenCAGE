@@ -77,7 +77,7 @@
             this._addDome = new System.Windows.Forms.Button();
             this._removeDome = new System.Windows.Forms.Button();
             this._preview = new System.Windows.Forms.PictureBox();
-            this._domeReport = new System.Windows.Forms.TextBox();
+            this._domeReport = new OpenCAGE.Popups.ToolReportView();
             this.lightTab = new System.Windows.Forms.TabPage();
             this._lightSplit = new System.Windows.Forms.SplitContainer();
             this._lightColumns = new System.Windows.Forms.SplitContainer();
@@ -140,7 +140,7 @@
             this._removeLights = new System.Windows.Forms.Button();
             this.mapNote = new System.Windows.Forms.Label();
             this._map = new System.Windows.Forms.PictureBox();
-            this._lightReport = new System.Windows.Forms.TextBox();
+            this._lightReport = new OpenCAGE.Popups.ToolReportView();
             this._status = new System.Windows.Forms.Label();
             this.tabs.SuspendLayout();
             this.skyTab.SuspendLayout();
@@ -281,7 +281,7 @@
             this.skyNote.Padding = new System.Windows.Forms.Padding(3, 0, 0, 2);
             this.skyNote.Size = new System.Drawing.Size(894, 28);
             this.skyNote.TabIndex = 0;
-            this.skyNote.Text = "A panorama picture becomes a dome round the level, glowing with its picture: equirectangular (2:1), a cube map as a cross or a strip, a DDS cube map, or six face pictures. Its middle faces +Z.";
+            this.skyNote.Text = "Choose a 2:1 panorama, a cube map (cross, strip or DDS) or six face images. The centre of the sky faces +Z.";
             //
             // pictureRow
             //
@@ -579,7 +579,7 @@
             this.farPlaneNote.Padding = new System.Windows.Forms.Padding(3, 0, 0, 2);
             this.farPlaneNote.Size = new System.Drawing.Size(783, 15);
             this.farPlaneNote.TabIndex = 5;
-            this.farPlaneNote.Text = "The dome must sit inside the camera\'s 1000 m far plane from wherever the camera goes (its far side draws black past it): the automatic radius is the largest that does.";
+            this.farPlaneNote.Text = "Use automatic radius to keep the dome inside the camera's 1,000 m range. Parts beyond that range appear black.";
             //
             // turnRow
             //
@@ -862,12 +862,8 @@
             // _domeReport
             //
             this._domeReport.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._domeReport.Font = new System.Drawing.Font("Courier New", 8.5F);
             this._domeReport.Location = new System.Drawing.Point(0, 0);
-            this._domeReport.Multiline = true;
             this._domeReport.Name = "_domeReport";
-            this._domeReport.ReadOnly = true;
-            this._domeReport.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._domeReport.Size = new System.Drawing.Size(1096, 206);
             this._domeReport.TabIndex = 0;
             //
@@ -949,7 +945,7 @@
             this.lightNote.Padding = new System.Windows.Forms.Padding(3, 0, 0, 2);
             this.lightNote.Size = new System.Drawing.Size(656, 28);
             this.lightNote.TabIndex = 0;
-            this.lightNote.Text = "A sun, a sky fill that keeps out of rooms, and sun bounce for an outdoor area, read from the level\'s collision. All of it goes in the composite Lighting\\Outdoor_<name>; applying the same name again replaces it.";
+            this.lightNote.Text = "Use level collision to plan sunlight, sky fill and bounce lighting. Applying the same name replaces the existing Lighting\\Outdoor_<name> composite.";
             //
             // nameRow
             //
@@ -1790,7 +1786,7 @@
             this.mapNote.Padding = new System.Windows.Forms.Padding(3, 0, 0, 2);
             this.mapNote.Size = new System.Drawing.Size(670, 15);
             this.mapNote.TabIndex = 11;
-            this.mapNote.Text = "Map: rooms red, covered yellow / teal, open green (lighter where sunlit), fills white with their reach, sun patches yellow squares, the sun gold.";
+            this.mapNote.Text = "Red rooms · Yellow or teal cover · Green open space (brighter in sunlight) · White fill lights and reach · Yellow squares for sun patches · Gold sun";
             //
             // _map
             //
@@ -1807,12 +1803,8 @@
             // _lightReport
             //
             this._lightReport.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._lightReport.Font = new System.Drawing.Font("Courier New", 8.5F);
             this._lightReport.Location = new System.Drawing.Point(0, 0);
-            this._lightReport.Multiline = true;
             this._lightReport.Name = "_lightReport";
-            this._lightReport.ReadOnly = true;
-            this._lightReport.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._lightReport.Size = new System.Drawing.Size(1096, 206);
             this._lightReport.TabIndex = 0;
             //
@@ -1825,7 +1817,7 @@
             this._status.Padding = new System.Windows.Forms.Padding(6, 4, 0, 4);
             this._status.Size = new System.Drawing.Size(563, 21);
             this._status.TabIndex = 1;
-            this._status.Text = "Check and Plan only report; Add and Apply change the level (one undo step each, Save and Build to see it in game).";
+            this._status.Text = "Check and Plan preview changes. Add and Apply each create one undo step. Save and Build to play.";
             //
             // SkyAndSunWindow
             //
@@ -1980,7 +1972,7 @@
         private System.Windows.Forms.Button _addDome;
         private System.Windows.Forms.Button _removeDome;
         private System.Windows.Forms.PictureBox _preview;
-        private System.Windows.Forms.TextBox _domeReport;
+        private OpenCAGE.Popups.ToolReportView _domeReport;
         private System.Windows.Forms.TabPage lightTab;
         private System.Windows.Forms.SplitContainer _lightSplit;
         private System.Windows.Forms.SplitContainer _lightColumns;
@@ -2043,7 +2035,7 @@
         private System.Windows.Forms.Button _removeLights;
         private System.Windows.Forms.Label mapNote;
         private System.Windows.Forms.PictureBox _map;
-        private System.Windows.Forms.TextBox _lightReport;
+        private OpenCAGE.Popups.ToolReportView _lightReport;
         private System.Windows.Forms.Label _status;
     }
 }

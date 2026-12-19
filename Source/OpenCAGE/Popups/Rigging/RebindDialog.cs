@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using System.Windows.Forms;
 
 namespace OpenCAGE.Popups.Rigging
@@ -142,17 +143,26 @@ namespace OpenCAGE.Popups.Rigging
                 _result = SkinRebind.Build(_source, rig, Options());
                 FillGrid();
                 List<string> lines = new List<string>();
-                if (!_result.Ok) lines.Add("CAN'T REBIND: " + _result.Problem);
+                if (!_result.Ok) lines.Add("Cannot rebind: " + _result.Problem);
                 lines.AddRange(_result.Warnings.Select(o => "! " + o));
                 lines.AddRange(_result.Report);
+                var report = new JObject
+                {
+                    ["status"] = _result.Ok ? $"Ready to rebind to {rig.Name}" : "Cannot rebind: " + _result.Problem,
+                    ["joint_details"] = new JArray(_result.Report)
+                };
+                if (_result.Warnings.Any()) report["warnings"] = new JArray(_result.Warnings);
                 if (_result.Ok)
                 {
+                    string model = $"Set display_model to the imported DisplayModel composite to use {rig.Name}'s animations and retargeted sets.";
+                    string hits = "For bullet hits, add hit collision and a CA_CHARACTER material. See Rebind in the documentation.";
+                    report["after_import"] = model;
+                    report["hit_detection"] = hits;
                     lines.Add("");
-                    lines.Add("Rebind moves the mesh onto " + rig.Name + " and imports it skinned to it, as a DisplayModel composite a Character can wear (display_model). "
-                        + "It then plays " + rig.Name + "'s animations - and every set that is retargeted onto " + rig.Name + ".");
-                    lines.Add("A character also needs a hit-collision part before bullets can hit it, and a CA_CHARACTER material: import_skinned_onto_rig (MCP) or the docs' Rebind section say how.");
+                    lines.Add(model);
+                    lines.Add(hits);
                 }
-                _report.Text = string.Join(Environment.NewLine, lines);
+                _report.ShowResult(report, string.Join(Environment.NewLine, lines));
                 Image old = _picture.Image;
                 _picture.Image = _result.Ok ? RebindImport.Picture(_result, _scene, RebindImport.ShowcaseClip(Singleton.Animations, rig)) : null;
                 old?.Dispose();

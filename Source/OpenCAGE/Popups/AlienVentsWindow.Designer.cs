@@ -29,6 +29,19 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this._results = new System.Windows.Forms.TabControl();
+            this._overviewPage = new System.Windows.Forms.TabPage();
+            this._overview = new System.Windows.Forms.ListView();
+            this._overviewColumn0 = new System.Windows.Forms.ColumnHeader();
+            this._overviewColumn1 = new System.Windows.Forms.ColumnHeader();
+            this._overviewColumn2 = new System.Windows.Forms.ColumnHeader();
+            this._overviewColumn3 = new System.Windows.Forms.ColumnHeader();
+            this._overviewColumn4 = new System.Windows.Forms.ColumnHeader();
+            this._spotsPage = new System.Windows.Forms.TabPage();
+            this._selectionBar = new System.Windows.Forms.Panel();
+            this._all = new System.Windows.Forms.Button();
+            this._none = new System.Windows.Forms.Button();
+            this._selectionCount = new System.Windows.Forms.Label();
             this._summary = new System.Windows.Forms.TextBox();
             this._optionsPanel = new System.Windows.Forms.Panel();
             this._countLabel = new System.Windows.Forms.Label();
@@ -66,9 +79,108 @@
             this._bottomPanel.SuspendLayout();
             this.SuspendLayout();
             //
+            // _results
+            //
+            this._results.Name = "_results";
+            this._results.Controls.Add(this._overviewPage);
+            this._results.Controls.Add(this._spotsPage);
+            this._results.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._results.SelectedIndex = 0;
+            this._results.TabIndex = 2;
+            this._results.SelectedIndexChanged += new System.EventHandler(this.ResultsChanged);
+            //
+            // _overviewPage
+            //
+            this._overviewPage.Name = "_overviewPage";
+            this._overviewPage.Controls.Add(this._overview);
+            this._overviewPage.Controls.Add(this._summary);
+            this._overviewPage.Text = "Current level";
+            this._overviewPage.Padding = new System.Windows.Forms.Padding(6);
+            //
+            // _overview
+            //
+            this._overview.Name = "_overview";
+            this._overview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._overview.FullRowSelect = true;
+            this._overview.MultiSelect = false;
+            this._overview.HideSelection = false;
+            this._overview.ShowItemToolTips = true;
+            this._overview.View = System.Windows.Forms.View.Details;
+            this._overview.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this._overviewColumn0, this._overviewColumn1, this._overviewColumn2, this._overviewColumn3, this._overviewColumn4 });
+            //
+            // _overviewColumn0
+            //
+            this._overviewColumn0.Name = "_overviewColumn0";
+            this._overviewColumn0.Text = "Network";
+            this._overviewColumn0.Width = 108;
+            //
+            // _overviewColumn1
+            //
+            this._overviewColumn1.Name = "_overviewColumn1";
+            this._overviewColumn1.Text = "Vents";
+            this._overviewColumn1.Width = 75;
+            //
+            // _overviewColumn2
+            //
+            this._overviewColumn2.Name = "_overviewColumn2";
+            this._overviewColumn2.Text = "Spread";
+            this._overviewColumn2.Width = 93;
+            //
+            // _overviewColumn3
+            //
+            this._overviewColumn3.Name = "_overviewColumn3";
+            this._overviewColumn3.Text = "Backstage mesh";
+            this._overviewColumn3.Width = 148;
+            //
+            // _overviewColumn4
+            //
+            this._overviewColumn4.Name = "_overviewColumn4";
+            this._overviewColumn4.Text = "Notes";
+            this._overviewColumn4.Width = 350;
+            //
+            // _spotsPage
+            //
+            this._spotsPage.Name = "_spotsPage";
+            this._spotsPage.Controls.Add(this._spots);
+            this._spotsPage.Controls.Add(this._selectionBar);
+            this._spotsPage.Text = "Proposed spots";
+            this._spotsPage.Padding = new System.Windows.Forms.Padding(6);
+            //
+            // _selectionBar
+            //
+            this._selectionBar.Name = "_selectionBar";
+            this._selectionBar.Controls.Add(this._all);
+            this._selectionBar.Controls.Add(this._none);
+            this._selectionBar.Controls.Add(this._selectionCount);
+            this._selectionBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._selectionBar.Size = new System.Drawing.Size(818, 36);
+            //
+            // _all
+            //
+            this._all.Name = "_all";
+            this._all.Location = new System.Drawing.Point(0, 1);
+            this._all.Size = new System.Drawing.Size(88, 27);
+            this._all.Text = "Select all";
+            this._all.Click += new System.EventHandler(this.SelectSpots);
+            //
+            // _none
+            //
+            this._none.Name = "_none";
+            this._none.Location = new System.Drawing.Point(94, 1);
+            this._none.Size = new System.Drawing.Size(88, 27);
+            this._none.Text = "Clear all";
+            this._none.Click += new System.EventHandler(this.SelectSpots);
+            //
+            // _selectionCount
+            //
+            this._selectionCount.Name = "_selectionCount";
+            this._selectionCount.Location = new System.Drawing.Point(196, 7);
+            this._selectionCount.AutoSize = true;
+            this._selectionCount.Text = "Use Find Spots to generate a preview.";
+            //
             // _summary
             //
-            this._summary.Dock = System.Windows.Forms.DockStyle.Top;
+            this._summary.Dock = System.Windows.Forms.DockStyle.Bottom;
             this._summary.Location = new System.Drawing.Point(0, 0);
             this._summary.Multiline = true;
             this._summary.Name = "_summary";
@@ -94,11 +206,11 @@
             this._optionsPanel.Controls.Add(this._useShown);
             this._optionsPanel.Controls.Add(this._useRoot);
             this._optionsPanel.Dock = System.Windows.Forms.DockStyle.Top;
-            this._optionsPanel.Location = new System.Drawing.Point(0, 84);
+            this._optionsPanel.Location = new System.Drawing.Point(0, 0);
             this._optionsPanel.Name = "_optionsPanel";
             this._optionsPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 0);
             this._optionsPanel.Size = new System.Drawing.Size(844, 112);
-            this._optionsPanel.TabIndex = 1;
+            this._optionsPanel.TabIndex = 0;
             //
             // _countLabel
             //
@@ -126,7 +238,7 @@
             this._countHint.Location = new System.Drawing.Point(176, 12);
             this._countHint.Name = "_countHint";
             this._countHint.TabIndex = 2;
-            this._countHint.Text = "(0: as the floor area calls for)";
+            this._countHint.Text = "0 = automatic";
             //
             // _spacingLabel
             //
@@ -196,7 +308,7 @@
             this._killtraps.Location = new System.Drawing.Point(546, 40);
             this._killtraps.Name = "_killtraps";
             this._killtraps.TabIndex = 9;
-            this._killtraps.Text = "Kill traps on";
+            this._killtraps.Text = "Enable kill traps";
             this._tips.SetToolTip(this._killtraps, "Leave the vents\' kill traps on (the game\'s default): the alien in a vent can drag a player standing under it up into it. Off sets DisableKilltrapOnReset.");
             //
             // _intoCaption
@@ -205,10 +317,11 @@
             this._intoCaption.Location = new System.Drawing.Point(8, 74);
             this._intoCaption.Name = "_intoCaption";
             this._intoCaption.TabIndex = 10;
-            this._intoCaption.Text = "Put them in:";
+            this._intoCaption.Text = "Destination:";
             //
             // _intoLabel
             //
+            this._intoLabel.UseMnemonic = false;
             this._intoLabel.AutoEllipsis = true;
             this._intoLabel.Location = new System.Drawing.Point(110, 74);
             this._intoLabel.Name = "_intoLabel";
@@ -221,7 +334,7 @@
             this._useShown.Location = new System.Drawing.Point(476, 68);
             this._useShown.Name = "_useShown";
             this._useShown.TabIndex = 12;
-            this._useShown.Text = "Composite on Display";
+            this._useShown.Text = "Use open composite";
             this._useShown.Click += new System.EventHandler(this._useShown_Click);
             //
             // _useRoot
@@ -230,11 +343,12 @@
             this._useRoot.Location = new System.Drawing.Point(620, 68);
             this._useRoot.Name = "_useRoot";
             this._useRoot.TabIndex = 13;
-            this._useRoot.Text = "Root";
+            this._useRoot.Text = "Use root";
             this._useRoot.Click += new System.EventHandler(this._useRoot_Click);
             //
             // _spots
             //
+            this._spots.ShowItemToolTips = true;
             this._spots.CheckBoxes = true;
             this._spots.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this._colNumber,
@@ -305,8 +419,9 @@
             this._status.Location = new System.Drawing.Point(8, 4);
             this._status.Name = "_status";
             this._status.Size = new System.Drawing.Size(828, 48);
+            this._status.UseMnemonic = false;
             this._status.TabIndex = 0;
-            this._status.Text = "Find Spots looks over the navmesh (as last built) for ceilings a retail vent fits; tick the ones to keep, then Place Ticked Vents.";
+            this._status.Text = "Choose vent settings and a destination, then use Find Spots to preview placements on the last built navmesh.";
             //
             // _find
             //
@@ -336,7 +451,7 @@
             this._place.Name = "_place";
             this._place.Size = new System.Drawing.Size(150, 28);
             this._place.TabIndex = 3;
-            this._place.Text = "Place Ticked Vents";
+            this._place.Text = "Place Selected";
             this._place.Click += new System.EventHandler(this._place_Click);
             //
             // _build
@@ -355,11 +470,10 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(844, 601);
-            this.Controls.Add(this._spots);
+            this.Controls.Add(this._results);
             this.Controls.Add(this._optionsPanel);
-            this.Controls.Add(this._summary);
             this.Controls.Add(this._bottomPanel);
-            this.MinimumSize = new System.Drawing.Size(720, 520);
+            this.MinimumSize = new System.Drawing.Size(790, 520);
             this.Name = "AlienVentsWindow";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -377,6 +491,19 @@
 
         #endregion
 
+        private System.Windows.Forms.TabControl _results;
+        private System.Windows.Forms.TabPage _overviewPage;
+        private System.Windows.Forms.ListView _overview;
+        private System.Windows.Forms.ColumnHeader _overviewColumn0;
+        private System.Windows.Forms.ColumnHeader _overviewColumn1;
+        private System.Windows.Forms.ColumnHeader _overviewColumn2;
+        private System.Windows.Forms.ColumnHeader _overviewColumn3;
+        private System.Windows.Forms.ColumnHeader _overviewColumn4;
+        private System.Windows.Forms.TabPage _spotsPage;
+        private System.Windows.Forms.Panel _selectionBar;
+        private System.Windows.Forms.Button _all;
+        private System.Windows.Forms.Button _none;
+        private System.Windows.Forms.Label _selectionCount;
         private System.Windows.Forms.TextBox _summary;
         private System.Windows.Forms.Panel _optionsPanel;
         private System.Windows.Forms.Label _countLabel;

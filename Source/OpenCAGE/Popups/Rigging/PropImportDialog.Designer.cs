@@ -47,7 +47,7 @@
             this._play = new System.Windows.Forms.TextBox();
             this._loop = new System.Windows.Forms.CheckBox();
             this._place = new System.Windows.Forms.CheckBox();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttonRow = new System.Windows.Forms.FlowLayoutPanel();
             this._check = new System.Windows.Forms.Button();
             this._import = new System.Windows.Forms.Button();
@@ -88,7 +88,7 @@
             this._introLabel.Name = "_introLabel";
             this._introLabel.Size = new System.Drawing.Size(630, 39);
             this._introLabel.TabIndex = 0;
-            this._introLabel.Text = "An FBX or glTF whose parts are animated as objects (each part its own node, keyed), or skinned to an armature. The prop gets a rig and an animation set of its own in ANIMATION.PAK (shared by every level, written at once), and comes into the open level as a composite that plays a clip.";
+            this._introLabel.Text = "Choose an FBX or glTF with animated objects or a skinned armature. Import creates a composite that plays a clip in this level. The rig and clips are written immediately to ANIMATION.PAK, which all levels share.";
             //
             // _fileRow
             //
@@ -272,10 +272,7 @@
             // _report
             //
             this._report.Location = new System.Drawing.Point(13, 206);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._report.Size = new System.Drawing.Size(640, 240);
             this._report.TabIndex = 6;
             //
@@ -372,7 +369,7 @@
         private System.Windows.Forms.TextBox _play;
         private System.Windows.Forms.CheckBox _loop;
         private System.Windows.Forms.CheckBox _place;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttonRow;
         private System.Windows.Forms.Button _check;
         private System.Windows.Forms.Button _import;

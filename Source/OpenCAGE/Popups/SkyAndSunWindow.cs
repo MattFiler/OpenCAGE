@@ -211,7 +211,7 @@ namespace OpenCAGE.Popups
             });
         }
 
-        private void Run(string toolName, JObject args, TextBox report, Action<JObject> after)
+        private void Run(string toolName, JObject args, ToolReportView report, Action<JObject> after)
         {
             if (_busy) return;
             McpTool tool = McpTools.Find(toolName);
@@ -251,7 +251,7 @@ namespace OpenCAGE.Popups
                 }
                 JObject result = null;
                 try { result = JObject.Parse(text); } catch { }
-                report.Text = result != null ? Describe(result) : text;
+                report.ShowResult(result, result != null ? Describe(result) : text);
                 _status.Text = args["preview"]?.Value<bool>() == true ? "Checked: nothing was changed." : "Done: Save and Build to see it in game.";
                 if (result != null) after?.Invoke(result);
             }, TaskScheduler.FromCurrentSynchronizationContext());

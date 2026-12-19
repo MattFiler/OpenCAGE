@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -185,14 +186,28 @@ namespace OpenCAGE
             lines.Add("Soundbanks: " + string.Join(", ", read.Banks) + ".");
             List<string> changes = read.Changes;
             lines.Add(changes.Count == 0 ? "Plays as the base game ships it on this level." : "Changed on this level: " + string.Join("; ", changes) + ".");
-            foreach (SoundEventTuning.TargetState t in now.Targets)
-                lines.Add("Plays " + t.TypeName + " " + t.Id + (t.NotTunable ? " (not tunable here)" : " - " + t.Sounds.Count + " sound" + (t.Sounds.Count == 1 ? "" : "s") + ", positioning " + t.Positioning));
+            var targets = now.Targets.Select(t => t.TypeName + " " + t.Id + (t.NotTunable ? " (not tunable here)" : " - " + t.Sounds.Count + " sound" + (t.Sounds.Count == 1 ? "" : "s") + ", positioning " + t.Positioning)).ToList();
+            lines.AddRange(targets.Select(t => "Plays " + t));
             if (read.StopEvent != null)
                 lines.Add("Stopped by " + read.StopEvent + ": its fade out and reach are set here.");
             if (read.AlsoPlay.Count != 0)
                 lines.Add("Also played by " + string.Join(", ", read.AlsoPlay.Take(6)) + (read.AlsoPlay.Count > 6 ? " and " + (read.AlsoPlay.Count - 6) + " more" : "") + ": volume, pitch, loop and reach change for those too.");
             lines.AddRange(read.Plan.Notes);
-            about.Text = string.Join(Environment.NewLine, lines);
+            var report = new JObject
+            {
+                ["settings"] = changes.Count == 0 ? "Original game settings" : "Custom settings for this level",
+                ["soundbanks"] = new JArray(read.Banks),
+                ["playback_targets"] = new JArray(targets)
+            };
+            if (changes.Count > 0) report["level_changes"] = new JArray(changes);
+            if (read.StopEvent != null) report["stop_event"] = read.StopEvent + " (fade out and reach are set here)";
+            if (read.AlsoPlay.Count > 0)
+            {
+                report["shared_settings"] = "Volume, pitch, loop and reach also affect the events listed below.";
+                report["other_affected_events"] = new JArray(read.AlsoPlay);
+            }
+            if (read.Plan.Notes.Any()) report["notes"] = new JArray(read.Plan.Notes);
+            about.ShowResult(report, string.Join(Environment.NewLine, lines));
             UpdateButtons();
         }
 

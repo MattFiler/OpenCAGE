@@ -111,7 +111,7 @@
             this._hint.Name = "_hint";
             this._hint.Size = new System.Drawing.Size(932, 34);
             this._hint.TabIndex = 1;
-            this._hint.Text = "Every edit counts - the editor\'s windows, the viewport, AI tools - and what you undo while recording is left out. The recipe holds the net change, with what each thing was before, so a replay can tell when the target differs.";
+            this._hint.Text = "Recording includes edits from every window, the viewport and AI tools. Undone changes are excluded. Replay checks the original values for conflicts.";
             //
             // _recordRow
             //

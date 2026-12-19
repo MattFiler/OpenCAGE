@@ -42,7 +42,7 @@
             this.fromViewportButton = new System.Windows.Forms.Button();
             this._grid = new System.Windows.Forms.PropertyGrid();
             this.resultSplit = new System.Windows.Forms.SplitContainer();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this._picture = new System.Windows.Forms.PictureBox();
             this.actionsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.planButton = new System.Windows.Forms.Button();
@@ -260,15 +260,10 @@
             // _report
             //
             this._report.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._report.Font = new System.Drawing.Font("Courier New", 8.25F);
             this._report.Location = new System.Drawing.Point(0, 0);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             this._report.Size = new System.Drawing.Size(704, 256);
             this._report.TabIndex = 0;
-            this._report.WordWrap = false;
             //
             // _picture
             //
@@ -705,7 +700,7 @@
         private System.Windows.Forms.Button fromViewportButton;
         private System.Windows.Forms.PropertyGrid _grid;
         private System.Windows.Forms.SplitContainer resultSplit;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.PictureBox _picture;
         private System.Windows.Forms.FlowLayoutPanel actionsPanel;
         private System.Windows.Forms.Button planButton;

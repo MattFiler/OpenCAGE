@@ -96,7 +96,7 @@ namespace OpenCAGE
                 UseWaitCursor = false;
                 _apply.Enabled = _check.Enabled = true;
                 if (t.Exception != null) { _report.Text = t.Exception.InnerException?.Message; _status.Text = "Failed."; return; }
-                _report.Text = t.Result.text;
+                _report.ShowResult(t.Result.result, t.Result.text);
                 bool dry = job.args["dry_run"]?.Value<bool>() == true || job.args["preview"]?.Value<bool>() == true;
                 _status.Text = t.Result.ok ? (dry ? "Checked: nothing changed." : "Done (one undo step).") : "Not done: see below.";
             }, TaskScheduler.FromCurrentSynchronizationContext());

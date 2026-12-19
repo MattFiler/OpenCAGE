@@ -280,11 +280,15 @@ namespace OpenCAGE
             }
 
             int made = _rows.Count(o => !o.Existing);
-            summary.Text = (_existing == null ? "Makes the soundbank " : "Saves the soundbank ") + name + " with " + _rows.Count + " event" + (_rows.Count == 1 ? "" : "s")
-                + (made != _rows.Count ? " (" + made + " new)" : "") + ", in the level's sound package, and lists its events in the level's sound event table."
-                + Environment.NewLine + Environment.NewLine + "To play them: add a SoundLoadBank to the level's script (trigger_via_pin off, to load it as the level loads) and link a VariableString holding \"" + name
-                + "\" to its sound_bank pin; then a Sound entity plays an event by naming it in its sound_event (" + string.Join(", ", _rows.Take(3).Select(o => o.Name)) + (_rows.Count > 3 ? "..." : "") + ")."
-                + (_rows.Any(o => o.Loop) ? " A looping event repeats until its Sound entity's stop pin is triggered - leave that entity's multi_trigger off, or stop does nothing." : "");
+            summary.Text = string.Join(Environment.NewLine, new[]
+            {
+                $"{(_existing == null ? "Create" : "Update")} {name} in this level's sound package and register {_rows.Count} event(s) ({made} new).",
+                "1. Add SoundLoadBank and turn off trigger_via_pin to load the bank when the level starts.",
+                $"2. Connect a VariableString containing \"{name}\" to sound_bank.",
+                "3. Set sound_event on a Sound entity to an event name such as " + _rows.FirstOrDefault()?.Name + "."
+            });
+            if (_rows.Any(o => o.Loop))
+                summary.Text += Environment.NewLine + "For loops, turn off multi_trigger so the stop pin can end playback.";
         }
 
         private bool PackageHasBank(uint id)

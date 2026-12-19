@@ -302,7 +302,7 @@
             this._footer.Padding = new System.Windows.Forms.Padding(8, 4, 8, 0);
             this._footer.Size = new System.Drawing.Size(884, 22);
             this._footer.TabIndex = 1;
-            this._footer.Text = "Add your own: export composites as a package (File > Export Composites > To Disk) into the Prefabs folder, and they are listed under My prefabs.";
+            this._footer.Text = "To add your own prefabs, use File > Export Composites > To Disk and save the package in the Prefabs folder.";
             //
             // InsertPrefabWindow
             //

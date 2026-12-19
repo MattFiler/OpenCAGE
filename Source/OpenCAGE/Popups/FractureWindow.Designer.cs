@@ -117,7 +117,7 @@
             this._intro.MaximumSize = new System.Drawing.Size(560, 0);
             this._intro.Name = "_intro";
             this._intro.TabIndex = 1;
-            this._intro.Text = "The model is cut into pieces, each a physics asset of its own, spawned where it was when the model breaks: when it is shot or hit, or when a script calls its Break pin (Broken fires after). It goes into a composite of its own, placed where it was.";
+            this._intro.Text = "Split the model into physics pieces in a new composite at its current position. A shot, a hit or the Break pin releases the pieces and fires the Broken pin.";
             //
             // _cutRow
             //

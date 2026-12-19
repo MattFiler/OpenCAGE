@@ -238,7 +238,7 @@
             this.collideNote.Name = "collideNote";
             this.collideNote.Size = new System.Drawing.Size(617, 26);
             this.collideNote.TabIndex = 6;
-            this.collideNote.Text = "Off, characters walk through each other rather than blocking (crowded maps, many aliens). Shots, melee, the flamethrower, grabs and the alien's attacks still hit: they don't use the bodies that collide. Triggers, doors and the world are unchanged.";
+            this.collideNote.Text = "Turn this off to let characters walk through each other. Attacks still hit, including shots, melee, grabs and flamethrowers. Doors, triggers and world collision are unchanged.";
             //
             // loadingHeading
             //
@@ -520,7 +520,7 @@
             this.intro.Padding = new System.Windows.Forms.Padding(8, 8, 8, 0);
             this.intro.Size = new System.Drawing.Size(680, 52);
             this.intro.TabIndex = 3;
-            this.intro.Text = "What this level needs from the game while it is played. A launch into it from OpenCAGE (Launch Game, Launch Mod) sets the game up so, and the game's own come back once the game closes: every other level, and the game started any other way, run as they ship.";
+            this.intro.Text = "These settings apply only to this level when you use Launch Game or Launch Mod in OpenCAGE. The original settings return when the game closes.";
             //
             // tips
             //

@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.info = new System.Windows.Forms.GroupBox();
-            this.about = new System.Windows.Forms.TextBox();
+            this.about = new OpenCAGE.Popups.ToolReportView();
             this.buttons = new System.Windows.Forms.FlowLayoutPanel();
             this.closeBtn = new System.Windows.Forms.Button();
             this.revertBtn = new System.Windows.Forms.Button();
@@ -105,10 +105,7 @@
             //
             this.about.Dock = System.Windows.Forms.DockStyle.Fill;
             this.about.Location = new System.Drawing.Point(6, 19);
-            this.about.Multiline = true;
             this.about.Name = "about";
-            this.about.ReadOnly = true;
-            this.about.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.about.Size = new System.Drawing.Size(748, 283);
             this.about.TabIndex = 0;
             //
@@ -762,7 +759,7 @@
         #endregion
 
         private System.Windows.Forms.GroupBox info;
-        private System.Windows.Forms.TextBox about;
+        private OpenCAGE.Popups.ToolReportView about;
         private System.Windows.Forms.FlowLayoutPanel buttons;
         private System.Windows.Forms.Button closeBtn;
         private System.Windows.Forms.Button revertBtn;

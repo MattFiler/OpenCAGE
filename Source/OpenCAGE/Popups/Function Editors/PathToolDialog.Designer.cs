@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.reportPanel = new System.Windows.Forms.Panel();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this.buttonsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this._close = new System.Windows.Forms.Button();
             this._apply = new System.Windows.Forms.Button();
@@ -54,15 +54,10 @@
             // _report
             //
             this._report.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._report.Font = new System.Drawing.Font("Courier New", 8.25F);
             this._report.Location = new System.Drawing.Point(8, 8);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             this._report.Size = new System.Drawing.Size(528, 483);
             this._report.TabIndex = 0;
-            this._report.WordWrap = false;
             //
             // buttonsPanel
             //
@@ -163,7 +158,7 @@
         #endregion
 
         private System.Windows.Forms.Panel reportPanel;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel buttonsPanel;
         private System.Windows.Forms.Button _close;
         private System.Windows.Forms.Button _apply;

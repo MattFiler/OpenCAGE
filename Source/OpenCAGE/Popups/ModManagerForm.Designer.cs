@@ -244,7 +244,7 @@ namespace OpenCAGE.Popups
             this._orderTip.Padding = new System.Windows.Forms.Padding(2, 4, 2, 0);
             this._orderTip.Size = new System.Drawing.Size(604, 34);
             this._orderTip.TabIndex = 1;
-            this._orderTip.Text = "Mods lower in the list win when two of them change the very same thing. Drag a mod, or use Move Up / Move Down, to change the order.";
+            this._orderTip.Text = "Drag mods or use Move Up and Move Down. If two mods change the same item, the lower mod takes priority.";
             // 
             // _detailPanel
             // 

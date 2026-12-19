@@ -76,7 +76,7 @@
             this.compactRow = new System.Windows.Forms.FlowLayoutPanel();
             this.compactSpacer = new System.Windows.Forms.Label();
             this._compact = new System.Windows.Forms.CheckBox();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this.buttonsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this._dryRun = new System.Windows.Forms.Button();
             this._import = new System.Windows.Forms.Button();
@@ -158,7 +158,7 @@
             this.noteLabel.Padding = new System.Windows.Forms.Padding(3, 0, 0, 4);
             this.noteLabel.Size = new System.Drawing.Size(880, 43);
             this.noteLabel.TabIndex = 0;
-            this.noteLabel.Text = "A whole scene file - glTF / GLB, FBX, COLLADA or OBJ - into the open level: every node with meshes is placed, and nodes drawing the same meshes at the same scale share one model. Each model gets generated materials, a composite and collision made to match it; nodes named like a physics pattern become physics props; the file\'s lights come in too. Dry Run lists everything with the budgets it runs into and changes nothing; Import is one undo step.";
+            this.noteLabel.Text = "Choose a glTF, GLB, FBX, COLLADA or OBJ scene. Import places meshes and lights, creates materials and collision, and reuses matching models at the same scale. Nodes matching a physics pattern become physics props.";
             //
             // fileRow
             //
@@ -729,12 +729,8 @@
             // _report
             //
             this._report.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._report.Font = new System.Drawing.Font("Courier New", 8.5F);
             this._report.Location = new System.Drawing.Point(0, 0);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._report.Size = new System.Drawing.Size(924, 337);
             this._report.TabIndex = 0;
             //
@@ -781,7 +777,7 @@
             this._status.Padding = new System.Windows.Forms.Padding(6, 4, 0, 4);
             this._status.Size = new System.Drawing.Size(469, 21);
             this._status.TabIndex = 2;
-            this._status.Text = "Dry Run only reports; Import changes the level (one undo step; Save and Build to see it in game).";
+            this._status.Text = "Dry Run checks budgets without changing the level. Import is one undo step. Save and Build to play.";
             //
             // SceneImportWindow
             //
@@ -886,7 +882,7 @@
         private System.Windows.Forms.FlowLayoutPanel compactRow;
         private System.Windows.Forms.Label compactSpacer;
         private System.Windows.Forms.CheckBox _compact;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel buttonsPanel;
         private System.Windows.Forms.Button _dryRun;
         private System.Windows.Forms.Button _import;

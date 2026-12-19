@@ -25,10 +25,10 @@ namespace OpenCAGE.MCP
                     "and MeleeContext_CorpseTrap (round an android set to play dead: is_corpse_trap_on_start; the level needs them). " +
                     "Spots come from the navmesh as last built, spaced as retail spaces them: search and sweep jobs on standing-height floor NPCs walk, 0.35 m or more from its edge (the more open first), 5.5 m apart per kind; " +
                     "high cover 2.5 m back from the face of a flat wall that is high in the collision (as its markup's T shows), facing it, 4.5 m apart; low cover 1.25 m back from the face of a surface whose top is 0.6-1.4 m up with room over it, facing it, in the middle of the face, 5 m apart; " +
-                    "corpse traps up to 3 round each android playing dead that has none within 2 m in its own composite, 0.9 m out, 120 degrees apart, facing away from it, on the navmesh with nothing in between (fewer where it is tight). " +
+                    "corpse traps up to 3 round each android playing dead that has none within 2 m in any composite, 0.9 m out, 120 degrees apart, facing away from it, on the navmesh with nothing in between (fewer where it is tight). " +
                     "New spots keep their kind's spacing from the level's own markup unless keep_clear_of_existing is false. " +
                     "Brings the composites the level lacks in from a retail level of this install (as port_composites: NOT undoable), then places every spot as ONE undo step ('AI: Place AI Markup'): instances SearchJob_N / AreaSweepJob_N / MeleeContext_HighCover_N / MeleeContext_N, " +
-                    "and MeleeContext_CorpseTrap_N in each android's composite. No bake is needed. dry_run lists the spots, changing nothing; compare scores the tool against the level's own markup instead (the retail check).",
+                    "and MeleeContext_CorpseTrap_N in the selected composite (root by default). No bake is needed. dry_run lists the spots, changing nothing; compare scores the tool against the level's own markup instead (the retail check).",
                 InputSchema = McpSchema.Object(
                     McpSchema.Array("kinds", "Which markup (default [\"search\",\"sweep\",\"corpsetrap\"]): search, sweep, highcover, lowcover, corpsetrap.", new JObject() { ["type"] = "string", ["enum"] = new JArray(KindKeys) }),
                     McpSchema.Number("search_spacing", "Least distance between two search jobs (m, default 5.5)."),
@@ -39,7 +39,7 @@ namespace OpenCAGE.MCP
                     McpSchema.String("composite", "The composite to put the markup in (path or id; placed once, or the root). " + McpSchema.CompositeDefaultRoot),
                     McpSchema.Nested("region", "Only find spots here (default: the whole navmesh). " + McpRegion.Help, McpRegion.Schema),
                     McpSchema.Boolean("indoors_only", "Only spots with a ceiling over them in the collision (default false): leaves out the outdoor floor of a level an alien hunts indoors."),
-                    McpSchema.Nested("spots", "Instead of finding spots: place these, [{kind, position:[x,y,z], yaw}, ...] (world; yaw matters for the melee kinds). A corpsetrap spot goes in the composite of the android playing dead within 2.5 m of it, or in 'composite' when given.", new JObject()
+                    McpSchema.Nested("spots", "Instead of finding spots: place these, [{kind, position:[x,y,z], yaw}, ...] (world; yaw matters for the melee kinds). Without 'composite', a corpse trap must be within 2.5 m of an android playing dead.", new JObject()
                     {
                         ["type"] = "array",
                         ["items"] = new JObject() { ["type"] = "object", ["properties"] = new JObject() { ["kind"] = new JObject() { ["type"] = "string" }, ["position"] = new JObject() { ["type"] = "array", ["items"] = new JObject() { ["type"] = "number" } }, ["yaw"] = new JObject() { ["type"] = "number" } } },
@@ -66,7 +66,7 @@ namespace OpenCAGE.MCP
                 Title = "Check AI markup",
                 Description = "The open level's AI markup as the game's NPCs use it: every search job, area sweep job and melee context (high cover, low cover, corpse trap) the level places (position, facing, whether the user's), " +
                     "counts and spacing per kind, and whether each stands on the NPCs' navmesh (as last built). Markup off the navmesh, or none at all where an alien or android hunts, leaves NPCs nowhere to search or sweep. " +
-                    "Also every android set to play dead (is_corpse_trap_on_start) and how many corpse traps it has in its composite: one with none is missing markup the level needs. place_ai_markup adds it.",
+                    "Also every android set to play dead (is_corpse_trap_on_start) and how many corpse traps are within 2 m of it: one with none is missing markup the level needs. place_ai_markup adds it.",
                 InputSchema = McpSchema.Object(
                     McpSchema.Integer("max_listed", "List at most this many (default 100).")),
                 ReadOnly = true,
@@ -99,6 +99,7 @@ namespace OpenCAGE.MCP
                 if (call.Has(kind.Key + "_prefix")) options.NamePrefix[kind.Key] = call.Str(kind.Key + "_prefix");
             }
             if (call.Has("page")) options.Page = call.Str("page");
+            options.IgnoreExistingCorpseTraps = !options.KeepClearOfExisting;
             if (call.Has("composite")) options.Into = McpScript.FindComposite(commands, call.Str("composite"));
             if (call.Has("region"))
             {
@@ -120,7 +121,6 @@ namespace OpenCAGE.MCP
             {
                 o["yaw"] = spot.Yaw;
                 if (spot.Guards != null) { o["android"] = spot.Guards; o["from_android_m"] = spot.Wall; }
-                if (spot.Into != null) o["composite"] = spot.Into.name;
             }
             return o;
         }
@@ -198,19 +198,17 @@ namespace OpenCAGE.MCP
                             Yaw = g["yaw"] == null ? 0f : (float)g["yaw"],
                         });
                     }
-                    //A corpse trap goes beside its android, in the android's composite
                     if (!call.Has("composite") && spots.Any(o => o.Kind == AIMarkup.CorpseTrap))
                     {
-                        List<AIMarkup.PlacedAndroid> dead = McpEditor.UI(() => AIMarkup.Androids(content.Level.Commands)).Where(o => o.PlaysDead).ToList();
+                        List<AIMarkup.PlacedAndroid> dead = McpEditor.UI(() => AIMarkup.Androids(content.Level.Commands, AIMarkup.Survey(content.Level.Commands))).Where(o => o.PlaysDead).ToList();
                         for (int i = 0; i < spots.Count; i++)
                         {
                             if (spots[i].Kind != AIMarkup.CorpseTrap) continue;
                             AIMarkup.PlacedAndroid near = dead.OrderBy(o => Vector3.Distance(o.World.position, spots[i].Position)).FirstOrDefault();
                             if (near == null || Vector3.Distance(near.World.position, spots[i].Position) > AIMarkup.CorpseTrapReach + 0.5f)
-                                throw McpError.Invalid("spots[" + i + "] is a corpse trap, which goes in the composite of the android it guards: no android playing dead stands within " + (AIMarkup.CorpseTrapReach + 0.5f) + " m of it. Give 'composite' to put it somewhere else.");
-                            spots[i].Into = near.Holder;
-                            spots[i].Frame = near.Frame;
+                                throw McpError.Invalid("spots[" + i + "] is a corpse trap, but no android playing dead stands within " + (AIMarkup.CorpseTrapReach + 0.5f) + " m of it. Give 'composite' to put it somewhere else.");
                             spots[i].Guards = near.Where;
+                            spots[i].Wall = Vector3.Distance(near.World.position, spots[i].Position);
                         }
                     }
                 }
@@ -284,14 +282,14 @@ namespace OpenCAGE.MCP
                     kinds.Add(k);
                 }
                 result["kinds"] = kinds;
-                List<AIMarkup.PlacedAndroid> dead = AIMarkup.Androids(level.Commands).Where(o => o.PlaysDead).ToList();
+                List<AIMarkup.PlacedAndroid> dead = AIMarkup.Androids(level.Commands, markup).Where(o => o.PlaysDead).ToList();
                 if (dead.Count != 0)
                 {
                     result["playing_dead"] = new JArray(dead.Take(max).Select(o => new JObject() { ["android"] = o.Where, ["position"] = McpCollision.V(o.World.position), ["corpse_traps"] = o.Traps }));
                     int missing = dead.Count(o => o.Traps == 0);
                     result["missing_corpse_traps"] = missing;
                     if (missing != 0)
-                        call.Note(missing + " android(s) set to play dead (is_corpse_trap_on_start) have no corpse trap within " + AIMarkup.CorpseTrapReach + " m in their composite: the level needs them. place_ai_markup kinds [\"corpsetrap\"] adds them.");
+                        call.Note(missing + " android(s) set to play dead (is_corpse_trap_on_start) have no corpse trap within " + AIMarkup.CorpseTrapReach + " m: the level needs them. place_ai_markup kinds [\"corpsetrap\"] adds them.");
                 }
                 if (standing.Count == 0 && markup.Count != 0) result["navmesh"] = "none (Save & Build bakes one)";
                 result["list"] = new JArray(markup.Take(max).Select(o =>

@@ -62,9 +62,7 @@ namespace OpenCAGE
         public float Wall;
         /// <summary>Low cover: how high the surface's top stands over the spot (m).</summary>
         public float Top;
-        /// <summary>A corpse trap: the composite it goes in (the android's), that composite's world frame, and the android it guards.</summary>
-        public Composite Into;
-        public cTransform Frame;
+        /// <summary>The android guarded by this corpse trap.</summary>
         public string Guards;
         public bool Use = true;
     }
@@ -104,6 +102,7 @@ namespace OpenCAGE
     internal sealed class MarkupProposal
     {
         public List<MarkupSpot> Spots = new List<MarkupSpot>();
+        public bool AllDeadAndroidsHaveTraps;
         public List<PlacedMarkup> Existing = new List<PlacedMarkup>();
         /// <summary>Walkable floor the spots were looked for on (m²).</summary>
         public double Area;
@@ -637,7 +636,7 @@ namespace OpenCAGE
             if (options.LowCover)
                 ProposeCover(call, proposal, LowCover, mesh, query, options, min, max, Reject, Soup, indoors);
             if (options.CorpseTraps)
-                ProposeCorpseTraps(call, proposal, level.Commands, mesh, query, options, min, max, Reject, Soup);
+                ProposeCorpseTraps(call, proposal, level.Commands, mesh, query, options, min, max, Reject, Soup, indoors);
 
             foreach (MarkupKind kind in Kinds.Where(options.Wants))
             {
@@ -838,22 +837,19 @@ namespace OpenCAGE
         }
 
         #region Corpse traps
-        /// <summary>An android the level places, with the corpse traps beside it in its own composite.</summary>
+        /// <summary>An android the level places, with the corpse traps near its world position.</summary>
         internal sealed class PlacedAndroid
         {
-            public FunctionEntity Instance;
-            /// <summary>The composite holding the instance, and where that composite stands in the world (the first placement of it).</summary>
-            public Composite Holder;
-            public cTransform Frame, World;
+            public cTransform World;
             /// <summary>Set to play dead (is_corpse_trap_on_start).</summary>
             public bool PlaysDead;
-            /// <summary>Corpse traps in its composite within <see cref="CorpseTrapReach"/> of it.</summary>
+            /// <summary>Corpse traps in any composite within <see cref="CorpseTrapReach"/> of it.</summary>
             public int Traps;
             public string Name, Where;
         }
 
-        /// <summary>Every android instance the level places (once per composite it is in), whether it plays dead and its corpse traps. UI thread.</summary>
-        public static List<PlacedAndroid> Androids(Commands commands)
+        /// <summary>Every world placement of an android, whether it plays dead and its corpse traps. UI thread.</summary>
+        public static List<PlacedAndroid> Androids(Commands commands, List<PlacedMarkup> markup)
         {
             List<PlacedAndroid> found = new List<PlacedAndroid>();
             if (commands?.Entries == null || commands.EntryPoints == null || commands.EntryPoints.Length == 0 || commands.EntryPoints[0] == null)
@@ -878,33 +874,28 @@ namespace OpenCAGE
             }
 
             Composite root = commands.EntryPoints[0];
-            HashSet<(Composite, FunctionEntity)> seen = new HashSet<(Composite, FunctionEntity)>();
-            List<(McpPlacements.Placement Placement, cTransform Local)> placements = new List<(McpPlacements.Placement, cTransform)>();
+            List<Vector3> traps = markup.Where(o => o.Kind == CorpseTrap).Select(o => o.Position).ToList();
+            List<McpPlacements.Placement> placements = new List<McpPlacements.Placement>();
             McpPlacements walker = McpRegion.Walker(commands);
             walker.Walk(root, step =>
             {
                 if (step.Entity is FunctionEntity function && IsAndroid(function))
-                    placements.Add((McpPlacements.Placement.Of(step), step.Local == null ? null : new cTransform(step.Local.position, step.Local.rotation)));
+                    placements.Add(McpPlacements.Placement.Of(step));
                 return true;
             }, o => !androidIds.Contains(o.shortGUID) && Holds(o));
-            foreach ((McpPlacements.Placement placement, cTransform local) in placements)
+            foreach (McpPlacements.Placement placement in placements)
             {
                 if (!placement.Real || placement.World == null) continue;
                 FunctionEntity instance = (FunctionEntity)placement.Chain[placement.Chain.Count - 1];
                 List<Composite> along = McpScript.CompositesAlong(commands, root, placement.Chain);
                 Composite holder = along[placement.Chain.Count - 1];
-                if (holder == null || !seen.Add((holder, instance))) continue;
+                if (holder == null) continue;
                 PlacedAndroid android = new PlacedAndroid()
                 {
-                    Instance = instance,
-                    Holder = holder,
                     World = placement.World,
-                    Frame = InstanceTransform.Compose(placement.World, InstanceTransform.Inverse(local ?? new cTransform(Vector3.Zero, Vector3.Zero))),
                     PlaysDead = instance.GetParameter(CorpseTrapFlag)?.content is cBool flag && flag.value,
+                    Traps = traps.Count(p => Vector3.Distance(p, placement.World.position) <= CorpseTrapReach),
                 };
-                cTransform at = InstanceTransform.TransformOf(instance) ?? new cTransform(Vector3.Zero, Vector3.Zero);
-                android.Traps = holder.functions.Count(o => !o.function.IsFunctionType && o.function == CorpseTrap.Id && o != instance &&
-                    Vector3.Distance((InstanceTransform.TransformOf(o) ?? new cTransform(Vector3.Zero, Vector3.Zero)).position, at.position) <= CorpseTrapReach);
                 try { android.Name = McpScript.EntityName(commands, holder, instance); } catch { android.Name = instance.shortGUID.ToByteString(); }
                 android.Where = EditorUtils.GetCompositeName(holder) + " / " + android.Name;
                 found.Add(android);
@@ -916,16 +907,21 @@ namespace OpenCAGE
            degrees apart (the first in front of it), each facing away from it, at its floor height. A spot must be on the androids' navmesh with
            nothing in the collision between it and the android; a blocked one turns up to 45 degrees or moves in or out, or is left out */
         private static void ProposeCorpseTraps(McpCall call, MarkupProposal proposal, Commands commands, NavigationMesh mesh, NavigationMeshQuery query, MarkupOptions options, Vector3? min, Vector3? max,
-            Action<string> reject, Func<McpCollision.Soup> soupOf)
+            Action<string> reject, Func<McpCollision.Soup> soupOf, Func<Vector3, bool> indoors)
         {
-            List<PlacedAndroid> dead = McpEditor.UI(() => Androids(commands)).Where(o => o.PlaysDead).ToList();
+            List<PlacedAndroid> dead = McpEditor.UI(() => Androids(commands, proposal.Existing)).Where(o => o.PlaysDead).ToList();
             if (dead.Count == 0)
             {
                 proposal.Notes.Add("No android is set to play dead (is_corpse_trap_on_start), so no corpse traps are needed.");
                 return;
             }
             List<PlacedAndroid> need = dead.Where(o => options.IgnoreExistingCorpseTraps || o.Traps == 0).ToList();
-            if (need.Count == 0) return;
+            if (need.Count == 0)
+            {
+                proposal.AllDeadAndroidsHaveTraps = true;
+                proposal.Notes.Add("All androids playing dead already have corpse traps.");
+                return;
+            }
             McpCollision.Soup soup = soupOf();
             Floor floor = FloorFor(mesh, query, AndroidClass);
             NavigationMeshQuery.Options androids = new NavigationMeshQuery.Options() { Classes = AndroidClass, Extents = new Vector3(0.3f, 0.6f, 0.3f) };
@@ -953,11 +949,12 @@ namespace OpenCAGE
                             if (!at.Found || !floor.Allowed[at.Polygon] || Flat(at.Point - p) > 0.2f || Math.Abs(at.Point.Y - p.Y) > 0.35f) { reject("off the androids' navmesh"); continue; }
                             if (soup.Cast(a + Vector3.UnitY * 0.3f, dir, reach, out McpCollision.Hit _) || soup.Cast(a + Vector3.UnitY * 0.9f, dir, reach, out McpCollision.Hit _))
                             { reject("collision between it and the android"); continue; }
+                            if (indoors != null && !indoors(p)) continue;
                             taken.Add(angle);
                             proposal.Spots.Add(new MarkupSpot()
                             {
                                 Kind = CorpseTrap, Position = Round(p), Yaw = (float)Math.Round(angle, 1), Clearance = (float)Math.Round(floor.Edges.Nearest(p, 1.5f), 2),
-                                Wall = (float)Math.Round(reach, 2), Into = android.Holder, Frame = android.Frame, Guards = android.Where,
+                                Wall = (float)Math.Round(reach, 2), Guards = android.Where,
                             });
                             placed = true;
                             break;
@@ -1078,7 +1075,7 @@ namespace OpenCAGE
 
         /// <summary>
         /// Place markup at spots as one undo step ("Place AI Markup"), after bringing in the kinds the level lacks (not undoable). Each
-        /// instance stands at its spot, melee cover facing its wall or surface; a corpse trap goes in its android's composite. UI thread or a tool's.
+        /// instance stands at its spot, melee cover facing its wall or surface and corpse traps facing away from the android. UI thread or a tool's.
         /// </summary>
         public static MarkupPlaced Place(LevelContent content, IList<MarkupSpot> spots, MarkupOptions options, string labelPrefix, bool show)
         {
@@ -1090,49 +1087,38 @@ namespace OpenCAGE
             Composite into = options.Into ?? root;
             if (!commands.Entries.Contains(into))
                 throw new McpError("The composite to put the markup in is not in the level.");
-            if (use.Any(o => o.Into != null && !commands.Entries.Contains(o.Into)))
-                throw new McpError("An android's composite the corpse traps go in is no longer in the level: find the spots again.");
-            cTransform frame = into == root || use.All(o => o.Into != null) ? new cTransform(Vector3.Zero, Vector3.Zero) : McpSpatialTools.FrameOf(commands, into, null, "a composite placed once (or the root)", out JObject _);
-            Composite focus = use.Any(o => o.Into == null) ? into : use[0].Into;
-            List<Composite> touched = use.Select(o => o.Into ?? into).Distinct().ToList();
-
-            MarkupPlaced placed = new MarkupPlaced() { Into = focus };
+            cTransform frame = into == root ? new cTransform(Vector3.Zero, Vector3.Zero) : McpSpatialTools.FrameOf(commands, into, null, "a composite placed once (or the root)", out JObject _);
+            MarkupPlaced placed = new MarkupPlaced() { Into = into };
             placed.Ported = EnsureKinds(content, use.Select(o => o.Kind), placed.Notes, placed.PortedFrom);
 
-            Dictionary<Composite, HashSet<string>> names = new Dictionary<Composite, HashSet<string>>();
-            Dictionary<(Composite, MarkupKind), int> next = new Dictionary<(Composite, MarkupKind), int>();
-            McpScriptEdit.Outcome outcome = McpScriptEdit.Run("Place AI Markup (" + use.Count + ")", focus, edit =>
+            HashSet<string> taken = new HashSet<string>(into.functions.Select(o => SafeName(commands, into, o)), StringComparer.OrdinalIgnoreCase);
+            Dictionary<MarkupKind, int> next = new Dictionary<MarkupKind, int>();
+            McpScriptEdit.Outcome outcome = McpScriptEdit.Run("Place AI Markup (" + use.Count + ")", into, edit =>
             {
                 foreach (MarkupSpot spot in use)
                 {
                     Composite kind = commands.GetComposite(spot.Kind.Id) ?? throw new McpError(spot.Kind.Path + " is not in the level.");
-                    Composite target = spot.Into ?? into;
-                    if (!names.TryGetValue(target, out HashSet<string> taken))
-                        names[target] = taken = new HashSet<string>(target.functions.Select(o => SafeName(commands, target, o)), StringComparer.OrdinalIgnoreCase);
                     string prefix = options.NamePrefix.TryGetValue(spot.Kind.Key, out string p) && !string.IsNullOrWhiteSpace(p) ? p.Trim() : spot.Kind.NamePrefix;
-                    int number = next.TryGetValue((target, spot.Kind), out int n) ? n : 1;
+                    int number = next.TryGetValue(spot.Kind, out int n) ? n : 1;
                     while (taken.Contains(prefix + "_" + number)) number++;
-                    next[(target, spot.Kind)] = number + 1;
+                    next[spot.Kind] = number + 1;
                     string name = prefix + "_" + number;
                     taken.Add(name);
-                    FunctionEntity instance = edit.AddInstance(target, kind, name);
-                    cTransform local = InstanceTransform.ToLocal(spot.Into != null ? spot.Frame : frame, new cTransform(spot.Position, new Vector3(0, spot.Yaw, 0)));
-                    edit.SetParameter(target, instance, "position", new JObject()
+                    FunctionEntity instance = edit.AddInstance(into, kind, name);
+                    cTransform local = InstanceTransform.ToLocal(frame, new cTransform(spot.Position, new Vector3(0, spot.Yaw, 0)));
+                    edit.SetParameter(into, instance, "position", new JObject()
                     {
                         ["position"] = new JArray(Math.Round(local.position.X, 4), Math.Round(local.position.Y, 4), Math.Round(local.position.Z, 4)),
                         ["rotation"] = new JArray(Math.Round(local.rotation.X, 3), Math.Round(local.rotation.Y, 3), Math.Round(local.rotation.Z, 3)),
                     });
                     edit.PlaceNode(instance, options.Page, null);
                     placed.Instances.Add(instance);
-                    placed.Names.Add(target == into ? name : EditorUtils.GetCompositeName(target) + " / " + name);
-                    if (target == focus) edit.Select.Add(instance);
+                    placed.Names.Add(name);
+                    edit.Select.Add(instance);
                 }
                 if (edit.Select.Count > 500) edit.Select.RemoveRange(500, edit.Select.Count - 500);
-            }, new McpScriptEdit.RunOptions() { Show = show, LabelPrefix = labelPrefix ?? "", AlsoTouches = touched.Where(o => o != focus).ToList() });
+            }, new McpScriptEdit.RunOptions() { Show = show, LabelPrefix = labelPrefix ?? "" });
             placed.Notes.AddRange(outcome.Notes);
-            int traps = use.Count(o => o.Kind == CorpseTrap);
-            if (traps != 0)
-                placed.Notes.Add(traps + " corpse trap(s) went in their androids' composites: " + string.Join(", ", use.Where(o => o.Kind == CorpseTrap && o.Into != null).Select(o => EditorUtils.GetCompositeName(o.Into)).Distinct()) + ".");
             return placed;
         }
 

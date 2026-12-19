@@ -40,7 +40,7 @@
             this._lenient = new System.Windows.Forms.CheckBox();
             this._keepTorso = new System.Windows.Forms.CheckBox();
             this._player = new System.Windows.Forms.CheckBox();
-            this._report = new System.Windows.Forms.TextBox();
+            this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttonRow = new System.Windows.Forms.FlowLayoutPanel();
             this._preview = new System.Windows.Forms.Button();
             this._make = new System.Windows.Forms.Button();
@@ -77,7 +77,7 @@
             this._introLabel.Name = "_introLabel";
             this._introLabel.Size = new System.Drawing.Size(889, 26);
             this._introLabel.TabIndex = 0;
-            this._introLabel.Text = "A copy of the body without what the player\'s camera (the HEAD bone, green) would see from inside: the head, neck and clavicles, and the upper torso except a front panel - as the game\'s own first-person bodies are cut. Red is what goes. The player\'s rig is FEMALEFP: rebind a body onto it first (Model import > Rebind onto a game skeleton).";
+            this._introLabel.Text = "Rebind the body to FEMALEFP first (Model import > Rebind onto a game skeleton). Green marks the camera. Red shows what will be removed from the copy to keep the head and upper body out of view.";
             //
             // _picture
             //
@@ -183,10 +183,7 @@
             // _report
             //
             this._report.Location = new System.Drawing.Point(13, 726);
-            this._report.Multiline = true;
             this._report.Name = "_report";
-            this._report.ReadOnly = true;
-            this._report.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this._report.Size = new System.Drawing.Size(900, 150);
             this._report.TabIndex = 4;
             //
@@ -273,7 +270,7 @@
         private System.Windows.Forms.CheckBox _lenient;
         private System.Windows.Forms.CheckBox _keepTorso;
         private System.Windows.Forms.CheckBox _player;
-        private System.Windows.Forms.TextBox _report;
+        private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttonRow;
         private System.Windows.Forms.Button _preview;
         private System.Windows.Forms.Button _make;

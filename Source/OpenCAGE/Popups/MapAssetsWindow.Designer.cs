@@ -52,7 +52,7 @@
             this._mapName = new System.Windows.Forms.TextBox();
             this._labelsLabel = new System.Windows.Forms.Label();
             this._labels = new System.Windows.Forms.TextBox();
-            this._summary = new System.Windows.Forms.TextBox();
+            this._summary = new System.Windows.Forms.Label();
             this._bottomPanel = new System.Windows.Forms.Panel();
             this._status = new System.Windows.Forms.Label();
             this._generate = new System.Windows.Forms.Button();
@@ -302,13 +302,12 @@
             //
             this._summary.Dock = System.Windows.Forms.DockStyle.Top;
             this._summary.Location = new System.Drawing.Point(0, 0);
-            this._summary.Multiline = true;
+            this._summary.Padding = new System.Windows.Forms.Padding(10, 4, 10, 4);
             this._summary.Name = "_summary";
-            this._summary.ReadOnly = true;
-            this._summary.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this._summary.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this._summary.Size = new System.Drawing.Size(964, 70);
             this._summary.TabIndex = 2;
-            this._summary.Text = "Makes the level\'s Tab map from its walk mesh (as last built): each floor is drawn in the game\'s map style, the level\'s own hub and map page and a movie per floor go in the level\'s UI folder, and a MapAnchor, floor boxes per floor and every map item\'s floor are set in the root composite (one undo step). The game only opens maps for keyframes on its own list, so the level BORROWS the game\'s (RnD_HzdLab_1, RnD_HzdLab_2, And_Lab_0...): only this level shows its map under them. Launch the level through OpenCAGE to see it.";
+            this._summary.Text = "Generate the in-game map from the last built walk mesh. This writes the map files to the level's UI folder and updates floor assignments and anchors in the root composite in one undo step.\r\nLaunch through OpenCAGE to see the map. This level reuses the game's existing map keyframes.";
             //
             // _bottomPanel
             //
@@ -330,7 +329,7 @@
             this._status.Name = "_status";
             this._status.Size = new System.Drawing.Size(948, 34);
             this._status.TabIndex = 0;
-            this._status.Text = "Find Floors reads the walk mesh; rename the floors and move their heights, Preview, then Generate.";
+            this._status.Text = "Click Find Floors, adjust the names and heights, then preview the map before generating it.";
             //
             // _generate
             //
@@ -396,7 +395,7 @@
         private System.Windows.Forms.TextBox _mapName;
         private System.Windows.Forms.Label _labelsLabel;
         private System.Windows.Forms.TextBox _labels;
-        private System.Windows.Forms.TextBox _summary;
+        private System.Windows.Forms.Label _summary;
         private System.Windows.Forms.Panel _bottomPanel;
         private System.Windows.Forms.Label _status;
         private System.Windows.Forms.Button _generate;

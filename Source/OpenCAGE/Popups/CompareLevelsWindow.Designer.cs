@@ -216,7 +216,7 @@
             this._status.Padding = new System.Windows.Forms.Padding(8, 4, 8, 0);
             this._status.Size = new System.Drawing.Size(1084, 22);
             this._status.TabIndex = 2;
-            this._status.Text = "Pick two copies of a level and Compare. Loading each takes a few seconds (big levels longer).";
+            this._status.Text = "Choose two copies of the same level, then click Compare. Large levels may take a moment to load.";
             //
             // CompareLevelsWindow
             //

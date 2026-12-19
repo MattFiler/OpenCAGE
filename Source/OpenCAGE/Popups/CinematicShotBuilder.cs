@@ -406,7 +406,7 @@ namespace OpenCAGE.Popups
                 if (response["isError"]?.Value<bool>() == true) { _report.Text = text; _status.Text = "Not done: see the report."; return; }
                 JObject result = null;
                 try { result = JObject.Parse(text); } catch { }
-                _report.Text = result != null ? CAGEAnimationEditor.Describe(result) : text;
+                _report.ShowResult(result, result != null ? CAGEAnimationEditor.Describe(result) : text);
                 _status.Text = done;
                 if (result != null) after?.Invoke(result);
             }, TaskScheduler.FromCurrentSynchronizationContext());

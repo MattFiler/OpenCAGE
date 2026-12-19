@@ -1632,6 +1632,12 @@
     <Compile Include="Scripts\AIMarkup\AIMarkup.cs" />
     <Compile Include="Scripts\AIMarkup\AIMarkupCheck.cs" />
     <Compile Include="Scripts\MCP\McpAIMarkupTools.cs" />
+    <Compile Include="Popups\ToolReportView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Popups\ToolReportView.Designer.cs">
+      <DependentUpon>ToolReportView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Popups\AIMarkupWindow.cs">
       <SubType>Form</SubType>
     </Compile>

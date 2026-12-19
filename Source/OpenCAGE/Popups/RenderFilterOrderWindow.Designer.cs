@@ -47,7 +47,7 @@
             this.introLabel.Name = "introLabel";
             this.introLabel.Size = new System.Drawing.Size(336, 30);
             this.introLabel.TabIndex = 0;
-            this.introLabel.Text = "Drag the filters into the order you want. Dividers draw a line between groups in the Render Filters panel.";
+            this.introLabel.Text = "Drag to reorder render filters. Add dividers to separate groups.";
             //
             // orderList
             //

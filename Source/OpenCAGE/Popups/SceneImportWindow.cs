@@ -170,7 +170,7 @@ namespace OpenCAGE.Popups
                 }
                 JObject result = null;
                 try { result = JObject.Parse(text); } catch { }
-                _report.Text = result != null ? Describe(result) : text;
+                _report.ShowResult(result, result != null ? Describe(result) : text);
                 _status.Text = dryRun ? "Dry run: nothing was changed." : "Imported (one undo step): Save and Build to see it in game.";
                 LastResult = result;
             }, TaskScheduler.FromCurrentSynchronizationContext());

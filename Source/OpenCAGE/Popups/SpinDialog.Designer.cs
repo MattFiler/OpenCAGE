@@ -87,7 +87,7 @@
             this.introLabel.Name = "introLabel";
             this.introLabel.Size = new System.Drawing.Size(413, 26);
             this.introLabel.TabIndex = 1;
-            this.introLabel.Text = "It turns about one of its OWN axes for as long as the level runs (its rotation in the level sets where those point). Negative speeds turn it the other way.";
+            this.introLabel.Text = "Spin continuously around a local axis. Rotate the object to change the axis direction or enter a negative speed to reverse the spin.";
             //
             // axisRow
             //

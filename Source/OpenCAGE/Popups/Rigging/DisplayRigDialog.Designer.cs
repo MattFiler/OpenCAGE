@@ -188,7 +188,7 @@
             this._proportionsLabel.Name = "_proportionsLabel";
             this._proportionsLabel.Size = new System.Drawing.Size(583, 13);
             this._proportionsLabel.TabIndex = 1;
-            this._proportionsLabel.Text = "Proportions (optional): a bone\'s scale multiplies its distance from its parent; an offset (metres, in the parent\'s frame) moves it.";
+            this._proportionsLabel.Text = "Optional bone adjustments. Scale changes the distance from the parent. Offset moves the bone in the parent's local axes (metres).";
             //
             // _middleRow
             //
@@ -320,7 +320,7 @@
             this._archetypesLabel.Name = "_archetypesLabel";
             this._archetypesLabel.Size = new System.Drawing.Size(738, 13);
             this._archetypesLabel.TabIndex = 4;
-            this._archetypesLabel.Text = "NPC archetypes to put on it (one composite path per line; reference_skeleton, and the display model, set on each and on every placement passing its own):";
+            this._archetypesLabel.Text = "NPC archetypes to update (one composite path per line). This also updates placements with their own rig or model.";
             //
             // _archetypes
             //
@@ -340,7 +340,7 @@
             this._limits.Name = "_limits";
             this._limits.Size = new System.Drawing.Size(1028, 39);
             this._limits.TabIndex = 6;
-            this._limits.Text = "What a display rig can\'t change (engine): weapons, CharacterAttachmentNode attachments and the muzzle follow the GAMEPLAY rig, so a gun floats where a gameplay-size hand would be; feet slide, as the character still moves at the gameplay rig\'s speed; AI, capsule and navigation stay gameplay size; the rig keeps the gameplay rig\'s ragdoll, so a corpse is posed on gameplay-size joints. A Character uses the rig through reference_skeleton - set it on every placement that passes its own value (a placement\'s value wins over the archetype\'s).";
+            this._limits.Text = "Only the visible rig changes. Weapons, attachments, muzzle effects and ragdolls still follow the gameplay skeleton. Hands may miss weapons and feet may slide. Movement speed, AI, collision and navigation stay unchanged.\r\nA placement's reference_skeleton overrides its archetype. Update any placements that supply their own value.";
             //
             // _status
             //

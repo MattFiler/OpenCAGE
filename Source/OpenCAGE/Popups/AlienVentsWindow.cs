@@ -26,7 +26,7 @@ namespace OpenCAGE.Popups
         private sealed class KindChoice
         {
             public VentKind Kind;
-            public override string ToString() => Kind == null ? "Auto (by the ceiling over each spot)" : Kind.Label;
+            public override string ToString() => Kind == null ? "Automatic by ceiling height" : Kind.Label;
         }
 
         public AlienVentsWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
@@ -40,9 +40,11 @@ namespace OpenCAGE.Popups
             foreach (VentKind kind in AlienVents.Kinds) _kind.Items.Add(new KindChoice() { Kind = kind });
             _kind.SelectedIndex = 0;
 
+            _status.TextChanged += (s, e) => _tips.SetToolTip(_status, _status.Text);
             Theming.ThemeManager.ApplyCurrent(this);
             SetInto(null);
             Summarise();
+            UpdateButtons();
         }
 
         private void _useShown_Click(object sender, EventArgs e)
@@ -60,7 +62,8 @@ namespace OpenCAGE.Popups
         private void _check_Click(object sender, EventArgs e)
         {
             Summarise();
-            _status.Text = "Checked the level's vents (above).";
+            _results.SelectedTab = _overviewPage;
+            _status.Text = "Vent check complete. Review the current level before placing more vents.";
         }
 
         private void _bottomPanel_Resize(object sender, EventArgs e)
@@ -124,7 +127,7 @@ namespace OpenCAGE.Popups
         {
             Commands commands = Content?.Level?.Commands;
             _into = composite == null || commands == null || composite == commands.EntryPoints[0] ? null : composite;
-            _intoLabel.Text = _into == null ? "the root composite (" + (commands?.EntryPoints[0]?.name ?? "?") + ")" : _into.name;
+            _intoLabel.Text = _into == null ? "Root (" + (commands?.EntryPoints[0]?.name ?? "?") + ")" : _into.name;
         }
 
         private VentOptions Options() => new VentOptions()
@@ -140,6 +143,8 @@ namespace OpenCAGE.Popups
         /// <summary>What the level has: an alien that needs vents, its vents per network, what is baked, what is wrong.</summary>
         public void Summarise()
         {
+            _overview.Items.Clear();
+            _summary.Visible = true;
             Level level = Content?.Level;
             if (level?.Commands == null) { _summary.Text = "No level is open."; return; }
             List<string> lines = new List<string>();
@@ -148,29 +153,31 @@ namespace OpenCAGE.Popups
                 AlienBackstageCheck.Result aliens = AlienBackstageCheck.Check(level.Commands);
                 VentReport report = AlienVents.Check(level);
                 if (aliens.Crashes)
-                    lines.Add("THE GAME WILL CRASH: the alien can spawn here (" + string.Join(", ", aliens.Aliens.Take(3).Select(o => o.name)) + ") and the level has no vent. Add at least 3.");
+                    lines.Add("Add at least three vents to prevent a crash. Alien spawns: (" + string.Join(", ", aliens.Aliens.Take(3).Select(o => o.name)) + ").");
                 else if (report.Vents.Count == 0)
-                    lines.Add("The level places no vents" + (aliens.PlacedNodes == 0 ? "" : "") + ".");
+                    lines.Add("This level has no vents.");
                 if (report.Vents.Count != 0)
                 {
                     lines.Add(report.Vents.Count + " vent(s) (" + report.Vents.Count(o => o.User) + " yours), kinds: " +
                         string.Join(", ", report.Vents.GroupBy(o => o.Kind?.Key ?? "other").Select(o => o.Count() + " x " + o.Key)) + ".");
                     foreach (AlienVents.Sheet sheet in report.Sheets)
-                        lines.Add("  Network " + sheet.Network + ": " + sheet.Vents + " vent(s), spread " + Math.Round(sheet.Spread, 1) + " m, backstage sheet " +
-                            (sheet.Builds ? sheet.Triangles + " triangles" : "NONE") + (sheet.Warning != null ? " (" + sheet.Warning + ")" : "") + ".");
+                        _overview.Items.Add(new ListViewItem(new[] { sheet.Network.ToString(), sheet.Vents.ToString(),
+                            $"{sheet.Spread:0.#} m", sheet.Builds ? sheet.Triangles + " triangles" : "Missing", sheet.Warning ?? "" })
+                            { ToolTipText = sheet.Warning ?? "" });
                     if (report.Baked != null)
                         lines.Add(report.Baked.HasNavmesh ? "Saved navmesh: " + report.Baked.LinkBottoms.Count + " Backstage link(s), " + report.Baked.SheetPolygons + " backstage polygon(s)." : "The level has no navmesh yet.");
                 }
                 foreach (VentIssue issue in report.Issues)
                     lines.Add((issue.Severity == LevelCheckSeverity.Broken ? "BROKEN: " : "WARNING: ") + issue.Title + ". " + AlienVents.List(issue.Vents, 3));
                 if (BuildTracker.NeedsBuild)
-                    lines.Add("The level has changes a Save & Build has not taken yet: the navmesh above is as last built.");
+                    lines.Add("The navmesh predates your changes. Use Save & Build to update it.");
             }
             catch (Exception e)
             {
                 lines.Add("Could not read the level's vents: " + e.Message);
             }
             _summary.Text = string.Join(Environment.NewLine, lines);
+            _summary.Visible = lines.Count != 0;
         }
 
         private void FindSpots()
@@ -183,23 +190,34 @@ namespace OpenCAGE.Popups
             try
             {
                 _proposal = AlienVents.Propose(AlienVents.EditorCall(), content, Options());
+                _changingSpots = true;
                 _spots.BeginUpdate();
-                _spots.Items.Clear();
-                int n = 1;
-                foreach (VentSpot spot in _proposal.Spots)
+                try
                 {
-                    ListViewItem item = new ListViewItem(new[]
+                    _spots.Items.Clear();
+                    int n = 1;
+                    foreach (VentSpot spot in _proposal.Spots)
                     {
-                        (n++).ToString(), McpRegion.Format(spot.Floor), spot.Ceiling.ToString("0.0", CultureInfo.InvariantCulture) + " m", spot.Kind.Label,
-                        spot.Yaw.ToString("0", CultureInfo.InvariantCulture) + "°", spot.OpenFor.ToString("0.0", CultureInfo.InvariantCulture) + " m",
-                    }) { Tag = spot, Checked = true };
-                    _spots.Items.Add(item);
+                        ListViewItem item = new ListViewItem(new[]
+                        {
+                            (n++).ToString(), McpRegion.Format(spot.Floor), spot.Ceiling.ToString("0.0", CultureInfo.InvariantCulture) + " m", spot.Kind.Label,
+                            spot.Yaw.ToString("0", CultureInfo.InvariantCulture) + "°", spot.OpenFor.ToString("0.0", CultureInfo.InvariantCulture) + " m",
+                        }) { Tag = spot, Checked = true };
+                        _spots.Items.Add(item);
+                    }
                 }
-                _spots.EndUpdate();
-                string sheet = _proposal.Sheet == null ? "" : " With them network " + _proposal.Sheet.Network + " has " + _proposal.Sheet.Vents + " vents: " +
-                    (_proposal.Sheet.Builds ? "a backstage sheet of " + _proposal.Sheet.Triangles + " triangles." : "NO backstage sheet (" + _proposal.Sheet.Warning + ").");
-                _status.Text = _proposal.Spots.Count + " spot(s) of " + _proposal.Wanted + " wanted (" + _proposal.Candidates + " of " + _proposal.Samples + " samples fit; the rest: " +
-                    AlienVents.Describe(_proposal.Rejected) + ")." + sheet + (_proposal.Notes.Count != 0 ? " " + string.Join(" ", _proposal.Notes) : "");
+                finally
+                {
+                    _spots.EndUpdate();
+                    _changingSpots = false;
+                }
+                _results.SelectedTab = _spotsPage;
+                string sheet = _proposal.Sheet == null ? "" : $" Network {_proposal.Sheet.Network} would have {_proposal.Sheet.Vents} vents. " +
+                    (_proposal.Sheet.Builds ? $"Backstage mesh: {_proposal.Sheet.Triangles} triangles." : $"No backstage mesh ({_proposal.Sheet.Warning}).");
+                _status.Text = $"Found {_proposal.Spots.Count} of {_proposal.Wanted} requested spots." + sheet +
+                    (_proposal.Notes.Count != 0 ? " " + string.Join(" ", _proposal.Notes) : "");
+                _tips.SetToolTip(_status, _status.Text + Environment.NewLine +
+                    $"{_proposal.Candidates} of {_proposal.Samples} samples fit. Rejected: " + AlienVents.Describe(_proposal.Rejected));
             }
             catch (Exception e)
             {
@@ -212,9 +230,38 @@ namespace OpenCAGE.Popups
             }
         }
 
+        private bool _changingSpots;
+
+        private void ResultsChanged(object sender, EventArgs e) => UpdateButtons();
+
+        private void SelectSpots(object sender, EventArgs e)
+        {
+            _changingSpots = true;
+            _spots.BeginUpdate();
+            try
+            {
+                foreach (ListViewItem item in _spots.Items)
+                    item.Checked = sender == _all;
+            }
+            finally
+            {
+                _spots.EndUpdate();
+                _changingSpots = false;
+                UpdateButtons();
+            }
+        }
+
         private void UpdateButtons()
         {
-            _place.Enabled = _spots.CheckedItems.Count != 0;
+            if (_changingSpots) return;
+            int count = _spots.CheckedItems.Count;
+            int total = _spots.Items.Count;
+            _all.Enabled = count < total;
+            _none.Enabled = count > 0;
+            _selectionCount.Text = total == 0 ? "No proposed spots. Use Find Spots to search." : $"{count} of {total} selected";
+            _spotsPage.Text = total == 0 ? "Proposed spots" : $"Proposed spots ({total})";
+            _place.Enabled = count > 0 && _results.SelectedTab == _spotsPage;
+            _place.Text = count == 0 ? "Place Selected" : $"Place Selected ({count})";
         }
 
         private void PlaceTicked()
@@ -233,8 +280,8 @@ namespace OpenCAGE.Popups
             {
                 VentsPlaced placed = AlienVents.Place(content, spots, Options(), "", show: true);
                 foreach (ListViewItem item in _spots.CheckedItems.Cast<ListViewItem>().ToList()) _spots.Items.Remove(item);
-                _status.Text = "Placed " + placed.Names.Count + " vent(s) in " + EditorUtils.GetCompositeName(placed.Into) + " (" + string.Join(", ", placed.Names) + "; Undo takes them out). " +
-                    string.Join(" ", placed.Notes) + " Save && Build bakes it now.";
+                _status.Text = $"Placed {placed.Names.Count} vents in {EditorUtils.GetCompositeName(placed.Into)}. Use Save & Build to update the network. " +
+                    string.Join(" ", placed.Notes);
                 Summarise();
             }
             catch (Exception e)
@@ -251,7 +298,7 @@ namespace OpenCAGE.Popups
         private void SaveAndBuild()
         {
             if (Singleton.Editor == null || Content?.Level == null) return;
-            _status.Text = "Saving and building (the navmesh baker bakes the backstage)...";
+            _status.Text = "Building the navmesh and backstage vent network...";
             _status.Refresh();
             try
             {
@@ -264,7 +311,8 @@ namespace OpenCAGE.Popups
             }
             if (IsDisposed) return;
             Summarise();
-            _status.Text = "Saved and built: the vents above are as the game will use them.";
+            _results.SelectedTab = _overviewPage;
+            _status.Text = "Save & Build complete. The vent report has been refreshed.";
         }
     }
 }
