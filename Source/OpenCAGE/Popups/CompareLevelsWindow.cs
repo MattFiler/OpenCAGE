@@ -21,7 +21,7 @@ namespace OpenCAGE.Popups
     /// Utilities > Compare Levels: compares two copies of a level (as saved or now, a backup, another level, any level folder) beyond the
     /// script - models, materials, placements, lights, collision, navigation, sound, configs and more. The compare runs in the background.
     /// </summary>
-    public partial class CompareLevelsWindow : BaseWindow
+    public partial class CompareLevelsWindow : OCGalleryWindow
     {
         private static CompareLevelsWindow _open;
 
@@ -38,6 +38,7 @@ namespace OpenCAGE.Popups
         public CompareLevelsWindow() : base(WindowClosesOn.NONE)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/compare-levels/");
 

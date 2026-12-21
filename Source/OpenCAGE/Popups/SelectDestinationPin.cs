@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class SelectDestinationPin : BaseWindow
+    public partial class SelectDestinationPin : OCGalleryWindow
     {
         private STNodeOption _comingFrom = null;
         private STNode _goingTo = null;
@@ -35,6 +35,7 @@ namespace OpenCAGE.Popups
         public SelectDestinationPin() : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EditorIcons.ShowIn(listView1, EditorIcons.Pins, EditorIcons.Pins);
             StayAboveEditor = true; //picker dialog
 

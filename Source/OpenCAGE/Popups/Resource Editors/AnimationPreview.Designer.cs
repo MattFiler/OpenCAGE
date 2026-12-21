@@ -15,12 +15,14 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.speedBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.topPanel = new System.Windows.Forms.Panel();
-            this.metadataBtn = new System.Windows.Forms.Button();
-            this.exportBtn = new System.Windows.Forms.Button();
-            this.modelBtn = new System.Windows.Forms.Button();
+            this.metadataBtn = new OpenCAGE.Theming.OCButton();
+            this.exportBtn = new OpenCAGE.Theming.OCButton();
+            this.modelBtn = new OpenCAGE.Theming.OCButton();
             this.modelLabel = new System.Windows.Forms.Label();
-            this.skeletonBtn = new System.Windows.Forms.Button();
+            this.skeletonBtn = new OpenCAGE.Theming.OCButton();
             this.skeletonLabel = new System.Windows.Forms.Label();
             this.clipLabel = new System.Windows.Forms.Label();
             this.warningLabel = new System.Windows.Forms.Label();
@@ -30,21 +32,21 @@ namespace OpenCAGE
             this.timeline = new OpenCAGE.Popups.UserControls.AnimationTimeline();
             this.markerLabel = new System.Windows.Forms.Label();
             this.transportPanel = new System.Windows.Forms.Panel();
-            this.playBtn = new System.Windows.Forms.Button();
+            this.playBtn = new OpenCAGE.Theming.OCButton();
             this.frameLabel = new System.Windows.Forms.Label();
             this.speedLabel = new System.Windows.Forms.Label();
-            this.speedBox = new System.Windows.Forms.ComboBox();
-            this.loopCheck = new System.Windows.Forms.CheckBox();
-            this.bonesCheck = new System.Windows.Forms.CheckBox();
-            this.showMeshCheck = new System.Windows.Forms.CheckBox();
-            this.meshCheck = new System.Windows.Forms.CheckBox();
+            this.speedBox = new OpenCAGE.Theming.OCComboBox();
+            this.loopCheck = new OpenCAGE.Theming.OCCheckBox();
+            this.bonesCheck = new OpenCAGE.Theming.OCCheckBox();
+            this.showMeshCheck = new OpenCAGE.Theming.OCCheckBox();
+            this.meshCheck = new OpenCAGE.Theming.OCCheckBox();
             this.markerCountLabel = new System.Windows.Forms.Label();
-            this.rootMotionCheck = new System.Windows.Forms.CheckBox();
+            this.rootMotionCheck = new OpenCAGE.Theming.OCCheckBox();
             this.partGroup = new System.Windows.Forms.GroupBox();
             this.partPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.partButtons = new System.Windows.Forms.Panel();
-            this.showAllPartsBtn = new System.Windows.Forms.Button();
-            this.hideAllPartsBtn = new System.Windows.Forms.Button();
+            this.showAllPartsBtn = new OpenCAGE.Theming.OCButton();
+            this.hideAllPartsBtn = new OpenCAGE.Theming.OCButton();
             this.partGroup.SuspendLayout();
             this.partButtons.SuspendLayout();
             this.topPanel.SuspendLayout();
@@ -54,6 +56,7 @@ namespace OpenCAGE
             this.splitViewer.SuspendLayout();
             this.timelinePanel.SuspendLayout();
             this.transportPanel.SuspendLayout();
+            this.speedBoxFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // topPanel
@@ -266,7 +269,14 @@ namespace OpenCAGE
             this.transportPanel.Controls.Add(this.playBtn);
             this.transportPanel.Controls.Add(this.frameLabel);
             this.transportPanel.Controls.Add(this.speedLabel);
-            this.transportPanel.Controls.Add(this.speedBox);
+            // speedBoxFrame
+            this.speedBoxFrame.Name = "speedBoxFrame";
+            this.speedBoxFrame.Location = new System.Drawing.Point(330, 9);
+            this.speedBoxFrame.Size = new System.Drawing.Size(72, 25);
+            this.speedBoxFrame.TabIndex = 3;
+            this.speedBox.Size = new System.Drawing.Size(72, 21);
+            this.speedBoxFrame.Controls.Add(this.speedBox);
+            this.transportPanel.Controls.Add(this.speedBoxFrame);
             this.transportPanel.Controls.Add(this.loopCheck);
             this.transportPanel.Controls.Add(this.bonesCheck);
             this.transportPanel.Controls.Add(this.showMeshCheck);
@@ -306,10 +316,7 @@ namespace OpenCAGE
             // speedBox
             //
             this.speedBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.speedBox.Location = new System.Drawing.Point(330, 11);
             this.speedBox.Name = "speedBox";
-            this.speedBox.Size = new System.Drawing.Size(72, 21);
-            this.speedBox.TabIndex = 3;
             //
             // loopCheck
             //
@@ -376,12 +383,20 @@ namespace OpenCAGE
             //
             // AnimationPreview
             //
-            this.ClientSize = new System.Drawing.Size(980, 684);
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(980, 36);
+            this._titleBar.TabStop = false;
+            this.ClientSize = new System.Drawing.Size(980, 720);
             this.Controls.Add(this.splitViewer);
             this.Controls.Add(this.warningLabel);
             this.Controls.Add(this.topPanel);
             this.Controls.Add(this.transportPanel);
-            this.MinimumSize = new System.Drawing.Size(760, 520);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(760, 525);
             this.Name = "AnimationPreview";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Animation Preview";
@@ -395,19 +410,23 @@ namespace OpenCAGE
             this.timelinePanel.ResumeLayout(false);
             this.transportPanel.ResumeLayout(false);
             this.transportPanel.PerformLayout();
+            this.speedBoxFrame.ResumeLayout(false);
+            this.speedBoxFrame.PerformLayout();
             this.ResumeLayout(false);
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame speedBoxFrame;
 
         private System.Windows.Forms.Panel topPanel;
         private System.Windows.Forms.Label clipLabel;
-        private System.Windows.Forms.Button modelBtn;
+        private OpenCAGE.Theming.OCButton modelBtn;
         private System.Windows.Forms.Label modelLabel;
-        private System.Windows.Forms.Button skeletonBtn;
+        private OpenCAGE.Theming.OCButton skeletonBtn;
         private System.Windows.Forms.Label skeletonLabel;
-        private System.Windows.Forms.Button exportBtn;
-        private System.Windows.Forms.Button metadataBtn;
+        private OpenCAGE.Theming.OCButton exportBtn;
+        private OpenCAGE.Theming.OCButton metadataBtn;
         private System.Windows.Forms.Label warningLabel;
         private System.Windows.Forms.SplitContainer splitViewer;
         private System.Windows.Forms.Integration.ElementHost viewerHost;
@@ -415,20 +434,20 @@ namespace OpenCAGE
         private OpenCAGE.Popups.UserControls.AnimationTimeline timeline;
         private System.Windows.Forms.Label markerLabel;
         private System.Windows.Forms.Panel transportPanel;
-        private System.Windows.Forms.Button playBtn;
+        private OpenCAGE.Theming.OCButton playBtn;
         private System.Windows.Forms.Label frameLabel;
         private System.Windows.Forms.Label speedLabel;
-        private System.Windows.Forms.ComboBox speedBox;
-        private System.Windows.Forms.CheckBox loopCheck;
-        private System.Windows.Forms.CheckBox bonesCheck;
-        private System.Windows.Forms.CheckBox showMeshCheck;
-        private System.Windows.Forms.CheckBox meshCheck;
+        private OpenCAGE.Theming.OCComboBox speedBox;
+        private OpenCAGE.Theming.OCCheckBox loopCheck;
+        private OpenCAGE.Theming.OCCheckBox bonesCheck;
+        private OpenCAGE.Theming.OCCheckBox showMeshCheck;
+        private OpenCAGE.Theming.OCCheckBox meshCheck;
         private System.Windows.Forms.Label markerCountLabel;
-        private System.Windows.Forms.CheckBox rootMotionCheck;
+        private OpenCAGE.Theming.OCCheckBox rootMotionCheck;
         private System.Windows.Forms.GroupBox partGroup;
         private System.Windows.Forms.FlowLayoutPanel partPanel;
         private System.Windows.Forms.Panel partButtons;
-        private System.Windows.Forms.Button showAllPartsBtn;
-        private System.Windows.Forms.Button hideAllPartsBtn;
+        private OpenCAGE.Theming.OCButton showAllPartsBtn;
+        private OpenCAGE.Theming.OCButton hideAllPartsBtn;
     }
 }

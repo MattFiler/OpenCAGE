@@ -10,7 +10,7 @@ using static OpenCAGE.NodeUtils;
 
 namespace OpenCAGE.Popups
 {
-    public partial class ManageEntityPins : BaseWindow
+    public partial class ManageEntityPins : OCGalleryWindow
     {
         private STNode _node;
         private Composite _composite;
@@ -21,6 +21,7 @@ namespace OpenCAGE.Popups
         public ManageEntityPins() : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/#node-types");
             EditorIcons.ShowIn(listView1, EditorIcons.Pins);
         }

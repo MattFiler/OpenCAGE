@@ -21,7 +21,7 @@ namespace OpenCAGE
     /// import carries it out, because generating adds textures to the level and an entry to the
     /// shader pool, and an import the user then cancels must not leave either behind.
     /// </summary>
-    public partial class GenerateMaterial : BaseWindow
+    public partial class GenerateMaterial : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly Scene _scene;
         private readonly Assimp.Material _source;
@@ -48,6 +48,7 @@ namespace OpenCAGE
             _level = level;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             StayAboveEditor = true;
 
             foreach (ShaderPermutationService.Creatable creatable in ShaderPermutationService.CreatableFamilies(_level?.Shaders, Singleton.PathToAI))

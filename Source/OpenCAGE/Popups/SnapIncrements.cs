@@ -14,11 +14,12 @@ namespace OpenCAGE.Popups
     /// selected on the toolbar is handled gracefully - the selection lands on its nearest survivor,
     /// which <see cref="SnapIncrementSettings"/> and the toolbar do the moment the list is written.
     /// </summary>
-    public partial class SnapIncrements : Form
+    public partial class SnapIncrements : OCGalleryWindow
     {
         public SnapIncrements()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             Theming.ThemeManager.ApplyToForm(this);
             RefreshLists();

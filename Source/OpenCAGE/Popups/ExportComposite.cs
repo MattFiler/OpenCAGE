@@ -17,7 +17,7 @@ namespace OpenCAGE
     /// Port any number of the loaded level's composites to any number of other levels in one go:
     /// each destination is loaded, receives every ticked composite, and is saved once.
     /// </summary>
-    public partial class ExportComposite : BaseWindow
+    public partial class ExportComposite : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly CompositeTree _tree;
         private readonly LevelPicker _levels;
@@ -26,6 +26,7 @@ namespace OpenCAGE
         public ExportComposite(Composite composite) : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             //Every level but the one that is open: that is where the composites already are
             _levels = new LevelPicker(levelList, allLevelsButton, noLevelsButton);

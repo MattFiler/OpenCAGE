@@ -42,6 +42,13 @@ namespace OpenCAGE.Popups.Base
             Subscribe();
         }
 
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            if (!DesignMode)
+                Theming.ThemeManager.ApplyFrameToForm(this);
+        }
+
         /// <summary>
         /// What closes a window that is both an editor in its own right, opened from the toolbar, and a picker.
         /// As an editor only a level load closes it. As a picker it chooses for the selected entity, so a new
@@ -285,6 +292,7 @@ namespace OpenCAGE.Popups.Base
             form.MaximizeBox = false;
             form.MinimizeBox = false;
             form.HelpButton = true;
+            (form as OCGalleryWindow)?.SyncTitleBarButtons();
             form.HelpButtonClicked += (sender, e) =>
             {
                 e.Cancel = true;
@@ -298,6 +306,11 @@ namespace OpenCAGE.Popups.Base
                     Console.WriteLine("Failed to open documentation: " + ex.Message);
                 }
             };
+        }
+
+        internal void RaiseHelpButtonClicked()
+        {
+            OnHelpButtonClicked(new CancelEventArgs());
         }
     }
 

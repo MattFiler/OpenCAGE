@@ -20,7 +20,7 @@ namespace OpenCAGE
     /// closest thing to "tick the features you want" that a fixed pool of permutations can honestly
     /// offer.
     /// </summary>
-    public partial class SelectShaderPermutation : Form
+    public partial class SelectShaderPermutation : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The feature mask the user settled on.</summary>
         public long Mask { get; private set; }
@@ -40,6 +40,7 @@ namespace OpenCAGE
                                        Materials.Material material = null)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _family = family;
             _currentMask = currentMask;

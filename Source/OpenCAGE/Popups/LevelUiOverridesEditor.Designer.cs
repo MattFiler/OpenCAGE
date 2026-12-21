@@ -28,21 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.listFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.list = new System.Windows.Forms.ListView();
             this.movieColumn = new System.Windows.Forms.ColumnHeader();
             this.fileColumn = new System.Windows.Forms.ColumnHeader();
             this.stateColumn = new System.Windows.Forms.ColumnHeader();
             this.buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this.closeBtn = new System.Windows.Forms.Button();
-            this.removeBtn = new System.Windows.Forms.Button();
-            this.exportBtn = new System.Windows.Forms.Button();
-            this.exportGameBtn = new System.Windows.Forms.Button();
-            this.importBtn = new System.Windows.Forms.Button();
-            this.folderBtn = new System.Windows.Forms.Button();
+            this.closeBtn = new OpenCAGE.Theming.OCButton();
+            this.removeBtn = new OpenCAGE.Theming.OCButton();
+            this.exportBtn = new OpenCAGE.Theming.OCButton();
+            this.exportGameBtn = new OpenCAGE.Theming.OCButton();
+            this.importBtn = new OpenCAGE.Theming.OCButton();
+            this.folderBtn = new OpenCAGE.Theming.OCButton();
             this.summary = new System.Windows.Forms.Label();
             this.tips = new System.Windows.Forms.ToolTip(this.components);
             this.buttons.SuspendLayout();
+            this.listFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // list
@@ -51,15 +54,11 @@
             this.movieColumn,
             this.fileColumn,
             this.stateColumn});
-            this.list.Dock = System.Windows.Forms.DockStyle.Fill;
             this.list.FullRowSelect = true;
             this.list.HideSelection = false;
-            this.list.Location = new System.Drawing.Point(0, 66);
             this.list.MultiSelect = false;
             this.list.Name = "list";
             this.list.ShowItemToolTips = true;
-            this.list.Size = new System.Drawing.Size(860, 416);
-            this.list.TabIndex = 0;
             this.list.View = System.Windows.Forms.View.Details;
             this.list.SelectedIndexChanged += new System.EventHandler(this.list_SelectedIndexChanged);
             this.list.DoubleClick += new System.EventHandler(this.list_DoubleClick);
@@ -176,16 +175,34 @@
             //
             // LevelUiOverridesEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(860, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeBtn;
-            this.ClientSize = new System.Drawing.Size(860, 520);
-            this.Controls.Add(this.list);
+            this.ClientSize = new System.Drawing.Size(860, 556);
+            // listFrame
+            this.listFrame.Name = "listFrame";
+            this.listFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listFrame.Location = new System.Drawing.Point(0, 66);
+            this.listFrame.Size = new System.Drawing.Size(860, 416);
+            this.listFrame.TabIndex = 0;
+            this.listFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.list.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listFrame.Controls.Add(this.list);
+            this.Controls.Add(this.listFrame);
             this.Controls.Add(this.buttons);
             this.Controls.Add(this.summary);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(560, 300);
+            this.MinimumSize = new System.Drawing.Size(560, 305);
             this.Name = "LevelUiOverridesEditor";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -194,23 +211,27 @@
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.LevelUiOverridesEditor_FormClosed);
             this.Load += new System.EventHandler(this.LevelUiOverridesEditor_Load);
             this.buttons.ResumeLayout(false);
+            this.listFrame.ResumeLayout(false);
+            this.listFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame listFrame;
 
         private System.Windows.Forms.ListView list;
         private System.Windows.Forms.ColumnHeader movieColumn;
         private System.Windows.Forms.ColumnHeader fileColumn;
         private System.Windows.Forms.ColumnHeader stateColumn;
         private System.Windows.Forms.FlowLayoutPanel buttons;
-        private System.Windows.Forms.Button closeBtn;
-        private System.Windows.Forms.Button removeBtn;
-        private System.Windows.Forms.Button exportBtn;
-        private System.Windows.Forms.Button exportGameBtn;
-        private System.Windows.Forms.Button importBtn;
-        private System.Windows.Forms.Button folderBtn;
+        private OpenCAGE.Theming.OCButton closeBtn;
+        private OpenCAGE.Theming.OCButton removeBtn;
+        private OpenCAGE.Theming.OCButton exportBtn;
+        private OpenCAGE.Theming.OCButton exportGameBtn;
+        private OpenCAGE.Theming.OCButton importBtn;
+        private OpenCAGE.Theming.OCButton folderBtn;
         private System.Windows.Forms.Label summary;
         private System.Windows.Forms.ToolTip tips;
     }

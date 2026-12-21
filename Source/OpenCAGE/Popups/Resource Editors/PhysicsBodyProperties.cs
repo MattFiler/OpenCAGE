@@ -10,7 +10,7 @@ namespace OpenCAGE
     /// A rigid body's values that can be changed where it stands: its mass, its surface, how its movement dies away and
     /// how strongly gravity pulls it. Opens on the body's current values and gives back only the ones changed.
     /// </summary>
-    public partial class PhysicsBodyProperties : Form
+    public partial class PhysicsBodyProperties : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly HavokPackfile.RigidBodyInfo _body;
         private readonly bool _hasMass;
@@ -23,6 +23,7 @@ namespace OpenCAGE
 
             //The grid's last row is a spare that takes any height left over, which on the last real row would centre its label away from its box
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             Icon = SharedFormIcon.Icon;
 

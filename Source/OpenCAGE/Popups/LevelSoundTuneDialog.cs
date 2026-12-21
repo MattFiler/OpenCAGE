@@ -16,7 +16,7 @@ namespace OpenCAGE
     /// of the soundbanks that carry it, never into DATA/SOUND. Only changed settings are written; Put Back restores the base game's.
     /// See <see cref="LevelSoundOverride.Tune"/>.
     /// </summary>
-    public partial class LevelSoundTuneDialog : BaseWindow
+    public partial class LevelSoundTuneDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _package;
 
@@ -27,6 +27,7 @@ namespace OpenCAGE
         public LevelSoundTuneDialog(string package, string startEvent)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _package = package;
             Icon = SharedFormIcon.Icon;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/sound-events/#tune-event");

@@ -16,7 +16,7 @@ namespace OpenCAGE.Popups
     /// "Sync to a CAGEAnimation..." on a CMD_PlayAnimation: links the command's ExternalTime to a CAGEAnimation in its composite, so the
     /// clip runs on the CAGEAnimation's clock and stays in step with the cutscene (<see cref="ClipSync"/>). One undo step.
     /// </summary>
-    public partial class ClipSyncMenu : BaseWindow
+    public partial class ClipSyncMenu : OCGalleryWindow
     {
         /// <summary>
         /// Add "Sync to a CAGEAnimation..." to an entity context menu: shown when the entity under it (<paramref name="entity"/>, read as the menu
@@ -60,6 +60,7 @@ namespace OpenCAGE.Popups
             _cages = ClipSync.CageAnimations(composite);
             //docked throughout, so it lays out the same at any display scaling (fixed positions cut the buttons off at 150%)
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Commands commands = Singleton.Editor?.CompositeBrowser?.Content?.Level?.Commands;
             string name = commands != null ? McpScript.EntityName(commands, composite, command) : "the command";
 

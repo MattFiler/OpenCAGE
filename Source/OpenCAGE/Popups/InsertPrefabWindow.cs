@@ -17,7 +17,7 @@ namespace OpenCAGE.Prefabs
     /// Create Entity > Insert Prefab...: the prefab library (Prefabs folder beside OpenCAGE) by category. Insert imports the prefab's
     /// package if the level lacks it (not undoable, as any composite import) and places an instance in the composite (one undo step).
     /// </summary>
-    internal partial class InsertPrefabWindow : BaseWindow
+    internal partial class InsertPrefabWindow : OpenCAGE.Popups.OCGalleryWindow
     {
         private static InsertPrefabWindow _open;
         private static string _lastPrefab = "EnemySpawner";
@@ -42,6 +42,7 @@ namespace OpenCAGE.Prefabs
             _page = page;
             _nodeAt = nodeAt;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/prefabs/");
@@ -189,8 +190,8 @@ namespace OpenCAGE.Prefabs
         {
             bool character = prefab?.Catalog?.CharacterEntity != null && commands != null;
             bool box = prefab?.Catalog?.BoxEntity != null;
-            _characterLabel.Visible = _character.Visible = character;
-            _boxLabel.Visible = _boxX.Visible = _boxY.Visible = _boxZ.Visible = box && !character;
+            _characterLabel.Visible = _characterFrame.Visible = character;
+            _boxLabel.Visible = _boxXFrame.Visible = _boxYFrame.Visible = _boxZFrame.Visible = box && !character;
             if (character)
             {
                 _character.Items.Clear();
@@ -237,8 +238,8 @@ namespace OpenCAGE.Prefabs
                 Prefab = prefab,
                 Into = _into,
                 Name = name,
-                Character = _character.Visible ? (_character.SelectedItem as CharacterChoice)?.Archetype : null,
-                BoxHalfDimensions = _boxX.Visible && !IsPackagedBox() ? new System.Numerics.Vector3((float)_boxX.Value, (float)_boxY.Value, (float)_boxZ.Value) : (System.Numerics.Vector3?)null,
+                Character = _characterFrame.Visible ? (_character.SelectedItem as CharacterChoice)?.Archetype : null,
+                BoxHalfDimensions = _boxXFrame.Visible && !IsPackagedBox() ? new System.Numerics.Vector3((float)_boxX.Value, (float)_boxY.Value, (float)_boxZ.Value) : (System.Numerics.Vector3?)null,
                 Page = _page,
                 NodeAt = _nodeAt,
                 LabelPrefix = "",

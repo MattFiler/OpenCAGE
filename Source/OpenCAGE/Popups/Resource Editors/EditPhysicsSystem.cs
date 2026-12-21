@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class EditPhysicsSystem : BaseWindow
+    public partial class EditPhysicsSystem : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<HavokPackfile.PhysicsSystem> OnPhysicsSystemSelected;
 
@@ -31,6 +31,7 @@ namespace OpenCAGE
             : base(EditorOrPicker(showSelectBtn))
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EnableDocumentation("https://opencage.co.uk/docs/physics-editor/");
             _current = current;
             selectButton.Visible = showSelectBtn;
@@ -43,7 +44,7 @@ namespace OpenCAGE
             }
 
             //The selected body's values can be changed: a button beside its details, or a double-click on its row
-            _editBodyButton = new Button { Text = "Edit Body...", AutoSize = true, Dock = DockStyle.Right, Enabled = false };
+            _editBodyButton = new Theming.OCButton { Text = "Edit Body...", AutoSize = true, Dock = DockStyle.Right, Enabled = false };
             _editBodyButton.Click += (s, e) => EditSelectedBody();
             Panel bodyDetail = new Panel { Dock = DockStyle.Bottom, Height = bodyDetailLabel.Height };
             splitPreview.Panel2.Controls.Remove(bodyDetailLabel);

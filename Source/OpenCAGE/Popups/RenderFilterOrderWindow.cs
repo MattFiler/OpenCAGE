@@ -12,7 +12,7 @@ namespace OpenCAGE.Popups
     /// <summary>
     /// The Render Filters panel's row order: drag the filters into place and add dividers between groups.
     /// </summary>
-    public partial class RenderFilterOrderWindow : BaseWindow
+    public partial class RenderFilterOrderWindow : OCGalleryWindow
     {
         private sealed class Entry
         {
@@ -33,6 +33,7 @@ namespace OpenCAGE.Popups
         public RenderFilterOrderWindow(List<string> order)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             StayAboveEditor = true;
             Fill(order);
             UpdateButtons();

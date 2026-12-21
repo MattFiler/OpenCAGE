@@ -28,13 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.components = new System.ComponentModel.Container();
             this.rootPanel = new System.Windows.Forms.FlowLayoutPanel();
             this._title = new System.Windows.Forms.Label();
             this.introLabel = new System.Windows.Forms.Label();
             this.searchRow = new System.Windows.Forms.FlowLayoutPanel();
             this.searchLabel = new System.Windows.Forms.Label();
-            this._scope = new System.Windows.Forms.ComboBox();
+            this._scope = new OpenCAGE.Theming.OCComboBox();
             this.withinLabel = new System.Windows.Forms.Label();
             this._radius = new System.Windows.Forms.NumericUpDown();
             this.ofItLabel = new System.Windows.Forms.Label();
@@ -46,11 +47,11 @@
             this.parallelLabel = new System.Windows.Forms.Label();
             this._minArea = new System.Windows.Forms.NumericUpDown();
             this.areaUnitLabel = new System.Windows.Forms.Label();
-            this._find = new System.Windows.Forms.Button();
+            this._find = new OpenCAGE.Theming.OCButton();
             this.optionsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._inside = new System.Windows.Forms.CheckBox();
-            this._hidden = new System.Windows.Forms.CheckBox();
-            this._decals = new System.Windows.Forms.CheckBox();
+            this._inside = new OpenCAGE.Theming.OCCheckBox();
+            this._hidden = new OpenCAGE.Theming.OCCheckBox();
+            this._decals = new OpenCAGE.Theming.OCCheckBox();
             this._list = new System.Windows.Forms.ListView();
             this.numberColumn = new System.Windows.Forms.ColumnHeader();
             this.overlapColumn = new System.Windows.Forms.ColumnHeader();
@@ -61,13 +62,13 @@
             this._preview = new System.Windows.Forms.PictureBox();
             this.fixRow = new System.Windows.Forms.FlowLayoutPanel();
             this.fixLabel = new System.Windows.Forms.Label();
-            this._action = new System.Windows.Forms.ComboBox();
+            this._action = new OpenCAGE.Theming.OCComboBox();
             this.untilLabel = new System.Windows.Forms.Label();
             this._clearance = new System.Windows.Forms.NumericUpDown();
             this.mmApartLabel = new System.Windows.Forms.Label();
-            this._fixSelected = new System.Windows.Forms.Button();
-            this._fixAll = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._fixSelected = new OpenCAGE.Theming.OCButton();
+            this._fixAll = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._status = new System.Windows.Forms.Label();
             this._replan = new System.Windows.Forms.Timer(this.components);
             this.rootPanel.SuspendLayout();
@@ -96,7 +97,7 @@
             this.rootPanel.Controls.Add(this.fixRow);
             this.rootPanel.Controls.Add(this._status);
             this.rootPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.rootPanel.Location = new System.Drawing.Point(0, 0);
+            this.rootPanel.Location = new System.Drawing.Point(0, 36);
             this.rootPanel.Name = "rootPanel";
             this.rootPanel.Padding = new System.Windows.Forms.Padding(10);
             this.rootPanel.Size = new System.Drawing.Size(786, 765);
@@ -560,12 +561,20 @@
             //
             // ZFightWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(789, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(789, 768);
+            this.ClientSize = new System.Drawing.Size(789, 804);
             this.Controls.Add(this.rootPanel);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "ZFightWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -592,13 +601,14 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel rootPanel;
         private System.Windows.Forms.Label _title;
         private System.Windows.Forms.Label introLabel;
         private System.Windows.Forms.FlowLayoutPanel searchRow;
         private System.Windows.Forms.Label searchLabel;
-        private System.Windows.Forms.ComboBox _scope;
+        private OpenCAGE.Theming.OCComboBox _scope;
         private System.Windows.Forms.Label withinLabel;
         private System.Windows.Forms.NumericUpDown _radius;
         private System.Windows.Forms.Label ofItLabel;
@@ -610,11 +620,11 @@
         private System.Windows.Forms.Label parallelLabel;
         private System.Windows.Forms.NumericUpDown _minArea;
         private System.Windows.Forms.Label areaUnitLabel;
-        private System.Windows.Forms.Button _find;
+        private OpenCAGE.Theming.OCButton _find;
         private System.Windows.Forms.FlowLayoutPanel optionsRow;
-        private System.Windows.Forms.CheckBox _inside;
-        private System.Windows.Forms.CheckBox _hidden;
-        private System.Windows.Forms.CheckBox _decals;
+        private OpenCAGE.Theming.OCCheckBox _inside;
+        private OpenCAGE.Theming.OCCheckBox _hidden;
+        private OpenCAGE.Theming.OCCheckBox _decals;
         private System.Windows.Forms.ListView _list;
         private System.Windows.Forms.ColumnHeader numberColumn;
         private System.Windows.Forms.ColumnHeader overlapColumn;
@@ -625,13 +635,13 @@
         private System.Windows.Forms.PictureBox _preview;
         private System.Windows.Forms.FlowLayoutPanel fixRow;
         private System.Windows.Forms.Label fixLabel;
-        private System.Windows.Forms.ComboBox _action;
+        private OpenCAGE.Theming.OCComboBox _action;
         private System.Windows.Forms.Label untilLabel;
         private System.Windows.Forms.NumericUpDown _clearance;
         private System.Windows.Forms.Label mmApartLabel;
-        private System.Windows.Forms.Button _fixSelected;
-        private System.Windows.Forms.Button _fixAll;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _fixSelected;
+        private OpenCAGE.Theming.OCButton _fixAll;
+        private OpenCAGE.Theming.OCButton _close;
         private System.Windows.Forms.Label _status;
         private System.Windows.Forms.Timer _replan;
     }

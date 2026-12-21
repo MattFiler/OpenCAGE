@@ -28,37 +28,38 @@ namespace OpenCAGE
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.materialMappingTreeViewFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.mappingsListViewFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditMaterialMapping));
             this.materialMappingTreeView = new System.Windows.Forms.TreeView();
             this.mappingsListView = new System.Windows.Forms.ListView();
             this.columnFrom = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnTo = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.selectButton = new System.Windows.Forms.Button();
+            this.selectButton = new OpenCAGE.Theming.OCButton();
             this.splitContainer = new System.Windows.Forms.SplitContainer();
             this.treeViewButtonPanel = new System.Windows.Forms.Panel();
-            this.addNewSetButton = new System.Windows.Forms.Button();
+            this.addNewSetButton = new OpenCAGE.Theming.OCButton();
             this.buttonPanel = new System.Windows.Forms.Panel();
-            this.selectFromMaterialButton = new System.Windows.Forms.Button();
-            this.selectToMaterialButton = new System.Windows.Forms.Button();
-            this.addMappingButton = new System.Windows.Forms.Button();
-            this.removeMappingButton = new System.Windows.Forms.Button();
+            this.selectFromMaterialButton = new OpenCAGE.Theming.OCButton();
+            this.selectToMaterialButton = new OpenCAGE.Theming.OCButton();
+            this.addMappingButton = new OpenCAGE.Theming.OCButton();
+            this.removeMappingButton = new OpenCAGE.Theming.OCButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer)).BeginInit();
             this.splitContainer.Panel1.SuspendLayout();
             this.splitContainer.Panel2.SuspendLayout();
             this.splitContainer.SuspendLayout();
             this.treeViewButtonPanel.SuspendLayout();
             this.buttonPanel.SuspendLayout();
+            this.materialMappingTreeViewFrame.SuspendLayout();
+            this.mappingsListViewFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // materialMappingTreeView
             // 
-            this.materialMappingTreeView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.materialMappingTreeView.FullRowSelect = true;
             this.materialMappingTreeView.HideSelection = false;
-            this.materialMappingTreeView.Location = new System.Drawing.Point(0, 0);
             this.materialMappingTreeView.Name = "materialMappingTreeView";
-            this.materialMappingTreeView.Size = new System.Drawing.Size(277, 420);
-            this.materialMappingTreeView.TabIndex = 0;
             this.materialMappingTreeView.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.materialMappingTreeView_AfterSelect);
             // 
             // mappingsListView
@@ -66,14 +67,10 @@ namespace OpenCAGE
             this.mappingsListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnFrom,
             this.columnTo});
-            this.mappingsListView.Dock = System.Windows.Forms.DockStyle.Fill;
             this.mappingsListView.FullRowSelect = true;
             this.mappingsListView.GridLines = true;
             this.mappingsListView.HideSelection = false;
-            this.mappingsListView.Location = new System.Drawing.Point(0, 0);
             this.mappingsListView.Name = "mappingsListView";
-            this.mappingsListView.Size = new System.Drawing.Size(704, 420);
-            this.mappingsListView.TabIndex = 0;
             this.mappingsListView.UseCompatibleStateImageBehavior = false;
             this.mappingsListView.View = System.Windows.Forms.View.Details;
             this.mappingsListView.DoubleClick += new System.EventHandler(this.mappingsListView_DoubleClick);
@@ -108,12 +105,32 @@ namespace OpenCAGE
             // 
             // splitContainer.Panel1
             // 
-            this.splitContainer.Panel1.Controls.Add(this.materialMappingTreeView);
+            // materialMappingTreeViewFrame
+            this.materialMappingTreeViewFrame.Name = "materialMappingTreeViewFrame";
+            this.materialMappingTreeViewFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.materialMappingTreeViewFrame.Location = new System.Drawing.Point(0, 0);
+            this.materialMappingTreeViewFrame.Size = new System.Drawing.Size(277, 420);
+            this.materialMappingTreeViewFrame.TabIndex = 0;
+            this.materialMappingTreeViewFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.materialMappingTreeView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.materialMappingTreeView.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.materialMappingTreeViewFrame.Controls.Add(this.materialMappingTreeView);
+            this.splitContainer.Panel1.Controls.Add(this.materialMappingTreeViewFrame);
             this.splitContainer.Panel1.Controls.Add(this.treeViewButtonPanel);
             // 
             // splitContainer.Panel2
             // 
-            this.splitContainer.Panel2.Controls.Add(this.mappingsListView);
+            // mappingsListViewFrame
+            this.mappingsListViewFrame.Name = "mappingsListViewFrame";
+            this.mappingsListViewFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mappingsListViewFrame.Location = new System.Drawing.Point(0, 0);
+            this.mappingsListViewFrame.Size = new System.Drawing.Size(704, 420);
+            this.mappingsListViewFrame.TabIndex = 0;
+            this.mappingsListViewFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.mappingsListView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mappingsListView.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.mappingsListViewFrame.Controls.Add(this.mappingsListView);
+            this.splitContainer.Panel2.Controls.Add(this.mappingsListViewFrame);
             this.splitContainer.Panel2.Controls.Add(this.buttonPanel);
             this.splitContainer.Size = new System.Drawing.Size(985, 450);
             this.splitContainer.SplitterDistance = 277;
@@ -198,10 +215,18 @@ namespace OpenCAGE
             // 
             // EditMaterialMapping
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(985, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(985, 450);
+            this.ClientSize = new System.Drawing.Size(985, 486);
             this.Controls.Add(this.splitContainer);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "EditMaterialMapping";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -212,25 +237,32 @@ namespace OpenCAGE
             this.splitContainer.ResumeLayout(false);
             this.treeViewButtonPanel.ResumeLayout(false);
             this.buttonPanel.ResumeLayout(false);
+            this.materialMappingTreeViewFrame.ResumeLayout(false);
+            this.materialMappingTreeViewFrame.PerformLayout();
+            this.mappingsListViewFrame.ResumeLayout(false);
+            this.mappingsListViewFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame materialMappingTreeViewFrame;
+        private OpenCAGE.Theming.OCInputFrame mappingsListViewFrame;
 
         private System.Windows.Forms.SplitContainer splitContainer;
         private System.Windows.Forms.TreeView materialMappingTreeView;
         private System.Windows.Forms.ListView mappingsListView;
         private System.Windows.Forms.ColumnHeader columnFrom;
         private System.Windows.Forms.ColumnHeader columnTo;
-        private System.Windows.Forms.Button selectButton;
+        private OpenCAGE.Theming.OCButton selectButton;
         private System.Windows.Forms.Panel buttonPanel;
-        private System.Windows.Forms.Button addMappingButton;
-        private System.Windows.Forms.Button removeMappingButton;
-        private System.Windows.Forms.Button addNewSetButton;
+        private OpenCAGE.Theming.OCButton addMappingButton;
+        private OpenCAGE.Theming.OCButton removeMappingButton;
+        private OpenCAGE.Theming.OCButton addNewSetButton;
         private System.Windows.Forms.Panel treeViewButtonPanel;
-        private System.Windows.Forms.Button selectFromMaterialButton;
-        private System.Windows.Forms.Button selectToMaterialButton;
+        private OpenCAGE.Theming.OCButton selectFromMaterialButton;
+        private OpenCAGE.Theming.OCButton selectToMaterialButton;
     }
 }
 

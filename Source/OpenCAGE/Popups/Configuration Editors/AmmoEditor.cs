@@ -13,7 +13,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class AmmoEditor : BaseWindow
+    public partial class AmmoEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         List<BML> _selectedAmmo;
         int _selectedRangeIndex = -1;
@@ -22,6 +22,7 @@ namespace OpenCAGE.ConfigEditors
         public AmmoEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/ammo/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

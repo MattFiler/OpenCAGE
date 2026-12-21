@@ -10,11 +10,12 @@ using System.Windows.Forms;
 
 namespace CathodeEditorGUI.Popups
 {
-    public partial class CathodeEditorGUI_HierarchyEditor : Form
+    public partial class CathodeEditorGUI_HierarchyEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         public CathodeEditorGUI_HierarchyEditor()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
         }
     }

@@ -20,7 +20,7 @@ namespace OpenCAGE
 {
     //TODO: I should add pins to all TriggerSequence nodes for any new methods that are added here.
 
-    public partial class TriggerSequenceEditor : BaseWindow
+    public partial class TriggerSequenceEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         //The entity being edited: either a TriggerSequence, or a ProxyEntity pointing at one
         //(proxies carry their own trigger sequence data) - we edit its lists directly.
@@ -57,6 +57,7 @@ namespace OpenCAGE
         public TriggerSequenceEditor(EntityInspector entityDisplay) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/trigger-sequence-editor/");
             _entityDisplay = entityDisplay;
             _entity = _entityDisplay.Entity;

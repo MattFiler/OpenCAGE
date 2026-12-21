@@ -15,11 +15,12 @@ namespace OpenCAGE.Popups.Rigging
     /// in ANIMATION.PAK, and a composite with an EnvironmentModelReference and a PlayEnvironmentAnimation in the open level. Runs the
     /// import_environment_animation tool; Check is its dry run.
     /// </summary>
-    public partial class PropImportDialog : Form
+    public partial class PropImportDialog : OCGalleryWindow
     {
         public PropImportDialog()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             OpenCAGE.Theming.ThemeManager.ApplyToForm(this);
         }

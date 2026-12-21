@@ -24,7 +24,7 @@ using System.Xml.XPath;
 
 namespace OpenCAGE
 {
-    public partial class SelectEnumString : BaseWindow
+    public partial class SelectEnumString : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string> OnSelected;
 
@@ -63,6 +63,7 @@ namespace OpenCAGE
         {
             _browse = false;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             StayAboveEditor = true;
 
             Singleton.OnEnumStringUIShown?.Invoke(this);
@@ -70,7 +71,7 @@ namespace OpenCAGE
 
             _currentText = currentValue;
             this.Text = "Select for '" + paramName + "'";
-            enumStringTypeSelect.Visible = false;
+            enumStringTypeSelectFrame.Visible = false;
             _filteredItems = items.Select(o => new ListViewItem(new string[] { o.Key, o.Value })).ToArray();
 
             clearSearchBtn.Visible = false;
@@ -81,6 +82,7 @@ namespace OpenCAGE
         private void Initialise(string title, cEnumString enumString, bool allowTypeSelect)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             StayAboveEditor = !_browse; //a picker for a parameter field - it shouldn't be able to fall behind the editor
 
             this.HelpButtonClicked += (sender, e) =>
@@ -130,7 +132,7 @@ namespace OpenCAGE
             }
             else
             {
-                enumStringTypeSelect.Visible = false;
+                enumStringTypeSelectFrame.Visible = false;
                 PopulateItems((EnumStringType)enumString.enumID.AsUInt32);
             }
 
@@ -293,16 +295,16 @@ namespace OpenCAGE
             //the buttons below stay where they were and the list keeps the size it was designed at
             int height = SoundPreviewPanel.PreferredHeight + 6;
             this.ClientSize = new Size(ClientSize.Width, ClientSize.Height + height);
-            strings.Height -= height;
+            stringsFrame.Height -= height;
 
-            _soundPreview.Bounds = new System.Drawing.Rectangle(strings.Left, strings.Bottom + 6, strings.Width, SoundPreviewPanel.PreferredHeight);
+            _soundPreview.Bounds = new System.Drawing.Rectangle(stringsFrame.Left, stringsFrame.Bottom + 6, stringsFrame.Width, SoundPreviewPanel.PreferredHeight);
             _soundPreview.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.Controls.Add(_soundPreview);
 
             //The open level's own sound package - what it replaces of the base game's sounds - opposite the other buttons
-            Button levelOverride = new Button();
+            Button levelOverride = new Theming.OCButton();
             levelOverride.Text = "Level Sound Override...";
-            levelOverride.Bounds = new System.Drawing.Rectangle(strings.Left + 10, selectBtn.Top, selectBtn.Width, selectBtn.Height);
+            levelOverride.Bounds = new System.Drawing.Rectangle(stringsFrame.Left + 10, selectBtn.Top, selectBtn.Width, selectBtn.Height);
             levelOverride.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             levelOverride.UseVisualStyleBackColor = true;
             levelOverride.Click += (s, e) => ShowLevelSoundOverride();

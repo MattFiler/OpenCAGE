@@ -11,7 +11,7 @@ namespace OpenCAGE
     /// Asks which character - and optionally which of its contexts - should be able to reach a
     /// blend set.
     /// </summary>
-    public partial class BlendSetUserPicker : Form
+    public partial class BlendSetUserPicker : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The character database chosen, or null if the dialog was cancelled.</summary>
         public AnimClipDB Database { get; private set; }
@@ -25,6 +25,7 @@ namespace OpenCAGE
         public BlendSetUserPicker(CathodeLib.Animation animations, GlobalAnimClipDB.BlendSet set)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _animations = animations;
             _set = set;

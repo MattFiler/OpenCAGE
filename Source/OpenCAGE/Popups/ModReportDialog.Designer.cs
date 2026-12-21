@@ -29,25 +29,23 @@ namespace OpenCAGE.Popups
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._bodyFrame = new OpenCAGE.Theming.OCInputFrame();
             this._body = new System.Windows.Forms.TextBox();
             this._buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this._cancelButton = new System.Windows.Forms.Button();
-            this._otherButton = new System.Windows.Forms.Button();
-            this._okButton = new System.Windows.Forms.Button();
+            this._cancelButton = new OpenCAGE.Theming.OCButton();
+            this._otherButton = new OpenCAGE.Theming.OCButton();
+            this._okButton = new OpenCAGE.Theming.OCButton();
             this._buttons.SuspendLayout();
+            this._bodyFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // _body
             // 
-            this._body.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this._body.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._body.Location = new System.Drawing.Point(12, 12);
             this._body.Multiline = true;
             this._body.Name = "_body";
             this._body.ReadOnly = true;
             this._body.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._body.Size = new System.Drawing.Size(680, 365);
-            this._body.TabIndex = 0;
             // 
             // _buttons
             // 
@@ -98,13 +96,31 @@ namespace OpenCAGE.Popups
             // ModReportDialog
             // 
             this.AcceptButton = this._okButton;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(704, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this._cancelButton;
-            this.ClientSize = new System.Drawing.Size(704, 421);
-            this.Controls.Add(this._body);
+            this.ClientSize = new System.Drawing.Size(704, 457);
+            // _bodyFrame
+            this._bodyFrame.Name = "_bodyFrame";
+            this._bodyFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._bodyFrame.Location = new System.Drawing.Point(12, 12);
+            this._bodyFrame.Size = new System.Drawing.Size(680, 365);
+            this._bodyFrame.TabIndex = 0;
+            this._bodyFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._body.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._body.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._bodyFrame.Controls.Add(this._body);
+            this.Controls.Add(this._bodyFrame);
             this.Controls.Add(this._buttons);
-            this.MinimumSize = new System.Drawing.Size(480, 300);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(480, 305);
             this.Name = "ModReportDialog";
             this.Padding = new System.Windows.Forms.Padding(12, 12, 12, 0);
             this.ShowInTaskbar = false;
@@ -112,18 +128,22 @@ namespace OpenCAGE.Popups
             this.Shown += new System.EventHandler(this.ModReportDialog_Shown);
             this._buttons.ResumeLayout(false);
             this._buttons.PerformLayout();
+            this._bodyFrame.ResumeLayout(false);
+            this._bodyFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _bodyFrame;
 
         private System.Windows.Forms.TextBox _body;
         private System.Windows.Forms.FlowLayoutPanel _buttons;
-        private System.Windows.Forms.Button _cancelButton;
-        private System.Windows.Forms.Button _otherButton;
-        private System.Windows.Forms.Button _okButton;
+        private OpenCAGE.Theming.OCButton _cancelButton;
+        private OpenCAGE.Theming.OCButton _otherButton;
+        private OpenCAGE.Theming.OCButton _okButton;
     }
 }
 #endif

@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._gridFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this._split = new System.Windows.Forms.SplitContainer();
             this._grid = new System.Windows.Forms.DataGridView();
@@ -39,21 +41,21 @@
             this._picture = new System.Windows.Forms.PictureBox();
             this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this._cancel = new System.Windows.Forms.Button();
-            this._ok = new System.Windows.Forms.Button();
-            this._reset = new System.Windows.Forms.Button();
-            this._save = new System.Windows.Forms.Button();
-            this._load = new System.Windows.Forms.Button();
+            this._cancel = new OpenCAGE.Theming.OCButton();
+            this._ok = new OpenCAGE.Theming.OCButton();
+            this._reset = new OpenCAGE.Theming.OCButton();
+            this._save = new OpenCAGE.Theming.OCButton();
+            this._load = new OpenCAGE.Theming.OCButton();
             this._top = new System.Windows.Forms.FlowLayoutPanel();
             this._rigLabel = new System.Windows.Forms.Label();
-            this._rig = new System.Windows.Forms.ComboBox();
+            this._rig = new OpenCAGE.Theming.OCComboBox();
             this._spacerLabel = new System.Windows.Forms.Label();
-            this._fitSize = new System.Windows.Forms.CheckBox();
+            this._fitSize = new OpenCAGE.Theming.OCCheckBox();
             this._scaleLabel = new System.Windows.Forms.Label();
             this._scale = new System.Windows.Forms.NumericUpDown();
-            this._keepHead = new System.Windows.Forms.CheckBox();
-            this._headHeight = new System.Windows.Forms.CheckBox();
-            this._stretchTail = new System.Windows.Forms.CheckBox();
+            this._keepHead = new OpenCAGE.Theming.OCCheckBox();
+            this._headHeight = new OpenCAGE.Theming.OCCheckBox();
+            this._stretchTail = new OpenCAGE.Theming.OCCheckBox();
             this._hint = new System.Windows.Forms.Label();
             this._debounce = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this._split)).BeginInit();
@@ -69,6 +71,7 @@
             this._buttons.SuspendLayout();
             this._top.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._scale)).BeginInit();
+            this._gridFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _split
@@ -79,7 +82,17 @@
             //
             // _split.Panel1
             //
-            this._split.Panel1.Controls.Add(this._grid);
+            // _gridFrame
+            this._gridFrame.Name = "_gridFrame";
+            this._gridFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._gridFrame.Location = new System.Drawing.Point(0, 0);
+            this._gridFrame.Size = new System.Drawing.Size(505, 717);
+            this._gridFrame.TabIndex = 0;
+            this._gridFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._grid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._gridFrame.Controls.Add(this._grid);
+            this._split.Panel1.Controls.Add(this._gridFrame);
             //
             // _split.Panel2
             //
@@ -98,14 +111,10 @@
             this._rigBoneColumn,
             this._jointColumn,
             this._foundByColumn});
-            this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
             this._grid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
-            this._grid.Location = new System.Drawing.Point(0, 0);
             this._grid.Name = "_grid";
             this._grid.RowHeadersVisible = false;
             this._grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this._grid.Size = new System.Drawing.Size(505, 717);
-            this._grid.TabIndex = 0;
             this._grid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.GridValueChanged);
             this._grid.CurrentCellDirtyStateChanged += new System.EventHandler(this.Grid_CurrentCellDirtyStateChanged);
             this._grid.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Grid_DataError);
@@ -391,14 +400,22 @@
             // RebindDialog
             //
             this.AcceptButton = this._ok;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1264, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this._cancel;
-            this.ClientSize = new System.Drawing.Size(1264, 821);
+            this.ClientSize = new System.Drawing.Size(1264, 857);
             this.Controls.Add(this._split);
             this.Controls.Add(this._buttons);
             this.Controls.Add(this._top);
-            this.MinimumSize = new System.Drawing.Size(980, 640);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(980, 645);
             this.Name = "RebindDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Rebind onto a game skeleton";
@@ -420,11 +437,15 @@
             this._top.ResumeLayout(false);
             this._top.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this._scale)).EndInit();
+            this._gridFrame.ResumeLayout(false);
+            this._gridFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _gridFrame;
 
         private System.Windows.Forms.SplitContainer _split;
         private System.Windows.Forms.DataGridView _grid;
@@ -436,21 +457,21 @@
         private System.Windows.Forms.PictureBox _picture;
         private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttons;
-        private System.Windows.Forms.Button _cancel;
-        private System.Windows.Forms.Button _ok;
-        private System.Windows.Forms.Button _reset;
-        private System.Windows.Forms.Button _save;
-        private System.Windows.Forms.Button _load;
+        private OpenCAGE.Theming.OCButton _cancel;
+        private OpenCAGE.Theming.OCButton _ok;
+        private OpenCAGE.Theming.OCButton _reset;
+        private OpenCAGE.Theming.OCButton _save;
+        private OpenCAGE.Theming.OCButton _load;
         private System.Windows.Forms.FlowLayoutPanel _top;
         private System.Windows.Forms.Label _rigLabel;
-        private System.Windows.Forms.ComboBox _rig;
+        private OpenCAGE.Theming.OCComboBox _rig;
         private System.Windows.Forms.Label _spacerLabel;
-        private System.Windows.Forms.CheckBox _fitSize;
+        private OpenCAGE.Theming.OCCheckBox _fitSize;
         private System.Windows.Forms.Label _scaleLabel;
         private System.Windows.Forms.NumericUpDown _scale;
-        private System.Windows.Forms.CheckBox _keepHead;
-        private System.Windows.Forms.CheckBox _headHeight;
-        private System.Windows.Forms.CheckBox _stretchTail;
+        private OpenCAGE.Theming.OCCheckBox _keepHead;
+        private OpenCAGE.Theming.OCCheckBox _headHeight;
+        private OpenCAGE.Theming.OCCheckBox _stretchTail;
         private System.Windows.Forms.Label _hint;
         private System.Windows.Forms.Timer _debounce;
     }

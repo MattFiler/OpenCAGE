@@ -15,7 +15,7 @@ using OpenCAGE.Popups.Base;
 
 namespace OpenCAGE
 {
-    public partial class AddComposite : BaseWindow
+    public partial class AddComposite : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Composite> OnCompositeAdded;
 
@@ -26,6 +26,7 @@ namespace OpenCAGE
         {
             _commands = editor;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/");
 
             _folder = folderPath;

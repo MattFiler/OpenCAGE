@@ -28,21 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.splinePointsFrame = new OpenCAGE.Theming.OCInputFrame();
             this.modelRendererHost = new System.Windows.Forms.Integration.ElementHost();
             this.pointTransform = new UserControls.GUI_TransformDataType();
-            this.splinePoints = new System.Windows.Forms.ListBox();
-            this.addPoint = new System.Windows.Forms.Button();
-            this.insertPoint = new System.Windows.Forms.Button();
-            this.removePoint = new System.Windows.Forms.Button();
-            this.saveSpline = new System.Windows.Forms.Button();
+            this.splinePoints = new OpenCAGE.Theming.OCListBox();
+            this.addPoint = new OpenCAGE.Theming.OCButton();
+            this.insertPoint = new OpenCAGE.Theming.OCButton();
+            this.removePoint = new OpenCAGE.Theming.OCButton();
+            this.saveSpline = new OpenCAGE.Theming.OCButton();
             this.editInViewport = new System.Windows.Forms.CheckBox();
             this.viewportHint = new System.Windows.Forms.Label();
             this.pointsLabel = new System.Windows.Forms.Label();
+            this.splinePointsFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // modelRendererHost
             //
-            this.modelRendererHost.Location = new System.Drawing.Point(12, 12);
+            this.modelRendererHost.Location = new System.Drawing.Point(12, 48);
             this.modelRendererHost.Name = "modelRendererHost";
             this.modelRendererHost.Size = new System.Drawing.Size(708, 616);
             this.modelRendererHost.TabIndex = 0;
@@ -52,7 +55,7 @@
             // editInViewport
             //
             this.editInViewport.Appearance = System.Windows.Forms.Appearance.Button;
-            this.editInViewport.Location = new System.Drawing.Point(726, 12);
+            this.editInViewport.Location = new System.Drawing.Point(726, 48);
             this.editInViewport.Name = "editInViewport";
             this.editInViewport.Size = new System.Drawing.Size(340, 30);
             this.editInViewport.TabIndex = 1;
@@ -63,7 +66,7 @@
             //
             // viewportHint
             //
-            this.viewportHint.Location = new System.Drawing.Point(726, 46);
+            this.viewportHint.Location = new System.Drawing.Point(726, 82);
             this.viewportHint.Name = "viewportHint";
             this.viewportHint.Size = new System.Drawing.Size(340, 44);
             this.viewportHint.TabIndex = 2;
@@ -72,7 +75,7 @@
             // pointsLabel
             //
             this.pointsLabel.AutoSize = true;
-            this.pointsLabel.Location = new System.Drawing.Point(723, 97);
+            this.pointsLabel.Location = new System.Drawing.Point(723, 133);
             this.pointsLabel.Name = "pointsLabel";
             this.pointsLabel.Size = new System.Drawing.Size(36, 13);
             this.pointsLabel.TabIndex = 3;
@@ -82,15 +85,12 @@
             //
             this.splinePoints.FormattingEnabled = true;
             this.splinePoints.IntegralHeight = false;
-            this.splinePoints.Location = new System.Drawing.Point(726, 114);
             this.splinePoints.Name = "splinePoints";
-            this.splinePoints.Size = new System.Drawing.Size(340, 186);
-            this.splinePoints.TabIndex = 4;
             this.splinePoints.SelectedIndexChanged += new System.EventHandler(this.splinePoints_SelectedIndexChanged);
             //
             // addPoint
             //
-            this.addPoint.Location = new System.Drawing.Point(726, 306);
+            this.addPoint.Location = new System.Drawing.Point(726, 342);
             this.addPoint.Name = "addPoint";
             this.addPoint.Size = new System.Drawing.Size(110, 23);
             this.addPoint.TabIndex = 5;
@@ -100,7 +100,7 @@
             //
             // insertPoint
             //
-            this.insertPoint.Location = new System.Drawing.Point(841, 306);
+            this.insertPoint.Location = new System.Drawing.Point(841, 342);
             this.insertPoint.Name = "insertPoint";
             this.insertPoint.Size = new System.Drawing.Size(110, 23);
             this.insertPoint.TabIndex = 6;
@@ -110,7 +110,7 @@
             //
             // removePoint
             //
-            this.removePoint.Location = new System.Drawing.Point(956, 306);
+            this.removePoint.Location = new System.Drawing.Point(956, 342);
             this.removePoint.Name = "removePoint";
             this.removePoint.Size = new System.Drawing.Size(110, 23);
             this.removePoint.TabIndex = 7;
@@ -120,14 +120,14 @@
             //
             // pointTransform
             //
-            this.pointTransform.Location = new System.Drawing.Point(726, 340);
+            this.pointTransform.Location = new System.Drawing.Point(726, 376);
             this.pointTransform.Name = "pointTransform";
             this.pointTransform.Size = new System.Drawing.Size(340, 113);
             this.pointTransform.TabIndex = 8;
             //
             // saveSpline
             //
-            this.saveSpline.Location = new System.Drawing.Point(933, 586);
+            this.saveSpline.Location = new System.Drawing.Point(933, 622);
             this.saveSpline.Name = "saveSpline";
             this.saveSpline.Size = new System.Drawing.Size(133, 42);
             this.saveSpline.TabIndex = 9;
@@ -137,39 +137,60 @@
             //
             // EditSpline
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1078, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1078, 640);
+            this.ClientSize = new System.Drawing.Size(1078, 676);
             this.Controls.Add(this.saveSpline);
             this.Controls.Add(this.pointTransform);
             this.Controls.Add(this.removePoint);
             this.Controls.Add(this.insertPoint);
             this.Controls.Add(this.addPoint);
-            this.Controls.Add(this.splinePoints);
+            // splinePointsFrame
+            this.splinePointsFrame.Name = "splinePointsFrame";
+            this.splinePointsFrame.Location = new System.Drawing.Point(726, 150);
+            this.splinePointsFrame.Size = new System.Drawing.Size(340, 186);
+            this.splinePointsFrame.TabIndex = 4;
+            this.splinePointsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.splinePoints.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splinePoints.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.splinePointsFrame.Controls.Add(this.splinePoints);
+            this.Controls.Add(this.splinePointsFrame);
             this.Controls.Add(this.pointsLabel);
             this.Controls.Add(this.viewportHint);
             this.Controls.Add(this.editInViewport);
             this.Controls.Add(this.modelRendererHost);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
             this.Name = "EditSpline";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Edit Spline";
+            this.splinePointsFrame.ResumeLayout(false);
+            this.splinePointsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame splinePointsFrame;
 
         private System.Windows.Forms.Integration.ElementHost modelRendererHost;
         private UserControls.GUI_TransformDataType pointTransform;
-        private System.Windows.Forms.ListBox splinePoints;
-        private System.Windows.Forms.Button addPoint;
-        private System.Windows.Forms.Button insertPoint;
-        private System.Windows.Forms.Button removePoint;
-        private System.Windows.Forms.Button saveSpline;
+        private OpenCAGE.Theming.OCListBox splinePoints;
+        private OpenCAGE.Theming.OCButton addPoint;
+        private OpenCAGE.Theming.OCButton insertPoint;
+        private OpenCAGE.Theming.OCButton removePoint;
+        private OpenCAGE.Theming.OCButton saveSpline;
         private System.Windows.Forms.CheckBox editInViewport;
         private System.Windows.Forms.Label viewportHint;
         private System.Windows.Forms.Label pointsLabel;

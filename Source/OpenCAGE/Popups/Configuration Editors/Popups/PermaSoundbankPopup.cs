@@ -12,13 +12,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class PermaSoundbankPopup : BaseWindow
+    public partial class PermaSoundbankPopup : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string> OnSoundbankAdded;
 
         public PermaSoundbankPopup() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             comboBox1.BeginUpdate();
             string[] files = Directory.GetFiles(Singleton.PathToAI + @"\DATA\SOUND\", "*.BNK");

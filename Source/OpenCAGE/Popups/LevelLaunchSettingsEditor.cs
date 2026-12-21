@@ -12,7 +12,7 @@ namespace OpenCAGE
     /// playlist. Used from the next launch into the level; everything else keeps the game's own. Also the name its saves show
     /// (LevelSaveName), which is the level's own data rather than a launch setting.
     /// </summary>
-    public partial class LevelLaunchSettingsEditor : BaseWindow
+    public partial class LevelLaunchSettingsEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _level;
         private bool _filling;
@@ -45,6 +45,7 @@ namespace OpenCAGE
         public LevelLaunchSettingsEditor(string level)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _level = level.Replace('\\', '/');
 
             Text = "Level Launch Settings - " + _level;

@@ -14,7 +14,7 @@ namespace OpenCAGE
     /// package on disk - for bringing them into a level on another install or another machine.
     /// The level itself is untouched.
     /// </summary>
-    public partial class ExportCompositeArchive : BaseWindow
+    public partial class ExportCompositeArchive : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly CompositeTree _tree;
 
@@ -22,6 +22,7 @@ namespace OpenCAGE
         public ExportCompositeArchive(Composite composite) : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _tree = new CompositeTree(compositeTree);
             _tree.SelectionChanged += UpdateSummary;

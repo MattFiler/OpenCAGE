@@ -18,7 +18,7 @@ using static CATHODE.CustomCharacterAssetData;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class CharacterAssetEditor : BaseWindow
+    public partial class CharacterAssetEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         CustomCharacterAssetData _assetData;
         CustomCharacterAssetData.AssetDefinition _assetDefinition = null;
@@ -27,6 +27,7 @@ namespace OpenCAGE.ConfigEditors
         public CharacterAssetEditor() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/character-editor/#asset-type");
 
             _assetData = new CustomCharacterAssetData(Singleton.PathToAI + "/DATA/CHR_INFO/CUSTOMCHARACTERASSETDATA.BIN");

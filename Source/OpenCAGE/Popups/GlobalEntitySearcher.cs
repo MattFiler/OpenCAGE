@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class GlobalEntitySearcher : BaseWindow
+    public partial class GlobalEntitySearcher : OCGalleryWindow
     {
         public Action<Composite, Entity> OnEntitySelected;
 
@@ -30,6 +30,7 @@ namespace OpenCAGE
         public GlobalEntitySearcher(SearchMode mode, Composite composite = null) : base(composite == null ? WindowClosesOn.COMMANDS_RELOAD : WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EditorIcons.ShowIn(entityList, EditorIcons.EntityList, EditorIcons.EntityList);
 
             this.FormClosing += ShowCompositeUses_FormClosing;
@@ -38,8 +39,8 @@ namespace OpenCAGE
 
             _searchMode = mode;
 
-            nameSearchBox.Visible = false;
-            entityVariant.Visible = false;
+            nameSearchBoxFrame.Visible = false;
+            entityVariantFrame.Visible = false;
             searchFunctionTypes.Visible = false;
 
             GlobalEntitySearchHelper.SetupEntityListColumns(entityList, SettingsManager.GetBool(Settings.ShowShortGuids));
@@ -49,7 +50,7 @@ namespace OpenCAGE
                 case SearchMode.BY_FUNCTION:
                     {
                         _baseText = "Function Uses";
-                        entityVariant.Visible = true;
+                        entityVariantFrame.Visible = true;
                         searchFunctionTypes.Visible = true;
                         List<string> functionsOrdered = new List<string>();
                         foreach (FunctionType function in Enum.GetValues(typeof(FunctionType)))
@@ -62,7 +63,7 @@ namespace OpenCAGE
                     break;
                 case SearchMode.BY_NAME:
                     {
-                        nameSearchBox.Visible = true;
+                        nameSearchBoxFrame.Visible = true;
                         searchFunctionTypes.Visible = true;
                         searchFunctionTypes.Text = "Search";
                         this.Text = "Search for entity by name";

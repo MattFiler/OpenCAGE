@@ -28,11 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.components = new System.ComponentModel.Container();
             this._root = new System.Windows.Forms.FlowLayoutPanel();
             this._settingsRow = new System.Windows.Forms.FlowLayoutPanel();
             this._gameplayLabel = new System.Windows.Forms.Label();
-            this._gameplay = new System.Windows.Forms.ComboBox();
+            this._gameplay = new OpenCAGE.Theming.OCComboBox();
             this._nameLabel = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
             this._scaleLabel = new System.Windows.Forms.Label();
@@ -47,8 +48,8 @@
             this._offsetZColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this._picture = new System.Windows.Forms.PictureBox();
             this._fitRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._fit = new System.Windows.Forms.CheckBox();
-            this._source = new System.Windows.Forms.ComboBox();
+            this._fit = new OpenCAGE.Theming.OCCheckBox();
+            this._source = new OpenCAGE.Theming.OCComboBox();
             this._asLabel = new System.Windows.Forms.Label();
             this._newDisplay = new System.Windows.Forms.TextBox();
             this._archetypesLabel = new System.Windows.Forms.Label();
@@ -56,8 +57,8 @@
             this._limits = new System.Windows.Forms.Label();
             this._status = new System.Windows.Forms.Label();
             this._buttonRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._create = new System.Windows.Forms.Button();
-            this._cancel = new System.Windows.Forms.Button();
+            this._create = new OpenCAGE.Theming.OCButton();
+            this._cancel = new OpenCAGE.Theming.OCButton();
             this._redraw = new System.Windows.Forms.Timer(this.components);
             this._root.SuspendLayout();
             this._settingsRow.SuspendLayout();
@@ -82,7 +83,7 @@
             this._root.Controls.Add(this._status);
             this._root.Controls.Add(this._buttonRow);
             this._root.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this._root.Location = new System.Drawing.Point(0, 0);
+            this._root.Location = new System.Drawing.Point(0, 36);
             this._root.Name = "_root";
             this._root.Padding = new System.Windows.Forms.Padding(10);
             this._root.Size = new System.Drawing.Size(1072, 563);
@@ -391,13 +392,21 @@
             // DisplayRigDialog
             //
             this.AcceptButton = this._create;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1075, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.CancelButton = this._cancel;
-            this.ClientSize = new System.Drawing.Size(1075, 566);
+            this.ClientSize = new System.Drawing.Size(1075, 602);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.Name = "DisplayRigDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Create display rig";
@@ -420,11 +429,12 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel _root;
         private System.Windows.Forms.FlowLayoutPanel _settingsRow;
         private System.Windows.Forms.Label _gameplayLabel;
-        private System.Windows.Forms.ComboBox _gameplay;
+        private OpenCAGE.Theming.OCComboBox _gameplay;
         private System.Windows.Forms.Label _nameLabel;
         private System.Windows.Forms.TextBox _name;
         private System.Windows.Forms.Label _scaleLabel;
@@ -439,8 +449,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn _offsetZColumn;
         private System.Windows.Forms.PictureBox _picture;
         private System.Windows.Forms.FlowLayoutPanel _fitRow;
-        private System.Windows.Forms.CheckBox _fit;
-        private System.Windows.Forms.ComboBox _source;
+        private OpenCAGE.Theming.OCCheckBox _fit;
+        private OpenCAGE.Theming.OCComboBox _source;
         private System.Windows.Forms.Label _asLabel;
         private System.Windows.Forms.TextBox _newDisplay;
         private System.Windows.Forms.Label _archetypesLabel;
@@ -448,8 +458,8 @@
         private System.Windows.Forms.Label _limits;
         private System.Windows.Forms.Label _status;
         private System.Windows.Forms.FlowLayoutPanel _buttonRow;
-        private System.Windows.Forms.Button _create;
-        private System.Windows.Forms.Button _cancel;
+        private OpenCAGE.Theming.OCButton _create;
+        private OpenCAGE.Theming.OCButton _cancel;
         private System.Windows.Forms.Timer _redraw;
     }
 }

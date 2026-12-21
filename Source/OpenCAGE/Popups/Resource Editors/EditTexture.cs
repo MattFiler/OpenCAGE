@@ -17,7 +17,7 @@ using AssetKind = CathodeLib.AssetModificationInfoTable.AssetKind;
 
 namespace OpenCAGE
 {
-    public partial class EditTexture : BaseWindow
+    public partial class EditTexture : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Textures.TEX4> OnTextureSelected;
 
@@ -35,6 +35,7 @@ namespace OpenCAGE
         public EditTexture(Textures.TEX4 currentMapping = null, bool showSelectBtn = true, int initialTextureSourceIndex = 0, bool environmentMapsOnly = false) : base(EditorOrPicker(showSelectBtn))
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/texture-editor/");
             PopulateTextureFlagCheckboxes();
             BuildMipBars();

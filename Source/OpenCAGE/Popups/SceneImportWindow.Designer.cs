@@ -28,13 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this._split = new System.Windows.Forms.SplitContainer();
             this.optionsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.noteLabel = new System.Windows.Forms.Label();
             this.fileRow = new System.Windows.Forms.FlowLayoutPanel();
             this.fileLabel = new System.Windows.Forms.Label();
             this._file = new System.Windows.Forms.TextBox();
-            this._browse = new System.Windows.Forms.Button();
+            this._browse = new OpenCAGE.Theming.OCButton();
             this.nameRow = new System.Windows.Forms.FlowLayoutPanel();
             this.nameLabel = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
@@ -49,10 +50,10 @@
             this._yaw = new System.Windows.Forms.NumericUpDown();
             this.groupRow = new System.Windows.Forms.FlowLayoutPanel();
             this.groupLabel = new System.Windows.Forms.Label();
-            this._group = new System.Windows.Forms.ComboBox();
+            this._group = new OpenCAGE.Theming.OCComboBox();
             this.collisionRow = new System.Windows.Forms.FlowLayoutPanel();
             this.collisionLabel = new System.Windows.Forms.Label();
-            this._collision = new System.Windows.Forms.ComboBox();
+            this._collision = new OpenCAGE.Theming.OCComboBox();
             this.physicsRow = new System.Windows.Forms.FlowLayoutPanel();
             this.physicsLabel = new System.Windows.Forms.Label();
             this._physics = new System.Windows.Forms.TextBox();
@@ -63,23 +64,23 @@
             this.excludeHint = new System.Windows.Forms.Label();
             this.lightsRow = new System.Windows.Forms.FlowLayoutPanel();
             this.lightsLabel = new System.Windows.Forms.Label();
-            this._lights = new System.Windows.Forms.CheckBox();
+            this._lights = new OpenCAGE.Theming.OCCheckBox();
             this.brightnessLabel = new System.Windows.Forms.Label();
             this._lightScale = new System.Windows.Forms.NumericUpDown();
-            this._shadows = new System.Windows.Forms.ComboBox();
+            this._shadows = new OpenCAGE.Theming.OCComboBox();
             this.sunRow = new System.Windows.Forms.FlowLayoutPanel();
             this.sunSpacer = new System.Windows.Forms.Label();
-            this._sun = new System.Windows.Forms.CheckBox();
+            this._sun = new OpenCAGE.Theming.OCCheckBox();
             this.mergeRow = new System.Windows.Forms.FlowLayoutPanel();
             this.mergeSpacer = new System.Windows.Forms.Label();
-            this._merge = new System.Windows.Forms.CheckBox();
+            this._merge = new OpenCAGE.Theming.OCCheckBox();
             this.compactRow = new System.Windows.Forms.FlowLayoutPanel();
             this.compactSpacer = new System.Windows.Forms.Label();
-            this._compact = new System.Windows.Forms.CheckBox();
+            this._compact = new OpenCAGE.Theming.OCCheckBox();
             this._report = new OpenCAGE.Popups.ToolReportView();
             this.buttonsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this._dryRun = new System.Windows.Forms.Button();
-            this._import = new System.Windows.Forms.Button();
+            this._dryRun = new OpenCAGE.Theming.OCButton();
+            this._import = new OpenCAGE.Theming.OCButton();
             this._status = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this._split)).BeginInit();
             this._split.Panel1.SuspendLayout();
@@ -781,13 +782,21 @@
             //
             // SceneImportWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(924, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(924, 821);
+            this.ClientSize = new System.Drawing.Size(924, 857);
             this.Controls.Add(this._split);
             this.Controls.Add(this.buttonsPanel);
             this.Controls.Add(this._status);
-            this.MinimumSize = new System.Drawing.Size(760, 600);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(760, 605);
             this.Name = "SceneImportWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Import Scene";
@@ -833,6 +842,7 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.SplitContainer _split;
         private System.Windows.Forms.FlowLayoutPanel optionsPanel;
@@ -840,7 +850,7 @@
         private System.Windows.Forms.FlowLayoutPanel fileRow;
         private System.Windows.Forms.Label fileLabel;
         private System.Windows.Forms.TextBox _file;
-        private System.Windows.Forms.Button _browse;
+        private OpenCAGE.Theming.OCButton _browse;
         private System.Windows.Forms.FlowLayoutPanel nameRow;
         private System.Windows.Forms.Label nameLabel;
         private System.Windows.Forms.TextBox _name;
@@ -855,10 +865,10 @@
         private System.Windows.Forms.NumericUpDown _yaw;
         private System.Windows.Forms.FlowLayoutPanel groupRow;
         private System.Windows.Forms.Label groupLabel;
-        private System.Windows.Forms.ComboBox _group;
+        private OpenCAGE.Theming.OCComboBox _group;
         private System.Windows.Forms.FlowLayoutPanel collisionRow;
         private System.Windows.Forms.Label collisionLabel;
-        private System.Windows.Forms.ComboBox _collision;
+        private OpenCAGE.Theming.OCComboBox _collision;
         private System.Windows.Forms.FlowLayoutPanel physicsRow;
         private System.Windows.Forms.Label physicsLabel;
         private System.Windows.Forms.TextBox _physics;
@@ -869,23 +879,23 @@
         private System.Windows.Forms.Label excludeHint;
         private System.Windows.Forms.FlowLayoutPanel lightsRow;
         private System.Windows.Forms.Label lightsLabel;
-        private System.Windows.Forms.CheckBox _lights;
+        private OpenCAGE.Theming.OCCheckBox _lights;
         private System.Windows.Forms.Label brightnessLabel;
         private System.Windows.Forms.NumericUpDown _lightScale;
-        private System.Windows.Forms.ComboBox _shadows;
+        private OpenCAGE.Theming.OCComboBox _shadows;
         private System.Windows.Forms.FlowLayoutPanel sunRow;
         private System.Windows.Forms.Label sunSpacer;
-        private System.Windows.Forms.CheckBox _sun;
+        private OpenCAGE.Theming.OCCheckBox _sun;
         private System.Windows.Forms.FlowLayoutPanel mergeRow;
         private System.Windows.Forms.Label mergeSpacer;
-        private System.Windows.Forms.CheckBox _merge;
+        private OpenCAGE.Theming.OCCheckBox _merge;
         private System.Windows.Forms.FlowLayoutPanel compactRow;
         private System.Windows.Forms.Label compactSpacer;
-        private System.Windows.Forms.CheckBox _compact;
+        private OpenCAGE.Theming.OCCheckBox _compact;
         private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel buttonsPanel;
-        private System.Windows.Forms.Button _dryRun;
-        private System.Windows.Forms.Button _import;
+        private OpenCAGE.Theming.OCButton _dryRun;
+        private OpenCAGE.Theming.OCButton _import;
         private System.Windows.Forms.Label _status;
     }
 }

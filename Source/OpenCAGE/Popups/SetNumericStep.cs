@@ -4,13 +4,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class SetNumericStep : Form
+    public partial class SetNumericStep : OCGalleryWindow
     {
         private bool _applyingExternalSettings;
 
         public SetNumericStep()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
 
             ApplyValuesFromSettings();

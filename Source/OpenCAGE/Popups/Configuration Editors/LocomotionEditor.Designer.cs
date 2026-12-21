@@ -28,8 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.charactersFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.permittedLocomotionModulationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.capsuleHeightFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.capsuleRadiusFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LocomotionEditor));
-            this.characters = new System.Windows.Forms.ComboBox();
+            this.characters = new OpenCAGE.Theming.OCComboBox();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -37,7 +42,7 @@
             this.capsuleHeight = new System.Windows.Forms.NumericUpDown();
             this.capsuleRadius = new System.Windows.Forms.NumericUpDown();
             this.label34 = new System.Windows.Forms.Label();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.steeringBoundarySet1 = new SteeringBoundarySet();
             this.tabPage2 = new System.Windows.Forms.TabPage();
@@ -52,27 +57,52 @@
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.tabPage3.SuspendLayout();
+            this.charactersFrame.SuspendLayout();
+            this.permittedLocomotionModulationFrame.SuspendLayout();
+            this.capsuleHeightFrame.SuspendLayout();
+            this.capsuleRadiusFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // characters
             // 
             this.characters.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.characters.FormattingEnabled = true;
-            this.characters.Location = new System.Drawing.Point(12, 12);
             this.characters.Name = "characters";
-            this.characters.Size = new System.Drawing.Size(434, 21);
-            this.characters.TabIndex = 523;
             this.characters.SelectedIndexChanged += new System.EventHandler(this.characters_SelectedIndexChanged);
             // 
             // groupBox4
             // 
             this.groupBox4.Controls.Add(this.label2);
             this.groupBox4.Controls.Add(this.label1);
-            this.groupBox4.Controls.Add(this.permittedLocomotionModulation);
-            this.groupBox4.Controls.Add(this.capsuleHeight);
-            this.groupBox4.Controls.Add(this.capsuleRadius);
+            // permittedLocomotionModulationFrame
+            this.permittedLocomotionModulationFrame.Name = "permittedLocomotionModulationFrame";
+            this.permittedLocomotionModulationFrame.Location = new System.Drawing.Point(16, 76);
+            this.permittedLocomotionModulationFrame.Size = new System.Drawing.Size(187, 24);
+            this.permittedLocomotionModulationFrame.TabIndex = 517;
+            this.permittedLocomotionModulation.Size = new System.Drawing.Size(187, 20);
+            this.permittedLocomotionModulation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.permittedLocomotionModulationFrame.Controls.Add(this.permittedLocomotionModulation);
+            this.groupBox4.Controls.Add(this.permittedLocomotionModulationFrame);
+            // capsuleHeightFrame
+            this.capsuleHeightFrame.Name = "capsuleHeightFrame";
+            this.capsuleHeightFrame.Location = new System.Drawing.Point(226, 35);
+            this.capsuleHeightFrame.Size = new System.Drawing.Size(187, 24);
+            this.capsuleHeightFrame.TabIndex = 516;
+            this.capsuleHeight.Size = new System.Drawing.Size(187, 20);
+            this.capsuleHeight.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.capsuleHeightFrame.Controls.Add(this.capsuleHeight);
+            this.groupBox4.Controls.Add(this.capsuleHeightFrame);
+            // capsuleRadiusFrame
+            this.capsuleRadiusFrame.Name = "capsuleRadiusFrame";
+            this.capsuleRadiusFrame.Location = new System.Drawing.Point(16, 35);
+            this.capsuleRadiusFrame.Size = new System.Drawing.Size(187, 24);
+            this.capsuleRadiusFrame.TabIndex = 515;
+            this.capsuleRadius.Size = new System.Drawing.Size(187, 20);
+            this.capsuleRadius.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.capsuleRadiusFrame.Controls.Add(this.capsuleRadius);
+            this.groupBox4.Controls.Add(this.capsuleRadiusFrame);
             this.groupBox4.Controls.Add(this.label34);
-            this.groupBox4.Location = new System.Drawing.Point(12, 39);
+            this.groupBox4.Location = new System.Drawing.Point(12, 75);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(434, 111);
             this.groupBox4.TabIndex = 528;
@@ -100,41 +130,32 @@
             // permittedLocomotionModulation
             // 
             this.permittedLocomotionModulation.DecimalPlaces = 3;
-            this.permittedLocomotionModulation.Location = new System.Drawing.Point(16, 78);
             this.permittedLocomotionModulation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.permittedLocomotionModulation.Name = "permittedLocomotionModulation";
-            this.permittedLocomotionModulation.Size = new System.Drawing.Size(187, 20);
-            this.permittedLocomotionModulation.TabIndex = 517;
             // 
             // capsuleHeight
             // 
             this.capsuleHeight.DecimalPlaces = 3;
-            this.capsuleHeight.Location = new System.Drawing.Point(226, 37);
             this.capsuleHeight.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.capsuleHeight.Name = "capsuleHeight";
-            this.capsuleHeight.Size = new System.Drawing.Size(187, 20);
-            this.capsuleHeight.TabIndex = 516;
             // 
             // capsuleRadius
             // 
             this.capsuleRadius.DecimalPlaces = 3;
-            this.capsuleRadius.Location = new System.Drawing.Point(16, 37);
             this.capsuleRadius.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.capsuleRadius.Name = "capsuleRadius";
-            this.capsuleRadius.Size = new System.Drawing.Size(187, 20);
-            this.capsuleRadius.TabIndex = 515;
             // 
             // label34
             // 
@@ -150,7 +171,7 @@
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Location = new System.Drawing.Point(11, 157);
+            this.tabControl1.Location = new System.Drawing.Point(11, 193);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(438, 279);
@@ -210,12 +231,27 @@
             this.steeringBoundarySet3.TabIndex = 532;            // 
             // LocomotionEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(460, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(460, 443);
+            this.ClientSize = new System.Drawing.Size(460, 479);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.groupBox4);
-            this.Controls.Add(this.characters);
+            // charactersFrame
+            this.charactersFrame.Name = "charactersFrame";
+            this.charactersFrame.Location = new System.Drawing.Point(12, 46);
+            this.charactersFrame.Size = new System.Drawing.Size(434, 25);
+            this.charactersFrame.TabIndex = 523;
+            this.characters.Size = new System.Drawing.Size(434, 21);
+            this.charactersFrame.Controls.Add(this.characters);
+            this.Controls.Add(this.charactersFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -232,16 +268,29 @@
             this.tabPage1.ResumeLayout(false);
             this.tabPage2.ResumeLayout(false);
             this.tabPage3.ResumeLayout(false);
+            this.charactersFrame.ResumeLayout(false);
+            this.charactersFrame.PerformLayout();
+            this.permittedLocomotionModulationFrame.ResumeLayout(false);
+            this.permittedLocomotionModulationFrame.PerformLayout();
+            this.capsuleHeightFrame.ResumeLayout(false);
+            this.capsuleHeightFrame.PerformLayout();
+            this.capsuleRadiusFrame.ResumeLayout(false);
+            this.capsuleRadiusFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.ComboBox characters;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame charactersFrame;
+        private OpenCAGE.Theming.OCInputFrame permittedLocomotionModulationFrame;
+        private OpenCAGE.Theming.OCInputFrame capsuleHeightFrame;
+        private OpenCAGE.Theming.OCInputFrame capsuleRadiusFrame;
+        private OpenCAGE.Theming.OCComboBox characters;
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.Label label34;
         private System.Windows.Forms.NumericUpDown capsuleRadius;
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private SteeringBoundarySet steeringBoundarySet1;
         private System.Windows.Forms.TabPage tabPage2;

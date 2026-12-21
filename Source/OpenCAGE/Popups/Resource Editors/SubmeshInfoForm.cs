@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class SubmeshInfoForm : Form
+    public partial class SubmeshInfoForm : OpenCAGE.Popups.OCGalleryWindow
     {
         public static void ShowFor(IWin32Window owner, Models.CS2.Component.LOD.Submesh submesh)
         {
@@ -18,6 +18,7 @@ namespace OpenCAGE
         public SubmeshInfoForm(Models.CS2.Component.LOD.Submesh submesh)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Theming.ThemeManager.ApplyToForm(this);
             ApplySubmesh(submesh);
         }

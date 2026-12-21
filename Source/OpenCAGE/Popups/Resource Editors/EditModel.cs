@@ -18,7 +18,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class EditModel : BaseWindow
+    public partial class EditModel : OpenCAGE.Popups.OCGalleryWindow
     {
         GUI_ModelViewer modelViewer = null;
         TreeUtility treeHelper;
@@ -63,6 +63,7 @@ namespace OpenCAGE
             _wholeModelsOnly = wholeModelsOnly;
             _modelFilter = modelFilter;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/model-editor/");
 
             splitContainer2.FixedPanel = FixedPanel.Panel2;
@@ -106,7 +107,7 @@ namespace OpenCAGE
         private void AddLevelTools()
         {
             int row = exportAllModelsBtn.Top - importModelBtn.Top;
-            Button tools = new Button()
+            Button tools = new Theming.OCButton()
             {
                 Text = "Level Tools ▾",
                 Anchor = exportAllModelsBtn.Anchor,
@@ -114,7 +115,7 @@ namespace OpenCAGE
                 Size = exportAllModelsBtn.Size,
                 UseVisualStyleBackColor = true,
             };
-            FileTree.Height -= row;
+            FileTreeFrame.Height -= row;
             importModelBtn.Top -= row;
             exportAllModelsBtn.Top -= row;
             exportAllModelsBtn.Parent.Controls.Add(tools);
@@ -842,7 +843,7 @@ namespace OpenCAGE
             lodGroup.AutoSize = false;
             lodGroup.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             
-            Button selectAllBtn = new Button();
+            Button selectAllBtn = new Theming.OCButton();
             selectAllBtn.Text = "Show All";
             selectAllBtn.Size = new Size(80, 23);
             selectAllBtn.Location = new Point(6, 15);
@@ -853,7 +854,7 @@ namespace OpenCAGE
             };
             lodGroup.Controls.Add(selectAllBtn);
 
-            Button deselectAllBtn = new Button();
+            Button deselectAllBtn = new Theming.OCButton();
             deselectAllBtn.Text = "Hide All";
             deselectAllBtn.Size = new Size(80, 23);
             deselectAllBtn.Location = new Point(92, 15);
@@ -885,7 +886,7 @@ namespace OpenCAGE
 
         private void CreateSubmeshCheckbox(Models.CS2.Component.LOD.Submesh model, int lodIndex, int submeshIndex, int totalSubmeshes, bool isChecked, int yOffset)
         {
-            CheckBox checkbox = new CheckBox();
+            CheckBox checkbox = new Theming.OCCheckBox();
             checkbox.AutoSize = false;
             checkbox.Checked = isChecked;
             
@@ -904,7 +905,7 @@ namespace OpenCAGE
             
             checkbox.CheckedChanged += SubmeshCheckbox_CheckedChanged;
 
-            Button infoBtn = new Button();
+            Button infoBtn = new Theming.OCButton();
             infoBtn.Text = "i";
             infoBtn.Size = new Size(infoBtnW, 22);
             infoBtn.Location = new Point(rowLeft + checkbox.Width + gap, 44 + yOffset);
@@ -1167,7 +1168,7 @@ namespace OpenCAGE
                 if (!IsPowerOfTwoEnumMember(flag))
                     continue;
 
-                CheckBox cb = new CheckBox
+                CheckBox cb = new Theming.OCCheckBox
                 {
                     Text = name.Replace("_", " "),
                     AutoSize = true,

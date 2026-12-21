@@ -28,19 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._familyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._nameFrame = new OpenCAGE.Theming.OCInputFrame();
             this._familyLabel = new System.Windows.Forms.Label();
-            this._family = new System.Windows.Forms.ComboBox();
+            this._family = new OpenCAGE.Theming.OCComboBox();
             this._detail = new System.Windows.Forms.Label();
             this._nameLabel = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
             this._note = new System.Windows.Forms.Label();
-            this._ok = new System.Windows.Forms.Button();
-            this._cancel = new System.Windows.Forms.Button();
+            this._ok = new OpenCAGE.Theming.OCButton();
+            this._cancel = new OpenCAGE.Theming.OCButton();
+            this._familyFrame.SuspendLayout();
+            this._nameFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _familyLabel
             //
-            this._familyLabel.Location = new System.Drawing.Point(12, 12);
+            this._familyLabel.Location = new System.Drawing.Point(12, 48);
             this._familyLabel.Name = "_familyLabel";
             this._familyLabel.Size = new System.Drawing.Size(436, 18);
             this._familyLabel.TabIndex = 0;
@@ -49,23 +54,20 @@
             // _family
             //
             this._family.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._family.Location = new System.Drawing.Point(12, 32);
             this._family.Name = "_family";
-            this._family.Size = new System.Drawing.Size(436, 21);
-            this._family.TabIndex = 1;
             this._family.SelectedIndexChanged += new System.EventHandler(this._family_SelectedIndexChanged);
             //
             // _detail
             //
             this._detail.ForeColor = System.Drawing.SystemColors.GrayText;
-            this._detail.Location = new System.Drawing.Point(12, 58);
+            this._detail.Location = new System.Drawing.Point(12, 94);
             this._detail.Name = "_detail";
             this._detail.Size = new System.Drawing.Size(436, 48);
             this._detail.TabIndex = 2;
             //
             // _nameLabel
             //
-            this._nameLabel.Location = new System.Drawing.Point(12, 112);
+            this._nameLabel.Location = new System.Drawing.Point(12, 148);
             this._nameLabel.Name = "_nameLabel";
             this._nameLabel.Size = new System.Drawing.Size(436, 18);
             this._nameLabel.TabIndex = 3;
@@ -73,17 +75,14 @@
             //
             // _name
             //
-            this._name.Location = new System.Drawing.Point(12, 132);
             this._name.Name = "_name";
-            this._name.Size = new System.Drawing.Size(436, 23);
-            this._name.TabIndex = 4;
             this._name.Text = "new material";
             this._name.TextChanged += new System.EventHandler(this._name_TextChanged);
             //
             // _note
             //
             this._note.ForeColor = System.Drawing.SystemColors.GrayText;
-            this._note.Location = new System.Drawing.Point(12, 158);
+            this._note.Location = new System.Drawing.Point(12, 194);
             this._note.Name = "_note";
             this._note.Size = new System.Drawing.Size(436, 18);
             this._note.TabIndex = 5;
@@ -92,7 +91,7 @@
             // _ok
             //
             this._ok.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this._ok.Location = new System.Drawing.Point(292, 184);
+            this._ok.Location = new System.Drawing.Point(292, 220);
             this._ok.Name = "_ok";
             this._ok.Size = new System.Drawing.Size(75, 26);
             this._ok.TabIndex = 6;
@@ -101,7 +100,7 @@
             // _cancel
             //
             this._cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this._cancel.Location = new System.Drawing.Point(373, 184);
+            this._cancel.Location = new System.Drawing.Point(373, 220);
             this._cancel.Name = "_cancel";
             this._cancel.Size = new System.Drawing.Size(75, 26);
             this._cancel.TabIndex = 7;
@@ -110,18 +109,41 @@
             // NewMaterialPicker
             //
             this.AcceptButton = this._ok;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(460, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this._cancel;
-            this.ClientSize = new System.Drawing.Size(460, 222);
+            this.ClientSize = new System.Drawing.Size(460, 258);
             this.Controls.Add(this._familyLabel);
-            this.Controls.Add(this._family);
+            // _familyFrame
+            this._familyFrame.Name = "_familyFrame";
+            this._familyFrame.Location = new System.Drawing.Point(12, 68);
+            this._familyFrame.Size = new System.Drawing.Size(436, 21);
+            this._familyFrame.TabIndex = 1;
+            this._family.Size = new System.Drawing.Size(436, 21);
+            this._familyFrame.Controls.Add(this._family);
+            this.Controls.Add(this._familyFrame);
             this.Controls.Add(this._detail);
             this.Controls.Add(this._nameLabel);
-            this.Controls.Add(this._name);
+            // _nameFrame
+            this._nameFrame.Name = "_nameFrame";
+            this._nameFrame.Location = new System.Drawing.Point(12, 167);
+            this._nameFrame.Size = new System.Drawing.Size(436, 26);
+            this._nameFrame.TabIndex = 4;
+            this._name.Size = new System.Drawing.Size(436, 23);
+            this._name.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._nameFrame.Controls.Add(this._name);
+            this.Controls.Add(this._nameFrame);
             this.Controls.Add(this._note);
             this.Controls.Add(this._ok);
             this.Controls.Add(this._cancel);
+            this.Controls.Add(this._titleBar);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -130,20 +152,27 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "New material";
+            this._familyFrame.ResumeLayout(false);
+            this._familyFrame.PerformLayout();
+            this._nameFrame.ResumeLayout(false);
+            this._nameFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _familyFrame;
+        private OpenCAGE.Theming.OCInputFrame _nameFrame;
 
         private System.Windows.Forms.Label _familyLabel;
-        private System.Windows.Forms.ComboBox _family;
+        private OpenCAGE.Theming.OCComboBox _family;
         private System.Windows.Forms.Label _detail;
         private System.Windows.Forms.Label _nameLabel;
         private System.Windows.Forms.TextBox _name;
         private System.Windows.Forms.Label _note;
-        private System.Windows.Forms.Button _ok;
-        private System.Windows.Forms.Button _cancel;
+        private OpenCAGE.Theming.OCButton _ok;
+        private OpenCAGE.Theming.OCButton _cancel;
     }
 }

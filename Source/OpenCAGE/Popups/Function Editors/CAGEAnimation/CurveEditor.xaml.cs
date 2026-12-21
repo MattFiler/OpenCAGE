@@ -347,11 +347,11 @@ namespace OpenCAGE
             border.Width = w;
             border.Height = h;
             Focusable = true;
-            if (Dark)
-            {
-                border.Background = PlotBgDark;
-                border.BorderBrush = CreateFrozenBrush(0x3F, 0x3F, 0x46);
-            }
+            Theming.WpfTheme.Follow(this);
+            ApplyBorderTheme();
+            Action themeChanged = () => Dispatcher.BeginInvoke(new Action(() => { ApplyBorderTheme(); Render(); }));
+            Theming.ThemeManager.ThemeChanged += themeChanged;
+            this.Unloaded += (s, e) => Theming.ThemeManager.ThemeChanged -= themeChanged;
 
             this.SizeChanged += (s, e) =>
             {
@@ -362,6 +362,9 @@ namespace OpenCAGE
             };
             this.Loaded += (s, e) =>
             {
+                Theming.ThemeManager.ThemeChanged -= themeChanged;
+                Theming.ThemeManager.ThemeChanged += themeChanged;
+                ApplyBorderTheme();
                 if (ActualWidth > 1) border.Width = ActualWidth;
                 if (ActualHeight > 1) border.Height = ActualHeight;
                 if (!_valueRangeFitted) FitValueRange();
@@ -929,17 +932,23 @@ namespace OpenCAGE
 
         #region RENDER
 
-        private static readonly Brush GridBrushLight = new SolidColorBrush(Color.FromRgb(0xE1, 0xE1, 0xE1));
-        private static readonly Brush GridBrushDark = CreateFrozenBrush(0x3A, 0x3A, 0x3F);
+        private void ApplyBorderTheme()
+        {
+            border.Background = Dark ? PlotBgDark : PlotBgLight;
+            border.BorderBrush = Dark ? CreateFrozenBrush(0x46, 0x4A, 0x56) : CreateFrozenBrush(0xC4, 0xCA, 0xD8);
+        }
+
+        private static readonly Brush GridBrushLight = CreateFrozenBrush(0xDC, 0xE1, 0xEC);
+        private static readonly Brush GridBrushDark = CreateFrozenBrush(0x2E, 0x32, 0x3D);
         private static Brush GridBrush => Dark ? GridBrushDark : GridBrushLight;
-        private static readonly Brush AxisBrushLight = new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0x9A));
-        private static readonly Brush AxisBrushDark = CreateFrozenBrush(0x6A, 0x6A, 0x72);
+        private static readonly Brush AxisBrushLight = CreateFrozenBrush(0x9A, 0xA2, 0xB4);
+        private static readonly Brush AxisBrushDark = CreateFrozenBrush(0x5E, 0x64, 0x74);
         private static Brush AxisBrush => Dark ? AxisBrushDark : AxisBrushLight;
-        private static readonly Brush LabelBrushLight = new SolidColorBrush(Color.FromRgb(0x55, 0x55, 0x55));
-        private static readonly Brush LabelBrushDark = CreateFrozenBrush(0xB4, 0xB4, 0xB8);
+        private static readonly Brush LabelBrushLight = CreateFrozenBrush(0x53, 0x5B, 0x70);
+        private static readonly Brush LabelBrushDark = CreateFrozenBrush(0xB2, 0xB8, 0xC9);
         private static Brush LabelBrush => Dark ? LabelBrushDark : LabelBrushLight;
-        private static readonly Brush PlotBgLight = new SolidColorBrush(Color.FromRgb(0xFF, 0xFF, 0xFF));
-        private static readonly Brush PlotBgDark = CreateFrozenBrush(0x25, 0x25, 0x26);
+        private static readonly Brush PlotBgLight = CreateFrozenBrush(0xF6, 0xF7, 0xFA);
+        private static readonly Brush PlotBgDark = CreateFrozenBrush(0x19, 0x1B, 0x21);
         private static Brush PlotBg => Dark ? PlotBgDark : PlotBgLight;
 
         /// <summary>Clipped drawing surface for curves/events so zoom/pan cannot spill past the plot edges.</summary>

@@ -111,11 +111,36 @@ namespace OpenCAGE
             EditorIcons.ApplyNodeIconZoom(stNodeEditor1);
             stNodeEditor1.NodeIconProvider = EditorIcons.ForZoomedOutNode;
             EditorIcons.NodeIconsWhenZoomedOutChanged += OnNodeIconsWhenZoomedOutChanged;
+            Theming.ThemeManager.ThemeChanged += ApplyCanvasTheme;
             //A page disposed without closing must not be kept alive by the static event
-            this.Disposed += (s, e) => EditorIcons.NodeIconsWhenZoomedOutChanged -= OnNodeIconsWhenZoomedOutChanged;
+            this.Disposed += (s, e) =>
+            {
+                EditorIcons.NodeIconsWhenZoomedOutChanged -= OnNodeIconsWhenZoomedOutChanged;
+                Theming.ThemeManager.ThemeChanged -= ApplyCanvasTheme;
+            };
+            ApplyCanvasTheme();
 
             SetUpComments(); //Flowgraph.Comments.cs
             SetUpWireTies();
+        }
+
+        private void ApplyCanvasTheme()
+        {
+            if (IsDisposed || stNodeEditor1 == null || stNodeEditor1.IsDisposed)
+                return;
+            if (Theming.ThemeManager.IsDark)
+            {
+                stNodeEditor1.BackColor = Color.FromArgb(34, 34, 34);
+                stNodeEditor1.GridColor = Color.Black;
+                stNodeEditor1.LocationBackColor = Color.FromArgb(120, 0, 0, 0);
+            }
+            else
+            {
+                stNodeEditor1.BackColor = Theming.OCStyle.Canvas;
+                stNodeEditor1.GridColor = Color.FromArgb(110, 120, 142);
+                stNodeEditor1.LocationBackColor = Color.FromArgb(190, Theming.OCStyle.Border);
+            }
+            stNodeEditor1.Invalidate();
         }
 
         //Wire ties (Flowgraph.WireTies.cs, when it is there)

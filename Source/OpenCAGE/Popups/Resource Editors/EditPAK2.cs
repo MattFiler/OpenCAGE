@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class EditPAK2 : BaseWindow
+    public partial class EditPAK2 : OpenCAGE.Popups.OCGalleryWindow
     {
         PAK2 _archive;
         bool _hideOwned; //UI.PAK: OpenCAGE's own movies for the launch options (UiMovieOverrides) aren't the game's UI, so aren't listed
@@ -18,6 +18,7 @@ namespace OpenCAGE
         public EditPAK2() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/ui-editor/");
         }
 

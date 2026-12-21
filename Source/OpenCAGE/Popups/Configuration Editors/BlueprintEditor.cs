@@ -12,13 +12,14 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class BlueprintEditor : BaseWindow
+    public partial class BlueprintEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly BML _gblItem;
 
         public BlueprintEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/blueprint-recipes/");
 
             _gblItem = new BML(Singleton.PathToAI + @"\DATA\GBL_ITEM.BML");

@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups.Characters
     /// "Make Variant": create_display_variant with its choices on screen - a tint picked with the colour dialog, a held part from a file on
     /// a bone, a name. Check runs it as a dry run. With heldOnly, add_held_part on the display model itself.
     /// </summary>
-    public partial class DisplayVariantDialog : Form
+    public partial class DisplayVariantDialog : OCGalleryWindow
     {
         private readonly string _source;
         private readonly bool _heldOnly;
@@ -27,6 +27,7 @@ namespace OpenCAGE.Popups.Characters
             _source = source;
             _heldOnly = heldOnly;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Text = heldOnly ? "Add a part skinned to " + source : "Make a variant of " + source;
             Icon = SharedFormIcon.Icon;
             _introLabel.Text = heldOnly

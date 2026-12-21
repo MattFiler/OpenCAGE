@@ -28,12 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._previewFloorFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._floorsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._scaleFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._mapNameFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._labelsFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this._rightPanel = new System.Windows.Forms.Panel();
             this._preview = new System.Windows.Forms.PictureBox();
             this._previewBar = new System.Windows.Forms.Panel();
-            this._show = new System.Windows.Forms.Button();
-            this._previewFloor = new System.Windows.Forms.ComboBox();
+            this._show = new OpenCAGE.Theming.OCButton();
+            this._previewFloor = new OpenCAGE.Theming.OCComboBox();
             this._leftPanel = new System.Windows.Forms.Panel();
             this._floors = new System.Windows.Forms.DataGridView();
             this.name = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -41,9 +47,9 @@
             this.to = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.keyframe = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this._floorButtons = new System.Windows.Forms.Panel();
-            this._find = new System.Windows.Forms.Button();
-            this._add = new System.Windows.Forms.Button();
-            this._remove = new System.Windows.Forms.Button();
+            this._find = new OpenCAGE.Theming.OCButton();
+            this._add = new OpenCAGE.Theming.OCButton();
+            this._remove = new OpenCAGE.Theming.OCButton();
             this._optionsPanel = new System.Windows.Forms.Panel();
             this._scaleLabel = new System.Windows.Forms.Label();
             this._scale = new System.Windows.Forms.NumericUpDown();
@@ -55,7 +61,7 @@
             this._summary = new System.Windows.Forms.Label();
             this._bottomPanel = new System.Windows.Forms.Panel();
             this._status = new System.Windows.Forms.Label();
-            this._generate = new System.Windows.Forms.Button();
+            this._generate = new OpenCAGE.Theming.OCButton();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             this._rightPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._preview)).BeginInit();
@@ -66,6 +72,11 @@
             this._optionsPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._scale)).BeginInit();
             this._bottomPanel.SuspendLayout();
+            this._previewFloorFrame.SuspendLayout();
+            this._floorsFrame.SuspendLayout();
+            this._scaleFrame.SuspendLayout();
+            this._mapNameFrame.SuspendLayout();
+            this._labelsFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _rightPanel
@@ -92,7 +103,14 @@
             // _previewBar
             //
             this._previewBar.Controls.Add(this._show);
-            this._previewBar.Controls.Add(this._previewFloor);
+            // _previewFloorFrame
+            this._previewFloorFrame.Name = "_previewFloorFrame";
+            this._previewFloorFrame.Location = new System.Drawing.Point(98, 3);
+            this._previewFloorFrame.Size = new System.Drawing.Size(240, 25);
+            this._previewFloorFrame.TabIndex = 1;
+            this._previewFloor.Size = new System.Drawing.Size(240, 21);
+            this._previewFloorFrame.Controls.Add(this._previewFloor);
+            this._previewBar.Controls.Add(this._previewFloorFrame);
             this._previewBar.Dock = System.Windows.Forms.DockStyle.Top;
             this._previewBar.Location = new System.Drawing.Point(8, 8);
             this._previewBar.Name = "_previewBar";
@@ -111,15 +129,22 @@
             // _previewFloor
             //
             this._previewFloor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._previewFloor.Location = new System.Drawing.Point(98, 5);
             this._previewFloor.Name = "_previewFloor";
-            this._previewFloor.Size = new System.Drawing.Size(240, 21);
-            this._previewFloor.TabIndex = 1;
             this._previewFloor.SelectedIndexChanged += new System.EventHandler(this._previewFloor_SelectedIndexChanged);
             //
             // _leftPanel
             //
-            this._leftPanel.Controls.Add(this._floors);
+            // _floorsFrame
+            this._floorsFrame.Name = "_floorsFrame";
+            this._floorsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._floorsFrame.Location = new System.Drawing.Point(8, 8);
+            this._floorsFrame.Size = new System.Drawing.Size(414, 327);
+            this._floorsFrame.TabIndex = 0;
+            this._floorsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._floors.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._floors.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._floorsFrame.Controls.Add(this._floors);
+            this._leftPanel.Controls.Add(this._floorsFrame);
             this._leftPanel.Controls.Add(this._floorButtons);
             this._leftPanel.Controls.Add(this._optionsPanel);
             this._leftPanel.Dock = System.Windows.Forms.DockStyle.Left;
@@ -139,14 +164,10 @@
             this.from,
             this.to,
             this.keyframe});
-            this._floors.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._floors.Location = new System.Drawing.Point(8, 8);
             this._floors.MultiSelect = false;
             this._floors.Name = "_floors";
             this._floors.RowHeadersVisible = false;
             this._floors.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this._floors.Size = new System.Drawing.Size(414, 327);
-            this._floors.TabIndex = 0;
             this._floors.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this._floors_CellEndEdit);
             //
             // name
@@ -215,12 +236,37 @@
             // _optionsPanel
             //
             this._optionsPanel.Controls.Add(this._scaleLabel);
-            this._optionsPanel.Controls.Add(this._scale);
+            // _scaleFrame
+            this._scaleFrame.Name = "_scaleFrame";
+            this._scaleFrame.Location = new System.Drawing.Point(90, 2);
+            this._scaleFrame.Size = new System.Drawing.Size(70, 24);
+            this._scaleFrame.TabIndex = 1;
+            this._scale.Size = new System.Drawing.Size(70, 20);
+            this._scale.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._scaleFrame.Controls.Add(this._scale);
+            this._optionsPanel.Controls.Add(this._scaleFrame);
             this._optionsPanel.Controls.Add(this._scaleHint);
             this._optionsPanel.Controls.Add(this._mapNameLabel);
-            this._optionsPanel.Controls.Add(this._mapName);
+            // _mapNameFrame
+            this._mapNameFrame.Name = "_mapNameFrame";
+            this._mapNameFrame.Location = new System.Drawing.Point(90, 34);
+            this._mapNameFrame.Size = new System.Drawing.Size(300, 24);
+            this._mapNameFrame.TabIndex = 4;
+            this._mapName.Size = new System.Drawing.Size(300, 20);
+            this._mapName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._mapNameFrame.Controls.Add(this._mapName);
+            this._optionsPanel.Controls.Add(this._mapNameFrame);
             this._optionsPanel.Controls.Add(this._labelsLabel);
-            this._optionsPanel.Controls.Add(this._labels);
+            // _labelsFrame
+            this._labelsFrame.Name = "_labelsFrame";
+            this._labelsFrame.Location = new System.Drawing.Point(90, 66);
+            this._labelsFrame.Size = new System.Drawing.Size(300, 84);
+            this._labelsFrame.TabIndex = 6;
+            this._labelsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._labels.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._labels.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._labelsFrame.Controls.Add(this._labels);
+            this._optionsPanel.Controls.Add(this._labelsFrame);
             this._optionsPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
             this._optionsPanel.Location = new System.Drawing.Point(8, 371);
             this._optionsPanel.Name = "_optionsPanel";
@@ -243,15 +289,12 @@
             0,
             0,
             131072});
-            this._scale.Location = new System.Drawing.Point(90, 4);
             this._scale.Maximum = new decimal(new int[] {
             10,
             0,
             0,
             0});
             this._scale.Name = "_scale";
-            this._scale.Size = new System.Drawing.Size(70, 20);
-            this._scale.TabIndex = 1;
             this._scale.ValueChanged += new System.EventHandler(this._option_Changed);
             //
             // _scaleHint
@@ -272,10 +315,7 @@
             //
             // _mapName
             //
-            this._mapName.Location = new System.Drawing.Point(90, 36);
             this._mapName.Name = "_mapName";
-            this._mapName.Size = new System.Drawing.Size(300, 20);
-            this._mapName.TabIndex = 4;
             this._mapName.TextChanged += new System.EventHandler(this._option_Changed);
             //
             // _labelsLabel
@@ -289,12 +329,9 @@
             // _labels
             //
             this._labels.AcceptsReturn = true;
-            this._labels.Location = new System.Drawing.Point(90, 66);
             this._labels.Multiline = true;
             this._labels.Name = "_labels";
             this._labels.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._labels.Size = new System.Drawing.Size(300, 84);
-            this._labels.TabIndex = 6;
             this._tips.SetToolTip(this._labels, "Room names, one per line: name, x, z (world), and the floor\'s name when it isn\'t the lowest floor walkable there. Drawn in capitals.");
             this._labels.TextChanged += new System.EventHandler(this._option_Changed);
             //
@@ -343,14 +380,22 @@
             //
             // MapAssetsWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(964, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(964, 681);
+            this.ClientSize = new System.Drawing.Size(964, 717);
             this.Controls.Add(this._rightPanel);
             this.Controls.Add(this._leftPanel);
             this.Controls.Add(this._summary);
             this.Controls.Add(this._bottomPanel);
-            this.MinimumSize = new System.Drawing.Size(820, 560);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(820, 565);
             this.Name = "MapAssetsWindow";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -365,18 +410,34 @@
             this._optionsPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this._scale)).EndInit();
             this._bottomPanel.ResumeLayout(false);
+            this._previewFloorFrame.ResumeLayout(false);
+            this._previewFloorFrame.PerformLayout();
+            this._floorsFrame.ResumeLayout(false);
+            this._floorsFrame.PerformLayout();
+            this._scaleFrame.ResumeLayout(false);
+            this._scaleFrame.PerformLayout();
+            this._mapNameFrame.ResumeLayout(false);
+            this._mapNameFrame.PerformLayout();
+            this._labelsFrame.ResumeLayout(false);
+            this._labelsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _previewFloorFrame;
+        private OpenCAGE.Theming.OCInputFrame _floorsFrame;
+        private OpenCAGE.Theming.OCInputFrame _scaleFrame;
+        private OpenCAGE.Theming.OCInputFrame _mapNameFrame;
+        private OpenCAGE.Theming.OCInputFrame _labelsFrame;
 
         private System.Windows.Forms.Panel _rightPanel;
         private System.Windows.Forms.PictureBox _preview;
         private System.Windows.Forms.Panel _previewBar;
-        private System.Windows.Forms.Button _show;
-        private System.Windows.Forms.ComboBox _previewFloor;
+        private OpenCAGE.Theming.OCButton _show;
+        private OpenCAGE.Theming.OCComboBox _previewFloor;
         private System.Windows.Forms.Panel _leftPanel;
         private System.Windows.Forms.DataGridView _floors;
         private System.Windows.Forms.DataGridViewTextBoxColumn name;
@@ -384,9 +445,9 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn to;
         private System.Windows.Forms.DataGridViewTextBoxColumn keyframe;
         private System.Windows.Forms.Panel _floorButtons;
-        private System.Windows.Forms.Button _find;
-        private System.Windows.Forms.Button _add;
-        private System.Windows.Forms.Button _remove;
+        private OpenCAGE.Theming.OCButton _find;
+        private OpenCAGE.Theming.OCButton _add;
+        private OpenCAGE.Theming.OCButton _remove;
         private System.Windows.Forms.Panel _optionsPanel;
         private System.Windows.Forms.Label _scaleLabel;
         private System.Windows.Forms.NumericUpDown _scale;
@@ -398,7 +459,7 @@
         private System.Windows.Forms.Label _summary;
         private System.Windows.Forms.Panel _bottomPanel;
         private System.Windows.Forms.Label _status;
-        private System.Windows.Forms.Button _generate;
+        private OpenCAGE.Theming.OCButton _generate;
         private System.Windows.Forms.ToolTip _tips;
     }
 }

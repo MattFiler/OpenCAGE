@@ -28,13 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.entityNameFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddEntity_Function));
-            this.addDefaultParams = new System.Windows.Forms.CheckBox();
-            this.createEntity = new System.Windows.Forms.Button();
+            this.addDefaultParams = new OpenCAGE.Theming.OCCheckBox();
+            this.createEntity = new OpenCAGE.Theming.OCButton();
             this.entityName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.functionTypeList1 = new OpenCAGE.Popups.UserControls.FunctionTypeList();
             this.label2 = new System.Windows.Forms.Label();
+            this.entityNameFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // addDefaultParams
@@ -42,7 +45,7 @@
             this.addDefaultParams.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.addDefaultParams.AutoSize = true;
-            this.addDefaultParams.Location = new System.Drawing.Point(15, 369);
+            this.addDefaultParams.Location = new System.Drawing.Point(15, 405);
             this.addDefaultParams.Name = "addDefaultParams";
             this.addDefaultParams.Size = new System.Drawing.Size(138, 17);
             this.addDefaultParams.TabIndex = 15;
@@ -52,7 +55,7 @@
             // createEntity
             // 
             this.createEntity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.createEntity.Location = new System.Drawing.Point(540, 365);
+            this.createEntity.Location = new System.Drawing.Point(540, 401);
             this.createEntity.Name = "createEntity";
             this.createEntity.Size = new System.Drawing.Size(101, 23);
             this.createEntity.TabIndex = 6;
@@ -62,19 +65,14 @@
             // 
             // entityName
             // 
-            this.entityName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.entityName.Location = new System.Drawing.Point(15, 34);
             this.entityName.Name = "entityName";
-            this.entityName.Size = new System.Drawing.Size(626, 20);
-            this.entityName.TabIndex = 1;
             this.entityName.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CreateEntityOnEnterKey);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, 13);
+            this.label1.Location = new System.Drawing.Point(12, 49);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(99, 18);
             this.label1.TabIndex = 147;
@@ -84,7 +82,7 @@
             this.functionTypeList1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.functionTypeList1.Location = new System.Drawing.Point(12, 78);
+            this.functionTypeList1.Location = new System.Drawing.Point(12, 114);
             this.functionTypeList1.Name = "functionTypeList1";
             this.functionTypeList1.Size = new System.Drawing.Size(630, 280);
             this.functionTypeList1.TabIndex = 0;
@@ -93,7 +91,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(12, 57);
+            this.label2.Location = new System.Drawing.Point(12, 93);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(114, 18);
             this.label2.TabIndex = 182;
@@ -101,29 +99,51 @@
             // 
             // AddEntity_Function
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(653, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(653, 400);
+            this.ClientSize = new System.Drawing.Size(653, 436);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.functionTypeList1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.addDefaultParams);
             this.Controls.Add(this.createEntity);
-            this.Controls.Add(this.entityName);
+            // entityNameFrame
+            this.entityNameFrame.Name = "entityNameFrame";
+            this.entityNameFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entityNameFrame.Location = new System.Drawing.Point(15, 68);
+            this.entityNameFrame.Size = new System.Drawing.Size(626, 24);
+            this.entityNameFrame.TabIndex = 1;
+            this.entityName.Size = new System.Drawing.Size(626, 20);
+            this.entityName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entityNameFrame.Controls.Add(this.entityName);
+            this.Controls.Add(this.entityNameFrame);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
-            this.MinimumSize = new System.Drawing.Size(416, 339);
+            this.MinimumSize = new System.Drawing.Size(416, 344);
             this.Name = "AddEntity_Function";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Create Function Entity";
+            this.entityNameFrame.ResumeLayout(false);
+            this.entityNameFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame entityNameFrame;
 
-        private System.Windows.Forms.CheckBox addDefaultParams;
-        private System.Windows.Forms.Button createEntity;
+        private OpenCAGE.Theming.OCCheckBox addDefaultParams;
+        private OpenCAGE.Theming.OCButton createEntity;
         private System.Windows.Forms.TextBox entityName;
         private System.Windows.Forms.Label label1;
         private Popups.UserControls.FunctionTypeList functionTypeList1;

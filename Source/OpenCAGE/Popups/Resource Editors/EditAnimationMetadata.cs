@@ -19,7 +19,7 @@ namespace OpenCAGE
     /// and only Save puts them into the animation (every stored copy of it at once); the Animation Editor then writes
     /// ANIMATION.PAK.
     /// </summary>
-    public partial class EditAnimationMetadata : BaseWindow
+    public partial class EditAnimationMetadata : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly CathodeLib.Animation _animations;
         private readonly CathodeLib.Animation.ClipReference _clip;
@@ -51,6 +51,7 @@ namespace OpenCAGE
             : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _animations = animations;
             _clip = clip;

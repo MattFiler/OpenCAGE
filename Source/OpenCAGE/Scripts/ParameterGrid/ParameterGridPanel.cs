@@ -85,14 +85,16 @@ namespace OpenCAGE
             Controls.Add(_grid);
             Controls.Add(_tabs);
 
-            //The hidden help and commands panes otherwise have no HWND until
-            //first accessed. Give them the grid's UI thread even when invisible.
-            _grid.HandleCreated += (s, e) =>
-            {
-                foreach (Control child in _grid.Controls)
-                    if (!child.Visible && !child.IsHandleCreated)
-                        _ = child.Handle;
-            };
+            //Hidden controls inside the grid (help/commands panes and their child labels,
+            //PropertyGridView's scrollbar and lazy editor/dialog buttons, and the hidden
+            //multi-entity TabControl) otherwise have no HWND until first touched - if UIA /
+            //accessibility or a background walk touches one first, its HWND lands on the
+            //wrong thread and throws during Dispose. Give the entire subtree UI-thread HWNDs
+            //as soon as handles are created, and for any control added later on the UI thread.
+            HookTreeHandleOwnership(this);
+            HandleCreated += (s, e) => EnsureSubtreeHandlesOnUiThread(this);
+            _grid.HandleCreated += (s, e) => EnsureSubtreeHandlesOnUiThread(_grid);
+            Theming.OCPropertyGridStyler.Attach(_grid);
             _grid.DisabledItemForeColor = _grid.ViewForeColor;
             HookNumericScrolling();
             HookColourDoubleClick();
@@ -248,7 +250,43 @@ namespace OpenCAGE
             }
         }
 
+        private void HookTreeHandleOwnership(Control root)
+        {
+            if (root == null || root.IsDisposed)
+                return;
+            root.ControlAdded += OnSubtreeControlAdded;
+            foreach (Control child in root.Controls)
+                HookTreeHandleOwnership(child);
+        }
+
+        private void OnSubtreeControlAdded(object sender, ControlEventArgs e)
+        {
+            if (e?.Control == null || e.Control.IsDisposed)
+                return;
+            HookTreeHandleOwnership(e.Control);
+            if (!IsDisposed && !Disposing && IsHandleCreated && !InvokeRequired)
+                EnsureSubtreeHandlesOnUiThread(e.Control);
+        }
+
+        private void EnsureSubtreeHandlesOnUiThread(Control root)
+        {
+            if (root == null || root.IsDisposed || Disposing || IsDisposed)
+                return;
+            if (InvokeRequired)
+                return;
+            if (!root.IsHandleCreated)
+                _ = root.Handle;
+            foreach (Control child in root.Controls)
+                EnsureSubtreeHandlesOnUiThread(child);
+        }
+
 #if DEBUG
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+        [DllImport("kernel32.dll")]
+        private static extern uint GetCurrentThreadId();
+
         //InvokeRequired can return false after a parent loses its handle during shutdown.
         //Remember the inspector thread and report the original call site of a misplaced HWND.
         private readonly int _ownerThread = Environment.CurrentManagedThreadId;
@@ -270,13 +308,38 @@ namespace OpenCAGE
                     $"{Environment.CurrentManagedThreadId}, panel constructed on {_ownerThread}.\n{Environment.StackTrace}");
         }
 
+        private static void DumpControlTreeForFailure(Control control, int depth)
+        {
+            if (control == null)
+                return;
+            string indent = new string(' ', depth * 2);
+            IntPtr rawHwnd = IntPtr.Zero;
+            uint hwndThread = 0;
+            if (control.IsHandleCreated)
+            {
+                try
+                {
+                    var pi = typeof(Control).GetProperty("HandleInternal",
+                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                    if (pi != null)
+                        rawHwnd = (IntPtr)pi.GetValue(control, null);
+                    if (rawHwnd != IntPtr.Zero)
+                        hwndThread = GetWindowThreadProcessId(rawHwnd, out _);
+                }
+                catch { }
+            }
+            System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: {indent}{control.GetType().Name} '{control.Name}', " +
+                $"visible={control.Visible}, handle={control.IsHandleCreated}, hwnd=0x{rawHwnd.ToInt64():X}, hwndTid={hwndThread}, invokeRequired={control.InvokeRequired}");
+            foreach (Control child in control.Controls)
+                DumpControlTreeForFailure(child, depth + 1);
+        }
+
         //Log hidden framework frames too. Returning false leaves the debugger and exception handling intact.
         private bool TraceDisposalFailure(InvalidOperationException error)
         {
-            foreach (Control child in _grid.Controls)
-                System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: {child.GetType().Name}, handle={child.IsHandleCreated}, invokeRequired={child.InvokeRequired}");
-            System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: disposing on thread {Environment.CurrentManagedThreadId}, " +
-                $"constructed on {_ownerThread}.\n{error}\n{Environment.StackTrace}");
+            DumpControlTreeForFailure(this, 0);
+            System.Diagnostics.Debug.WriteLine($"ParameterGridPanel: disposing on managed={Environment.CurrentManagedThreadId} " +
+                $"(native={GetCurrentThreadId()}), constructed on {_ownerThread}.\n{error}\n{Environment.StackTrace}");
             return false;
         }
 #endif
@@ -814,6 +877,8 @@ namespace OpenCAGE
         private TextBox _gridEditBox;
         private System.Reflection.MethodInfo _gridCommitMethod;
         private Control _gridView;
+        private GridViewMessageHook _gridViewHook;
+        private ColourRowDoubleClickHook _gridEditHook;
 
         /* Restore the old NumericUpDown QoL: scrolling the mouse wheel over a focused numeric input steps the value.
            The wheel only steps when the cursor is actually over the edit box, so scrolling to navigate the grid is safe. */
@@ -840,8 +905,8 @@ namespace OpenCAGE
                 _gridEditBox.BackColorChanged += UpdateEditColour;
                 _grid.SelectedGridItemChanged += UpdateEditColour;
                 _gridView.MouseDown += GridView_MouseDown;
-                //The grid view paints itself without raising Paint, so its paint message is watched instead
-                new TransformRowPaintHook(this, _gridView);
+                //Single NativeWindow on _gridView for both WM_PAINT (transform row tracking) and WM_LBUTTONDBLCLK (colour picker).
+                _gridViewHook = new GridViewMessageHook(this, _gridView);
             }
             catch
             {
@@ -853,14 +918,15 @@ namespace OpenCAGE
         /* A double-click on a colour row opens the full picker. The grid's own answer to a double-click
            on a row with a value list is to step to the next entry - and the named-colour list means it
            never offers the picker's button at all - so the click is taken before the grid sees it, on
-           both the row itself (the swatch) and the edit box that sits over the value once it's selected. */
+           both the row itself (handled by _gridViewHook) and the edit box that sits over the value once it's selected. */
         private void HookColourDoubleClick()
         {
             if (_gridView == null)
                 return;
-            new ColourRowDoubleClickHook(this, _gridView);
+            if (_gridViewHook == null)
+                _gridViewHook = new GridViewMessageHook(this, _gridView);
             if (_gridEditBox != null)
-                new ColourRowDoubleClickHook(this, _gridEditBox);
+                _gridEditHook = new ColourRowDoubleClickHook(this, _gridEditBox);
         }
 
         private bool TryOpenColourPickerForSelectedRow()
@@ -889,25 +955,41 @@ namespace OpenCAGE
             return true;
         }
 
-        /* After each paint of the grid view: note which transform rows are open (see TrackTransformRows) */
-        private sealed class TransformRowPaintHook : NativeWindow
+        /* Watches PropertyGridView messages without mutating GWL_WNDPROC during WM_DESTROY.
+           Never call ReleaseHandle() inside HandleDestroyed: NativeWindow's built-in WM_NCDESTROY
+           handler calls ReleaseHandle(handleValid: false) safely, whereas calling ReleaseHandle()
+           early inside WM_DESTROY runs UnSubclass() -> SetWindowLong(GWL_WNDPROC, defWindowProc)
+           and can bypass ControlNativeWindow so WM_NCDESTROY never clears IsHandleCreated (leaving
+           a dead HWND whose GetWindowThreadProcessId == 0 and causing InvokeRequired to throw during Dispose). */
+        private sealed class GridViewMessageHook : NativeWindow
         {
             private const int WM_PAINT = 0x000F;
+            private const int WM_LBUTTONDBLCLK = 0x0203;
             private readonly ParameterGridPanel _panel;
 
-            public TransformRowPaintHook(ParameterGridPanel panel, Control control)
+            public GridViewMessageHook(ParameterGridPanel panel, Control control)
             {
                 _panel = panel;
                 if (control.IsHandleCreated)
-                    AssignHandle(control.Handle);
-                control.HandleCreated += (sender, e) => AssignHandle(control.Handle);
-                control.HandleDestroyed += (sender, e) => ReleaseHandle();
+                    Attach(control);
+                control.HandleCreated += (sender, e) => Attach(control);
+            }
+
+            private void Attach(Control control)
+            {
+                if (control.IsDisposed || !control.IsHandleCreated)
+                    return;
+                if (Handle != IntPtr.Zero)
+                    ReleaseHandle();
+                AssignHandle(control.Handle);
             }
 
             protected override void WndProc(ref Message m)
             {
+                if (m.Msg == WM_LBUTTONDBLCLK && !_panel.IsDisposed && _panel.TryOpenColourPickerForSelectedRow())
+                    return;
                 base.WndProc(ref m);
-                if (m.Msg == WM_PAINT)
+                if (m.Msg == WM_PAINT && !_panel.IsDisposed && !_panel.Disposing)
                     _panel.TrackTransformRows();
             }
         }
@@ -921,14 +1003,22 @@ namespace OpenCAGE
             {
                 _panel = panel;
                 if (control.IsHandleCreated)
-                    AssignHandle(control.Handle);
-                control.HandleCreated += (sender, e) => AssignHandle(control.Handle);
-                control.HandleDestroyed += (sender, e) => ReleaseHandle();
+                    Attach(control);
+                control.HandleCreated += (sender, e) => Attach(control);
+            }
+
+            private void Attach(Control control)
+            {
+                if (control.IsDisposed || !control.IsHandleCreated)
+                    return;
+                if (Handle != IntPtr.Zero)
+                    ReleaseHandle();
+                AssignHandle(control.Handle);
             }
 
             protected override void WndProc(ref Message m)
             {
-                if (m.Msg == WM_LBUTTONDBLCLK && _panel.TryOpenColourPickerForSelectedRow())
+                if (m.Msg == WM_LBUTTONDBLCLK && !_panel.IsDisposed && _panel.TryOpenColourPickerForSelectedRow())
                     return;
                 base.WndProc(ref m);
             }

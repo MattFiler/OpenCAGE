@@ -15,7 +15,7 @@ using static CATHODE.Models.CS2.Component.LOD;
 
 namespace AlienPAK
 {
-    public partial class ModelEditor : Form
+    public partial class ModelEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private TreeUtility _treeHelper;
         private CS2 _model = null;
@@ -32,9 +32,13 @@ namespace AlienPAK
             _model = model;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/model-editor/");
             OpenCAGE.Theming.ThemeManager.ApplyToForm(this);
             Icon = SharedFormIcon.Icon;
+
+            _controls = (ModelEditorControlsWPF)elementHost1.Child;
+            OpenCAGE.Theming.WpfTheme.Follow(_controls);
 
             _treeHelper = new TreeUtility(FileTree, TreeType.MODELS);
             //Right-click > Fracture into Debris... (the model cut into spawnable physics pieces)
@@ -48,7 +52,6 @@ namespace AlienPAK
 
             RefreshTree();
 
-            _controls = (ModelEditorControlsWPF)elementHost1.Child;
             _controls.renderMaterials.IsChecked = SettingsManager.GetBool(Settings.ShowTexOpt);
             _controls.OnEditMaterialRequested += OnEditMaterialRequested;
             _controls.OnMaterialRenderCheckChanged += OnMaterialRenderCheckChanged;

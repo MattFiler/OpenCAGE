@@ -19,7 +19,7 @@ namespace OpenCAGE.ConfigEditors
     /// same data as font_config_switch, and a BML sits beside the XML in some installs, so every variant
     /// that is present is written on save and they cannot drift apart.
     /// </summary>
-    public partial class FontConfigEditor : BaseWindow
+    public partial class FontConfigEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         //Every spelling of the font config, in the order we would rather read from
         internal static readonly string[] ConfigFiles =
@@ -38,6 +38,7 @@ namespace OpenCAGE.ConfigEditors
         public FontConfigEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/font-config/");
 
             foreach (string file in ConfigFiles)

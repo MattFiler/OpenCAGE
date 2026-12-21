@@ -183,32 +183,32 @@ namespace OpenCAGE.DockPanels
 
         private void SetupBrowserLayout()
         {
-            splitContainer1.Panel1.Controls.Remove(treeView1);
-            splitContainer1.Panel1.Controls.Remove(entity_search_box);
+            splitContainer1.Panel1.Controls.Remove(treeView1Frame);
+            splitContainer1.Panel1.Controls.Remove(entity_search_boxFrame);
             splitContainer1.Panel1.Controls.Remove(entity_search_btn);
             splitContainer1.Panel1.Controls.Remove(entity_search_clear_btn);
 
-            entity_search_box.Anchor = AnchorStyles.None;
+            entity_search_boxFrame.Anchor = AnchorStyles.None;
             entity_search_btn.Anchor = AnchorStyles.None;
             entity_search_clear_btn.Anchor = AnchorStyles.None;
 
             _treeSearchPanel = new Panel
             {
                 Dock = DockStyle.Top,
-                Height = 25,
+                Height = 27,
                 Name = "treeSearchPanel",
             };
-            _treeSearchPanel.Controls.Add(entity_search_box);
+            _treeSearchPanel.Controls.Add(entity_search_boxFrame);
             _treeSearchPanel.Controls.Add(entity_search_btn);
             _treeSearchPanel.Controls.Add(entity_search_clear_btn);
             _treeSearchPanel.Resize += TreeSearchPanel_Resize;
             LayoutTreeSearchRow();
 
-            treeView1.Anchor = AnchorStyles.None;
-            treeView1.Dock = DockStyle.Fill;
+            treeView1Frame.Anchor = AnchorStyles.None;
+            treeView1Frame.Dock = DockStyle.Fill;
 
             // Search sits above the tree only; tree and file list share the split below the toolbar.
-            splitContainer1.Panel1.Controls.Add(treeView1);
+            splitContainer1.Panel1.Controls.Add(treeView1Frame);
             splitContainer1.Panel1.Controls.Add(_treeSearchPanel);
 
             SetupFileBrowserPathRow();
@@ -233,7 +233,7 @@ namespace OpenCAGE.DockPanels
         private void SetupFileBrowserPathRow()
         {
             splitContainer1.Panel2.Controls.Remove(goBackOnPath);
-            splitContainer1.Panel2.Controls.Remove(listView1);
+            splitContainer1.Panel2.Controls.Remove(listView1Frame);
 
             goBackOnPath.Anchor = AnchorStyles.None;
 
@@ -256,10 +256,10 @@ namespace OpenCAGE.DockPanels
             _pathPanel.Resize += FileBrowserPathPanel_Resize;
             FileBrowserPathPanel_Resize(_pathPanel, EventArgs.Empty);
 
-            listView1.Anchor = AnchorStyles.None;
-            listView1.Dock = DockStyle.Fill;
+            listView1Frame.Anchor = AnchorStyles.None;
+            listView1Frame.Dock = DockStyle.Fill;
 
-            splitContainer1.Panel2.Controls.Add(listView1);
+            splitContainer1.Panel2.Controls.Add(listView1Frame);
             splitContainer1.Panel2.Controls.Add(_pathPanel);
         }
 
@@ -296,7 +296,7 @@ namespace OpenCAGE.DockPanels
              * keyboard focus rectangle runs straight under it. */
             const int buttonTop = 1;
             const int buttonHeight = 23;
-            int boxTop = buttonTop + (buttonHeight - entity_search_box.Height) / 2;
+            int boxTop = buttonTop + (buttonHeight - entity_search_boxFrame.Height) / 2;
 
             int clearWidth = showClear ? entity_search_clear_btn.Width + 2 : 0;
             entity_search_clear_btn.SetBounds(
@@ -312,11 +312,11 @@ namespace OpenCAGE.DockPanels
                 entity_search_btn.Width,
                 buttonHeight);
 
-            entity_search_box.SetBounds(
+            entity_search_boxFrame.SetBounds(
                 0,
                 boxTop,
                 Math.Max(0, _treeSearchPanel.ClientSize.Width - clearWidth - searchWidth),
-                entity_search_box.Height);
+                entity_search_boxFrame.Height);
         }
 
         private void SplitContainer1_Layout(object sender, LayoutEventArgs e)

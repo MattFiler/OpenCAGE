@@ -22,7 +22,7 @@ namespace OpenCAGE
     /// isn't offered, and the window says so rather than letting someone produce a file that looks
     /// right here and plays wrong in game.
     /// </summary>
-    public partial class EditBlendSets : BaseWindow
+    public partial class EditBlendSets : OpenCAGE.Popups.OCGalleryWindow
     {
         private CathodeLib.Animation _animations;
         private GlobalAnimClipDB.BlendSet _set;
@@ -63,6 +63,7 @@ namespace OpenCAGE
             _startOn = startingSet;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/blend-set-editor/");
             Icon = SharedFormIcon.Icon;
 

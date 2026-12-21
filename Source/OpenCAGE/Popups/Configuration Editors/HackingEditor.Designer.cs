@@ -28,16 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.hackDifficultiesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lvl1MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lvl99MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lvl3MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lvl0MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lvl2MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.timer_countdown_secondsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.number_of_alarmsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.number_of_roundsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.length_of_keycodeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.selection_angle_increase_in_degFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.outer_selection_angle_in_degFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.inner_selection_angle_in_degFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HackingEditor));
-            this.hackDifficulties = new System.Windows.Forms.ComboBox();
-            this.lvl1Max = new System.Windows.Forms.ComboBox();
+            this.hackDifficulties = new OpenCAGE.Theming.OCComboBox();
+            this.lvl1Max = new OpenCAGE.Theming.OCComboBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.lvl99Max = new System.Windows.Forms.ComboBox();
-            this.lvl3Max = new System.Windows.Forms.ComboBox();
+            this.lvl99Max = new OpenCAGE.Theming.OCComboBox();
+            this.lvl3Max = new OpenCAGE.Theming.OCComboBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.lvl0Max = new System.Windows.Forms.ComboBox();
-            this.lvl2Max = new System.Windows.Forms.ComboBox();
+            this.lvl0Max = new OpenCAGE.Theming.OCComboBox();
+            this.lvl2Max = new OpenCAGE.Theming.OCComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -66,26 +80,33 @@
             ((System.ComponentModel.ISupportInitialize)(this.outer_selection_angle_in_deg)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.inner_selection_angle_in_deg)).BeginInit();
             this.groupBox1.SuspendLayout();
+            this.hackDifficultiesFrame.SuspendLayout();
+            this.lvl1MaxFrame.SuspendLayout();
+            this.lvl99MaxFrame.SuspendLayout();
+            this.lvl3MaxFrame.SuspendLayout();
+            this.lvl0MaxFrame.SuspendLayout();
+            this.lvl2MaxFrame.SuspendLayout();
+            this.timer_countdown_secondsFrame.SuspendLayout();
+            this.number_of_alarmsFrame.SuspendLayout();
+            this.number_of_roundsFrame.SuspendLayout();
+            this.length_of_keycodeFrame.SuspendLayout();
+            this.selection_angle_increase_in_degFrame.SuspendLayout();
+            this.outer_selection_angle_in_degFrame.SuspendLayout();
+            this.inner_selection_angle_in_degFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // hackDifficulties
             // 
             this.hackDifficulties.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.hackDifficulties.FormattingEnabled = true;
-            this.hackDifficulties.Location = new System.Drawing.Point(12, 38);
             this.hackDifficulties.Name = "hackDifficulties";
-            this.hackDifficulties.Size = new System.Drawing.Size(397, 21);
-            this.hackDifficulties.TabIndex = 318;
             this.hackDifficulties.SelectedIndexChanged += new System.EventHandler(this.hackDifficulties_SelectedIndexChanged);
             // 
             // lvl1Max
             // 
             this.lvl1Max.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.lvl1Max.FormattingEnabled = true;
-            this.lvl1Max.Location = new System.Drawing.Point(12, 80);
             this.lvl1Max.Name = "lvl1Max";
-            this.lvl1Max.Size = new System.Drawing.Size(187, 21);
-            this.lvl1Max.TabIndex = 328;
             // 
             // label11
             // 
@@ -109,19 +130,13 @@
             // 
             this.lvl99Max.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.lvl99Max.FormattingEnabled = true;
-            this.lvl99Max.Location = new System.Drawing.Point(222, 80);
             this.lvl99Max.Name = "lvl99Max";
-            this.lvl99Max.Size = new System.Drawing.Size(187, 21);
-            this.lvl99Max.TabIndex = 330;
             // 
             // lvl3Max
             // 
             this.lvl3Max.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.lvl3Max.FormattingEnabled = true;
-            this.lvl3Max.Location = new System.Drawing.Point(222, 40);
             this.lvl3Max.Name = "lvl3Max";
-            this.lvl3Max.Size = new System.Drawing.Size(187, 21);
-            this.lvl3Max.TabIndex = 326;
             // 
             // label10
             // 
@@ -136,19 +151,13 @@
             // 
             this.lvl0Max.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.lvl0Max.FormattingEnabled = true;
-            this.lvl0Max.Location = new System.Drawing.Point(12, 40);
             this.lvl0Max.Name = "lvl0Max";
-            this.lvl0Max.Size = new System.Drawing.Size(187, 21);
-            this.lvl0Max.TabIndex = 324;
             // 
             // lvl2Max
             // 
             this.lvl2Max.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.lvl2Max.FormattingEnabled = true;
-            this.lvl2Max.Location = new System.Drawing.Point(12, 120);
             this.lvl2Max.Name = "lvl2Max";
-            this.lvl2Max.Size = new System.Drawing.Size(187, 21);
-            this.lvl2Max.TabIndex = 332;
             // 
             // label6
             // 
@@ -215,23 +224,86 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.timer_countdown_seconds);
-            this.groupBox2.Controls.Add(this.number_of_alarms);
-            this.groupBox2.Controls.Add(this.number_of_rounds);
-            this.groupBox2.Controls.Add(this.length_of_keycode);
-            this.groupBox2.Controls.Add(this.selection_angle_increase_in_deg);
-            this.groupBox2.Controls.Add(this.outer_selection_angle_in_deg);
-            this.groupBox2.Controls.Add(this.inner_selection_angle_in_deg);
+            // timer_countdown_secondsFrame
+            this.timer_countdown_secondsFrame.Name = "timer_countdown_secondsFrame";
+            this.timer_countdown_secondsFrame.Location = new System.Drawing.Point(222, 163);
+            this.timer_countdown_secondsFrame.Size = new System.Drawing.Size(187, 24);
+            this.timer_countdown_secondsFrame.TabIndex = 338;
+            this.timer_countdown_seconds.Size = new System.Drawing.Size(187, 20);
+            this.timer_countdown_seconds.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.timer_countdown_secondsFrame.Controls.Add(this.timer_countdown_seconds);
+            this.groupBox2.Controls.Add(this.timer_countdown_secondsFrame);
+            // number_of_alarmsFrame
+            this.number_of_alarmsFrame.Name = "number_of_alarmsFrame";
+            this.number_of_alarmsFrame.Location = new System.Drawing.Point(222, 123);
+            this.number_of_alarmsFrame.Size = new System.Drawing.Size(187, 24);
+            this.number_of_alarmsFrame.TabIndex = 340;
+            this.number_of_alarms.Size = new System.Drawing.Size(187, 20);
+            this.number_of_alarms.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.number_of_alarmsFrame.Controls.Add(this.number_of_alarms);
+            this.groupBox2.Controls.Add(this.number_of_alarmsFrame);
+            // number_of_roundsFrame
+            this.number_of_roundsFrame.Name = "number_of_roundsFrame";
+            this.number_of_roundsFrame.Location = new System.Drawing.Point(12, 201);
+            this.number_of_roundsFrame.Size = new System.Drawing.Size(187, 24);
+            this.number_of_roundsFrame.TabIndex = 337;
+            this.number_of_rounds.Size = new System.Drawing.Size(187, 20);
+            this.number_of_rounds.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.number_of_roundsFrame.Controls.Add(this.number_of_rounds);
+            this.groupBox2.Controls.Add(this.number_of_roundsFrame);
+            // length_of_keycodeFrame
+            this.length_of_keycodeFrame.Name = "length_of_keycodeFrame";
+            this.length_of_keycodeFrame.Location = new System.Drawing.Point(222, 84);
+            this.length_of_keycodeFrame.Size = new System.Drawing.Size(187, 24);
+            this.length_of_keycodeFrame.TabIndex = 339;
+            this.length_of_keycode.Size = new System.Drawing.Size(187, 20);
+            this.length_of_keycode.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.length_of_keycodeFrame.Controls.Add(this.length_of_keycode);
+            this.groupBox2.Controls.Add(this.length_of_keycodeFrame);
+            // selection_angle_increase_in_degFrame
+            this.selection_angle_increase_in_degFrame.Name = "selection_angle_increase_in_degFrame";
+            this.selection_angle_increase_in_degFrame.Location = new System.Drawing.Point(12, 165);
+            this.selection_angle_increase_in_degFrame.Size = new System.Drawing.Size(187, 20);
+            this.selection_angle_increase_in_degFrame.TabIndex = 336;
+            this.selection_angle_increase_in_deg.Size = new System.Drawing.Size(187, 20);
+            this.selection_angle_increase_in_deg.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.selection_angle_increase_in_degFrame.Controls.Add(this.selection_angle_increase_in_deg);
+            this.groupBox2.Controls.Add(this.selection_angle_increase_in_degFrame);
+            // outer_selection_angle_in_degFrame
+            this.outer_selection_angle_in_degFrame.Name = "outer_selection_angle_in_degFrame";
+            this.outer_selection_angle_in_degFrame.Location = new System.Drawing.Point(12, 123);
+            this.outer_selection_angle_in_degFrame.Size = new System.Drawing.Size(187, 24);
+            this.outer_selection_angle_in_degFrame.TabIndex = 335;
+            this.outer_selection_angle_in_deg.Size = new System.Drawing.Size(187, 20);
+            this.outer_selection_angle_in_deg.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.outer_selection_angle_in_degFrame.Controls.Add(this.outer_selection_angle_in_deg);
+            this.groupBox2.Controls.Add(this.outer_selection_angle_in_degFrame);
+            // inner_selection_angle_in_degFrame
+            this.inner_selection_angle_in_degFrame.Name = "inner_selection_angle_in_degFrame";
+            this.inner_selection_angle_in_degFrame.Location = new System.Drawing.Point(12, 84);
+            this.inner_selection_angle_in_degFrame.Size = new System.Drawing.Size(187, 24);
+            this.inner_selection_angle_in_degFrame.TabIndex = 334;
+            this.inner_selection_angle_in_deg.Size = new System.Drawing.Size(187, 20);
+            this.inner_selection_angle_in_deg.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.inner_selection_angle_in_degFrame.Controls.Add(this.inner_selection_angle_in_deg);
+            this.groupBox2.Controls.Add(this.inner_selection_angle_in_degFrame);
             this.groupBox2.Controls.Add(this.label12);
             this.groupBox2.Controls.Add(this.label7);
-            this.groupBox2.Controls.Add(this.hackDifficulties);
+            // hackDifficultiesFrame
+            this.hackDifficultiesFrame.Name = "hackDifficultiesFrame";
+            this.hackDifficultiesFrame.Location = new System.Drawing.Point(12, 36);
+            this.hackDifficultiesFrame.Size = new System.Drawing.Size(397, 25);
+            this.hackDifficultiesFrame.TabIndex = 318;
+            this.hackDifficulties.Size = new System.Drawing.Size(397, 21);
+            this.hackDifficultiesFrame.Controls.Add(this.hackDifficulties);
+            this.groupBox2.Controls.Add(this.hackDifficultiesFrame);
             this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label5);
             this.groupBox2.Controls.Add(this.label6);
-            this.groupBox2.Location = new System.Drawing.Point(12, 174);
+            this.groupBox2.Location = new System.Drawing.Point(12, 210);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(421, 236);
             this.groupBox2.TabIndex = 323;
@@ -240,87 +312,66 @@
             // 
             // timer_countdown_seconds
             // 
-            this.timer_countdown_seconds.Location = new System.Drawing.Point(222, 165);
             this.timer_countdown_seconds.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.timer_countdown_seconds.Name = "timer_countdown_seconds";
-            this.timer_countdown_seconds.Size = new System.Drawing.Size(187, 20);
-            this.timer_countdown_seconds.TabIndex = 338;
             // 
             // number_of_alarms
             // 
-            this.number_of_alarms.Location = new System.Drawing.Point(222, 125);
             this.number_of_alarms.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.number_of_alarms.Name = "number_of_alarms";
-            this.number_of_alarms.Size = new System.Drawing.Size(187, 20);
-            this.number_of_alarms.TabIndex = 340;
             // 
             // number_of_rounds
             // 
-            this.number_of_rounds.Location = new System.Drawing.Point(12, 203);
             this.number_of_rounds.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.number_of_rounds.Name = "number_of_rounds";
-            this.number_of_rounds.Size = new System.Drawing.Size(187, 20);
-            this.number_of_rounds.TabIndex = 337;
             // 
             // length_of_keycode
             // 
-            this.length_of_keycode.Location = new System.Drawing.Point(222, 86);
             this.length_of_keycode.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.length_of_keycode.Name = "length_of_keycode";
-            this.length_of_keycode.Size = new System.Drawing.Size(187, 20);
-            this.length_of_keycode.TabIndex = 339;
             // 
             // selection_angle_increase_in_deg
             // 
-            this.selection_angle_increase_in_deg.Location = new System.Drawing.Point(12, 165);
             this.selection_angle_increase_in_deg.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.selection_angle_increase_in_deg.Name = "selection_angle_increase_in_deg";
-            this.selection_angle_increase_in_deg.Size = new System.Drawing.Size(187, 20);
-            this.selection_angle_increase_in_deg.TabIndex = 336;
             // 
             // outer_selection_angle_in_deg
             // 
-            this.outer_selection_angle_in_deg.Location = new System.Drawing.Point(12, 125);
             this.outer_selection_angle_in_deg.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.outer_selection_angle_in_deg.Name = "outer_selection_angle_in_deg";
-            this.outer_selection_angle_in_deg.Size = new System.Drawing.Size(187, 20);
-            this.outer_selection_angle_in_deg.TabIndex = 335;
             // 
             // inner_selection_angle_in_deg
             // 
-            this.inner_selection_angle_in_deg.Location = new System.Drawing.Point(12, 86);
             this.inner_selection_angle_in_deg.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.inner_selection_angle_in_deg.Name = "inner_selection_angle_in_deg";
-            this.inner_selection_angle_in_deg.Size = new System.Drawing.Size(187, 20);
-            this.inner_selection_angle_in_deg.TabIndex = 334;
             // 
             // label12
             // 
@@ -352,16 +403,51 @@
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.label8);
-            this.groupBox1.Controls.Add(this.lvl99Max);
+            // lvl99MaxFrame
+            this.lvl99MaxFrame.Name = "lvl99MaxFrame";
+            this.lvl99MaxFrame.Location = new System.Drawing.Point(222, 78);
+            this.lvl99MaxFrame.Size = new System.Drawing.Size(187, 25);
+            this.lvl99MaxFrame.TabIndex = 330;
+            this.lvl99Max.Size = new System.Drawing.Size(187, 21);
+            this.lvl99MaxFrame.Controls.Add(this.lvl99Max);
+            this.groupBox1.Controls.Add(this.lvl99MaxFrame);
             this.groupBox1.Controls.Add(this.label13);
-            this.groupBox1.Controls.Add(this.lvl3Max);
+            // lvl3MaxFrame
+            this.lvl3MaxFrame.Name = "lvl3MaxFrame";
+            this.lvl3MaxFrame.Location = new System.Drawing.Point(222, 38);
+            this.lvl3MaxFrame.Size = new System.Drawing.Size(187, 25);
+            this.lvl3MaxFrame.TabIndex = 326;
+            this.lvl3Max.Size = new System.Drawing.Size(187, 21);
+            this.lvl3MaxFrame.Controls.Add(this.lvl3Max);
+            this.groupBox1.Controls.Add(this.lvl3MaxFrame);
             this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Controls.Add(this.label10);
-            this.groupBox1.Controls.Add(this.lvl2Max);
+            // lvl2MaxFrame
+            this.lvl2MaxFrame.Name = "lvl2MaxFrame";
+            this.lvl2MaxFrame.Location = new System.Drawing.Point(12, 118);
+            this.lvl2MaxFrame.Size = new System.Drawing.Size(187, 25);
+            this.lvl2MaxFrame.TabIndex = 332;
+            this.lvl2Max.Size = new System.Drawing.Size(187, 21);
+            this.lvl2MaxFrame.Controls.Add(this.lvl2Max);
+            this.groupBox1.Controls.Add(this.lvl2MaxFrame);
             this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Controls.Add(this.lvl1Max);
-            this.groupBox1.Controls.Add(this.lvl0Max);
-            this.groupBox1.Location = new System.Drawing.Point(12, 12);
+            // lvl1MaxFrame
+            this.lvl1MaxFrame.Name = "lvl1MaxFrame";
+            this.lvl1MaxFrame.Location = new System.Drawing.Point(12, 78);
+            this.lvl1MaxFrame.Size = new System.Drawing.Size(187, 25);
+            this.lvl1MaxFrame.TabIndex = 328;
+            this.lvl1Max.Size = new System.Drawing.Size(187, 21);
+            this.lvl1MaxFrame.Controls.Add(this.lvl1Max);
+            this.groupBox1.Controls.Add(this.lvl1MaxFrame);
+            // lvl0MaxFrame
+            this.lvl0MaxFrame.Name = "lvl0MaxFrame";
+            this.lvl0MaxFrame.Location = new System.Drawing.Point(12, 38);
+            this.lvl0MaxFrame.Size = new System.Drawing.Size(187, 25);
+            this.lvl0MaxFrame.TabIndex = 324;
+            this.lvl0Max.Size = new System.Drawing.Size(187, 21);
+            this.lvl0MaxFrame.Controls.Add(this.lvl0Max);
+            this.groupBox1.Controls.Add(this.lvl0MaxFrame);
+            this.groupBox1.Location = new System.Drawing.Point(12, 48);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(421, 156);
             this.groupBox1.TabIndex = 334;
@@ -369,11 +455,19 @@
             this.groupBox1.Text = "Max Difficulties";            // 
             // HackingEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(442, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(442, 421);
+            this.ClientSize = new System.Drawing.Size(442, 457);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -392,26 +486,66 @@
             ((System.ComponentModel.ISupportInitialize)(this.inner_selection_angle_in_deg)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.hackDifficultiesFrame.ResumeLayout(false);
+            this.hackDifficultiesFrame.PerformLayout();
+            this.lvl1MaxFrame.ResumeLayout(false);
+            this.lvl1MaxFrame.PerformLayout();
+            this.lvl99MaxFrame.ResumeLayout(false);
+            this.lvl99MaxFrame.PerformLayout();
+            this.lvl3MaxFrame.ResumeLayout(false);
+            this.lvl3MaxFrame.PerformLayout();
+            this.lvl0MaxFrame.ResumeLayout(false);
+            this.lvl0MaxFrame.PerformLayout();
+            this.lvl2MaxFrame.ResumeLayout(false);
+            this.lvl2MaxFrame.PerformLayout();
+            this.timer_countdown_secondsFrame.ResumeLayout(false);
+            this.timer_countdown_secondsFrame.PerformLayout();
+            this.number_of_alarmsFrame.ResumeLayout(false);
+            this.number_of_alarmsFrame.PerformLayout();
+            this.number_of_roundsFrame.ResumeLayout(false);
+            this.number_of_roundsFrame.PerformLayout();
+            this.length_of_keycodeFrame.ResumeLayout(false);
+            this.length_of_keycodeFrame.PerformLayout();
+            this.selection_angle_increase_in_degFrame.ResumeLayout(false);
+            this.selection_angle_increase_in_degFrame.PerformLayout();
+            this.outer_selection_angle_in_degFrame.ResumeLayout(false);
+            this.outer_selection_angle_in_degFrame.PerformLayout();
+            this.inner_selection_angle_in_degFrame.ResumeLayout(false);
+            this.inner_selection_angle_in_degFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.ComboBox lvl1Max;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame hackDifficultiesFrame;
+        private OpenCAGE.Theming.OCInputFrame lvl1MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame lvl99MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame lvl3MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame lvl0MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame lvl2MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame timer_countdown_secondsFrame;
+        private OpenCAGE.Theming.OCInputFrame number_of_alarmsFrame;
+        private OpenCAGE.Theming.OCInputFrame number_of_roundsFrame;
+        private OpenCAGE.Theming.OCInputFrame length_of_keycodeFrame;
+        private OpenCAGE.Theming.OCInputFrame selection_angle_increase_in_degFrame;
+        private OpenCAGE.Theming.OCInputFrame outer_selection_angle_in_degFrame;
+        private OpenCAGE.Theming.OCInputFrame inner_selection_angle_in_degFrame;
+        private OpenCAGE.Theming.OCComboBox lvl1Max;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.ComboBox lvl99Max;
-        private System.Windows.Forms.ComboBox lvl3Max;
+        private OpenCAGE.Theming.OCComboBox lvl99Max;
+        private OpenCAGE.Theming.OCComboBox lvl3Max;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.ComboBox lvl0Max;
-        private System.Windows.Forms.ComboBox lvl2Max;
+        private OpenCAGE.Theming.OCComboBox lvl0Max;
+        private OpenCAGE.Theming.OCComboBox lvl2Max;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox hackDifficulties;
+        private OpenCAGE.Theming.OCComboBox hackDifficulties;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label label13;

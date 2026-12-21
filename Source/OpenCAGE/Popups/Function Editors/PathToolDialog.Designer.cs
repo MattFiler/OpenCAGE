@@ -28,12 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.reportPanel = new System.Windows.Forms.Panel();
             this._report = new OpenCAGE.Popups.ToolReportView();
             this.buttonsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this._close = new System.Windows.Forms.Button();
-            this._apply = new System.Windows.Forms.Button();
-            this._check = new System.Windows.Forms.Button();
+            this._close = new OpenCAGE.Theming.OCButton();
+            this._apply = new OpenCAGE.Theming.OCButton();
+            this._check = new OpenCAGE.Theming.OCButton();
             this._status = new System.Windows.Forms.Label();
             this._rows = new System.Windows.Forms.TableLayoutPanel();
             this.introLabel = new System.Windows.Forms.Label();
@@ -134,14 +135,22 @@
             //
             // PathToolDialog
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(544, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(544, 601);
+            this.ClientSize = new System.Drawing.Size(544, 637);
             this.Controls.Add(this.reportPanel);
             this.Controls.Add(this.buttonsPanel);
             this.Controls.Add(this._rows);
             this.Controls.Add(this.introLabel);
-            this.MinimumSize = new System.Drawing.Size(460, 420);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(460, 425);
             this.Name = "PathToolDialog";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -156,13 +165,14 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.Panel reportPanel;
         private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel buttonsPanel;
-        private System.Windows.Forms.Button _close;
-        private System.Windows.Forms.Button _apply;
-        private System.Windows.Forms.Button _check;
+        private OpenCAGE.Theming.OCButton _close;
+        private OpenCAGE.Theming.OCButton _apply;
+        private OpenCAGE.Theming.OCButton _check;
         private System.Windows.Forms.Label _status;
         private System.Windows.Forms.TableLayoutPanel _rows;
         private System.Windows.Forms.Label introLabel;

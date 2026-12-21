@@ -29,6 +29,16 @@ namespace OpenCAGE.Popups
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._treeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._updatesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._installsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.launchLevelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._nameFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._authorFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._versionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._descriptionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._changesFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this._split = new System.Windows.Forms.SplitContainer();
             this._treePanel = new System.Windows.Forms.Panel();
@@ -36,12 +46,12 @@ namespace OpenCAGE.Popups
             this._treeTip = new System.Windows.Forms.Label();
             this._meta = new System.Windows.Forms.TableLayoutPanel();
             this._saveAsLabel = new System.Windows.Forms.Label();
-            this._updates = new System.Windows.Forms.ComboBox();
+            this._updates = new OpenCAGE.Theming.OCComboBox();
             this._installsLabel = new System.Windows.Forms.Label();
-            this._installs = new System.Windows.Forms.ComboBox();
+            this._installs = new OpenCAGE.Theming.OCComboBox();
             this._installsInfo = new System.Windows.Forms.Label();
             this._launchLabel = new System.Windows.Forms.Label();
-            this.launchLevel = new System.Windows.Forms.ComboBox();
+            this.launchLevel = new OpenCAGE.Theming.OCComboBox();
             this._launchOptionsRow = new System.Windows.Forms.FlowLayoutPanel();
             this._nameLabel = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
@@ -54,13 +64,13 @@ namespace OpenCAGE.Popups
             this._changesLabel = new System.Windows.Forms.Label();
             this._changes = new System.Windows.Forms.TextBox();
             this._pictureRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._choosePicture = new System.Windows.Forms.Button();
-            this._clearPicture = new System.Windows.Forms.Button();
+            this._choosePicture = new OpenCAGE.Theming.OCButton();
+            this._clearPicture = new OpenCAGE.Theming.OCButton();
             this._picture = new System.Windows.Forms.PictureBox();
             this._summary = new System.Windows.Forms.Label();
             this._buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this._closeButton = new System.Windows.Forms.Button();
-            this._exportButton = new System.Windows.Forms.Button();
+            this._closeButton = new OpenCAGE.Theming.OCButton();
+            this._exportButton = new OpenCAGE.Theming.OCButton();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this._split)).BeginInit();
             this._split.Panel1.SuspendLayout();
@@ -71,6 +81,15 @@ namespace OpenCAGE.Popups
             this._pictureRow.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._picture)).BeginInit();
             this._buttons.SuspendLayout();
+            this._treeFrame.SuspendLayout();
+            this._updatesFrame.SuspendLayout();
+            this._installsFrame.SuspendLayout();
+            this.launchLevelFrame.SuspendLayout();
+            this._nameFrame.SuspendLayout();
+            this._authorFrame.SuspendLayout();
+            this._versionFrame.SuspendLayout();
+            this._descriptionFrame.SuspendLayout();
+            this._changesFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // _split
@@ -93,7 +112,17 @@ namespace OpenCAGE.Popups
             // 
             // _treePanel
             // 
-            this._treePanel.Controls.Add(this._tree);
+            // _treeFrame
+            this._treeFrame.Name = "_treeFrame";
+            this._treeFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._treeFrame.Location = new System.Drawing.Point(0, 36);
+            this._treeFrame.Size = new System.Drawing.Size(564, 541);
+            this._treeFrame.TabIndex = 0;
+            this._treeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._tree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._tree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._treeFrame.Controls.Add(this._tree);
+            this._treePanel.Controls.Add(this._treeFrame);
             this._treePanel.Controls.Add(this._treeTip);
             this._treePanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this._treePanel.Location = new System.Drawing.Point(0, 0);
@@ -103,12 +132,8 @@ namespace OpenCAGE.Popups
             // 
             // _tree
             // 
-            this._tree.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._tree.Location = new System.Drawing.Point(0, 36);
             this._tree.Name = "_tree";
             this._tree.ShowNodeToolTips = true;
-            this._tree.Size = new System.Drawing.Size(564, 541);
-            this._tree.TabIndex = 0;
             this._tree.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.OnAfterCheck);
             this._tree.NodeMouseClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this._tree_NodeMouseClick);
             this._tree.KeyDown += new System.Windows.Forms.KeyEventHandler(this._tree_KeyDown);
@@ -129,23 +154,94 @@ namespace OpenCAGE.Popups
             this._meta.ColumnCount = 1;
             this._meta.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this._meta.Controls.Add(this._saveAsLabel, 0, 0);
-            this._meta.Controls.Add(this._updates, 0, 1);
+            // _updatesFrame
+            this._updatesFrame.Name = "_updatesFrame";
+            this._updatesFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this._updatesFrame.Location = new System.Drawing.Point(11, 28);
+            this._updatesFrame.Size = new System.Drawing.Size(374, 21);
+            this._updatesFrame.TabIndex = 1;
+            this._updates.Size = new System.Drawing.Size(374, 21);
+            this._updatesFrame.Controls.Add(this._updates);
+            this._meta.Controls.Add(this._updatesFrame, 0, 1);
             this._meta.Controls.Add(this._installsLabel, 0, 2);
-            this._meta.Controls.Add(this._installs, 0, 3);
+            // _installsFrame
+            this._installsFrame.Name = "_installsFrame";
+            this._installsFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this._installsFrame.Location = new System.Drawing.Point(11, 80);
+            this._installsFrame.Size = new System.Drawing.Size(374, 21);
+            this._installsFrame.TabIndex = 3;
+            this._installs.Size = new System.Drawing.Size(374, 21);
+            this._installsFrame.Controls.Add(this._installs);
+            this._meta.Controls.Add(this._installsFrame, 0, 3);
             this._meta.Controls.Add(this._installsInfo, 0, 4);
             this._meta.Controls.Add(this._launchLabel, 0, 5);
-            this._meta.Controls.Add(this.launchLevel, 0, 6);
+            // launchLevelFrame
+            this.launchLevelFrame.Name = "launchLevelFrame";
+            this.launchLevelFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this.launchLevelFrame.Location = new System.Drawing.Point(11, 189);
+            this.launchLevelFrame.Size = new System.Drawing.Size(374, 21);
+            this.launchLevelFrame.TabIndex = 6;
+            this.launchLevel.Size = new System.Drawing.Size(374, 21);
+            this.launchLevelFrame.Controls.Add(this.launchLevel);
+            this._meta.Controls.Add(this.launchLevelFrame, 0, 6);
             this._meta.Controls.Add(this._launchOptionsRow, 0, 7);
             this._meta.Controls.Add(this._nameLabel, 0, 8);
-            this._meta.Controls.Add(this._name, 0, 9);
+            // _nameFrame
+            this._nameFrame.Name = "_nameFrame";
+            this._nameFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this._nameFrame.Location = new System.Drawing.Point(11, 291);
+            this._nameFrame.Size = new System.Drawing.Size(374, 20);
+            this._nameFrame.TabIndex = 9;
+            this._name.Size = new System.Drawing.Size(374, 20);
+            this._name.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._nameFrame.Controls.Add(this._name);
+            this._meta.Controls.Add(this._nameFrame, 0, 9);
             this._meta.Controls.Add(this._authorLabel, 0, 10);
-            this._meta.Controls.Add(this._author, 0, 11);
+            // _authorFrame
+            this._authorFrame.Name = "_authorFrame";
+            this._authorFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this._authorFrame.Location = new System.Drawing.Point(11, 342);
+            this._authorFrame.Size = new System.Drawing.Size(374, 20);
+            this._authorFrame.TabIndex = 11;
+            this._author.Size = new System.Drawing.Size(374, 20);
+            this._author.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._authorFrame.Controls.Add(this._author);
+            this._meta.Controls.Add(this._authorFrame, 0, 11);
             this._meta.Controls.Add(this._versionLabel, 0, 12);
-            this._meta.Controls.Add(this._version, 0, 13);
+            // _versionFrame
+            this._versionFrame.Name = "_versionFrame";
+            this._versionFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this._versionFrame.Location = new System.Drawing.Point(11, 393);
+            this._versionFrame.Size = new System.Drawing.Size(374, 20);
+            this._versionFrame.TabIndex = 13;
+            this._version.Size = new System.Drawing.Size(374, 20);
+            this._version.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._versionFrame.Controls.Add(this._version);
+            this._meta.Controls.Add(this._versionFrame, 0, 13);
             this._meta.Controls.Add(this._descriptionLabel, 0, 14);
-            this._meta.Controls.Add(this._description, 0, 15);
+            // _descriptionFrame
+            this._descriptionFrame.Name = "_descriptionFrame";
+            this._descriptionFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._descriptionFrame.Location = new System.Drawing.Point(11, 444);
+            this._descriptionFrame.Size = new System.Drawing.Size(374, 110);
+            this._descriptionFrame.TabIndex = 15;
+            this._descriptionFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._description.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._description.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._descriptionFrame.Controls.Add(this._description);
+            this._meta.Controls.Add(this._descriptionFrame, 0, 15);
             this._meta.Controls.Add(this._changesLabel, 0, 16);
-            this._meta.Controls.Add(this._changes, 0, 17);
+            // _changesFrame
+            this._changesFrame.Name = "_changesFrame";
+            this._changesFrame.Dock = System.Windows.Forms.DockStyle.Top;
+            this._changesFrame.Location = new System.Drawing.Point(11, 585);
+            this._changesFrame.Size = new System.Drawing.Size(374, 46);
+            this._changesFrame.TabIndex = 17;
+            this._changesFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._changes.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._changes.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._changesFrame.Controls.Add(this._changes);
+            this._meta.Controls.Add(this._changesFrame, 0, 17);
             this._meta.Controls.Add(this._pictureRow, 0, 18);
             this._meta.Controls.Add(this._picture, 0, 19);
             this._meta.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -188,14 +284,10 @@ namespace OpenCAGE.Popups
             // 
             // _updates
             // 
-            this._updates.Dock = System.Windows.Forms.DockStyle.Top;
             this._updates.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._updates.Items.AddRange(new object[] {
             "A new mod"});
-            this._updates.Location = new System.Drawing.Point(11, 28);
             this._updates.Name = "_updates";
-            this._updates.Size = new System.Drawing.Size(374, 21);
-            this._updates.TabIndex = 1;
             this._tips.SetToolTip(this._updates, "A new version of a mod you've installed takes its place: anyone who installs this gets it instead of the old one, not as well as it.\nIts name, author, description and picture are filled in from the old one, and its version goes up by one.");
             // 
             // _installsLabel
@@ -210,15 +302,11 @@ namespace OpenCAGE.Popups
             // 
             // _installs
             // 
-            this._installs.Dock = System.Windows.Forms.DockStyle.Top;
             this._installs.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._installs.Items.AddRange(new object[] {
             "Combines with other mods",
             "Replaces what it changes"});
-            this._installs.Location = new System.Drawing.Point(11, 80);
             this._installs.Name = "_installs";
-            this._installs.Size = new System.Drawing.Size(374, 21);
-            this._installs.TabIndex = 3;
             // 
             // _installsInfo
             // 
@@ -244,15 +332,11 @@ namespace OpenCAGE.Popups
             // 
             // launchLevel
             // 
-            this.launchLevel.Dock = System.Windows.Forms.DockStyle.Top;
             this.launchLevel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.launchLevel.Items.AddRange(new object[] {
             "Not set (its only level, or the player picks)",
             "The main menu"});
-            this.launchLevel.Location = new System.Drawing.Point(11, 189);
             this.launchLevel.Name = "launchLevel";
-            this.launchLevel.Size = new System.Drawing.Size(374, 21);
-            this.launchLevel.TabIndex = 6;
             this._tips.SetToolTip(this.launchLevel, "The level the game starts in when a player uses Launch Mod in the Mod Manager - with that level's own UI movies (Level UI Overrides), which are used only while it's played. Not set: the mod's only level, or the player picks one of its levels.");
             // 
             // _launchOptionsRow
@@ -277,11 +361,7 @@ namespace OpenCAGE.Popups
             // 
             // _name
             // 
-            this._name.Dock = System.Windows.Forms.DockStyle.Top;
-            this._name.Location = new System.Drawing.Point(11, 291);
             this._name.Name = "_name";
-            this._name.Size = new System.Drawing.Size(374, 20);
-            this._name.TabIndex = 9;
             // 
             // _authorLabel
             // 
@@ -295,11 +375,7 @@ namespace OpenCAGE.Popups
             // 
             // _author
             // 
-            this._author.Dock = System.Windows.Forms.DockStyle.Top;
-            this._author.Location = new System.Drawing.Point(11, 342);
             this._author.Name = "_author";
-            this._author.Size = new System.Drawing.Size(374, 20);
-            this._author.TabIndex = 11;
             // 
             // _versionLabel
             // 
@@ -313,11 +389,7 @@ namespace OpenCAGE.Popups
             // 
             // _version
             // 
-            this._version.Dock = System.Windows.Forms.DockStyle.Top;
-            this._version.Location = new System.Drawing.Point(11, 393);
             this._version.Name = "_version";
-            this._version.Size = new System.Drawing.Size(374, 20);
-            this._version.TabIndex = 13;
             this._version.Text = "1.0";
             // 
             // _descriptionLabel
@@ -332,13 +404,9 @@ namespace OpenCAGE.Popups
             // 
             // _description
             // 
-            this._description.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._description.Location = new System.Drawing.Point(11, 444);
             this._description.Multiline = true;
             this._description.Name = "_description";
             this._description.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._description.Size = new System.Drawing.Size(374, 110);
-            this._description.TabIndex = 15;
             // 
             // _changesLabel
             // 
@@ -352,12 +420,8 @@ namespace OpenCAGE.Popups
             // 
             // _changes
             // 
-            this._changes.Dock = System.Windows.Forms.DockStyle.Top;
-            this._changes.Location = new System.Drawing.Point(11, 585);
             this._changes.Multiline = true;
             this._changes.Name = "_changes";
-            this._changes.Size = new System.Drawing.Size(374, 46);
-            this._changes.TabIndex = 17;
             this._changes.TextChanged += new System.EventHandler(this._changes_TextChanged);
             // 
             // _pictureRow
@@ -450,13 +514,21 @@ namespace OpenCAGE.Popups
             // 
             // ModExporterForm
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(964, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(964, 641);
+            this.ClientSize = new System.Drawing.Size(964, 677);
             this.Controls.Add(this._split);
             this.Controls.Add(this._summary);
             this.Controls.Add(this._buttons);
-            this.MinimumSize = new System.Drawing.Size(760, 520);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(760, 525);
             this.Name = "ModExporterForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Create a Mod";
@@ -474,11 +546,39 @@ namespace OpenCAGE.Popups
             ((System.ComponentModel.ISupportInitialize)(this._picture)).EndInit();
             this._buttons.ResumeLayout(false);
             this._buttons.PerformLayout();
+            this._treeFrame.ResumeLayout(false);
+            this._treeFrame.PerformLayout();
+            this._updatesFrame.ResumeLayout(false);
+            this._updatesFrame.PerformLayout();
+            this._installsFrame.ResumeLayout(false);
+            this._installsFrame.PerformLayout();
+            this.launchLevelFrame.ResumeLayout(false);
+            this.launchLevelFrame.PerformLayout();
+            this._nameFrame.ResumeLayout(false);
+            this._nameFrame.PerformLayout();
+            this._authorFrame.ResumeLayout(false);
+            this._authorFrame.PerformLayout();
+            this._versionFrame.ResumeLayout(false);
+            this._versionFrame.PerformLayout();
+            this._descriptionFrame.ResumeLayout(false);
+            this._descriptionFrame.PerformLayout();
+            this._changesFrame.ResumeLayout(false);
+            this._changesFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _treeFrame;
+        private OpenCAGE.Theming.OCInputFrame _updatesFrame;
+        private OpenCAGE.Theming.OCInputFrame _installsFrame;
+        private OpenCAGE.Theming.OCInputFrame launchLevelFrame;
+        private OpenCAGE.Theming.OCInputFrame _nameFrame;
+        private OpenCAGE.Theming.OCInputFrame _authorFrame;
+        private OpenCAGE.Theming.OCInputFrame _versionFrame;
+        private OpenCAGE.Theming.OCInputFrame _descriptionFrame;
+        private OpenCAGE.Theming.OCInputFrame _changesFrame;
 
         private System.Windows.Forms.SplitContainer _split;
         private System.Windows.Forms.Panel _treePanel;
@@ -486,12 +586,12 @@ namespace OpenCAGE.Popups
         private System.Windows.Forms.Label _treeTip;
         private System.Windows.Forms.TableLayoutPanel _meta;
         private System.Windows.Forms.Label _saveAsLabel;
-        private System.Windows.Forms.ComboBox _updates;
+        private OpenCAGE.Theming.OCComboBox _updates;
         private System.Windows.Forms.Label _installsLabel;
-        private System.Windows.Forms.ComboBox _installs;
+        private OpenCAGE.Theming.OCComboBox _installs;
         private System.Windows.Forms.Label _installsInfo;
         private System.Windows.Forms.Label _launchLabel;
-        private System.Windows.Forms.ComboBox launchLevel;
+        private OpenCAGE.Theming.OCComboBox launchLevel;
         private System.Windows.Forms.FlowLayoutPanel _launchOptionsRow;
         private System.Windows.Forms.Label _nameLabel;
         private System.Windows.Forms.TextBox _name;
@@ -504,13 +604,13 @@ namespace OpenCAGE.Popups
         private System.Windows.Forms.Label _changesLabel;
         private System.Windows.Forms.TextBox _changes;
         private System.Windows.Forms.FlowLayoutPanel _pictureRow;
-        private System.Windows.Forms.Button _choosePicture;
-        private System.Windows.Forms.Button _clearPicture;
+        private OpenCAGE.Theming.OCButton _choosePicture;
+        private OpenCAGE.Theming.OCButton _clearPicture;
         private System.Windows.Forms.PictureBox _picture;
         private System.Windows.Forms.Label _summary;
         private System.Windows.Forms.FlowLayoutPanel _buttons;
-        private System.Windows.Forms.Button _closeButton;
-        private System.Windows.Forms.Button _exportButton;
+        private OpenCAGE.Theming.OCButton _closeButton;
+        private OpenCAGE.Theming.OCButton _exportButton;
         private System.Windows.Forms.ToolTip _tips;
     }
 }

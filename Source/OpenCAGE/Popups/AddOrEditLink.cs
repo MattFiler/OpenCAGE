@@ -17,7 +17,7 @@ using OpenCAGE.Popups.UserControls;
 
 namespace OpenCAGE
 {
-    public partial class AddOrEditLink : BaseWindow
+    public partial class AddOrEditLink : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action OnSaved;
 
@@ -32,6 +32,7 @@ namespace OpenCAGE
         {
             _entityDisplay = entityDisplay;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/");
             StayAboveEditor = true; //small dialog - keep it above the editor window
 
@@ -52,6 +53,7 @@ namespace OpenCAGE
         {
             _entityDisplay = entityDisplay;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/");
             StayAboveEditor = true; //small dialog - keep it above the editor window
 

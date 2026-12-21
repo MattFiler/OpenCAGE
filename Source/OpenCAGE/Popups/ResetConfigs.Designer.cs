@@ -28,30 +28,31 @@ namespace OpenCAGE.Popups
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ResetConfigs));
-            this.resetGblItem = new System.Windows.Forms.Button();
-            this.resetAlienConfigs = new System.Windows.Forms.Button();
-            this.resetRadiosity = new System.Windows.Forms.Button();
-            this.resetHairAndSkin = new System.Windows.Forms.Button();
-            this.resetGraphics = new System.Windows.Forms.Button();
-            this.resetDifficulties = new System.Windows.Forms.Button();
-            this.resetViewcones = new System.Windows.Forms.Button();
-            this.resetAmmo = new System.Windows.Forms.Button();
-            this.resetCharAttributes = new System.Windows.Forms.Button();
-            this.resetCharAssets = new System.Windows.Forms.Button();
-            this.resetPhysMats = new System.Windows.Forms.Button();
-            this.resetGlobalConst = new System.Windows.Forms.Button();
-            this.resetPermaBanks = new System.Windows.Forms.Button();
-            this.resetBehaviourTrees = new System.Windows.Forms.Button();
-            this.resetInputs = new System.Windows.Forms.Button();
-            this.resetFontConfig = new System.Windows.Forms.Button();
-            this.resetVoiceMappings = new System.Windows.Forms.Button();
-            this.resetLevelTextDBs = new System.Windows.Forms.Button();
+            this.resetGblItem = new OpenCAGE.Theming.OCButton();
+            this.resetAlienConfigs = new OpenCAGE.Theming.OCButton();
+            this.resetRadiosity = new OpenCAGE.Theming.OCButton();
+            this.resetHairAndSkin = new OpenCAGE.Theming.OCButton();
+            this.resetGraphics = new OpenCAGE.Theming.OCButton();
+            this.resetDifficulties = new OpenCAGE.Theming.OCButton();
+            this.resetViewcones = new OpenCAGE.Theming.OCButton();
+            this.resetAmmo = new OpenCAGE.Theming.OCButton();
+            this.resetCharAttributes = new OpenCAGE.Theming.OCButton();
+            this.resetCharAssets = new OpenCAGE.Theming.OCButton();
+            this.resetPhysMats = new OpenCAGE.Theming.OCButton();
+            this.resetGlobalConst = new OpenCAGE.Theming.OCButton();
+            this.resetPermaBanks = new OpenCAGE.Theming.OCButton();
+            this.resetBehaviourTrees = new OpenCAGE.Theming.OCButton();
+            this.resetInputs = new OpenCAGE.Theming.OCButton();
+            this.resetFontConfig = new OpenCAGE.Theming.OCButton();
+            this.resetVoiceMappings = new OpenCAGE.Theming.OCButton();
+            this.resetLevelTextDBs = new OpenCAGE.Theming.OCButton();
             this.SuspendLayout();
             // 
             // resetGblItem
             // 
-            this.resetGblItem.Location = new System.Drawing.Point(12, 12);
+            this.resetGblItem.Location = new System.Drawing.Point(12, 48);
             this.resetGblItem.Name = "resetGblItem";
             this.resetGblItem.Size = new System.Drawing.Size(434, 31);
             this.resetGblItem.TabIndex = 0;
@@ -61,7 +62,7 @@ namespace OpenCAGE.Popups
             // 
             // resetAlienConfigs
             // 
-            this.resetAlienConfigs.Location = new System.Drawing.Point(12, 49);
+            this.resetAlienConfigs.Location = new System.Drawing.Point(12, 85);
             this.resetAlienConfigs.Name = "resetAlienConfigs";
             this.resetAlienConfigs.Size = new System.Drawing.Size(434, 31);
             this.resetAlienConfigs.TabIndex = 1;
@@ -71,7 +72,7 @@ namespace OpenCAGE.Popups
             // 
             // resetRadiosity
             // 
-            this.resetRadiosity.Location = new System.Drawing.Point(12, 86);
+            this.resetRadiosity.Location = new System.Drawing.Point(12, 122);
             this.resetRadiosity.Name = "resetRadiosity";
             this.resetRadiosity.Size = new System.Drawing.Size(434, 31);
             this.resetRadiosity.TabIndex = 2;
@@ -81,7 +82,7 @@ namespace OpenCAGE.Popups
             // 
             // resetHairAndSkin
             // 
-            this.resetHairAndSkin.Location = new System.Drawing.Point(12, 123);
+            this.resetHairAndSkin.Location = new System.Drawing.Point(12, 159);
             this.resetHairAndSkin.Name = "resetHairAndSkin";
             this.resetHairAndSkin.Size = new System.Drawing.Size(434, 31);
             this.resetHairAndSkin.TabIndex = 3;
@@ -91,7 +92,7 @@ namespace OpenCAGE.Popups
             // 
             // resetGraphics
             // 
-            this.resetGraphics.Location = new System.Drawing.Point(12, 160);
+            this.resetGraphics.Location = new System.Drawing.Point(12, 196);
             this.resetGraphics.Name = "resetGraphics";
             this.resetGraphics.Size = new System.Drawing.Size(434, 31);
             this.resetGraphics.TabIndex = 4;
@@ -101,7 +102,7 @@ namespace OpenCAGE.Popups
             // 
             // resetDifficulties
             // 
-            this.resetDifficulties.Location = new System.Drawing.Point(12, 197);
+            this.resetDifficulties.Location = new System.Drawing.Point(12, 233);
             this.resetDifficulties.Name = "resetDifficulties";
             this.resetDifficulties.Size = new System.Drawing.Size(434, 31);
             this.resetDifficulties.TabIndex = 5;
@@ -111,7 +112,7 @@ namespace OpenCAGE.Popups
             // 
             // resetViewcones
             // 
-            this.resetViewcones.Location = new System.Drawing.Point(12, 234);
+            this.resetViewcones.Location = new System.Drawing.Point(12, 270);
             this.resetViewcones.Name = "resetViewcones";
             this.resetViewcones.Size = new System.Drawing.Size(434, 31);
             this.resetViewcones.TabIndex = 6;
@@ -121,7 +122,7 @@ namespace OpenCAGE.Popups
             // 
             // resetAmmo
             // 
-            this.resetAmmo.Location = new System.Drawing.Point(12, 271);
+            this.resetAmmo.Location = new System.Drawing.Point(12, 307);
             this.resetAmmo.Name = "resetAmmo";
             this.resetAmmo.Size = new System.Drawing.Size(434, 31);
             this.resetAmmo.TabIndex = 7;
@@ -131,7 +132,7 @@ namespace OpenCAGE.Popups
             // 
             // resetCharAttributes
             // 
-            this.resetCharAttributes.Location = new System.Drawing.Point(12, 308);
+            this.resetCharAttributes.Location = new System.Drawing.Point(12, 344);
             this.resetCharAttributes.Name = "resetCharAttributes";
             this.resetCharAttributes.Size = new System.Drawing.Size(434, 31);
             this.resetCharAttributes.TabIndex = 8;
@@ -141,7 +142,7 @@ namespace OpenCAGE.Popups
             // 
             // resetCharAssets
             // 
-            this.resetCharAssets.Location = new System.Drawing.Point(12, 345);
+            this.resetCharAssets.Location = new System.Drawing.Point(12, 381);
             this.resetCharAssets.Name = "resetCharAssets";
             this.resetCharAssets.Size = new System.Drawing.Size(434, 31);
             this.resetCharAssets.TabIndex = 9;
@@ -151,7 +152,7 @@ namespace OpenCAGE.Popups
             // 
             // resetPhysMats
             // 
-            this.resetPhysMats.Location = new System.Drawing.Point(12, 382);
+            this.resetPhysMats.Location = new System.Drawing.Point(12, 418);
             this.resetPhysMats.Name = "resetPhysMats";
             this.resetPhysMats.Size = new System.Drawing.Size(434, 31);
             this.resetPhysMats.TabIndex = 10;
@@ -161,7 +162,7 @@ namespace OpenCAGE.Popups
             // 
             // resetGlobalConst
             // 
-            this.resetGlobalConst.Location = new System.Drawing.Point(12, 419);
+            this.resetGlobalConst.Location = new System.Drawing.Point(12, 455);
             this.resetGlobalConst.Name = "resetGlobalConst";
             this.resetGlobalConst.Size = new System.Drawing.Size(434, 31);
             this.resetGlobalConst.TabIndex = 11;
@@ -171,7 +172,7 @@ namespace OpenCAGE.Popups
             // 
             // resetPermaBanks
             // 
-            this.resetPermaBanks.Location = new System.Drawing.Point(12, 456);
+            this.resetPermaBanks.Location = new System.Drawing.Point(12, 492);
             this.resetPermaBanks.Name = "resetPermaBanks";
             this.resetPermaBanks.Size = new System.Drawing.Size(434, 31);
             this.resetPermaBanks.TabIndex = 12;
@@ -181,7 +182,7 @@ namespace OpenCAGE.Popups
             // 
             // resetBehaviourTrees
             // 
-            this.resetBehaviourTrees.Location = new System.Drawing.Point(12, 493);
+            this.resetBehaviourTrees.Location = new System.Drawing.Point(12, 529);
             this.resetBehaviourTrees.Name = "resetBehaviourTrees";
             this.resetBehaviourTrees.Size = new System.Drawing.Size(434, 31);
             this.resetBehaviourTrees.TabIndex = 13;
@@ -191,7 +192,7 @@ namespace OpenCAGE.Popups
             //
             // resetInputs
             //
-            this.resetInputs.Location = new System.Drawing.Point(12, 530);
+            this.resetInputs.Location = new System.Drawing.Point(12, 566);
             this.resetInputs.Name = "resetInputs";
             this.resetInputs.Size = new System.Drawing.Size(434, 31);
             this.resetInputs.TabIndex = 14;
@@ -201,7 +202,7 @@ namespace OpenCAGE.Popups
             //
             // resetFontConfig
             //
-            this.resetFontConfig.Location = new System.Drawing.Point(12, 567);
+            this.resetFontConfig.Location = new System.Drawing.Point(12, 603);
             this.resetFontConfig.Name = "resetFontConfig";
             this.resetFontConfig.Size = new System.Drawing.Size(434, 31);
             this.resetFontConfig.TabIndex = 15;
@@ -211,7 +212,7 @@ namespace OpenCAGE.Popups
             //
             // resetVoiceMappings
             //
-            this.resetVoiceMappings.Location = new System.Drawing.Point(12, 604);
+            this.resetVoiceMappings.Location = new System.Drawing.Point(12, 640);
             this.resetVoiceMappings.Name = "resetVoiceMappings";
             this.resetVoiceMappings.Size = new System.Drawing.Size(434, 31);
             this.resetVoiceMappings.TabIndex = 16;
@@ -221,7 +222,7 @@ namespace OpenCAGE.Popups
             //
             // resetLevelTextDBs
             //
-            this.resetLevelTextDBs.Location = new System.Drawing.Point(12, 641);
+            this.resetLevelTextDBs.Location = new System.Drawing.Point(12, 677);
             this.resetLevelTextDBs.Name = "resetLevelTextDBs";
             this.resetLevelTextDBs.Size = new System.Drawing.Size(434, 31);
             this.resetLevelTextDBs.TabIndex = 17;
@@ -231,9 +232,16 @@ namespace OpenCAGE.Popups
             //
             // ResetConfigs
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(459, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(459, 684);
+            this.ClientSize = new System.Drawing.Size(459, 720);
             this.Controls.Add(this.resetLevelTextDBs);
             this.Controls.Add(this.resetVoiceMappings);
             this.Controls.Add(this.resetFontConfig);
@@ -252,6 +260,7 @@ namespace OpenCAGE.Popups
             this.Controls.Add(this.resetRadiosity);
             this.Controls.Add(this.resetAlienConfigs);
             this.Controls.Add(this.resetGblItem);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -263,24 +272,25 @@ namespace OpenCAGE.Popups
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
-        private System.Windows.Forms.Button resetInputs;
-        private System.Windows.Forms.Button resetFontConfig;
-        private System.Windows.Forms.Button resetVoiceMappings;
-        private System.Windows.Forms.Button resetLevelTextDBs;
-        private System.Windows.Forms.Button resetGblItem;
-        private System.Windows.Forms.Button resetAlienConfigs;
-        private System.Windows.Forms.Button resetRadiosity;
-        private System.Windows.Forms.Button resetHairAndSkin;
-        private System.Windows.Forms.Button resetGraphics;
-        private System.Windows.Forms.Button resetDifficulties;
-        private System.Windows.Forms.Button resetViewcones;
-        private System.Windows.Forms.Button resetAmmo;
-        private System.Windows.Forms.Button resetCharAttributes;
-        private System.Windows.Forms.Button resetCharAssets;
-        private System.Windows.Forms.Button resetPhysMats;
-        private System.Windows.Forms.Button resetGlobalConst;
-        private System.Windows.Forms.Button resetPermaBanks;
-        private System.Windows.Forms.Button resetBehaviourTrees;
+        private OpenCAGE.Theming.OCButton resetInputs;
+        private OpenCAGE.Theming.OCButton resetFontConfig;
+        private OpenCAGE.Theming.OCButton resetVoiceMappings;
+        private OpenCAGE.Theming.OCButton resetLevelTextDBs;
+        private OpenCAGE.Theming.OCButton resetGblItem;
+        private OpenCAGE.Theming.OCButton resetAlienConfigs;
+        private OpenCAGE.Theming.OCButton resetRadiosity;
+        private OpenCAGE.Theming.OCButton resetHairAndSkin;
+        private OpenCAGE.Theming.OCButton resetGraphics;
+        private OpenCAGE.Theming.OCButton resetDifficulties;
+        private OpenCAGE.Theming.OCButton resetViewcones;
+        private OpenCAGE.Theming.OCButton resetAmmo;
+        private OpenCAGE.Theming.OCButton resetCharAttributes;
+        private OpenCAGE.Theming.OCButton resetCharAssets;
+        private OpenCAGE.Theming.OCButton resetPhysMats;
+        private OpenCAGE.Theming.OCButton resetGlobalConst;
+        private OpenCAGE.Theming.OCButton resetPermaBanks;
+        private OpenCAGE.Theming.OCButton resetBehaviourTrees;
     }
 }

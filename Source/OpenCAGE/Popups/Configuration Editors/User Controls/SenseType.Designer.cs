@@ -28,6 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.positional_accuracy_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.last_sensed_expire_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_activated_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.decay_per_secondFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.trace_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.activation_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lower_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.upper_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.combined_sense_activation_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.combined_sense_min_raw_activationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.combined_sense_max_raw_activationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_raw_activationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_raw_activationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.activation_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
             this.label8 = new System.Windows.Forms.Label();
             this.positional_accuracy_scalar = new System.Windows.Forms.NumericUpDown();
             this.label7 = new System.Windows.Forms.Label();
@@ -70,6 +84,20 @@
             ((System.ComponentModel.ISupportInitialize)(this.min_raw_activation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.max_raw_activation)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.activation_scalar)).BeginInit();
+            this.positional_accuracy_scalarFrame.SuspendLayout();
+            this.last_sensed_expire_timeFrame.SuspendLayout();
+            this.min_activated_timeFrame.SuspendLayout();
+            this.decay_per_secondFrame.SuspendLayout();
+            this.trace_thresholdFrame.SuspendLayout();
+            this.activation_thresholdFrame.SuspendLayout();
+            this.lower_thresholdFrame.SuspendLayout();
+            this.upper_thresholdFrame.SuspendLayout();
+            this.combined_sense_activation_scalarFrame.SuspendLayout();
+            this.combined_sense_min_raw_activationFrame.SuspendLayout();
+            this.combined_sense_max_raw_activationFrame.SuspendLayout();
+            this.min_raw_activationFrame.SuspendLayout();
+            this.max_raw_activationFrame.SuspendLayout();
+            this.activation_scalarFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label8
@@ -84,15 +112,12 @@
             // positional_accuracy_scalar
             // 
             this.positional_accuracy_scalar.DecimalPlaces = 3;
-            this.positional_accuracy_scalar.Location = new System.Drawing.Point(5, 214);
             this.positional_accuracy_scalar.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.positional_accuracy_scalar.Name = "positional_accuracy_scalar";
-            this.positional_accuracy_scalar.Size = new System.Drawing.Size(187, 20);
-            this.positional_accuracy_scalar.TabIndex = 598;
             // 
             // label7
             // 
@@ -106,15 +131,12 @@
             // last_sensed_expire_time
             // 
             this.last_sensed_expire_time.DecimalPlaces = 3;
-            this.last_sensed_expire_time.Location = new System.Drawing.Point(223, 175);
             this.last_sensed_expire_time.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.last_sensed_expire_time.Name = "last_sensed_expire_time";
-            this.last_sensed_expire_time.Size = new System.Drawing.Size(187, 20);
-            this.last_sensed_expire_time.TabIndex = 596;
             // 
             // label6
             // 
@@ -128,15 +150,12 @@
             // min_activated_time
             // 
             this.min_activated_time.DecimalPlaces = 3;
-            this.min_activated_time.Location = new System.Drawing.Point(6, 175);
             this.min_activated_time.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_activated_time.Name = "min_activated_time";
-            this.min_activated_time.Size = new System.Drawing.Size(187, 20);
-            this.min_activated_time.TabIndex = 594;
             // 
             // label5
             // 
@@ -150,15 +169,12 @@
             // decay_per_second
             // 
             this.decay_per_second.DecimalPlaces = 3;
-            this.decay_per_second.Location = new System.Drawing.Point(6, 136);
             this.decay_per_second.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.decay_per_second.Name = "decay_per_second";
-            this.decay_per_second.Size = new System.Drawing.Size(187, 20);
-            this.decay_per_second.TabIndex = 592;
             // 
             // label4
             // 
@@ -172,15 +188,12 @@
             // trace_threshold
             // 
             this.trace_threshold.DecimalPlaces = 3;
-            this.trace_threshold.Location = new System.Drawing.Point(223, 136);
             this.trace_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.trace_threshold.Name = "trace_threshold";
-            this.trace_threshold.Size = new System.Drawing.Size(187, 20);
-            this.trace_threshold.TabIndex = 590;
             // 
             // label2
             // 
@@ -194,15 +207,12 @@
             // activation_threshold
             // 
             this.activation_threshold.DecimalPlaces = 3;
-            this.activation_threshold.Location = new System.Drawing.Point(223, 97);
             this.activation_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.activation_threshold.Name = "activation_threshold";
-            this.activation_threshold.Size = new System.Drawing.Size(187, 20);
-            this.activation_threshold.TabIndex = 588;
             // 
             // label3
             // 
@@ -216,28 +226,22 @@
             // lower_threshold
             // 
             this.lower_threshold.DecimalPlaces = 3;
-            this.lower_threshold.Location = new System.Drawing.Point(7, 97);
             this.lower_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.lower_threshold.Name = "lower_threshold";
-            this.lower_threshold.Size = new System.Drawing.Size(49, 20);
-            this.lower_threshold.TabIndex = 584;
             // 
             // upper_threshold
             // 
             this.upper_threshold.DecimalPlaces = 3;
-            this.upper_threshold.Location = new System.Drawing.Point(144, 97);
             this.upper_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.upper_threshold.Name = "upper_threshold";
-            this.upper_threshold.Size = new System.Drawing.Size(49, 20);
-            this.upper_threshold.TabIndex = 585;
             // 
             // label9
             // 
@@ -260,15 +264,12 @@
             // combined_sense_activation_scalar
             // 
             this.combined_sense_activation_scalar.DecimalPlaces = 3;
-            this.combined_sense_activation_scalar.Location = new System.Drawing.Point(222, 58);
             this.combined_sense_activation_scalar.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.combined_sense_activation_scalar.Name = "combined_sense_activation_scalar";
-            this.combined_sense_activation_scalar.Size = new System.Drawing.Size(187, 20);
-            this.combined_sense_activation_scalar.TabIndex = 582;
             // 
             // label22
             // 
@@ -282,28 +283,22 @@
             // combined_sense_min_raw_activation
             // 
             this.combined_sense_min_raw_activation.DecimalPlaces = 3;
-            this.combined_sense_min_raw_activation.Location = new System.Drawing.Point(6, 58);
             this.combined_sense_min_raw_activation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.combined_sense_min_raw_activation.Name = "combined_sense_min_raw_activation";
-            this.combined_sense_min_raw_activation.Size = new System.Drawing.Size(49, 20);
-            this.combined_sense_min_raw_activation.TabIndex = 578;
             // 
             // combined_sense_max_raw_activation
             // 
             this.combined_sense_max_raw_activation.DecimalPlaces = 3;
-            this.combined_sense_max_raw_activation.Location = new System.Drawing.Point(143, 58);
             this.combined_sense_max_raw_activation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.combined_sense_max_raw_activation.Name = "combined_sense_max_raw_activation";
-            this.combined_sense_max_raw_activation.Size = new System.Drawing.Size(49, 20);
-            this.combined_sense_max_raw_activation.TabIndex = 579;
             // 
             // label26
             // 
@@ -317,15 +312,12 @@
             // min_raw_activation
             // 
             this.min_raw_activation.DecimalPlaces = 3;
-            this.min_raw_activation.Location = new System.Drawing.Point(5, 19);
             this.min_raw_activation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_raw_activation.Name = "min_raw_activation";
-            this.min_raw_activation.Size = new System.Drawing.Size(48, 20);
-            this.min_raw_activation.TabIndex = 574;
             // 
             // label11
             // 
@@ -339,15 +331,12 @@
             // max_raw_activation
             // 
             this.max_raw_activation.DecimalPlaces = 3;
-            this.max_raw_activation.Location = new System.Drawing.Point(142, 19);
             this.max_raw_activation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.max_raw_activation.Name = "max_raw_activation";
-            this.max_raw_activation.Size = new System.Drawing.Size(48, 20);
-            this.max_raw_activation.TabIndex = 575;
             // 
             // label18
             // 
@@ -361,15 +350,12 @@
             // activation_scalar
             // 
             this.activation_scalar.DecimalPlaces = 3;
-            this.activation_scalar.Location = new System.Drawing.Point(222, 19);
             this.activation_scalar.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.activation_scalar.Name = "activation_scalar";
-            this.activation_scalar.Size = new System.Drawing.Size(187, 20);
-            this.activation_scalar.TabIndex = 576;
             // 
             // label29
             // 
@@ -385,32 +371,144 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.label8);
-            this.Controls.Add(this.positional_accuracy_scalar);
+            // positional_accuracy_scalarFrame
+            this.positional_accuracy_scalarFrame.Name = "positional_accuracy_scalarFrame";
+            this.positional_accuracy_scalarFrame.Location = new System.Drawing.Point(5, 212);
+            this.positional_accuracy_scalarFrame.Size = new System.Drawing.Size(187, 24);
+            this.positional_accuracy_scalarFrame.TabIndex = 598;
+            this.positional_accuracy_scalar.Size = new System.Drawing.Size(187, 20);
+            this.positional_accuracy_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.positional_accuracy_scalarFrame.Controls.Add(this.positional_accuracy_scalar);
+            this.Controls.Add(this.positional_accuracy_scalarFrame);
             this.Controls.Add(this.label7);
-            this.Controls.Add(this.last_sensed_expire_time);
+            // last_sensed_expire_timeFrame
+            this.last_sensed_expire_timeFrame.Name = "last_sensed_expire_timeFrame";
+            this.last_sensed_expire_timeFrame.Location = new System.Drawing.Point(223, 173);
+            this.last_sensed_expire_timeFrame.Size = new System.Drawing.Size(187, 24);
+            this.last_sensed_expire_timeFrame.TabIndex = 596;
+            this.last_sensed_expire_time.Size = new System.Drawing.Size(187, 20);
+            this.last_sensed_expire_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.last_sensed_expire_timeFrame.Controls.Add(this.last_sensed_expire_time);
+            this.Controls.Add(this.last_sensed_expire_timeFrame);
             this.Controls.Add(this.label6);
-            this.Controls.Add(this.min_activated_time);
+            // min_activated_timeFrame
+            this.min_activated_timeFrame.Name = "min_activated_timeFrame";
+            this.min_activated_timeFrame.Location = new System.Drawing.Point(6, 173);
+            this.min_activated_timeFrame.Size = new System.Drawing.Size(187, 24);
+            this.min_activated_timeFrame.TabIndex = 594;
+            this.min_activated_time.Size = new System.Drawing.Size(187, 20);
+            this.min_activated_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_activated_timeFrame.Controls.Add(this.min_activated_time);
+            this.Controls.Add(this.min_activated_timeFrame);
             this.Controls.Add(this.label5);
-            this.Controls.Add(this.decay_per_second);
+            // decay_per_secondFrame
+            this.decay_per_secondFrame.Name = "decay_per_secondFrame";
+            this.decay_per_secondFrame.Location = new System.Drawing.Point(6, 134);
+            this.decay_per_secondFrame.Size = new System.Drawing.Size(187, 24);
+            this.decay_per_secondFrame.TabIndex = 592;
+            this.decay_per_second.Size = new System.Drawing.Size(187, 20);
+            this.decay_per_second.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.decay_per_secondFrame.Controls.Add(this.decay_per_second);
+            this.Controls.Add(this.decay_per_secondFrame);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.trace_threshold);
+            // trace_thresholdFrame
+            this.trace_thresholdFrame.Name = "trace_thresholdFrame";
+            this.trace_thresholdFrame.Location = new System.Drawing.Point(223, 134);
+            this.trace_thresholdFrame.Size = new System.Drawing.Size(187, 24);
+            this.trace_thresholdFrame.TabIndex = 590;
+            this.trace_threshold.Size = new System.Drawing.Size(187, 20);
+            this.trace_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.trace_thresholdFrame.Controls.Add(this.trace_threshold);
+            this.Controls.Add(this.trace_thresholdFrame);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.activation_threshold);
+            // activation_thresholdFrame
+            this.activation_thresholdFrame.Name = "activation_thresholdFrame";
+            this.activation_thresholdFrame.Location = new System.Drawing.Point(223, 95);
+            this.activation_thresholdFrame.Size = new System.Drawing.Size(187, 24);
+            this.activation_thresholdFrame.TabIndex = 588;
+            this.activation_threshold.Size = new System.Drawing.Size(187, 20);
+            this.activation_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.activation_thresholdFrame.Controls.Add(this.activation_threshold);
+            this.Controls.Add(this.activation_thresholdFrame);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.lower_threshold);
-            this.Controls.Add(this.upper_threshold);
+            // lower_thresholdFrame
+            this.lower_thresholdFrame.Name = "lower_thresholdFrame";
+            this.lower_thresholdFrame.Location = new System.Drawing.Point(7, 95);
+            this.lower_thresholdFrame.Size = new System.Drawing.Size(49, 24);
+            this.lower_thresholdFrame.TabIndex = 584;
+            this.lower_threshold.Size = new System.Drawing.Size(49, 20);
+            this.lower_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lower_thresholdFrame.Controls.Add(this.lower_threshold);
+            this.Controls.Add(this.lower_thresholdFrame);
+            // upper_thresholdFrame
+            this.upper_thresholdFrame.Name = "upper_thresholdFrame";
+            this.upper_thresholdFrame.Location = new System.Drawing.Point(144, 95);
+            this.upper_thresholdFrame.Size = new System.Drawing.Size(49, 24);
+            this.upper_thresholdFrame.TabIndex = 585;
+            this.upper_threshold.Size = new System.Drawing.Size(49, 20);
+            this.upper_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.upper_thresholdFrame.Controls.Add(this.upper_threshold);
+            this.Controls.Add(this.upper_thresholdFrame);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.label21);
-            this.Controls.Add(this.combined_sense_activation_scalar);
+            // combined_sense_activation_scalarFrame
+            this.combined_sense_activation_scalarFrame.Name = "combined_sense_activation_scalarFrame";
+            this.combined_sense_activation_scalarFrame.Location = new System.Drawing.Point(222, 56);
+            this.combined_sense_activation_scalarFrame.Size = new System.Drawing.Size(187, 24);
+            this.combined_sense_activation_scalarFrame.TabIndex = 582;
+            this.combined_sense_activation_scalar.Size = new System.Drawing.Size(187, 20);
+            this.combined_sense_activation_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.combined_sense_activation_scalarFrame.Controls.Add(this.combined_sense_activation_scalar);
+            this.Controls.Add(this.combined_sense_activation_scalarFrame);
             this.Controls.Add(this.label22);
-            this.Controls.Add(this.combined_sense_min_raw_activation);
-            this.Controls.Add(this.combined_sense_max_raw_activation);
+            // combined_sense_min_raw_activationFrame
+            this.combined_sense_min_raw_activationFrame.Name = "combined_sense_min_raw_activationFrame";
+            this.combined_sense_min_raw_activationFrame.Location = new System.Drawing.Point(6, 56);
+            this.combined_sense_min_raw_activationFrame.Size = new System.Drawing.Size(49, 24);
+            this.combined_sense_min_raw_activationFrame.TabIndex = 578;
+            this.combined_sense_min_raw_activation.Size = new System.Drawing.Size(49, 20);
+            this.combined_sense_min_raw_activation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.combined_sense_min_raw_activationFrame.Controls.Add(this.combined_sense_min_raw_activation);
+            this.Controls.Add(this.combined_sense_min_raw_activationFrame);
+            // combined_sense_max_raw_activationFrame
+            this.combined_sense_max_raw_activationFrame.Name = "combined_sense_max_raw_activationFrame";
+            this.combined_sense_max_raw_activationFrame.Location = new System.Drawing.Point(143, 56);
+            this.combined_sense_max_raw_activationFrame.Size = new System.Drawing.Size(49, 24);
+            this.combined_sense_max_raw_activationFrame.TabIndex = 579;
+            this.combined_sense_max_raw_activation.Size = new System.Drawing.Size(49, 20);
+            this.combined_sense_max_raw_activation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.combined_sense_max_raw_activationFrame.Controls.Add(this.combined_sense_max_raw_activation);
+            this.Controls.Add(this.combined_sense_max_raw_activationFrame);
             this.Controls.Add(this.label26);
-            this.Controls.Add(this.min_raw_activation);
+            // min_raw_activationFrame
+            this.min_raw_activationFrame.Name = "min_raw_activationFrame";
+            this.min_raw_activationFrame.Location = new System.Drawing.Point(5, 17);
+            this.min_raw_activationFrame.Size = new System.Drawing.Size(48, 24);
+            this.min_raw_activationFrame.TabIndex = 574;
+            this.min_raw_activation.Size = new System.Drawing.Size(48, 20);
+            this.min_raw_activation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_raw_activationFrame.Controls.Add(this.min_raw_activation);
+            this.Controls.Add(this.min_raw_activationFrame);
             this.Controls.Add(this.label11);
-            this.Controls.Add(this.max_raw_activation);
+            // max_raw_activationFrame
+            this.max_raw_activationFrame.Name = "max_raw_activationFrame";
+            this.max_raw_activationFrame.Location = new System.Drawing.Point(142, 17);
+            this.max_raw_activationFrame.Size = new System.Drawing.Size(48, 24);
+            this.max_raw_activationFrame.TabIndex = 575;
+            this.max_raw_activation.Size = new System.Drawing.Size(48, 20);
+            this.max_raw_activation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_raw_activationFrame.Controls.Add(this.max_raw_activation);
+            this.Controls.Add(this.max_raw_activationFrame);
             this.Controls.Add(this.label18);
-            this.Controls.Add(this.activation_scalar);
+            // activation_scalarFrame
+            this.activation_scalarFrame.Name = "activation_scalarFrame";
+            this.activation_scalarFrame.Location = new System.Drawing.Point(222, 17);
+            this.activation_scalarFrame.Size = new System.Drawing.Size(187, 24);
+            this.activation_scalarFrame.TabIndex = 576;
+            this.activation_scalar.Size = new System.Drawing.Size(187, 20);
+            this.activation_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.activation_scalarFrame.Controls.Add(this.activation_scalar);
+            this.Controls.Add(this.activation_scalarFrame);
             this.Controls.Add(this.label29);
             this.Name = "SenseType";
             this.Size = new System.Drawing.Size(414, 241);
@@ -428,12 +526,54 @@
             ((System.ComponentModel.ISupportInitialize)(this.min_raw_activation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.max_raw_activation)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.activation_scalar)).EndInit();
+            this.positional_accuracy_scalarFrame.ResumeLayout(false);
+            this.positional_accuracy_scalarFrame.PerformLayout();
+            this.last_sensed_expire_timeFrame.ResumeLayout(false);
+            this.last_sensed_expire_timeFrame.PerformLayout();
+            this.min_activated_timeFrame.ResumeLayout(false);
+            this.min_activated_timeFrame.PerformLayout();
+            this.decay_per_secondFrame.ResumeLayout(false);
+            this.decay_per_secondFrame.PerformLayout();
+            this.trace_thresholdFrame.ResumeLayout(false);
+            this.trace_thresholdFrame.PerformLayout();
+            this.activation_thresholdFrame.ResumeLayout(false);
+            this.activation_thresholdFrame.PerformLayout();
+            this.lower_thresholdFrame.ResumeLayout(false);
+            this.lower_thresholdFrame.PerformLayout();
+            this.upper_thresholdFrame.ResumeLayout(false);
+            this.upper_thresholdFrame.PerformLayout();
+            this.combined_sense_activation_scalarFrame.ResumeLayout(false);
+            this.combined_sense_activation_scalarFrame.PerformLayout();
+            this.combined_sense_min_raw_activationFrame.ResumeLayout(false);
+            this.combined_sense_min_raw_activationFrame.PerformLayout();
+            this.combined_sense_max_raw_activationFrame.ResumeLayout(false);
+            this.combined_sense_max_raw_activationFrame.PerformLayout();
+            this.min_raw_activationFrame.ResumeLayout(false);
+            this.min_raw_activationFrame.PerformLayout();
+            this.max_raw_activationFrame.ResumeLayout(false);
+            this.max_raw_activationFrame.PerformLayout();
+            this.activation_scalarFrame.ResumeLayout(false);
+            this.activation_scalarFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame positional_accuracy_scalarFrame;
+        private OpenCAGE.Theming.OCInputFrame last_sensed_expire_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame min_activated_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame decay_per_secondFrame;
+        private OpenCAGE.Theming.OCInputFrame trace_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame activation_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame lower_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame upper_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame combined_sense_activation_scalarFrame;
+        private OpenCAGE.Theming.OCInputFrame combined_sense_min_raw_activationFrame;
+        private OpenCAGE.Theming.OCInputFrame combined_sense_max_raw_activationFrame;
+        private OpenCAGE.Theming.OCInputFrame min_raw_activationFrame;
+        private OpenCAGE.Theming.OCInputFrame max_raw_activationFrame;
+        private OpenCAGE.Theming.OCInputFrame activation_scalarFrame;
 
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.NumericUpDown positional_accuracy_scalar;

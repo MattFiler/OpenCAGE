@@ -28,9 +28,13 @@ namespace OpenCAGE.ConfigEditors
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.deviceListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.settingsGridFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.bindingGridFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.deviceLabel = new System.Windows.Forms.Label();
-            this.deviceList = new System.Windows.Forms.ListBox();
+            this.deviceList = new OpenCAGE.Theming.OCListBox();
             this.settingsGroup = new System.Windows.Forms.GroupBox();
             this.settingsGrid = new System.Windows.Forms.DataGridView();
             this.columnSetting = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -42,18 +46,21 @@ namespace OpenCAGE.ConfigEditors
             this.columnBoundTo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.columnCombo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.columnToggle = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.duplicateBinding = new System.Windows.Forms.Button();
-            this.removeBinding = new System.Windows.Forms.Button();
+            this.duplicateBinding = new OpenCAGE.Theming.OCButton();
+            this.removeBinding = new OpenCAGE.Theming.OCButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.settingsGroup.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.settingsGrid)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingGrid)).BeginInit();
+            this.deviceListFrame.SuspendLayout();
+            this.settingsGridFrame.SuspendLayout();
+            this.bindingGridFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // deviceLabel
             //
             this.deviceLabel.AutoSize = true;
-            this.deviceLabel.Location = new System.Drawing.Point(12, 9);
+            this.deviceLabel.Location = new System.Drawing.Point(12, 45);
             this.deviceLabel.Name = "deviceLabel";
             this.deviceLabel.Size = new System.Drawing.Size(96, 13);
             this.deviceLabel.TabIndex = 0;
@@ -63,18 +70,24 @@ namespace OpenCAGE.ConfigEditors
             //
             this.deviceList.FormattingEnabled = true;
             this.deviceList.IntegralHeight = false;
-            this.deviceList.Location = new System.Drawing.Point(15, 28);
             this.deviceList.Name = "deviceList";
-            this.deviceList.Size = new System.Drawing.Size(290, 280);
-            this.deviceList.TabIndex = 1;
             this.toolTip1.SetToolTip(this.deviceList, "Each gamepad preset is a controller layout the game\'s options can switch to; pres" +
         "et 0 (no preset) is the default one.");
             this.deviceList.SelectedIndexChanged += new System.EventHandler(this.deviceList_SelectedIndexChanged);
             //
             // settingsGroup
             //
-            this.settingsGroup.Controls.Add(this.settingsGrid);
-            this.settingsGroup.Location = new System.Drawing.Point(15, 320);
+            // settingsGridFrame
+            this.settingsGridFrame.Name = "settingsGridFrame";
+            this.settingsGridFrame.Location = new System.Drawing.Point(12, 22);
+            this.settingsGridFrame.Size = new System.Drawing.Size(266, 174);
+            this.settingsGridFrame.TabIndex = 0;
+            this.settingsGridFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.settingsGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.settingsGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.settingsGridFrame.Controls.Add(this.settingsGrid);
+            this.settingsGroup.Controls.Add(this.settingsGridFrame);
+            this.settingsGroup.Location = new System.Drawing.Point(15, 356);
             this.settingsGroup.Name = "settingsGroup";
             this.settingsGroup.Size = new System.Drawing.Size(290, 208);
             this.settingsGroup.TabIndex = 2;
@@ -91,12 +104,9 @@ namespace OpenCAGE.ConfigEditors
             this.columnSetting,
             this.columnSettingValue});
             this.settingsGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnKeystrokeOrF2;
-            this.settingsGrid.Location = new System.Drawing.Point(12, 22);
             this.settingsGrid.MultiSelect = false;
             this.settingsGrid.Name = "settingsGrid";
             this.settingsGrid.RowHeadersVisible = false;
-            this.settingsGrid.Size = new System.Drawing.Size(266, 174);
-            this.settingsGrid.TabIndex = 0;
             this.settingsGrid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.settingsGrid_CellValueChanged);
             this.settingsGrid.CurrentCellDirtyStateChanged += new System.EventHandler(this.settingsGrid_CurrentCellDirtyStateChanged);
             //
@@ -116,7 +126,7 @@ namespace OpenCAGE.ConfigEditors
             // bindingsLabel
             //
             this.bindingsLabel.AutoSize = true;
-            this.bindingsLabel.Location = new System.Drawing.Point(320, 9);
+            this.bindingsLabel.Location = new System.Drawing.Point(320, 45);
             this.bindingsLabel.Name = "bindingsLabel";
             this.bindingsLabel.Size = new System.Drawing.Size(279, 13);
             this.bindingsLabel.TabIndex = 3;
@@ -135,13 +145,10 @@ namespace OpenCAGE.ConfigEditors
             this.columnCombo,
             this.columnToggle});
             this.bindingGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnKeystrokeOrF2;
-            this.bindingGrid.Location = new System.Drawing.Point(323, 28);
             this.bindingGrid.MultiSelect = false;
             this.bindingGrid.Name = "bindingGrid";
             this.bindingGrid.RowHeadersVisible = false;
             this.bindingGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.bindingGrid.Size = new System.Drawing.Size(717, 471);
-            this.bindingGrid.TabIndex = 4;
             this.bindingGrid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.bindingGrid_CellValueChanged);
             this.bindingGrid.CurrentCellDirtyStateChanged += new System.EventHandler(this.bindingGrid_CurrentCellDirtyStateChanged);
             this.bindingGrid.SelectionChanged += new System.EventHandler(this.bindingGrid_SelectionChanged);
@@ -188,7 +195,7 @@ namespace OpenCAGE.ConfigEditors
             //
             // duplicateBinding
             //
-            this.duplicateBinding.Location = new System.Drawing.Point(323, 505);
+            this.duplicateBinding.Location = new System.Drawing.Point(323, 541);
             this.duplicateBinding.Name = "duplicateBinding";
             this.duplicateBinding.Size = new System.Drawing.Size(160, 23);
             this.duplicateBinding.TabIndex = 5;
@@ -200,7 +207,7 @@ namespace OpenCAGE.ConfigEditors
             //
             // removeBinding
             //
-            this.removeBinding.Location = new System.Drawing.Point(489, 505);
+            this.removeBinding.Location = new System.Drawing.Point(489, 541);
             this.removeBinding.Name = "removeBinding";
             this.removeBinding.Size = new System.Drawing.Size(160, 23);
             this.removeBinding.TabIndex = 6;
@@ -210,16 +217,42 @@ namespace OpenCAGE.ConfigEditors
             //
             // InputsEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1054, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1054, 541);
+            this.ClientSize = new System.Drawing.Size(1054, 577);
             this.Controls.Add(this.removeBinding);
             this.Controls.Add(this.duplicateBinding);
-            this.Controls.Add(this.bindingGrid);
+            // bindingGridFrame
+            this.bindingGridFrame.Name = "bindingGridFrame";
+            this.bindingGridFrame.Location = new System.Drawing.Point(323, 64);
+            this.bindingGridFrame.Size = new System.Drawing.Size(717, 471);
+            this.bindingGridFrame.TabIndex = 4;
+            this.bindingGridFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.bindingGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bindingGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.bindingGridFrame.Controls.Add(this.bindingGrid);
+            this.Controls.Add(this.bindingGridFrame);
             this.Controls.Add(this.bindingsLabel);
             this.Controls.Add(this.settingsGroup);
-            this.Controls.Add(this.deviceList);
+            // deviceListFrame
+            this.deviceListFrame.Name = "deviceListFrame";
+            this.deviceListFrame.Location = new System.Drawing.Point(15, 64);
+            this.deviceListFrame.Size = new System.Drawing.Size(290, 280);
+            this.deviceListFrame.TabIndex = 1;
+            this.deviceListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.deviceList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.deviceList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.deviceListFrame.Controls.Add(this.deviceList);
+            this.Controls.Add(this.deviceListFrame);
             this.Controls.Add(this.deviceLabel);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
             this.Name = "InputsEditor";
@@ -228,15 +261,25 @@ namespace OpenCAGE.ConfigEditors
             this.settingsGroup.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.settingsGrid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bindingGrid)).EndInit();
+            this.deviceListFrame.ResumeLayout(false);
+            this.deviceListFrame.PerformLayout();
+            this.settingsGridFrame.ResumeLayout(false);
+            this.settingsGridFrame.PerformLayout();
+            this.bindingGridFrame.ResumeLayout(false);
+            this.bindingGridFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame deviceListFrame;
+        private OpenCAGE.Theming.OCInputFrame settingsGridFrame;
+        private OpenCAGE.Theming.OCInputFrame bindingGridFrame;
 
         private System.Windows.Forms.Label deviceLabel;
-        private System.Windows.Forms.ListBox deviceList;
+        private OpenCAGE.Theming.OCListBox deviceList;
         private System.Windows.Forms.GroupBox settingsGroup;
         private System.Windows.Forms.DataGridView settingsGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnSetting;
@@ -248,8 +291,8 @@ namespace OpenCAGE.ConfigEditors
         private System.Windows.Forms.DataGridViewTextBoxColumn columnBoundTo;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnCombo;
         private System.Windows.Forms.DataGridViewTextBoxColumn columnToggle;
-        private System.Windows.Forms.Button duplicateBinding;
-        private System.Windows.Forms.Button removeBinding;
+        private OpenCAGE.Theming.OCButton duplicateBinding;
+        private OpenCAGE.Theming.OCButton removeBinding;
         private System.Windows.Forms.ToolTip toolTip1;
     }
 }

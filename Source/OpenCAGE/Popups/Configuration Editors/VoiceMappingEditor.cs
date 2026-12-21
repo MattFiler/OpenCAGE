@@ -20,7 +20,7 @@ namespace OpenCAGE.Popups.Configuration_Editors
     /// character whose deeper attribute is unknown, which is what the "no voices of its own" warning here
     /// is about.
     /// </summary>
-    public partial class VoiceMappingEditor : BaseWindow
+    public partial class VoiceMappingEditor : OCGalleryWindow
     {
         private const string ConfigFile = "/DATA/CHR_INFO/CUSTOMCHARACTERVOICETYPEMAPPINGS.BIN";
 
@@ -45,6 +45,7 @@ namespace OpenCAGE.Popups.Configuration_Editors
         public VoiceMappingEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/voice-mappings/");
 
             string path = Singleton.PathToAI + ConfigFile;

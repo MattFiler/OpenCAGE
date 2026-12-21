@@ -39,7 +39,7 @@ using Task = System.Threading.Tasks.Task;
 
 namespace OpenCAGE
 {
-    public partial class CommandsEditor : Form
+    public partial class CommandsEditor : OCGalleryWindow
     {
         public DockPanel DockPanel => dockPanel;
 
@@ -115,6 +115,7 @@ namespace OpenCAGE
             //LocalDebug.CheckWriteInstanced();
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
             //Utilities > Check Level, under Recapture All Cubemaps
             OpenCAGE.Popups.LevelCheckWindow.AttachMenu(recaptureAllCubemapsToolStripMenuItem);
@@ -156,7 +157,11 @@ namespace OpenCAGE
 
             dockPanel.ShowDocumentIcon = true;
             dockPanel.DocumentStyle = DocumentStyle.DockingWindow;
+            dockPanel.Configure(vS2015BlueTheme1, vS2015DarkTheme1);
             Theming.ThemeManager.ApplyToDockPanel(dockPanel);
+            Theming.ThemeManager.ThemeChanged += ApplyStyle;
+            Disposed += (s, args) => Theming.ThemeManager.ThemeChanged -= ApplyStyle;
+            ApplyStyle();
 
             _defaultWidth = Width;
             _defaultHeight = Height;
@@ -311,6 +316,25 @@ namespace OpenCAGE
             PackageDropTarget.Attach(this);
 
             _settingUp = false;
+        }
+
+        private void ApplyStyle()
+        {
+            if (IsDisposed) return;
+            BackColor = Theming.OCStyle.Canvas;
+            toolStrip.BackColor = Theming.OCStyle.Surface;
+            statusStrip.BackColor = Theming.OCStyle.Surface;
+            statusText.ForeColor = Theming.OCStyle.Muted;
+            if (_aiAssistantStatus != null)
+            {
+                _aiAssistantStatus.BackColor = Theming.ThemeManager.IsDark ? Theming.OCStyle.Fill : Theming.OCStyle.LightActiveFill;
+                _aiAssistantStatus.ForeColor = Theming.ThemeManager.IsDark ? Color.White : Theming.OCStyle.Text;
+            }
+            dockPanel.ApplyStyle();
+            _titleBar?.Invalidate(true);
+            toolStrip?.Invalidate(true);
+            statusStrip?.Invalidate(true);
+            Invalidate(true);
         }
 
 #if ENABLE_MOD_PACKAGES

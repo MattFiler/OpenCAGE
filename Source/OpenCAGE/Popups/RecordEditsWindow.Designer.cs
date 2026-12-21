@@ -28,14 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._stepsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._planFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._idsFrame = new OpenCAGE.Theming.OCInputFrame();
             this._split = new System.Windows.Forms.SplitContainer();
             this._recording = new System.Windows.Forms.GroupBox();
-            this._steps = new System.Windows.Forms.ListBox();
+            this._steps = new OpenCAGE.Theming.OCListBox();
             this._hint = new System.Windows.Forms.Label();
             this._recordRow = new System.Windows.Forms.Panel();
-            this._record = new System.Windows.Forms.Button();
-            this._stop = new System.Windows.Forms.Button();
-            this._discard = new System.Windows.Forms.Button();
+            this._record = new OpenCAGE.Theming.OCButton();
+            this._stop = new OpenCAGE.Theming.OCButton();
+            this._discard = new OpenCAGE.Theming.OCButton();
             this._state = new System.Windows.Forms.Label();
             this._replay = new System.Windows.Forms.GroupBox();
             this._plan = new System.Windows.Forms.ListView();
@@ -45,11 +49,11 @@
             this._colNote = new System.Windows.Forms.ColumnHeader();
             this._planSummary = new System.Windows.Forms.Label();
             this._replayRow = new System.Windows.Forms.Panel();
-            this._openRecipe = new System.Windows.Forms.Button();
+            this._openRecipe = new OpenCAGE.Theming.OCButton();
             this._idsLabel = new System.Windows.Forms.Label();
-            this._ids = new System.Windows.Forms.ComboBox();
-            this._apply = new System.Windows.Forms.Button();
-            this._applyAll = new System.Windows.Forms.Button();
+            this._ids = new OpenCAGE.Theming.OCComboBox();
+            this._apply = new OpenCAGE.Theming.OCButton();
+            this._applyAll = new OpenCAGE.Theming.OCButton();
             ((System.ComponentModel.ISupportInitialize)(this._split)).BeginInit();
             this._split.Panel1.SuspendLayout();
             this._split.Panel2.SuspendLayout();
@@ -58,6 +62,9 @@
             this._recordRow.SuspendLayout();
             this._replay.SuspendLayout();
             this._replayRow.SuspendLayout();
+            this._stepsFrame.SuspendLayout();
+            this._planFrame.SuspendLayout();
+            this._idsFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _split
@@ -82,7 +89,17 @@
             //
             // _recording
             //
-            this._recording.Controls.Add(this._steps);
+            // _stepsFrame
+            this._stepsFrame.Name = "_stepsFrame";
+            this._stepsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._stepsFrame.Location = new System.Drawing.Point(8, 55);
+            this._stepsFrame.Size = new System.Drawing.Size(932, 360);
+            this._stepsFrame.TabIndex = 0;
+            this._stepsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._steps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._steps.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._stepsFrame.Controls.Add(this._steps);
+            this._recording.Controls.Add(this._stepsFrame);
             this._recording.Controls.Add(this._hint);
             this._recording.Controls.Add(this._recordRow);
             this._recording.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -96,12 +113,8 @@
             //
             // _steps
             //
-            this._steps.Dock = System.Windows.Forms.DockStyle.Fill;
             this._steps.IntegralHeight = false;
-            this._steps.Location = new System.Drawing.Point(8, 55);
             this._steps.Name = "_steps";
-            this._steps.Size = new System.Drawing.Size(932, 360);
-            this._steps.TabIndex = 0;
             //
             // _hint
             //
@@ -163,7 +176,17 @@
             //
             // _replay
             //
-            this._replay.Controls.Add(this._plan);
+            // _planFrame
+            this._planFrame.Name = "_planFrame";
+            this._planFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._planFrame.Location = new System.Drawing.Point(8, 95);
+            this._planFrame.Size = new System.Drawing.Size(932, 73);
+            this._planFrame.TabIndex = 0;
+            this._planFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._plan.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._plan.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._planFrame.Controls.Add(this._plan);
+            this._replay.Controls.Add(this._planFrame);
             this._replay.Controls.Add(this._planSummary);
             this._replay.Controls.Add(this._replayRow);
             this._replay.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -182,13 +205,9 @@
             this._colStatus,
             this._colStep,
             this._colNote});
-            this._plan.Dock = System.Windows.Forms.DockStyle.Fill;
             this._plan.FullRowSelect = true;
             this._plan.HideSelection = false;
-            this._plan.Location = new System.Drawing.Point(8, 95);
             this._plan.Name = "_plan";
-            this._plan.Size = new System.Drawing.Size(932, 73);
-            this._plan.TabIndex = 0;
             this._plan.View = System.Windows.Forms.View.Details;
             //
             // _colNumber
@@ -224,7 +243,14 @@
             //
             this._replayRow.Controls.Add(this._openRecipe);
             this._replayRow.Controls.Add(this._idsLabel);
-            this._replayRow.Controls.Add(this._ids);
+            // _idsFrame
+            this._idsFrame.Name = "_idsFrame";
+            this._idsFrame.Location = new System.Drawing.Point(150, 3);
+            this._idsFrame.Size = new System.Drawing.Size(230, 25);
+            this._idsFrame.TabIndex = 2;
+            this._ids.Size = new System.Drawing.Size(230, 21);
+            this._idsFrame.Controls.Add(this._ids);
+            this._replayRow.Controls.Add(this._idsFrame);
             this._replayRow.Controls.Add(this._apply);
             this._replayRow.Controls.Add(this._applyAll);
             this._replayRow.Dock = System.Windows.Forms.DockStyle.Top;
@@ -257,10 +283,7 @@
             "auto (keep on a copy, else new)",
             "keep the recorded ids",
             "new ids (remap)"});
-            this._ids.Location = new System.Drawing.Point(150, 5);
             this._ids.Name = "_ids";
-            this._ids.Size = new System.Drawing.Size(230, 21);
-            this._ids.TabIndex = 2;
             //
             // _apply
             //
@@ -284,11 +307,19 @@
             //
             // RecordEditsWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(964, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(964, 661);
+            this.ClientSize = new System.Drawing.Size(964, 697);
             this.Controls.Add(this._split);
-            this.MinimumSize = new System.Drawing.Size(700, 480);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(700, 485);
             this.Name = "RecordEditsWindow";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -304,21 +335,31 @@
             this._replay.ResumeLayout(false);
             this._replayRow.ResumeLayout(false);
             this._replayRow.PerformLayout();
+            this._stepsFrame.ResumeLayout(false);
+            this._stepsFrame.PerformLayout();
+            this._planFrame.ResumeLayout(false);
+            this._planFrame.PerformLayout();
+            this._idsFrame.ResumeLayout(false);
+            this._idsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _stepsFrame;
+        private OpenCAGE.Theming.OCInputFrame _planFrame;
+        private OpenCAGE.Theming.OCInputFrame _idsFrame;
 
         private System.Windows.Forms.SplitContainer _split;
         private System.Windows.Forms.GroupBox _recording;
-        private System.Windows.Forms.ListBox _steps;
+        private OpenCAGE.Theming.OCListBox _steps;
         private System.Windows.Forms.Label _hint;
         private System.Windows.Forms.Panel _recordRow;
-        private System.Windows.Forms.Button _record;
-        private System.Windows.Forms.Button _stop;
-        private System.Windows.Forms.Button _discard;
+        private OpenCAGE.Theming.OCButton _record;
+        private OpenCAGE.Theming.OCButton _stop;
+        private OpenCAGE.Theming.OCButton _discard;
         private System.Windows.Forms.Label _state;
         private System.Windows.Forms.GroupBox _replay;
         private System.Windows.Forms.ListView _plan;
@@ -328,10 +369,10 @@
         private System.Windows.Forms.ColumnHeader _colNote;
         private System.Windows.Forms.Label _planSummary;
         private System.Windows.Forms.Panel _replayRow;
-        private System.Windows.Forms.Button _openRecipe;
+        private OpenCAGE.Theming.OCButton _openRecipe;
         private System.Windows.Forms.Label _idsLabel;
-        private System.Windows.Forms.ComboBox _ids;
-        private System.Windows.Forms.Button _apply;
-        private System.Windows.Forms.Button _applyAll;
+        private OpenCAGE.Theming.OCComboBox _ids;
+        private OpenCAGE.Theming.OCButton _apply;
+        private OpenCAGE.Theming.OCButton _applyAll;
     }
 }

@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups
     /// File > Import Scene: a whole scene file into the open level (models, materials, collision, physics props, lights). Dry Run and
     /// Import run the MCP tool import_scene on a worker thread; Import is one undo step.
     /// </summary>
-    public partial class SceneImportWindow : BaseWindow
+    public partial class SceneImportWindow : OCGalleryWindow
     {
         private static SceneImportWindow _open;
 
@@ -51,6 +51,7 @@ namespace OpenCAGE.Popups
         public SceneImportWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             EnableDocumentation("https://opencage.co.uk/docs/model-editor/#import-scene");
 

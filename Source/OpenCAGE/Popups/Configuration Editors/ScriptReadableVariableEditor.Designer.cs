@@ -28,13 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.label1 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(222, 186);
+            this.label1.Location = new System.Drawing.Point(222, 222);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(220, 13);
             this.label1.TabIndex = 0;
@@ -42,10 +43,18 @@
             // 
             // ScriptReadableVariableEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(800, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(800, 486);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this._titleBar);
             this.Name = "ScriptReadableVariableEditor";
             this.Text = "ScriptReadableVariableEditor";
             this.ResumeLayout(false);
@@ -54,6 +63,7 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.Label label1;
     }

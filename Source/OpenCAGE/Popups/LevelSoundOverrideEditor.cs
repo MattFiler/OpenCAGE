@@ -19,7 +19,7 @@ namespace OpenCAGE
     /// its id), exported, or taken out - a soundbank or stream taken out is read from DATA/SOUND again on this level, and a
     /// sound changed in a soundbank goes back to the base game's audio. A summary, a search box, the list and a row of buttons.
     /// </summary>
-    public partial class LevelSoundOverrideEditor : BaseWindow
+    public partial class LevelSoundOverrideEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _package;
 
@@ -58,6 +58,7 @@ namespace OpenCAGE
         public LevelSoundOverrideEditor(string package)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _package = package;
 
             Icon = SharedFormIcon.Icon;

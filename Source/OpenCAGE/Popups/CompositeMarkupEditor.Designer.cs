@@ -28,22 +28,35 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._piecesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._nameFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._shapeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._positionXFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._positionYFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._positionZFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._rotationXFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._rotationYFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._rotationZFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._sizeXFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._sizeYFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._sizeZFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this._title = new System.Windows.Forms.Label();
             this._builtIn = new System.Windows.Forms.Label();
             this._split = new System.Windows.Forms.SplitContainer();
-            this._pieces = new System.Windows.Forms.ListBox();
+            this._pieces = new OpenCAGE.Theming.OCListBox();
             this._listButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this._newShape = new System.Windows.Forms.ComboBox();
-            this._add = new System.Windows.Forms.Button();
-            this._import = new System.Windows.Forms.Button();
-            this._duplicate = new System.Windows.Forms.Button();
-            this._remove = new System.Windows.Forms.Button();
+            this._newShape = new OpenCAGE.Theming.OCComboBox();
+            this._add = new OpenCAGE.Theming.OCButton();
+            this._import = new OpenCAGE.Theming.OCButton();
+            this._duplicate = new OpenCAGE.Theming.OCButton();
+            this._remove = new OpenCAGE.Theming.OCButton();
             this._properties = new System.Windows.Forms.TableLayoutPanel();
             this._nameCaption = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
             this._shapeCaption = new System.Windows.Forms.Label();
-            this._shape = new System.Windows.Forms.ComboBox();
+            this._shape = new OpenCAGE.Theming.OCComboBox();
             this._positionCaption = new System.Windows.Forms.Label();
             this._positionX = new System.Windows.Forms.NumericUpDown();
             this._positionY = new System.Windows.Forms.NumericUpDown();
@@ -61,7 +74,7 @@
             this._sizeHint = new System.Windows.Forms.Label();
             this._bottom = new System.Windows.Forms.Panel();
             this._status = new System.Windows.Forms.Label();
-            this._close = new System.Windows.Forms.Button();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this._split)).BeginInit();
             this._split.Panel1.SuspendLayout();
@@ -79,6 +92,18 @@
             ((System.ComponentModel.ISupportInitialize)(this._sizeY)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._sizeZ)).BeginInit();
             this._bottom.SuspendLayout();
+            this._piecesFrame.SuspendLayout();
+            this._nameFrame.SuspendLayout();
+            this._shapeFrame.SuspendLayout();
+            this._positionXFrame.SuspendLayout();
+            this._positionYFrame.SuspendLayout();
+            this._positionZFrame.SuspendLayout();
+            this._rotationXFrame.SuspendLayout();
+            this._rotationYFrame.SuspendLayout();
+            this._rotationZFrame.SuspendLayout();
+            this._sizeXFrame.SuspendLayout();
+            this._sizeYFrame.SuspendLayout();
+            this._sizeZFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _title
@@ -110,7 +135,17 @@
             //
             // _split.Panel1
             //
-            this._split.Panel1.Controls.Add(this._pieces);
+            // _piecesFrame
+            this._piecesFrame.Name = "_piecesFrame";
+            this._piecesFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._piecesFrame.Location = new System.Drawing.Point(0, 0);
+            this._piecesFrame.Size = new System.Drawing.Size(250, 244);
+            this._piecesFrame.TabIndex = 0;
+            this._piecesFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._pieces.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._pieces.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._piecesFrame.Controls.Add(this._pieces);
+            this._split.Panel1.Controls.Add(this._piecesFrame);
             this._split.Panel1.Controls.Add(this._listButtons);
             //
             // _split.Panel2
@@ -122,13 +157,9 @@
             //
             // _pieces
             //
-            this._pieces.Dock = System.Windows.Forms.DockStyle.Fill;
             this._pieces.FormattingEnabled = true;
             this._pieces.IntegralHeight = false;
-            this._pieces.Location = new System.Drawing.Point(0, 0);
             this._pieces.Name = "_pieces";
-            this._pieces.Size = new System.Drawing.Size(250, 244);
-            this._pieces.TabIndex = 0;
             this._pieces.SelectedIndexChanged += new System.EventHandler(this._pieces_SelectedIndexChanged);
             //
             // _listButtons
@@ -205,21 +236,119 @@
             this._properties.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this._properties.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this._properties.Controls.Add(this._nameCaption, 0, 0);
-            this._properties.Controls.Add(this._name, 1, 0);
+            // _nameFrame
+            this._nameFrame.Name = "_nameFrame";
+            this._nameFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._nameFrame.Location = new System.Drawing.Point(73, 4);
+            this._nameFrame.Size = new System.Drawing.Size(338, 20);
+            this._nameFrame.TabIndex = 1;
+            this._name.Size = new System.Drawing.Size(338, 20);
+            this._name.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._nameFrame.Controls.Add(this._name);
+            this._properties.Controls.Add(this._nameFrame, 1, 0);
             this._properties.Controls.Add(this._shapeCaption, 0, 1);
-            this._properties.Controls.Add(this._shape, 1, 1);
+            // _shapeFrame
+            this._shapeFrame.Name = "_shapeFrame";
+            this._shapeFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this._shapeFrame.Location = new System.Drawing.Point(73, 31);
+            this._shapeFrame.Size = new System.Drawing.Size(110, 21);
+            this._shapeFrame.TabIndex = 3;
+            this._shape.Size = new System.Drawing.Size(110, 21);
+            this._shapeFrame.Controls.Add(this._shape);
+            this._properties.Controls.Add(this._shapeFrame, 1, 1);
             this._properties.Controls.Add(this._positionCaption, 0, 2);
-            this._properties.Controls.Add(this._positionX, 1, 2);
-            this._properties.Controls.Add(this._positionY, 2, 2);
-            this._properties.Controls.Add(this._positionZ, 3, 2);
+            // _positionXFrame
+            this._positionXFrame.Name = "_positionXFrame";
+            this._positionXFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._positionXFrame.Location = new System.Drawing.Point(73, 59);
+            this._positionXFrame.Size = new System.Drawing.Size(107, 20);
+            this._positionXFrame.TabIndex = 5;
+            this._positionX.Size = new System.Drawing.Size(107, 20);
+            this._positionX.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._positionXFrame.Controls.Add(this._positionX);
+            this._properties.Controls.Add(this._positionXFrame, 1, 2);
+            // _positionYFrame
+            this._positionYFrame.Name = "_positionYFrame";
+            this._positionYFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._positionYFrame.Location = new System.Drawing.Point(186, 59);
+            this._positionYFrame.Size = new System.Drawing.Size(107, 20);
+            this._positionYFrame.TabIndex = 6;
+            this._positionY.Size = new System.Drawing.Size(107, 20);
+            this._positionY.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._positionYFrame.Controls.Add(this._positionY);
+            this._properties.Controls.Add(this._positionYFrame, 2, 2);
+            // _positionZFrame
+            this._positionZFrame.Name = "_positionZFrame";
+            this._positionZFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._positionZFrame.Location = new System.Drawing.Point(299, 59);
+            this._positionZFrame.Size = new System.Drawing.Size(112, 20);
+            this._positionZFrame.TabIndex = 7;
+            this._positionZ.Size = new System.Drawing.Size(112, 20);
+            this._positionZ.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._positionZFrame.Controls.Add(this._positionZ);
+            this._properties.Controls.Add(this._positionZFrame, 3, 2);
             this._properties.Controls.Add(this._rotationCaption, 0, 3);
-            this._properties.Controls.Add(this._rotationX, 1, 3);
-            this._properties.Controls.Add(this._rotationY, 2, 3);
-            this._properties.Controls.Add(this._rotationZ, 3, 3);
+            // _rotationXFrame
+            this._rotationXFrame.Name = "_rotationXFrame";
+            this._rotationXFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._rotationXFrame.Location = new System.Drawing.Point(73, 87);
+            this._rotationXFrame.Size = new System.Drawing.Size(107, 20);
+            this._rotationXFrame.TabIndex = 9;
+            this._rotationX.Size = new System.Drawing.Size(107, 20);
+            this._rotationX.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._rotationXFrame.Controls.Add(this._rotationX);
+            this._properties.Controls.Add(this._rotationXFrame, 1, 3);
+            // _rotationYFrame
+            this._rotationYFrame.Name = "_rotationYFrame";
+            this._rotationYFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._rotationYFrame.Location = new System.Drawing.Point(186, 87);
+            this._rotationYFrame.Size = new System.Drawing.Size(107, 20);
+            this._rotationYFrame.TabIndex = 10;
+            this._rotationY.Size = new System.Drawing.Size(107, 20);
+            this._rotationY.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._rotationYFrame.Controls.Add(this._rotationY);
+            this._properties.Controls.Add(this._rotationYFrame, 2, 3);
+            // _rotationZFrame
+            this._rotationZFrame.Name = "_rotationZFrame";
+            this._rotationZFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._rotationZFrame.Location = new System.Drawing.Point(299, 87);
+            this._rotationZFrame.Size = new System.Drawing.Size(112, 20);
+            this._rotationZFrame.TabIndex = 11;
+            this._rotationZ.Size = new System.Drawing.Size(112, 20);
+            this._rotationZ.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._rotationZFrame.Controls.Add(this._rotationZ);
+            this._properties.Controls.Add(this._rotationZFrame, 3, 3);
             this._properties.Controls.Add(this._sizeCaption, 0, 4);
-            this._properties.Controls.Add(this._sizeX, 1, 4);
-            this._properties.Controls.Add(this._sizeY, 2, 4);
-            this._properties.Controls.Add(this._sizeZ, 3, 4);
+            // _sizeXFrame
+            this._sizeXFrame.Name = "_sizeXFrame";
+            this._sizeXFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._sizeXFrame.Location = new System.Drawing.Point(73, 115);
+            this._sizeXFrame.Size = new System.Drawing.Size(107, 20);
+            this._sizeXFrame.TabIndex = 13;
+            this._sizeX.Size = new System.Drawing.Size(107, 20);
+            this._sizeX.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._sizeXFrame.Controls.Add(this._sizeX);
+            this._properties.Controls.Add(this._sizeXFrame, 1, 4);
+            // _sizeYFrame
+            this._sizeYFrame.Name = "_sizeYFrame";
+            this._sizeYFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._sizeYFrame.Location = new System.Drawing.Point(186, 115);
+            this._sizeYFrame.Size = new System.Drawing.Size(107, 20);
+            this._sizeYFrame.TabIndex = 14;
+            this._sizeY.Size = new System.Drawing.Size(107, 20);
+            this._sizeY.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._sizeYFrame.Controls.Add(this._sizeY);
+            this._properties.Controls.Add(this._sizeYFrame, 2, 4);
+            // _sizeZFrame
+            this._sizeZFrame.Name = "_sizeZFrame";
+            this._sizeZFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._sizeZFrame.Location = new System.Drawing.Point(299, 115);
+            this._sizeZFrame.Size = new System.Drawing.Size(112, 20);
+            this._sizeZFrame.TabIndex = 15;
+            this._sizeZ.Size = new System.Drawing.Size(112, 20);
+            this._sizeZ.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._sizeZFrame.Controls.Add(this._sizeZ);
+            this._properties.Controls.Add(this._sizeZFrame, 3, 4);
             this._properties.Controls.Add(this._colourCaption, 0, 5);
             this._properties.Controls.Add(this._colour, 1, 5);
             this._properties.Controls.Add(this._sizeHint, 0, 6);
@@ -251,12 +380,8 @@
             //
             // _name
             //
-            this._name.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this._properties.SetColumnSpan(this._name, 3);
-            this._name.Location = new System.Drawing.Point(73, 4);
+            this._properties.SetColumnSpan(this._nameFrame, 3);
             this._name.Name = "_name";
-            this._name.Size = new System.Drawing.Size(338, 20);
-            this._name.TabIndex = 1;
             this._name.TextChanged += new System.EventHandler(this._field_Changed);
             //
             // _shapeCaption
@@ -271,13 +396,9 @@
             //
             // _shape
             //
-            this._shape.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this._shape.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._shape.FormattingEnabled = true;
-            this._shape.Location = new System.Drawing.Point(73, 31);
             this._shape.Name = "_shape";
-            this._shape.Size = new System.Drawing.Size(110, 21);
-            this._shape.TabIndex = 3;
             this._shape.SelectedIndexChanged += new System.EventHandler(this._field_Changed);
             //
             // _positionCaption
@@ -292,43 +413,31 @@
             //
             // _positionX
             //
-            this._positionX.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._positionX.DecimalPlaces = 3;
             this._positionX.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this._positionX.Location = new System.Drawing.Point(73, 59);
             this._positionX.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this._positionX.Minimum = new decimal(new int[] { 1000, 0, 0, -2147483648 });
             this._positionX.Name = "_positionX";
-            this._positionX.Size = new System.Drawing.Size(107, 20);
-            this._positionX.TabIndex = 5;
             this._tips.SetToolTip(this._positionX, "X (metres), in the composite\'s space");
             this._positionX.ValueChanged += new System.EventHandler(this._field_Changed);
             //
             // _positionY
             //
-            this._positionY.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._positionY.DecimalPlaces = 3;
             this._positionY.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this._positionY.Location = new System.Drawing.Point(186, 59);
             this._positionY.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this._positionY.Minimum = new decimal(new int[] { 1000, 0, 0, -2147483648 });
             this._positionY.Name = "_positionY";
-            this._positionY.Size = new System.Drawing.Size(107, 20);
-            this._positionY.TabIndex = 6;
             this._tips.SetToolTip(this._positionY, "Y (metres, up)");
             this._positionY.ValueChanged += new System.EventHandler(this._field_Changed);
             //
             // _positionZ
             //
-            this._positionZ.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._positionZ.DecimalPlaces = 3;
             this._positionZ.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this._positionZ.Location = new System.Drawing.Point(299, 59);
             this._positionZ.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this._positionZ.Minimum = new decimal(new int[] { 1000, 0, 0, -2147483648 });
             this._positionZ.Name = "_positionZ";
-            this._positionZ.Size = new System.Drawing.Size(112, 20);
-            this._positionZ.TabIndex = 7;
             this._tips.SetToolTip(this._positionZ, "Z (metres, the composite\'s forward)");
             this._positionZ.ValueChanged += new System.EventHandler(this._field_Changed);
             //
@@ -344,43 +453,31 @@
             //
             // _rotationX
             //
-            this._rotationX.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._rotationX.DecimalPlaces = 1;
             this._rotationX.Increment = new decimal(new int[] { 5, 0, 0, 0 });
-            this._rotationX.Location = new System.Drawing.Point(73, 87);
             this._rotationX.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
             this._rotationX.Minimum = new decimal(new int[] { 360, 0, 0, -2147483648 });
             this._rotationX.Name = "_rotationX";
-            this._rotationX.Size = new System.Drawing.Size(107, 20);
-            this._rotationX.TabIndex = 9;
             this._tips.SetToolTip(this._rotationX, "Pitch (degrees)");
             this._rotationX.ValueChanged += new System.EventHandler(this._field_Changed);
             //
             // _rotationY
             //
-            this._rotationY.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._rotationY.DecimalPlaces = 1;
             this._rotationY.Increment = new decimal(new int[] { 5, 0, 0, 0 });
-            this._rotationY.Location = new System.Drawing.Point(186, 87);
             this._rotationY.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
             this._rotationY.Minimum = new decimal(new int[] { 360, 0, 0, -2147483648 });
             this._rotationY.Name = "_rotationY";
-            this._rotationY.Size = new System.Drawing.Size(107, 20);
-            this._rotationY.TabIndex = 10;
             this._tips.SetToolTip(this._rotationY, "Yaw (degrees, about up)");
             this._rotationY.ValueChanged += new System.EventHandler(this._field_Changed);
             //
             // _rotationZ
             //
-            this._rotationZ.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._rotationZ.DecimalPlaces = 1;
             this._rotationZ.Increment = new decimal(new int[] { 5, 0, 0, 0 });
-            this._rotationZ.Location = new System.Drawing.Point(299, 87);
             this._rotationZ.Maximum = new decimal(new int[] { 360, 0, 0, 0 });
             this._rotationZ.Minimum = new decimal(new int[] { 360, 0, 0, -2147483648 });
             this._rotationZ.Name = "_rotationZ";
-            this._rotationZ.Size = new System.Drawing.Size(112, 20);
-            this._rotationZ.TabIndex = 11;
             this._tips.SetToolTip(this._rotationZ, "Roll (degrees)");
             this._rotationZ.ValueChanged += new System.EventHandler(this._field_Changed);
             //
@@ -396,43 +493,31 @@
             //
             // _sizeX
             //
-            this._sizeX.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._sizeX.DecimalPlaces = 3;
             this._sizeX.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this._sizeX.Location = new System.Drawing.Point(73, 115);
             this._sizeX.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this._sizeX.Minimum = new decimal(new int[] { 1, 0, 0, 196608 });
             this._sizeX.Name = "_sizeX";
-            this._sizeX.Size = new System.Drawing.Size(107, 20);
-            this._sizeX.TabIndex = 13;
             this._sizeX.Value = new decimal(new int[] { 1, 0, 0, 0 });
             this._sizeX.ValueChanged += new System.EventHandler(this._field_Changed);
             //
             // _sizeY
             //
-            this._sizeY.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._sizeY.DecimalPlaces = 3;
             this._sizeY.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this._sizeY.Location = new System.Drawing.Point(186, 115);
             this._sizeY.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this._sizeY.Minimum = new decimal(new int[] { 1, 0, 0, 196608 });
             this._sizeY.Name = "_sizeY";
-            this._sizeY.Size = new System.Drawing.Size(107, 20);
-            this._sizeY.TabIndex = 14;
             this._sizeY.Value = new decimal(new int[] { 1, 0, 0, 0 });
             this._sizeY.ValueChanged += new System.EventHandler(this._field_Changed);
             //
             // _sizeZ
             //
-            this._sizeZ.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._sizeZ.DecimalPlaces = 3;
             this._sizeZ.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
-            this._sizeZ.Location = new System.Drawing.Point(299, 115);
             this._sizeZ.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             this._sizeZ.Minimum = new decimal(new int[] { 1, 0, 0, 196608 });
             this._sizeZ.Name = "_sizeZ";
-            this._sizeZ.Size = new System.Drawing.Size(112, 20);
-            this._sizeZ.TabIndex = 15;
             this._sizeZ.Value = new decimal(new int[] { 1, 0, 0, 0 });
             this._sizeZ.ValueChanged += new System.EventHandler(this._field_Changed);
             //
@@ -502,16 +587,24 @@
             //
             // CompositeMarkupEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(684, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this._close;
-            this.ClientSize = new System.Drawing.Size(684, 420);
+            this.ClientSize = new System.Drawing.Size(684, 456);
             this.Controls.Add(this._split);
             this.Controls.Add(this._bottom);
             this.Controls.Add(this._builtIn);
             this.Controls.Add(this._title);
+            this.Controls.Add(this._titleBar);
             this.KeyPreview = true;
-            this.MinimumSize = new System.Drawing.Size(600, 400);
+            this.MinimumSize = new System.Drawing.Size(600, 405);
             this.Name = "CompositeMarkupEditor";
             this.Padding = new System.Windows.Forms.Padding(8);
             this.ShowInTaskbar = false;
@@ -534,27 +627,64 @@
             ((System.ComponentModel.ISupportInitialize)(this._sizeY)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this._sizeZ)).EndInit();
             this._bottom.ResumeLayout(false);
+            this._piecesFrame.ResumeLayout(false);
+            this._piecesFrame.PerformLayout();
+            this._nameFrame.ResumeLayout(false);
+            this._nameFrame.PerformLayout();
+            this._shapeFrame.ResumeLayout(false);
+            this._shapeFrame.PerformLayout();
+            this._positionXFrame.ResumeLayout(false);
+            this._positionXFrame.PerformLayout();
+            this._positionYFrame.ResumeLayout(false);
+            this._positionYFrame.PerformLayout();
+            this._positionZFrame.ResumeLayout(false);
+            this._positionZFrame.PerformLayout();
+            this._rotationXFrame.ResumeLayout(false);
+            this._rotationXFrame.PerformLayout();
+            this._rotationYFrame.ResumeLayout(false);
+            this._rotationYFrame.PerformLayout();
+            this._rotationZFrame.ResumeLayout(false);
+            this._rotationZFrame.PerformLayout();
+            this._sizeXFrame.ResumeLayout(false);
+            this._sizeXFrame.PerformLayout();
+            this._sizeYFrame.ResumeLayout(false);
+            this._sizeYFrame.PerformLayout();
+            this._sizeZFrame.ResumeLayout(false);
+            this._sizeZFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _piecesFrame;
+        private OpenCAGE.Theming.OCInputFrame _nameFrame;
+        private OpenCAGE.Theming.OCInputFrame _shapeFrame;
+        private OpenCAGE.Theming.OCInputFrame _positionXFrame;
+        private OpenCAGE.Theming.OCInputFrame _positionYFrame;
+        private OpenCAGE.Theming.OCInputFrame _positionZFrame;
+        private OpenCAGE.Theming.OCInputFrame _rotationXFrame;
+        private OpenCAGE.Theming.OCInputFrame _rotationYFrame;
+        private OpenCAGE.Theming.OCInputFrame _rotationZFrame;
+        private OpenCAGE.Theming.OCInputFrame _sizeXFrame;
+        private OpenCAGE.Theming.OCInputFrame _sizeYFrame;
+        private OpenCAGE.Theming.OCInputFrame _sizeZFrame;
 
         private System.Windows.Forms.Label _title;
         private System.Windows.Forms.Label _builtIn;
         private System.Windows.Forms.SplitContainer _split;
-        private System.Windows.Forms.ListBox _pieces;
+        private OpenCAGE.Theming.OCListBox _pieces;
         private System.Windows.Forms.FlowLayoutPanel _listButtons;
-        private System.Windows.Forms.ComboBox _newShape;
-        private System.Windows.Forms.Button _add;
-        private System.Windows.Forms.Button _import;
-        private System.Windows.Forms.Button _duplicate;
-        private System.Windows.Forms.Button _remove;
+        private OpenCAGE.Theming.OCComboBox _newShape;
+        private OpenCAGE.Theming.OCButton _add;
+        private OpenCAGE.Theming.OCButton _import;
+        private OpenCAGE.Theming.OCButton _duplicate;
+        private OpenCAGE.Theming.OCButton _remove;
         private System.Windows.Forms.TableLayoutPanel _properties;
         private System.Windows.Forms.Label _nameCaption;
         private System.Windows.Forms.TextBox _name;
         private System.Windows.Forms.Label _shapeCaption;
-        private System.Windows.Forms.ComboBox _shape;
+        private OpenCAGE.Theming.OCComboBox _shape;
         private System.Windows.Forms.Label _positionCaption;
         private System.Windows.Forms.NumericUpDown _positionX;
         private System.Windows.Forms.NumericUpDown _positionY;
@@ -572,7 +702,7 @@
         private System.Windows.Forms.Label _sizeHint;
         private System.Windows.Forms.Panel _bottom;
         private System.Windows.Forms.Label _status;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _close;
         private System.Windows.Forms.ToolTip _tips;
     }
 }

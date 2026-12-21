@@ -28,20 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.parametersFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CAGEAnimation_SelectParameter));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.select_param = new System.Windows.Forms.Button();
+            this.select_param = new OpenCAGE.Theming.OCButton();
             this.label2 = new System.Windows.Forms.Label();
-            this.parameters = new System.Windows.Forms.ComboBox();
+            this.parameters = new OpenCAGE.Theming.OCComboBox();
             this.groupBox1.SuspendLayout();
+            this.parametersFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.select_param);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.parameters);
-            this.groupBox1.Location = new System.Drawing.Point(12, 12);
+            // parametersFrame
+            this.parametersFrame.Name = "parametersFrame";
+            this.parametersFrame.Location = new System.Drawing.Point(104, 22);
+            this.parametersFrame.Size = new System.Drawing.Size(641, 25);
+            this.parametersFrame.TabIndex = 0;
+            this.parameters.Size = new System.Drawing.Size(641, 21);
+            this.parametersFrame.Controls.Add(this.parameters);
+            this.groupBox1.Controls.Add(this.parametersFrame);
+            this.groupBox1.Location = new System.Drawing.Point(12, 48);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(776, 92);
             this.groupBox1.TabIndex = 5;
@@ -82,17 +92,22 @@
             "BOOL",
             "DIRECTION",
             "INTEGER"});
-            this.parameters.Location = new System.Drawing.Point(104, 24);
             this.parameters.Name = "parameters";
-            this.parameters.Size = new System.Drawing.Size(641, 21);
-            this.parameters.TabIndex = 0;
             // 
             // CAGEAnimation_SelectParameter
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(800, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 117);
+            this.ClientSize = new System.Drawing.Size(800, 153);
             this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "CAGEAnimation_SelectParameter";
@@ -100,15 +115,19 @@
             this.Text = "Select Entity Parameter To Animate";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.parametersFrame.ResumeLayout(false);
+            this.parametersFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame parametersFrame;
 
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Button select_param;
+        private OpenCAGE.Theming.OCButton select_param;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox parameters;
+        private OpenCAGE.Theming.OCComboBox parameters;
     }
 }

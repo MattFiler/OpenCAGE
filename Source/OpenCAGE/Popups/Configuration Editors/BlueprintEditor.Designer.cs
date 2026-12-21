@@ -28,32 +28,48 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.blueprintInputFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.blueprintsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.blueprintOutputFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BlueprintEditor));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.blueprintInput = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.removeInputItem = new System.Windows.Forms.Button();
-            this.addNewItemRequired = new System.Windows.Forms.Button();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.blueprints = new System.Windows.Forms.ComboBox();
+            this.removeInputItem = new OpenCAGE.Theming.OCButton();
+            this.addNewItemRequired = new OpenCAGE.Theming.OCButton();
+            this.btnSave = new OpenCAGE.Theming.OCButton();
+            this.blueprints = new OpenCAGE.Theming.OCComboBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.blueprintOutput = new System.Windows.Forms.ListView();
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.removeOutputItem = new System.Windows.Forms.Button();
-            this.addNewOutputItem = new System.Windows.Forms.Button();
+            this.removeOutputItem = new OpenCAGE.Theming.OCButton();
+            this.addNewOutputItem = new OpenCAGE.Theming.OCButton();
             this.label5 = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
+            this.blueprintInputFrame.SuspendLayout();
+            this.blueprintsFrame.SuspendLayout();
+            this.blueprintOutputFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.blueprintInput);
+            // blueprintInputFrame
+            this.blueprintInputFrame.Name = "blueprintInputFrame";
+            this.blueprintInputFrame.Location = new System.Drawing.Point(8, 21);
+            this.blueprintInputFrame.Size = new System.Drawing.Size(224, 175);
+            this.blueprintInputFrame.TabIndex = 338;
+            this.blueprintInputFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.blueprintInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.blueprintInput.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.blueprintInputFrame.Controls.Add(this.blueprintInput);
+            this.groupBox1.Controls.Add(this.blueprintInputFrame);
             this.groupBox1.Controls.Add(this.removeInputItem);
             this.groupBox1.Controls.Add(this.addNewItemRequired);
-            this.groupBox1.Location = new System.Drawing.Point(12, 39);
+            this.groupBox1.Location = new System.Drawing.Point(12, 75);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(241, 234);
             this.groupBox1.TabIndex = 328;
@@ -67,11 +83,8 @@
             this.columnHeader2});
             this.blueprintInput.FullRowSelect = true;
             this.blueprintInput.HideSelection = false;
-            this.blueprintInput.Location = new System.Drawing.Point(8, 21);
             this.blueprintInput.MultiSelect = false;
             this.blueprintInput.Name = "blueprintInput";
-            this.blueprintInput.Size = new System.Drawing.Size(224, 175);
-            this.blueprintInput.TabIndex = 338;
             this.blueprintInput.UseCompatibleStateImageBehavior = false;
             this.blueprintInput.View = System.Windows.Forms.View.Details;
             // 
@@ -106,7 +119,7 @@
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(364, 279);
+            this.btnSave.Location = new System.Drawing.Point(364, 315);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(136, 33);
             this.btnSave.TabIndex = 326;
@@ -118,18 +131,24 @@
             // 
             this.blueprints.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.blueprints.FormattingEnabled = true;
-            this.blueprints.Location = new System.Drawing.Point(12, 12);
             this.blueprints.Name = "blueprints";
-            this.blueprints.Size = new System.Drawing.Size(488, 21);
-            this.blueprints.TabIndex = 325;
             this.blueprints.SelectedIndexChanged += new System.EventHandler(this.blueprints_SelectedIndexChanged);
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.blueprintOutput);
+            // blueprintOutputFrame
+            this.blueprintOutputFrame.Name = "blueprintOutputFrame";
+            this.blueprintOutputFrame.Location = new System.Drawing.Point(8, 22);
+            this.blueprintOutputFrame.Size = new System.Drawing.Size(225, 175);
+            this.blueprintOutputFrame.TabIndex = 339;
+            this.blueprintOutputFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.blueprintOutput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.blueprintOutput.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.blueprintOutputFrame.Controls.Add(this.blueprintOutput);
+            this.groupBox3.Controls.Add(this.blueprintOutputFrame);
             this.groupBox3.Controls.Add(this.removeOutputItem);
             this.groupBox3.Controls.Add(this.addNewOutputItem);
-            this.groupBox3.Location = new System.Drawing.Point(259, 39);
+            this.groupBox3.Location = new System.Drawing.Point(259, 75);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(241, 234);
             this.groupBox3.TabIndex = 335;
@@ -143,11 +162,8 @@
             this.columnHeader4});
             this.blueprintOutput.FullRowSelect = true;
             this.blueprintOutput.HideSelection = false;
-            this.blueprintOutput.Location = new System.Drawing.Point(8, 22);
             this.blueprintOutput.MultiSelect = false;
             this.blueprintOutput.Name = "blueprintOutput";
-            this.blueprintOutput.Size = new System.Drawing.Size(225, 175);
-            this.blueprintOutput.TabIndex = 339;
             this.blueprintOutput.UseCompatibleStateImageBehavior = false;
             this.blueprintOutput.View = System.Windows.Forms.View.Details;
             // 
@@ -183,7 +199,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(9, 283);
+            this.label5.Location = new System.Drawing.Point(9, 319);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(299, 26);
             this.label5.TabIndex = 336;
@@ -191,14 +207,29 @@
     "d to be modded to support new components.\r\n";            // 
             // BlueprintEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(510, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(510, 322);
+            this.ClientSize = new System.Drawing.Size(510, 358);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.blueprints);
+            // blueprintsFrame
+            this.blueprintsFrame.Name = "blueprintsFrame";
+            this.blueprintsFrame.Location = new System.Drawing.Point(12, 46);
+            this.blueprintsFrame.Size = new System.Drawing.Size(488, 25);
+            this.blueprintsFrame.TabIndex = 325;
+            this.blueprints.Size = new System.Drawing.Size(488, 21);
+            this.blueprintsFrame.Controls.Add(this.blueprints);
+            this.Controls.Add(this.blueprintsFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -207,20 +238,30 @@
             this.Text = "Blueprint Recipe Editor";
             this.groupBox1.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
+            this.blueprintInputFrame.ResumeLayout(false);
+            this.blueprintInputFrame.PerformLayout();
+            this.blueprintsFrame.ResumeLayout(false);
+            this.blueprintsFrame.PerformLayout();
+            this.blueprintOutputFrame.ResumeLayout(false);
+            this.blueprintOutputFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame blueprintInputFrame;
+        private OpenCAGE.Theming.OCInputFrame blueprintsFrame;
+        private OpenCAGE.Theming.OCInputFrame blueprintOutputFrame;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.ComboBox blueprints;
-        private System.Windows.Forms.Button removeInputItem;
-        private System.Windows.Forms.Button addNewItemRequired;
+        private OpenCAGE.Theming.OCButton btnSave;
+        private OpenCAGE.Theming.OCComboBox blueprints;
+        private OpenCAGE.Theming.OCButton removeInputItem;
+        private OpenCAGE.Theming.OCButton addNewItemRequired;
         private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.Button removeOutputItem;
-        private System.Windows.Forms.Button addNewOutputItem;
+        private OpenCAGE.Theming.OCButton removeOutputItem;
+        private OpenCAGE.Theming.OCButton addNewOutputItem;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.ListView blueprintInput;
         private System.Windows.Forms.ColumnHeader columnHeader1;

@@ -10,13 +10,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class AddNewPhysMaterial : Form
+    public partial class AddNewPhysMaterial : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string> OnMaterialAdded;
 
         public AddNewPhysMaterial()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
         }
 

@@ -20,13 +20,14 @@ namespace OpenCAGE.Popups.Rigging
     /// while it plays the gameplay rig's animations (<see cref="DisplayRigBuilder"/>), and optionally a DisplayModel of the open
     /// level resized onto it and the NPC archetypes that should use it (<see cref="DisplayRigFit"/>).
     /// </summary>
-    public partial class DisplayRigDialog : Form
+    public partial class DisplayRigDialog : OCGalleryWindow
     {
         private List<Skeleton> _rigs;
 
         public DisplayRigDialog(string gameplay)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             _rigs = RebindImport.CharacterRigs(Singleton.Animations);
             foreach (Skeleton s in _rigs) _gameplay.Items.Add(s.Name);

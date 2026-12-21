@@ -28,12 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this._root = new System.Windows.Forms.FlowLayoutPanel();
             this._topRow = new System.Windows.Forms.FlowLayoutPanel();
             this._scopeLabel = new System.Windows.Forms.Label();
-            this._scope = new System.Windows.Forms.ComboBox();
-            this._scan = new System.Windows.Forms.Button();
-            this._spareOnly = new System.Windows.Forms.CheckBox();
+            this._scope = new OpenCAGE.Theming.OCComboBox();
+            this._scan = new OpenCAGE.Theming.OCButton();
+            this._spareOnly = new OpenCAGE.Theming.OCCheckBox();
             this._listsRow = new System.Windows.Forms.FlowLayoutPanel();
             this._records = new System.Windows.Forms.ListView();
             this._colRecord = new System.Windows.Forms.ColumnHeader();
@@ -54,7 +55,7 @@
             this._root.Controls.Add(this._listsRow);
             this._root.Controls.Add(this._status);
             this._root.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this._root.Location = new System.Drawing.Point(0, 0);
+            this._root.Location = new System.Drawing.Point(0, 36);
             this._root.Name = "_root";
             this._root.Padding = new System.Windows.Forms.Padding(10);
             this._root.TabIndex = 0;
@@ -169,12 +170,20 @@
             //
             // ConfigRecordsWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(975, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(975, 450);
+            this.ClientSize = new System.Drawing.Size(975, 486);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.Name = "ConfigRecordsWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -192,13 +201,14 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel _root;
         private System.Windows.Forms.FlowLayoutPanel _topRow;
         private System.Windows.Forms.Label _scopeLabel;
-        private System.Windows.Forms.ComboBox _scope;
-        private System.Windows.Forms.Button _scan;
-        private System.Windows.Forms.CheckBox _spareOnly;
+        private OpenCAGE.Theming.OCComboBox _scope;
+        private OpenCAGE.Theming.OCButton _scan;
+        private OpenCAGE.Theming.OCCheckBox _spareOnly;
         private System.Windows.Forms.FlowLayoutPanel _listsRow;
         private System.Windows.Forms.ListView _records;
         private System.Windows.Forms.ColumnHeader _colRecord;

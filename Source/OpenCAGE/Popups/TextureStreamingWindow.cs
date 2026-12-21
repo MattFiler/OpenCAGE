@@ -12,7 +12,7 @@ namespace OpenCAGE
     /// Texture Editor > Texture Streaming...: how many of the level's textures stream at once against the about 1,020 the game holds at
     /// full size (TextureStreaming), and two ways to fit: keep small textures loaded, or merge identical textures. Each is one undo step.
     /// </summary>
-    public partial class TextureStreamingWindow : Form
+    public partial class TextureStreamingWindow : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly Level _level;
         private List<TextureStreaming.DuplicateGroup> _groups = new List<TextureStreaming.DuplicateGroup>();
@@ -20,6 +20,7 @@ namespace OpenCAGE
         public TextureStreamingWindow(Level level)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _level = level;
             Icon = SharedFormIcon.Icon;
 

@@ -11,13 +11,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class AlienConfigEditor : BaseWindow
+    public partial class AlienConfigEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         List<BML> _selectedConfig;
 
         public AlienConfigEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 
             BML ammoTypes = new BML(Singleton.PathToAI + "\\DATA\\ALIENCONFIGS\\ALIENCONFIGS.BML");

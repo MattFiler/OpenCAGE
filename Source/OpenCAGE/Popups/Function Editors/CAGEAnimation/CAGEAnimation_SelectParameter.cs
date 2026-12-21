@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class CAGEAnimation_SelectParameter : BaseWindow
+    public partial class CAGEAnimation_SelectParameter : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Parameter> OnParamSelected;
 
@@ -22,6 +22,7 @@ namespace OpenCAGE
         public CAGEAnimation_SelectParameter(Entity entity) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_CAGEANIM_EDITOR_OPENED | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _entity = entity;
 

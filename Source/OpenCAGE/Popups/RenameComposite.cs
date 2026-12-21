@@ -17,13 +17,14 @@ using System.Windows.Input;
 
 namespace OpenCAGE
 {
-    public partial class RenameComposite : BaseWindow
+    public partial class RenameComposite : OpenCAGE.Popups.OCGalleryWindow
     {
         private Composite _composite;
 
         public RenameComposite(Composite composite) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             
             _composite = composite;
             entity_name.Text = EditorUtils.GetCompositeName(_composite);

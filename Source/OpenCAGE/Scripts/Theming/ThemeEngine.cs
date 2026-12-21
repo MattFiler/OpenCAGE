@@ -149,6 +149,9 @@ namespace OpenCAGE.Theming
             for (int i = 0; i < control.Controls.Count; i++)
                 Apply(control.Controls[i], dark);
 
+            if (control is OCInputFrame ocFrame)
+                ocFrame.RefreshStyle();
+
             if (control.ContextMenuStrip != null)
                 Apply(control.ContextMenuStrip, dark);
         }
@@ -378,6 +381,9 @@ namespace OpenCAGE.Theming
 
         private static void ApplyDark(Control control)
         {
+            if (control is OCTitleBar || control is OCCaptionButton || control is OCInputFrame)
+                return;
+
             OriginalState state = Remember(control);
 
             //The general case first; the type-specific pass below refines it
@@ -398,11 +404,21 @@ namespace OpenCAGE.Theming
                 return;
             }
 
+            if (control is OCCheckBox)
+            {
+                SetBack(control, state, control.Parent != null ? control.Parent.BackColor : OCStyle.Canvas);
+                control.ForeColor = control.Enabled ? OCStyle.Text : OCStyle.Muted;
+                return;
+            }
+
             if (control is Label || control is LinkLabel || control is CheckBox || control is RadioButton)
             {
                 ApplyText(control, state);
                 return;
             }
+
+            if (control is OCButton || control.GetType().Name == "DropDownButton")
+                return;
 
             Button button = control as Button;
             if (button != null)
@@ -424,7 +440,7 @@ namespace OpenCAGE.Theming
                  * face at the 74px mark until something repainted them whole.
                  * Flat is still the fallback where Windows won't theme the combo, since a DropDownList
                  * ignores BackColor and would otherwise stay white - repainted whole on every resize. */
-                if (!ThemeNative.IsAppDark)
+                if (!ThemeNative.IsAppDark && !(comboBox is OCComboBox))
                 {
                     if (!state.FlatStyle.HasValue)
                         state.FlatStyle = comboBox.FlatStyle;
@@ -518,6 +534,12 @@ namespace OpenCAGE.Theming
             TabControl tabControl = control as TabControl;
             if (tabControl != null)
             {
+                if (tabControl is OCTabControl)
+                {
+                    ThemePainters.DetachTabControl(tabControl);
+                    SetBack(tabControl, state, OCStyle.Canvas);
+                    return;
+                }
                 SetBack(tabControl, state, ThemeColours.Surface);
                 tabControl.ForeColor = ThemeColours.Text;
                 ThemePainters.AttachTabControl(tabControl);
@@ -558,6 +580,8 @@ namespace OpenCAGE.Theming
             ProgressBar progressBar = control as ProgressBar;
             if (progressBar != null)
             {
+                if (progressBar is OCProgressBar)
+                    return;
                 //Two separate steps, and both are needed. Stripping the visual style is what allows the
                 //colours to apply at all, and the colours themselves have to go through PBM_SETBKCOLOR /
                 //PBM_SETBARCOLOR - BackColor and ForeColor do nothing on a ProgressBar, which is why an
@@ -599,13 +623,15 @@ namespace OpenCAGE.Theming
 
         private static void ApplyForm(Form form, OriginalState state)
         {
-            SetBack(form, state, ThemeColours.Surface);
+            SetBack(form, state, form is Popups.OCGalleryWindow ? OCStyle.Canvas : ThemeColours.Surface);
             form.ForeColor = ThemeColours.Text;
 
             if (form.IsHandleCreated)
             {
                 ThemeNative.AllowDarkModeForWindow(form.Handle, true);
-                ThemeNative.SetTitleBarDarkMode(form.Handle, true);
+                if (!(form is Popups.OCGalleryWindow))
+                    ThemeNative.SetTitleBarDarkMode(form.Handle, true);
+                ThemeManager.ApplyFrameToForm(form);
             }
         }
 
@@ -682,7 +708,11 @@ namespace OpenCAGE.Theming
             }
 
             //The renderer comes from the docking theme, so menus and toolbars match the chrome exactly
-            ToolStripRenderer renderer = ThemeManager.ToolStripRenderer;
+            ToolStripRenderer renderer = strip is OCToolStrip modern && !SystemInformation.HighContrast
+                ? modern.EditorRenderer
+                : strip is OCStatusStrip modernStatus && !SystemInformation.HighContrast
+                    ? modernStatus.EditorRenderer
+                    : ThemeManager.ToolStripRenderer;
             if (renderer != null)
                 strip.Renderer = renderer;
 
@@ -720,32 +750,16 @@ namespace OpenCAGE.Theming
                 overflow.Disposed += OnControlDisposed;
 
             ToolStripProfessionalRenderer professional = renderer as ToolStripProfessionalRenderer;
-            Color popup = professional != null ? professional.ColorTable.ToolStripDropDownBackground : ThemeColours.Raised;
+            Color popup = renderer is OCToolStripRenderer
+                ? OCStyle.Surface
+                : professional != null ? professional.ColorTable.ToolStripDropDownBackground : ThemeColours.Raised;
             SetBack(overflow, state, popup);
             overflow.ForeColor = ThemeColours.Text;
         }
 
         private static void ApplyPropertyGrid(PropertyGrid grid)
         {
-            grid.BackColor = ThemeColours.Surface;
-            grid.ViewBackColor = ThemeColours.Input;
-            grid.ViewForeColor = ThemeColours.Text;
-            grid.ViewBorderColor = ThemeColours.Border;
-            //LineColor is both the grid lines and the name column's background. At full border strength
-            //that column renders as a light band down the middle of the grid; one tier up from the
-            //surface separates the two columns without shouting.
-            grid.LineColor = ThemeColours.Raised;
-            grid.CategoryForeColor = ThemeColours.Text;
-            grid.CategorySplitterColor = ThemeColours.Border;
-            grid.HelpBackColor = ThemeColours.Raised;
-            grid.HelpForeColor = ThemeColours.TextDim;
-            grid.HelpBorderColor = ThemeColours.Border;
-            grid.CommandsBackColor = ThemeColours.Raised;
-            grid.CommandsForeColor = ThemeColours.Text;
-            grid.CommandsBorderColor = ThemeColours.Border;
-            grid.DisabledItemForeColor = grid.Parent is ParameterGridPanel ? grid.ViewForeColor : ThemeColours.TextDisabled;
-            grid.SelectedItemWithFocusBackColor = ThemeColours.Selection;
-            grid.SelectedItemWithFocusForeColor = ThemeColours.Text;
+            OCPropertyGridStyler.Attach(grid);
         }
 
         private static void ApplyDataGridView(DataGridView grid)
@@ -827,7 +841,9 @@ namespace OpenCAGE.Theming
             if (form != null && form.IsHandleCreated)
             {
                 ThemeNative.AllowDarkModeForWindow(form.Handle, false);
-                ThemeNative.SetTitleBarDarkMode(form.Handle, false);
+                if (!(form is Popups.OCGalleryWindow))
+                    ThemeNative.SetTitleBarDarkMode(form.Handle, false);
+                ThemeManager.ApplyFrameToForm(form);
             }
 
             //Only a window that was handed a dark class has one to give back. Every other control's native

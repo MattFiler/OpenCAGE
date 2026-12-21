@@ -18,7 +18,7 @@ namespace OpenCAGE
     /// Nothing else is asked here. The permutation starts at the family's typical one and everything
     /// after that - features, samplers, parameters - is set in the editor the material opens in.
     /// </summary>
-    public partial class NewMaterialPicker : Form
+    public partial class NewMaterialPicker : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The family the user settled on.</summary>
         public SHADER_LIST Family { get; private set; }
@@ -35,6 +35,7 @@ namespace OpenCAGE
         public NewMaterialPicker(List<ShaderPermutationService.Creatable> options, Func<string, string> takenBy = null)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _options = options ?? new List<ShaderPermutationService.Creatable>();
             _takenBy = takenBy;

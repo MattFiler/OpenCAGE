@@ -13,7 +13,7 @@ namespace AlienPAK
     /// Asks which skeleton to write into an exported model. The list is scored against the model's
     /// own skin weights, so the rig it was actually authored against sorts to the top.
     /// </summary>
-    public partial class SkeletonPicker : Form
+    public partial class SkeletonPicker : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The skeleton to export with, or null for none.</summary>
         public Skeleton Result { get; private set; }
@@ -35,6 +35,7 @@ namespace AlienPAK
             _model = model;
             _requiredBones = Skeleton.RequiredBoneCount(model);
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Theming.ThemeManager.ApplyToForm(this);
             Icon = SharedFormIcon.Icon;
             Text = "Choose a skeleton";

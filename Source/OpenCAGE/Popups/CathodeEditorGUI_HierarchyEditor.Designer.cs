@@ -28,12 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(800, 36);
+            this._titleBar.TabStop = false;
+            this.ClientSize = new System.Drawing.Size(800, 486);
             this.Text = "CathodeEditorGUI_HierarchyEditor";
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
     }
 }

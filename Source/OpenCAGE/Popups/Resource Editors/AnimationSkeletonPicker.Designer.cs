@@ -15,6 +15,10 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.searchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.skeletonListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.modeBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.statusLabel = new System.Windows.Forms.Label();
             this.searchPanel = new System.Windows.Forms.Panel();
             this.searchBox = new System.Windows.Forms.TextBox();
@@ -22,11 +26,14 @@ namespace OpenCAGE
             this.skeletonList = new System.Windows.Forms.ListView();
             this.panelButtons = new System.Windows.Forms.Panel();
             this.modeLabel = new System.Windows.Forms.Label();
-            this.modeBox = new System.Windows.Forms.ComboBox();
-            this.okBtn = new System.Windows.Forms.Button();
-            this.cancelBtn = new System.Windows.Forms.Button();
+            this.modeBox = new OpenCAGE.Theming.OCComboBox();
+            this.okBtn = new OpenCAGE.Theming.OCButton();
+            this.cancelBtn = new OpenCAGE.Theming.OCButton();
             this.searchPanel.SuspendLayout();
             this.panelButtons.SuspendLayout();
+            this.searchBoxFrame.SuspendLayout();
+            this.skeletonListFrame.SuspendLayout();
+            this.modeBoxFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // statusLabel
@@ -40,7 +47,17 @@ namespace OpenCAGE
             //
             // searchPanel
             //
-            this.searchPanel.Controls.Add(this.searchBox);
+            // searchBoxFrame
+            this.searchBoxFrame.Name = "searchBoxFrame";
+            this.searchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right))));
+            this.searchBoxFrame.Location = new System.Drawing.Point(56, 3);
+            this.searchBoxFrame.Size = new System.Drawing.Size(476, 20);
+            this.searchBoxFrame.TabIndex = 1;
+            this.searchBox.Size = new System.Drawing.Size(476, 20);
+            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchBoxFrame.Controls.Add(this.searchBox);
+            this.searchPanel.Controls.Add(this.searchBoxFrame);
             this.searchPanel.Controls.Add(this.searchLabel);
             this.searchPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.searchPanel.Location = new System.Drawing.Point(0, 46);
@@ -60,30 +77,29 @@ namespace OpenCAGE
             //
             // searchBox
             //
-            this.searchBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right))));
-            this.searchBox.Location = new System.Drawing.Point(56, 3);
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(476, 20);
-            this.searchBox.TabIndex = 1;
             //
             // skeletonList
             //
-            this.skeletonList.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.skeletonList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.skeletonList.FullRowSelect = true;
             this.skeletonList.HideSelection = false;
-            this.skeletonList.Location = new System.Drawing.Point(0, 76);
             this.skeletonList.MultiSelect = false;
             this.skeletonList.Name = "skeletonList";
-            this.skeletonList.Size = new System.Drawing.Size(540, 286);
-            this.skeletonList.TabIndex = 2;
             this.skeletonList.UseCompatibleStateImageBehavior = false;
             this.skeletonList.View = System.Windows.Forms.View.Details;
             //
             // panelButtons
             //
-            this.panelButtons.Controls.Add(this.modeBox);
+            // modeBoxFrame
+            this.modeBoxFrame.Name = "modeBoxFrame";
+            this.modeBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                | System.Windows.Forms.AnchorStyles.Right)));
+            this.modeBoxFrame.Location = new System.Drawing.Point(75, 6);
+            this.modeBoxFrame.Size = new System.Drawing.Size(453, 25);
+            this.modeBoxFrame.TabIndex = 0;
+            this.modeBox.Size = new System.Drawing.Size(453, 21);
+            this.modeBoxFrame.Controls.Add(this.modeBox);
+            this.panelButtons.Controls.Add(this.modeBoxFrame);
             this.panelButtons.Controls.Add(this.modeLabel);
             this.panelButtons.Controls.Add(this.okBtn);
             this.panelButtons.Controls.Add(this.cancelBtn);
@@ -103,13 +119,8 @@ namespace OpenCAGE
             //
             // modeBox
             //
-            this.modeBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-                | System.Windows.Forms.AnchorStyles.Right)));
             this.modeBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.modeBox.Location = new System.Drawing.Point(75, 8);
             this.modeBox.Name = "modeBox";
-            this.modeBox.Size = new System.Drawing.Size(453, 21);
-            this.modeBox.TabIndex = 0;
             //
             // okBtn
             //
@@ -136,11 +147,29 @@ namespace OpenCAGE
             //
             this.AcceptButton = this.okBtn;
             this.CancelButton = this.cancelBtn;
-            this.ClientSize = new System.Drawing.Size(540, 440);
-            this.Controls.Add(this.skeletonList);
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(540, 36);
+            this._titleBar.TabStop = false;
+            this.ClientSize = new System.Drawing.Size(540, 476);
+            // skeletonListFrame
+            this.skeletonListFrame.Name = "skeletonListFrame";
+            this.skeletonListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.skeletonListFrame.Location = new System.Drawing.Point(0, 76);
+            this.skeletonListFrame.Size = new System.Drawing.Size(540, 286);
+            this.skeletonListFrame.TabIndex = 2;
+            this.skeletonListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.skeletonList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.skeletonList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.skeletonListFrame.Controls.Add(this.skeletonList);
+            this.Controls.Add(this.skeletonListFrame);
             this.Controls.Add(this.searchPanel);
             this.Controls.Add(this.statusLabel);
             this.Controls.Add(this.panelButtons);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "AnimationSkeletonPicker";
@@ -149,10 +178,20 @@ namespace OpenCAGE
             this.searchPanel.ResumeLayout(false);
             this.searchPanel.PerformLayout();
             this.panelButtons.ResumeLayout(false);
+            this.searchBoxFrame.ResumeLayout(false);
+            this.searchBoxFrame.PerformLayout();
+            this.skeletonListFrame.ResumeLayout(false);
+            this.skeletonListFrame.PerformLayout();
+            this.modeBoxFrame.ResumeLayout(false);
+            this.modeBoxFrame.PerformLayout();
             this.ResumeLayout(false);
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame searchBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame skeletonListFrame;
+        private OpenCAGE.Theming.OCInputFrame modeBoxFrame;
 
         private System.Windows.Forms.Label statusLabel;
         private System.Windows.Forms.Panel searchPanel;
@@ -161,8 +200,8 @@ namespace OpenCAGE
         private System.Windows.Forms.ListView skeletonList;
         private System.Windows.Forms.Panel panelButtons;
         private System.Windows.Forms.Label modeLabel;
-        private System.Windows.Forms.ComboBox modeBox;
-        private System.Windows.Forms.Button okBtn;
-        private System.Windows.Forms.Button cancelBtn;
+        private OpenCAGE.Theming.OCComboBox modeBox;
+        private OpenCAGE.Theming.OCButton okBtn;
+        private OpenCAGE.Theming.OCButton cancelBtn;
     }
 }

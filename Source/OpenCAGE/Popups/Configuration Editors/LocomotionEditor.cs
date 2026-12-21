@@ -12,13 +12,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class LocomotionEditor : BaseWindow
+    public partial class LocomotionEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         List<BML> _selectedCharacter;
 
         public LocomotionEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/locomotion/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

@@ -28,8 +28,15 @@ namespace OpenCAGE.Popups
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.FlowgraphControlsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.ModelViewerControlsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.LevelViewerControlsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.EntityListControlsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.BehaviourTreeControlsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.CAGEAnimationControlsFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ControlsWindow));
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.FlowgraphControls = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -54,7 +61,7 @@ namespace OpenCAGE.Popups
             this.CAGEAnimationControls = new System.Windows.Forms.ListView();
             this.columnHeader9 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader10 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.remainOnTop = new System.Windows.Forms.CheckBox();
+            this.remainOnTop = new OpenCAGE.Theming.OCCheckBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -62,6 +69,12 @@ namespace OpenCAGE.Popups
             this.tabPage4.SuspendLayout();
             this.tabPage5.SuspendLayout();
             this.tabPage6.SuspendLayout();
+            this.FlowgraphControlsFrame.SuspendLayout();
+            this.ModelViewerControlsFrame.SuspendLayout();
+            this.LevelViewerControlsFrame.SuspendLayout();
+            this.EntityListControlsFrame.SuspendLayout();
+            this.BehaviourTreeControlsFrame.SuspendLayout();
+            this.CAGEAnimationControlsFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -81,7 +94,17 @@ namespace OpenCAGE.Popups
             // 
             // tabPage1
             // 
-            this.tabPage1.Controls.Add(this.FlowgraphControls);
+            // FlowgraphControlsFrame
+            this.FlowgraphControlsFrame.Name = "FlowgraphControlsFrame";
+            this.FlowgraphControlsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FlowgraphControlsFrame.Location = new System.Drawing.Point(3, 3);
+            this.FlowgraphControlsFrame.Size = new System.Drawing.Size(566, 268);
+            this.FlowgraphControlsFrame.TabIndex = 178;
+            this.FlowgraphControlsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.FlowgraphControls.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FlowgraphControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.FlowgraphControlsFrame.Controls.Add(this.FlowgraphControls);
+            this.tabPage1.Controls.Add(this.FlowgraphControlsFrame);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
@@ -95,15 +118,11 @@ namespace OpenCAGE.Popups
             this.FlowgraphControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader1,
             this.columnHeader2});
-            this.FlowgraphControls.Dock = System.Windows.Forms.DockStyle.Fill;
             this.FlowgraphControls.FullRowSelect = true;
             this.FlowgraphControls.HideSelection = false;
             this.FlowgraphControls.LabelWrap = false;
-            this.FlowgraphControls.Location = new System.Drawing.Point(3, 3);
             this.FlowgraphControls.MultiSelect = false;
             this.FlowgraphControls.Name = "FlowgraphControls";
-            this.FlowgraphControls.Size = new System.Drawing.Size(566, 268);
-            this.FlowgraphControls.TabIndex = 178;
             this.FlowgraphControls.UseCompatibleStateImageBehavior = false;
             this.FlowgraphControls.View = System.Windows.Forms.View.Details;
             // 
@@ -119,7 +138,17 @@ namespace OpenCAGE.Popups
             // 
             // tabPage2
             // 
-            this.tabPage2.Controls.Add(this.ModelViewerControls);
+            // ModelViewerControlsFrame
+            this.ModelViewerControlsFrame.Name = "ModelViewerControlsFrame";
+            this.ModelViewerControlsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ModelViewerControlsFrame.Location = new System.Drawing.Point(3, 3);
+            this.ModelViewerControlsFrame.Size = new System.Drawing.Size(566, 268);
+            this.ModelViewerControlsFrame.TabIndex = 177;
+            this.ModelViewerControlsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.ModelViewerControls.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ModelViewerControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.ModelViewerControlsFrame.Controls.Add(this.ModelViewerControls);
+            this.tabPage2.Controls.Add(this.ModelViewerControlsFrame);
             this.tabPage2.Location = new System.Drawing.Point(4, 22);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
@@ -133,15 +162,11 @@ namespace OpenCAGE.Popups
             this.ModelViewerControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.Action,
             this.Binding});
-            this.ModelViewerControls.Dock = System.Windows.Forms.DockStyle.Fill;
             this.ModelViewerControls.FullRowSelect = true;
             this.ModelViewerControls.HideSelection = false;
             this.ModelViewerControls.LabelWrap = false;
-            this.ModelViewerControls.Location = new System.Drawing.Point(3, 3);
             this.ModelViewerControls.MultiSelect = false;
             this.ModelViewerControls.Name = "ModelViewerControls";
-            this.ModelViewerControls.Size = new System.Drawing.Size(566, 268);
-            this.ModelViewerControls.TabIndex = 177;
             this.ModelViewerControls.UseCompatibleStateImageBehavior = false;
             this.ModelViewerControls.View = System.Windows.Forms.View.Details;
             // 
@@ -157,7 +182,17 @@ namespace OpenCAGE.Popups
             // 
             // tabPage3
             // 
-            this.tabPage3.Controls.Add(this.LevelViewerControls);
+            // LevelViewerControlsFrame
+            this.LevelViewerControlsFrame.Name = "LevelViewerControlsFrame";
+            this.LevelViewerControlsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LevelViewerControlsFrame.Location = new System.Drawing.Point(0, 0);
+            this.LevelViewerControlsFrame.Size = new System.Drawing.Size(572, 274);
+            this.LevelViewerControlsFrame.TabIndex = 178;
+            this.LevelViewerControlsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.LevelViewerControls.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LevelViewerControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.LevelViewerControlsFrame.Controls.Add(this.LevelViewerControls);
+            this.tabPage3.Controls.Add(this.LevelViewerControlsFrame);
             this.tabPage3.Location = new System.Drawing.Point(4, 22);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(572, 274);
@@ -170,15 +205,11 @@ namespace OpenCAGE.Popups
             this.LevelViewerControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader3,
             this.columnHeader4});
-            this.LevelViewerControls.Dock = System.Windows.Forms.DockStyle.Fill;
             this.LevelViewerControls.FullRowSelect = true;
             this.LevelViewerControls.HideSelection = false;
             this.LevelViewerControls.LabelWrap = false;
-            this.LevelViewerControls.Location = new System.Drawing.Point(0, 0);
             this.LevelViewerControls.MultiSelect = false;
             this.LevelViewerControls.Name = "LevelViewerControls";
-            this.LevelViewerControls.Size = new System.Drawing.Size(572, 274);
-            this.LevelViewerControls.TabIndex = 178;
             this.LevelViewerControls.UseCompatibleStateImageBehavior = false;
             this.LevelViewerControls.View = System.Windows.Forms.View.Details;
             // 
@@ -194,7 +225,17 @@ namespace OpenCAGE.Popups
             // 
             // tabPage4
             // 
-            this.tabPage4.Controls.Add(this.EntityListControls);
+            // EntityListControlsFrame
+            this.EntityListControlsFrame.Name = "EntityListControlsFrame";
+            this.EntityListControlsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.EntityListControlsFrame.Location = new System.Drawing.Point(0, 0);
+            this.EntityListControlsFrame.Size = new System.Drawing.Size(572, 274);
+            this.EntityListControlsFrame.TabIndex = 179;
+            this.EntityListControlsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.EntityListControls.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.EntityListControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.EntityListControlsFrame.Controls.Add(this.EntityListControls);
+            this.tabPage4.Controls.Add(this.EntityListControlsFrame);
             this.tabPage4.Location = new System.Drawing.Point(4, 22);
             this.tabPage4.Name = "tabPage4";
             this.tabPage4.Size = new System.Drawing.Size(572, 274);
@@ -207,15 +248,11 @@ namespace OpenCAGE.Popups
             this.EntityListControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader5,
             this.columnHeader6});
-            this.EntityListControls.Dock = System.Windows.Forms.DockStyle.Fill;
             this.EntityListControls.FullRowSelect = true;
             this.EntityListControls.HideSelection = false;
             this.EntityListControls.LabelWrap = false;
-            this.EntityListControls.Location = new System.Drawing.Point(0, 0);
             this.EntityListControls.MultiSelect = false;
             this.EntityListControls.Name = "EntityListControls";
-            this.EntityListControls.Size = new System.Drawing.Size(572, 274);
-            this.EntityListControls.TabIndex = 179;
             this.EntityListControls.UseCompatibleStateImageBehavior = false;
             this.EntityListControls.View = System.Windows.Forms.View.Details;
             // 
@@ -231,7 +268,17 @@ namespace OpenCAGE.Popups
             // 
             // tabPage5
             // 
-            this.tabPage5.Controls.Add(this.BehaviourTreeControls);
+            // BehaviourTreeControlsFrame
+            this.BehaviourTreeControlsFrame.Name = "BehaviourTreeControlsFrame";
+            this.BehaviourTreeControlsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.BehaviourTreeControlsFrame.Location = new System.Drawing.Point(0, 0);
+            this.BehaviourTreeControlsFrame.Size = new System.Drawing.Size(572, 274);
+            this.BehaviourTreeControlsFrame.TabIndex = 180;
+            this.BehaviourTreeControlsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.BehaviourTreeControls.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.BehaviourTreeControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.BehaviourTreeControlsFrame.Controls.Add(this.BehaviourTreeControls);
+            this.tabPage5.Controls.Add(this.BehaviourTreeControlsFrame);
             this.tabPage5.Location = new System.Drawing.Point(4, 22);
             this.tabPage5.Name = "tabPage5";
             this.tabPage5.Size = new System.Drawing.Size(572, 274);
@@ -244,15 +291,11 @@ namespace OpenCAGE.Popups
             this.BehaviourTreeControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader7,
             this.columnHeader8});
-            this.BehaviourTreeControls.Dock = System.Windows.Forms.DockStyle.Fill;
             this.BehaviourTreeControls.FullRowSelect = true;
             this.BehaviourTreeControls.HideSelection = false;
             this.BehaviourTreeControls.LabelWrap = false;
-            this.BehaviourTreeControls.Location = new System.Drawing.Point(0, 0);
             this.BehaviourTreeControls.MultiSelect = false;
             this.BehaviourTreeControls.Name = "BehaviourTreeControls";
-            this.BehaviourTreeControls.Size = new System.Drawing.Size(572, 274);
-            this.BehaviourTreeControls.TabIndex = 180;
             this.BehaviourTreeControls.UseCompatibleStateImageBehavior = false;
             this.BehaviourTreeControls.View = System.Windows.Forms.View.Details;
             // 
@@ -268,7 +311,17 @@ namespace OpenCAGE.Popups
             // 
             // tabPage6
             // 
-            this.tabPage6.Controls.Add(this.CAGEAnimationControls);
+            // CAGEAnimationControlsFrame
+            this.CAGEAnimationControlsFrame.Name = "CAGEAnimationControlsFrame";
+            this.CAGEAnimationControlsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.CAGEAnimationControlsFrame.Location = new System.Drawing.Point(0, 0);
+            this.CAGEAnimationControlsFrame.Size = new System.Drawing.Size(572, 274);
+            this.CAGEAnimationControlsFrame.TabIndex = 181;
+            this.CAGEAnimationControlsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.CAGEAnimationControls.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.CAGEAnimationControls.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.CAGEAnimationControlsFrame.Controls.Add(this.CAGEAnimationControls);
+            this.tabPage6.Controls.Add(this.CAGEAnimationControlsFrame);
             this.tabPage6.Location = new System.Drawing.Point(4, 22);
             this.tabPage6.Name = "tabPage6";
             this.tabPage6.Size = new System.Drawing.Size(572, 274);
@@ -281,15 +334,11 @@ namespace OpenCAGE.Popups
             this.CAGEAnimationControls.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader9,
             this.columnHeader10});
-            this.CAGEAnimationControls.Dock = System.Windows.Forms.DockStyle.Fill;
             this.CAGEAnimationControls.FullRowSelect = true;
             this.CAGEAnimationControls.HideSelection = false;
             this.CAGEAnimationControls.LabelWrap = false;
-            this.CAGEAnimationControls.Location = new System.Drawing.Point(0, 0);
             this.CAGEAnimationControls.MultiSelect = false;
             this.CAGEAnimationControls.Name = "CAGEAnimationControls";
-            this.CAGEAnimationControls.Size = new System.Drawing.Size(572, 274);
-            this.CAGEAnimationControls.TabIndex = 181;
             this.CAGEAnimationControls.UseCompatibleStateImageBehavior = false;
             this.CAGEAnimationControls.View = System.Windows.Forms.View.Details;
             // 
@@ -305,23 +354,31 @@ namespace OpenCAGE.Popups
             // 
             // remainOnTop
             // 
-            this.remainOnTop.AutoSize = true;
+            this.remainOnTop.AutoSize = false;
             this.remainOnTop.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.remainOnTop.Location = new System.Drawing.Point(0, 300);
+            this.remainOnTop.Location = new System.Drawing.Point(0, 333);
             this.remainOnTop.Name = "remainOnTop";
-            this.remainOnTop.Padding = new System.Windows.Forms.Padding(6, 6, 0, 6);
-            this.remainOnTop.Size = new System.Drawing.Size(497, 29);
+            this.remainOnTop.Padding = new System.Windows.Forms.Padding(10, 6, 10, 8);
+            this.remainOnTop.Size = new System.Drawing.Size(580, 32);
             this.remainOnTop.TabIndex = 1;
             this.remainOnTop.Text = "Remain on top";
             this.remainOnTop.UseVisualStyleBackColor = true;
             // 
             // ControlsWindow
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(580, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(580, 329);
+            this.ClientSize = new System.Drawing.Size(580, 365);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.remainOnTop);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -335,14 +392,33 @@ namespace OpenCAGE.Popups
             this.tabPage4.ResumeLayout(false);
             this.tabPage5.ResumeLayout(false);
             this.tabPage6.ResumeLayout(false);
+            this.FlowgraphControlsFrame.ResumeLayout(false);
+            this.FlowgraphControlsFrame.PerformLayout();
+            this.ModelViewerControlsFrame.ResumeLayout(false);
+            this.ModelViewerControlsFrame.PerformLayout();
+            this.LevelViewerControlsFrame.ResumeLayout(false);
+            this.LevelViewerControlsFrame.PerformLayout();
+            this.EntityListControlsFrame.ResumeLayout(false);
+            this.EntityListControlsFrame.PerformLayout();
+            this.BehaviourTreeControlsFrame.ResumeLayout(false);
+            this.BehaviourTreeControlsFrame.PerformLayout();
+            this.CAGEAnimationControlsFrame.ResumeLayout(false);
+            this.CAGEAnimationControlsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame FlowgraphControlsFrame;
+        private OpenCAGE.Theming.OCInputFrame ModelViewerControlsFrame;
+        private OpenCAGE.Theming.OCInputFrame LevelViewerControlsFrame;
+        private OpenCAGE.Theming.OCInputFrame EntityListControlsFrame;
+        private OpenCAGE.Theming.OCInputFrame BehaviourTreeControlsFrame;
+        private OpenCAGE.Theming.OCInputFrame CAGEAnimationControlsFrame;
 
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.ListView FlowgraphControls;
@@ -367,6 +443,6 @@ namespace OpenCAGE.Popups
         private System.Windows.Forms.ListView CAGEAnimationControls;
         private System.Windows.Forms.ColumnHeader columnHeader9;
         private System.Windows.Forms.ColumnHeader columnHeader10;
-        private System.Windows.Forms.CheckBox remainOnTop;
+        private OpenCAGE.Theming.OCCheckBox remainOnTop;
     }
 }

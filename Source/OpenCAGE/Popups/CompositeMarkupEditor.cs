@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups
     /// added, edited and removed here. Every change is an undo step (a run of field edits folds into one) and shows in the
     /// viewport straight away. Markup is never an entity: the composite itself is left alone.
     /// </summary>
-    public partial class CompositeMarkupEditor : BaseWindow
+    public partial class CompositeMarkupEditor : OCGalleryWindow
     {
         private static CompositeMarkupEditor _open;
 
@@ -68,6 +68,7 @@ namespace OpenCAGE.Popups
         {
             _compositeId = composite.shortGUID;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/composite-markup/");

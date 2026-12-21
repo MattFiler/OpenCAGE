@@ -2,6 +2,7 @@ using CATHODE;
 using CATHODE.Scripting;
 using CathodeLib;
 using OpenCAGE.MCP;
+using OpenCAGE.Theming;
 using OpenCAGE.Popups.Base;
 using System;
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ namespace OpenCAGE.Popups
     /// Utilities > Place AI Markup: finds spots on the navmesh for retail's search and area sweep jobs, melee cover and corpse traps (<see cref="AIMarkup.Propose"/>),
     /// places the ticked ones as one undo step, and compares the tool with a level's own markup. Importing the composites is not undoable.
     /// </summary>
-    internal partial class AIMarkupWindow : BaseWindow
+    internal partial class AIMarkupWindow : OCGalleryWindow
     {
         private static AIMarkupWindow _open;
 
@@ -25,6 +26,7 @@ namespace OpenCAGE.Popups
         public AIMarkupWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/ai-markup/");
@@ -58,10 +60,7 @@ namespace OpenCAGE.Popups
         private static void SetSpacing(NumericUpDown spacing, Label label, bool enabled)
         {
             spacing.Enabled = enabled;
-            if (label.Enabled == enabled) return;
-            label.Enabled = enabled;
-            if (Theming.ThemeManager.IsDark)
-                Theming.ThemeManager.ApplyCurrent(label);
+            label.ForeColor = enabled ? OCStyle.Muted : SystemColors.GrayText;
         }
 
         private bool _previewOutdated;
@@ -121,13 +120,56 @@ namespace OpenCAGE.Popups
         private void _place_Click(object sender, EventArgs e) => PlaceTicked();
         private void _spots_ItemChecked(object sender, ItemCheckedEventArgs e) => UpdateButtons();
 
-        private void _bottomPanel_Resize(object sender, EventArgs e)
+        protected override void OnShown(EventArgs e)
         {
-            int w = _bottomPanel.ClientSize.Width, y = _bottomPanel.ClientSize.Height - 34;
-            _status.Width = w - 16;
-            _find.Location = new Point(8, y);
-            _compare.Location = new Point(_find.Right + 8, y);
-            _place.Location = new Point(w - _place.Width - 8, y);
+            base.OnShown(e);
+            ThemeManager.ThemeChanged += ApplyStyle;
+            Disposed += (s, args) => ThemeManager.ThemeChanged -= ApplyStyle;
+            ApplyStyle();
+        }
+
+        private void ApplyStyle()
+        {
+            ThemePainters.DetachTabControl(_results);
+            _rowHeight.ImageSize = new Size(1, Math.Min(256, Font.Height + Font.Height * 3 / 4));
+            BackColor = _bottomPanel.BackColor = _selectionBar.BackColor = OCStyle.Canvas;
+            _optionsPanel.BackColor = OCStyle.Surface;
+            foreach (TabPage page in _results.TabPages) page.BackColor = OCStyle.Canvas;
+            foreach (Control c in _optionsPanel.Controls)
+                if (c is Label || c is CheckBox)
+                {
+                    c.BackColor = OCStyle.Surface;
+                    c.ForeColor = c == _intoLabel ? OCStyle.Text : OCStyle.Muted;
+                }
+            SetSpacing(_searchSpacing, _searchSpacingLabel, _search.Checked);
+            SetSpacing(_sweepSpacing, _sweepSpacingLabel, _sweep.Checked);
+            SetSpacing(_highCoverSpacing, _highCoverSpacingLabel, _highCover.Checked);
+            SetSpacing(_lowCoverSpacing, _lowCoverSpacingLabel, _lowCover.Checked);
+            _status.BackColor = _selectionCount.BackColor = OCStyle.Canvas;
+            _status.ForeColor = _selectionCount.ForeColor = OCStyle.Muted;
+            foreach (Control container in new Control[] { _optionsPanel, _overviewPage, _comparisonPage, _spotsPage })
+                foreach (Control child in container.Controls)
+                    if (child is OCInputFrame frame) frame.RefreshStyle();
+            Invalidate(true);
+        }
+
+        private void TableResize(object sender, EventArgs e)
+        {
+            var list = (ListView)sender;
+            if (list.Columns.Count == 0 || list.ClientSize.Width <= 0) return;
+            // Give surplus width to the description, preserving the numeric columns.
+            int flexible = list == _spots ? list.Columns.Count - 1 : 0;
+            int available = list.ClientSize.Width - 2;
+            for (int i = 0; i < list.Columns.Count; i++)
+                if (i != flexible) available -= list.Columns[i].Width;
+            list.Columns[flexible].Width = Math.Max(9 * Font.Height, available);
+        }
+
+        private void OptionsPaint(object sender, PaintEventArgs e)
+        {
+            int x = (_spacingTitle.Left + _searchSpacing.Width + _filtersTitle.Left) / 2;
+            using (var pen = new Pen(OCStyle.Border))
+                e.Graphics.DrawLine(pen, x, _typesTitle.Top, x, _corpseTraps.Bottom);
         }
 
         #region Opening it
@@ -200,7 +242,7 @@ namespace OpenCAGE.Popups
         public void Summarise()
         {
             _overview.Items.Clear();
-            _summary.Visible = true;
+            _summaryFrame.Visible = true;
             Level level = Content?.Level;
             if (level?.Commands == null) { _summary.Text = "No level is open."; return; }
             List<string> lines = new List<string>();
@@ -236,7 +278,9 @@ namespace OpenCAGE.Popups
                 lines.Add("Could not read the level's markup: " + e.Message);
             }
             _summary.Text = string.Join(Environment.NewLine, lines);
-            _summary.Visible = lines.Count != 0;
+            _summaryFrame.Visible = lines.Count != 0;
+            _summary.ScrollBars = _summary.GetLineFromCharIndex(_summary.TextLength) >= _summary.Height / _summary.Font.Height
+                ? ScrollBars.Vertical : ScrollBars.None;
         }
 
         private void FindSpots()

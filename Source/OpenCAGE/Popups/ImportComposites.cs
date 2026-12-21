@@ -18,7 +18,7 @@ namespace OpenCAGE
     /// browser; opened as a picker (<see cref="PickOnly"/>) it only hands the selection back, for the
     /// Create Level dialog to apply once the level exists.
     /// </summary>
-    public partial class ImportComposites : BaseWindow
+    public partial class ImportComposites : OpenCAGE.Popups.OCGalleryWindow
     {
         public bool PickOnly { get; }
         public CompositeSelection Selection { get; }
@@ -47,6 +47,7 @@ namespace OpenCAGE
             _excludedLevel = excludeLevel;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/composite-porting/");
             _tree = new CompositeTree(compositeTree);
             _tree.SelectionChanged += OnTreeSelectionChanged;

@@ -18,7 +18,7 @@ namespace OpenCAGE
     /// (a VariableString naming it, linked to its sound_bank pin) and a Sound entity plays an event by name. Opened on a bank made
     /// here before, it lists that bank's events, to add to or take out of it.
     /// </summary>
-    public partial class LevelSoundBankDialog : BaseWindow
+    public partial class LevelSoundBankDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _package;
         private readonly uint? _existing;
@@ -52,6 +52,7 @@ namespace OpenCAGE
         public LevelSoundBankDialog(string package, uint? existing, string existingName)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _package = package;
             _existing = existing;
 

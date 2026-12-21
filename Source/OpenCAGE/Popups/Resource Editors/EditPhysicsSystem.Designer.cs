@@ -15,6 +15,10 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.searchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.systemListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.bodyListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.splitMain = new System.Windows.Forms.SplitContainer();
             this.searchBox = new System.Windows.Forms.TextBox();
             this.systemList = new System.Windows.Forms.ListView();
@@ -23,9 +27,9 @@ namespace OpenCAGE
             this.columnPath = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.bottomPanel = new System.Windows.Forms.Panel();
             this.statusLabel = new System.Windows.Forms.Label();
-            this.selectButton = new System.Windows.Forms.Button();
-            this.importButton = new System.Windows.Forms.Button();
-            this.fromModelButton = new System.Windows.Forms.Button();
+            this.selectButton = new OpenCAGE.Theming.OCButton();
+            this.importButton = new OpenCAGE.Theming.OCButton();
+            this.fromModelButton = new OpenCAGE.Theming.OCButton();
             this.searchLabel = new System.Windows.Forms.Label();
             this.previewGroup = new System.Windows.Forms.GroupBox();
             this.splitPreview = new System.Windows.Forms.SplitContainer();
@@ -50,6 +54,9 @@ namespace OpenCAGE
             this.splitPreview.Panel1.SuspendLayout();
             this.splitPreview.Panel2.SuspendLayout();
             this.splitPreview.SuspendLayout();
+            this.searchBoxFrame.SuspendLayout();
+            this.systemListFrame.SuspendLayout();
+            this.bodyListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // splitMain
@@ -57,8 +64,30 @@ namespace OpenCAGE
             this.splitMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.splitMain.Location = new System.Drawing.Point(0, 0);
             this.splitMain.Name = "splitMain";
-            this.splitMain.Panel1.Controls.Add(this.systemList);
-            this.splitMain.Panel1.Controls.Add(this.searchBox);
+            // systemListFrame
+            this.systemListFrame.Name = "systemListFrame";
+            this.systemListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.systemListFrame.Location = new System.Drawing.Point(12, 42);
+            this.systemListFrame.Size = new System.Drawing.Size(393, 502);
+            this.systemListFrame.TabIndex = 2;
+            this.systemListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.systemList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.systemList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.systemListFrame.Controls.Add(this.systemList);
+            this.splitMain.Panel1.Controls.Add(this.systemListFrame);
+            // searchBoxFrame
+            this.searchBoxFrame.Name = "searchBoxFrame";
+            this.searchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchBoxFrame.Location = new System.Drawing.Point(50, 10);
+            this.searchBoxFrame.Size = new System.Drawing.Size(355, 24);
+            this.searchBoxFrame.TabIndex = 1;
+            this.searchBox.Size = new System.Drawing.Size(355, 20);
+            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchBoxFrame.Controls.Add(this.searchBox);
+            this.splitMain.Panel1.Controls.Add(this.searchBoxFrame);
             this.splitMain.Panel1.Controls.Add(this.searchLabel);
             this.splitMain.Panel1.Controls.Add(this.bottomPanel);
             this.splitMain.Panel1MinSize = 280;
@@ -79,19 +108,11 @@ namespace OpenCAGE
             // 
             // searchBox
             // 
-            this.searchBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchBox.Location = new System.Drawing.Point(50, 12);
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(355, 20);
-            this.searchBox.TabIndex = 1;
             this.searchBox.TextChanged += new System.EventHandler(this.searchBox_TextChanged);
             // 
             // systemList
             // 
-            this.systemList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.systemList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnIndex,
             this.columnLeaf,
@@ -99,11 +120,8 @@ namespace OpenCAGE
             this.systemList.FullRowSelect = true;
             this.systemList.GridLines = true;
             this.systemList.HideSelection = false;
-            this.systemList.Location = new System.Drawing.Point(12, 42);
             this.systemList.MultiSelect = false;
             this.systemList.Name = "systemList";
-            this.systemList.Size = new System.Drawing.Size(393, 502);
-            this.systemList.TabIndex = 2;
             this.systemList.UseCompatibleStateImageBehavior = false;
             this.systemList.View = System.Windows.Forms.View.Details;
             this.systemList.SelectedIndexChanged += new System.EventHandler(this.systemList_SelectedIndexChanged);
@@ -200,7 +218,17 @@ namespace OpenCAGE
             this.splitPreview.Name = "splitPreview";
             this.splitPreview.Orientation = System.Windows.Forms.Orientation.Horizontal;
             this.splitPreview.Panel1.Controls.Add(this.modelRendererHost);
-            this.splitPreview.Panel2.Controls.Add(this.bodyList);
+            // bodyListFrame
+            this.bodyListFrame.Name = "bodyListFrame";
+            this.bodyListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bodyListFrame.Location = new System.Drawing.Point(0, 0);
+            this.bodyListFrame.Size = new System.Drawing.Size(660, 176);
+            this.bodyListFrame.TabIndex = 0;
+            this.bodyListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.bodyList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.bodyList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.bodyListFrame.Controls.Add(this.bodyList);
+            this.splitPreview.Panel2.Controls.Add(this.bodyListFrame);
             this.splitPreview.Panel2.Controls.Add(this.bodyDetailLabel);
             this.splitPreview.Panel2MinSize = 120;
             this.splitPreview.Size = new System.Drawing.Size(660, 570);
@@ -237,15 +265,11 @@ namespace OpenCAGE
             this.columnBodyFilter,
             this.columnBodyRadius,
             this.columnBodyDamping});
-            this.bodyList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.bodyList.FullRowSelect = true;
             this.bodyList.GridLines = true;
             this.bodyList.HideSelection = false;
-            this.bodyList.Location = new System.Drawing.Point(0, 0);
             this.bodyList.MultiSelect = false;
             this.bodyList.Name = "bodyList";
-            this.bodyList.Size = new System.Drawing.Size(660, 176);
-            this.bodyList.TabIndex = 0;
             this.bodyList.UseCompatibleStateImageBehavior = false;
             this.bodyList.View = System.Windows.Forms.View.Details;
             this.bodyList.SelectedIndexChanged += new System.EventHandler(this.bodyList_SelectedIndexChanged);
@@ -298,10 +322,18 @@ namespace OpenCAGE
             // 
             // EditPhysicsSystem
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1100, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1100, 620);
+            this.ClientSize = new System.Drawing.Size(1100, 656);
             this.Controls.Add(this.splitMain);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MinimizeBox = false;
             this.Name = "EditPhysicsSystem";
@@ -319,10 +351,20 @@ namespace OpenCAGE
             ((System.ComponentModel.ISupportInitialize)(this.splitPreview)).EndInit();
             this.splitPreview.ResumeLayout(false);
             this.previewGroup.ResumeLayout(false);
+            this.searchBoxFrame.ResumeLayout(false);
+            this.searchBoxFrame.PerformLayout();
+            this.systemListFrame.ResumeLayout(false);
+            this.systemListFrame.PerformLayout();
+            this.bodyListFrame.ResumeLayout(false);
+            this.bodyListFrame.PerformLayout();
             this.ResumeLayout(false);
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame searchBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame systemListFrame;
+        private OpenCAGE.Theming.OCInputFrame bodyListFrame;
 
         private System.Windows.Forms.SplitContainer splitMain;
         private System.Windows.Forms.TextBox searchBox;
@@ -332,9 +374,9 @@ namespace OpenCAGE
         private System.Windows.Forms.ColumnHeader columnPath;
         private System.Windows.Forms.Panel bottomPanel;
         private System.Windows.Forms.Label statusLabel;
-        private System.Windows.Forms.Button selectButton;
-        private System.Windows.Forms.Button importButton;
-        private System.Windows.Forms.Button fromModelButton;
+        private OpenCAGE.Theming.OCButton selectButton;
+        private OpenCAGE.Theming.OCButton importButton;
+        private OpenCAGE.Theming.OCButton fromModelButton;
         private System.Windows.Forms.Label searchLabel;
         private System.Windows.Forms.GroupBox previewGroup;
         private System.Windows.Forms.SplitContainer splitPreview;

@@ -14,16 +14,20 @@ namespace OpenCAGE.DockPanels
             base.Dispose(disposing);
         }
 
+        private OpenCAGE.Theming.OCInputFrame filterListFrame;
+
         private void InitializeComponent()
         {
+            this.filterListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.filterList = new System.Windows.Forms.ListView();
             this.filterTypeColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.filterIcons = new System.Windows.Forms.ImageList(this.components);
             this.bottomPanel = new System.Windows.Forms.Panel();
-            this.orderButton = new System.Windows.Forms.Button();
+            this.orderButton = new OpenCAGE.Theming.OCButton();
             this.orderTip = new System.Windows.Forms.ToolTip(this.components);
             this.bottomPanel.SuspendLayout();
+            this.filterListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // filterList
@@ -31,14 +35,12 @@ namespace OpenCAGE.DockPanels
             this.filterList.CheckBoxes = true;
             this.filterList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.filterTypeColumn});
-            this.filterList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.filterList.FullRowSelect = true;
             this.filterList.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.filterList.HideSelection = false;
             this.filterList.MultiSelect = false;
             this.filterList.Name = "filterList";
             this.filterList.SmallImageList = this.filterIcons;
-            this.filterList.TabIndex = 0;
             this.filterList.UseCompatibleStateImageBehavior = false;
             this.filterList.View = System.Windows.Forms.View.Details;
             // 
@@ -81,7 +83,15 @@ namespace OpenCAGE.DockPanels
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(281, 292);
             this.CloseButtonVisible = false;
-            this.Controls.Add(this.filterList);
+            // filterListFrame
+            this.filterListFrame.Name = "filterListFrame";
+            this.filterListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.filterListFrame.TabIndex = 0;
+            this.filterListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.filterList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.filterList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.filterListFrame.Controls.Add(this.filterList);
+            this.Controls.Add(this.filterListFrame);
             this.Controls.Add(this.bottomPanel);
             this.DockAreas = ((WeifenLuo.WinFormsUI.Docking.DockAreas)((WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft)));
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
@@ -90,6 +100,8 @@ namespace OpenCAGE.DockPanels
             this.ShowHint = WeifenLuo.WinFormsUI.Docking.DockState.DockLeft;
             this.Text = "Render Filters";
             this.bottomPanel.ResumeLayout(false);
+            this.filterListFrame.ResumeLayout(false);
+            this.filterListFrame.PerformLayout();
             this.ResumeLayout(false);
         }
 
@@ -97,7 +109,7 @@ namespace OpenCAGE.DockPanels
         private System.Windows.Forms.ColumnHeader filterTypeColumn;
         private System.Windows.Forms.ImageList filterIcons;
         private System.Windows.Forms.Panel bottomPanel;
-        private System.Windows.Forms.Button orderButton;
+        private OpenCAGE.Theming.OCButton orderButton;
         private System.Windows.Forms.ToolTip orderTip;
     }
 }

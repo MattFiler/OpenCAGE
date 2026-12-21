@@ -28,6 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.maxAngularWarpingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.corneringWeightFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.angularAccelerationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.linearAccelerationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.linearVelocityFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.maxAngularVelocityFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.corneringPenaltyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.maxLinearWarpingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.stoppingDistanceFrame = new OpenCAGE.Theming.OCInputFrame();
             this.label8 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
@@ -55,6 +64,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.corneringPenalty)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.maxLinearWarping)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.stoppingDistance)).BeginInit();
+            this.maxAngularWarpingFrame.SuspendLayout();
+            this.corneringWeightFrame.SuspendLayout();
+            this.angularAccelerationFrame.SuspendLayout();
+            this.linearAccelerationFrame.SuspendLayout();
+            this.linearVelocityFrame.SuspendLayout();
+            this.maxAngularVelocityFrame.SuspendLayout();
+            this.corneringPenaltyFrame.SuspendLayout();
+            this.maxLinearWarpingFrame.SuspendLayout();
+            this.stoppingDistanceFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label8
@@ -141,133 +159,178 @@
             // maxAngularWarping
             // 
             this.maxAngularWarping.DecimalPlaces = 3;
-            this.maxAngularWarping.Location = new System.Drawing.Point(203, 134);
             this.maxAngularWarping.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.maxAngularWarping.Name = "maxAngularWarping";
-            this.maxAngularWarping.Size = new System.Drawing.Size(187, 20);
-            this.maxAngularWarping.TabIndex = 545;
             // 
             // corneringWeight
             // 
             this.corneringWeight.DecimalPlaces = 3;
-            this.corneringWeight.Location = new System.Drawing.Point(203, 94);
             this.corneringWeight.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.corneringWeight.Name = "corneringWeight";
-            this.corneringWeight.Size = new System.Drawing.Size(187, 20);
-            this.corneringWeight.TabIndex = 546;
             // 
             // angularAcceleration
             // 
             this.angularAcceleration.DecimalPlaces = 3;
-            this.angularAcceleration.Location = new System.Drawing.Point(203, 55);
             this.angularAcceleration.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.angularAcceleration.Name = "angularAcceleration";
-            this.angularAcceleration.Size = new System.Drawing.Size(187, 20);
-            this.angularAcceleration.TabIndex = 547;
             // 
             // linearAcceleration
             // 
             this.linearAcceleration.DecimalPlaces = 3;
-            this.linearAcceleration.Location = new System.Drawing.Point(203, 16);
             this.linearAcceleration.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.linearAcceleration.Name = "linearAcceleration";
-            this.linearAcceleration.Size = new System.Drawing.Size(187, 20);
-            this.linearAcceleration.TabIndex = 548;
             // 
             // linearVelocity
             // 
             this.linearVelocity.DecimalPlaces = 3;
-            this.linearVelocity.Location = new System.Drawing.Point(6, 16);
             this.linearVelocity.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.linearVelocity.Name = "linearVelocity";
-            this.linearVelocity.Size = new System.Drawing.Size(187, 20);
-            this.linearVelocity.TabIndex = 549;
             // 
             // maxAngularVelocity
             // 
             this.maxAngularVelocity.DecimalPlaces = 3;
-            this.maxAngularVelocity.Location = new System.Drawing.Point(6, 55);
             this.maxAngularVelocity.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.maxAngularVelocity.Name = "maxAngularVelocity";
-            this.maxAngularVelocity.Size = new System.Drawing.Size(187, 20);
-            this.maxAngularVelocity.TabIndex = 550;
             // 
             // corneringPenalty
             // 
             this.corneringPenalty.DecimalPlaces = 3;
-            this.corneringPenalty.Location = new System.Drawing.Point(6, 94);
             this.corneringPenalty.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.corneringPenalty.Name = "corneringPenalty";
-            this.corneringPenalty.Size = new System.Drawing.Size(187, 20);
-            this.corneringPenalty.TabIndex = 551;
             // 
             // maxLinearWarping
             // 
             this.maxLinearWarping.DecimalPlaces = 3;
-            this.maxLinearWarping.Location = new System.Drawing.Point(6, 134);
             this.maxLinearWarping.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.maxLinearWarping.Name = "maxLinearWarping";
-            this.maxLinearWarping.Size = new System.Drawing.Size(187, 20);
-            this.maxLinearWarping.TabIndex = 552;
             // 
             // stoppingDistance
             // 
             this.stoppingDistance.DecimalPlaces = 3;
-            this.stoppingDistance.Location = new System.Drawing.Point(6, 172);
             this.stoppingDistance.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.stoppingDistance.Name = "stoppingDistance";
-            this.stoppingDistance.Size = new System.Drawing.Size(187, 20);
-            this.stoppingDistance.TabIndex = 553;
             // 
             // SteeringBoundary
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.stoppingDistance);
-            this.Controls.Add(this.maxLinearWarping);
-            this.Controls.Add(this.corneringPenalty);
-            this.Controls.Add(this.maxAngularVelocity);
-            this.Controls.Add(this.linearVelocity);
-            this.Controls.Add(this.linearAcceleration);
-            this.Controls.Add(this.angularAcceleration);
-            this.Controls.Add(this.corneringWeight);
-            this.Controls.Add(this.maxAngularWarping);
+            // stoppingDistanceFrame
+            this.stoppingDistanceFrame.Name = "stoppingDistanceFrame";
+            this.stoppingDistanceFrame.Location = new System.Drawing.Point(6, 170);
+            this.stoppingDistanceFrame.Size = new System.Drawing.Size(187, 24);
+            this.stoppingDistanceFrame.TabIndex = 553;
+            this.stoppingDistance.Size = new System.Drawing.Size(187, 20);
+            this.stoppingDistance.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.stoppingDistanceFrame.Controls.Add(this.stoppingDistance);
+            this.Controls.Add(this.stoppingDistanceFrame);
+            // maxLinearWarpingFrame
+            this.maxLinearWarpingFrame.Name = "maxLinearWarpingFrame";
+            this.maxLinearWarpingFrame.Location = new System.Drawing.Point(6, 134);
+            this.maxLinearWarpingFrame.Size = new System.Drawing.Size(187, 20);
+            this.maxLinearWarpingFrame.TabIndex = 552;
+            this.maxLinearWarping.Size = new System.Drawing.Size(187, 20);
+            this.maxLinearWarping.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.maxLinearWarpingFrame.Controls.Add(this.maxLinearWarping);
+            this.Controls.Add(this.maxLinearWarpingFrame);
+            // corneringPenaltyFrame
+            this.corneringPenaltyFrame.Name = "corneringPenaltyFrame";
+            this.corneringPenaltyFrame.Location = new System.Drawing.Point(6, 92);
+            this.corneringPenaltyFrame.Size = new System.Drawing.Size(187, 24);
+            this.corneringPenaltyFrame.TabIndex = 551;
+            this.corneringPenalty.Size = new System.Drawing.Size(187, 20);
+            this.corneringPenalty.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.corneringPenaltyFrame.Controls.Add(this.corneringPenalty);
+            this.Controls.Add(this.corneringPenaltyFrame);
+            // maxAngularVelocityFrame
+            this.maxAngularVelocityFrame.Name = "maxAngularVelocityFrame";
+            this.maxAngularVelocityFrame.Location = new System.Drawing.Point(6, 53);
+            this.maxAngularVelocityFrame.Size = new System.Drawing.Size(187, 24);
+            this.maxAngularVelocityFrame.TabIndex = 550;
+            this.maxAngularVelocity.Size = new System.Drawing.Size(187, 20);
+            this.maxAngularVelocity.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.maxAngularVelocityFrame.Controls.Add(this.maxAngularVelocity);
+            this.Controls.Add(this.maxAngularVelocityFrame);
+            // linearVelocityFrame
+            this.linearVelocityFrame.Name = "linearVelocityFrame";
+            this.linearVelocityFrame.Location = new System.Drawing.Point(6, 14);
+            this.linearVelocityFrame.Size = new System.Drawing.Size(187, 24);
+            this.linearVelocityFrame.TabIndex = 549;
+            this.linearVelocity.Size = new System.Drawing.Size(187, 20);
+            this.linearVelocity.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.linearVelocityFrame.Controls.Add(this.linearVelocity);
+            this.Controls.Add(this.linearVelocityFrame);
+            // linearAccelerationFrame
+            this.linearAccelerationFrame.Name = "linearAccelerationFrame";
+            this.linearAccelerationFrame.Location = new System.Drawing.Point(203, 14);
+            this.linearAccelerationFrame.Size = new System.Drawing.Size(187, 24);
+            this.linearAccelerationFrame.TabIndex = 548;
+            this.linearAcceleration.Size = new System.Drawing.Size(187, 20);
+            this.linearAcceleration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.linearAccelerationFrame.Controls.Add(this.linearAcceleration);
+            this.Controls.Add(this.linearAccelerationFrame);
+            // angularAccelerationFrame
+            this.angularAccelerationFrame.Name = "angularAccelerationFrame";
+            this.angularAccelerationFrame.Location = new System.Drawing.Point(203, 53);
+            this.angularAccelerationFrame.Size = new System.Drawing.Size(187, 24);
+            this.angularAccelerationFrame.TabIndex = 547;
+            this.angularAcceleration.Size = new System.Drawing.Size(187, 20);
+            this.angularAcceleration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.angularAccelerationFrame.Controls.Add(this.angularAcceleration);
+            this.Controls.Add(this.angularAccelerationFrame);
+            // corneringWeightFrame
+            this.corneringWeightFrame.Name = "corneringWeightFrame";
+            this.corneringWeightFrame.Location = new System.Drawing.Point(203, 92);
+            this.corneringWeightFrame.Size = new System.Drawing.Size(187, 24);
+            this.corneringWeightFrame.TabIndex = 546;
+            this.corneringWeight.Size = new System.Drawing.Size(187, 20);
+            this.corneringWeight.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.corneringWeightFrame.Controls.Add(this.corneringWeight);
+            this.Controls.Add(this.corneringWeightFrame);
+            // maxAngularWarpingFrame
+            this.maxAngularWarpingFrame.Name = "maxAngularWarpingFrame";
+            this.maxAngularWarpingFrame.Location = new System.Drawing.Point(203, 132);
+            this.maxAngularWarpingFrame.Size = new System.Drawing.Size(187, 24);
+            this.maxAngularWarpingFrame.TabIndex = 545;
+            this.maxAngularWarping.Size = new System.Drawing.Size(187, 20);
+            this.maxAngularWarping.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.maxAngularWarpingFrame.Controls.Add(this.maxAngularWarping);
+            this.Controls.Add(this.maxAngularWarpingFrame);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.label11);
             this.Controls.Add(this.label12);
@@ -288,12 +351,39 @@
             ((System.ComponentModel.ISupportInitialize)(this.corneringPenalty)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.maxLinearWarping)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.stoppingDistance)).EndInit();
+            this.maxAngularWarpingFrame.ResumeLayout(false);
+            this.maxAngularWarpingFrame.PerformLayout();
+            this.corneringWeightFrame.ResumeLayout(false);
+            this.corneringWeightFrame.PerformLayout();
+            this.angularAccelerationFrame.ResumeLayout(false);
+            this.angularAccelerationFrame.PerformLayout();
+            this.linearAccelerationFrame.ResumeLayout(false);
+            this.linearAccelerationFrame.PerformLayout();
+            this.linearVelocityFrame.ResumeLayout(false);
+            this.linearVelocityFrame.PerformLayout();
+            this.maxAngularVelocityFrame.ResumeLayout(false);
+            this.maxAngularVelocityFrame.PerformLayout();
+            this.corneringPenaltyFrame.ResumeLayout(false);
+            this.corneringPenaltyFrame.PerformLayout();
+            this.maxLinearWarpingFrame.ResumeLayout(false);
+            this.maxLinearWarpingFrame.PerformLayout();
+            this.stoppingDistanceFrame.ResumeLayout(false);
+            this.stoppingDistanceFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame maxAngularWarpingFrame;
+        private OpenCAGE.Theming.OCInputFrame corneringWeightFrame;
+        private OpenCAGE.Theming.OCInputFrame angularAccelerationFrame;
+        private OpenCAGE.Theming.OCInputFrame linearAccelerationFrame;
+        private OpenCAGE.Theming.OCInputFrame linearVelocityFrame;
+        private OpenCAGE.Theming.OCInputFrame maxAngularVelocityFrame;
+        private OpenCAGE.Theming.OCInputFrame corneringPenaltyFrame;
+        private OpenCAGE.Theming.OCInputFrame maxLinearWarpingFrame;
+        private OpenCAGE.Theming.OCInputFrame stoppingDistanceFrame;
 
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label11;

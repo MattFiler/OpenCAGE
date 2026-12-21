@@ -14,7 +14,7 @@ namespace OpenCAGE
     /// Everything that has to be decided about an animation on its way in, with a preview so the
     /// decisions can be made by looking rather than by guessing. Nothing is committed until Import.
     /// </summary>
-    public partial class ImportAnimation : BaseWindow
+    public partial class ImportAnimation : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly CathodeLib.Animation _animations;
         private CathodeLib.Animation.AnimationSet _set;
@@ -55,6 +55,7 @@ namespace OpenCAGE
             _preferRig = preferRig;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
 
             fileLabel.Text = file;
@@ -121,18 +122,24 @@ namespace OpenCAGE
          * callers. */
         private void BuildSetPicker(string preferSet)
         {
+            int titleOffset = _titleBar?.Height ?? 0;
             Controls.Add(new Label
             {
                 AutoSize = true,
-                Location = new System.Drawing.Point(12, 199),
+                Location = new System.Drawing.Point(12, 199 + titleOffset),
                 Text = "Set",
             });
-            _setBox = new ComboBox
+            _setBox = new Theming.OCComboBox
             {
-                Location = new System.Drawing.Point(120, 195),
                 Size = new System.Drawing.Size(432, 21),
                 DropDownStyle = ComboBoxStyle.DropDownList,
             };
+            var setFrame = new Theming.OCInputFrame
+            {
+                Location = new System.Drawing.Point(120, 193 + titleOffset),
+                Size = new System.Drawing.Size(432, 25),
+            };
+            setFrame.Controls.Add(_setBox);
             foreach (CathodeLib.Animation.AnimationSet option in _animations.Sets) _setBox.Items.Add(option.Name);
             int at = string.IsNullOrEmpty(preferSet) ? -1 : _setBox.Items.IndexOf(preferSet);
             _setBox.SelectedIndex = _setBox.Items.Count == 0 ? -1 : Math.Max(0, at);
@@ -141,7 +148,7 @@ namespace OpenCAGE
                 UseSet(_animations.GetSet(_setBox.SelectedItem as string));
                 Reread();
             };
-            Controls.Add(_setBox);
+            Controls.Add(setFrame);
 
             //The handler above is not yet attached when the first selection is made, so the window would
             //otherwise start on whichever set happens to be first in the list while the box shows this one

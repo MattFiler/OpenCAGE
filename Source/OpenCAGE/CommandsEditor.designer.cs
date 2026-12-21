@@ -30,7 +30,8 @@ namespace OpenCAGE
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CommandsEditor));
-            this.toolStrip = new System.Windows.Forms.ToolStrip();
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.toolStrip = new OpenCAGE.Theming.OCToolStrip();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripDropDownButton();
             this.createLevelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadLevel = new System.Windows.Forms.ToolStripMenuItem();
@@ -203,10 +204,10 @@ namespace OpenCAGE
             this.manageBackupsBtn = new System.Windows.Forms.ToolStripButton();
             this.launchGameBtn = new System.Windows.Forms.ToolStripButton();
             this.liveLinkBtn = new System.Windows.Forms.ToolStripButton();
-            this.statusStrip = new System.Windows.Forms.StatusStrip();
+            this.statusStrip = new OpenCAGE.Theming.OCStatusStrip();
             this.statusText = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.dockPanel = new WeifenLuo.WinFormsUI.Docking.DockPanel();
+            this.dockPanel = new OpenCAGE.Theming.OCDockPanel();
             this.vS2015BlueTheme1 = new WeifenLuo.WinFormsUI.Docking.VS2015BlueTheme();
             this.vS2015DarkTheme1 = new WeifenLuo.WinFormsUI.Docking.VS2015DarkTheme();
             this.toolStripButton5 = new System.Windows.Forms.ToolStripDropDownButton();
@@ -219,8 +220,18 @@ namespace OpenCAGE
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
             // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1581, 36);
+            this._titleBar.TabIndex = 0;
+            // 
             // toolStrip
             // 
+            this.toolStrip.Elevated = true;
+            this.toolStrip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripButton1,
             this.toolStripButton5,
@@ -232,9 +243,10 @@ namespace OpenCAGE
             this.manageBackupsBtn,
             this.launchGameBtn,
             this.liveLinkBtn});
-            this.toolStrip.Location = new System.Drawing.Point(0, 0);
+            this.toolStrip.Location = new System.Drawing.Point(0, 36);
             this.toolStrip.Name = "toolStrip";
-            this.toolStrip.Size = new System.Drawing.Size(1581, 25);
+            this.toolStrip.Padding = new System.Windows.Forms.Padding(6, 3, 6, 3);
+            this.toolStrip.Size = new System.Drawing.Size(1581, 28);
             this.toolStrip.TabIndex = 2;
             this.toolStrip.Text = "toolStrip1";
             // 
@@ -1718,18 +1730,19 @@ namespace OpenCAGE
             //
             // statusStrip
             // 
-            this.statusStrip.BackColor = System.Drawing.Color.Black;
+            this.statusStrip.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.statusText});
             this.statusStrip.Location = new System.Drawing.Point(0, 765);
             this.statusStrip.Name = "statusStrip";
-            this.statusStrip.Size = new System.Drawing.Size(1581, 22);
+            this.statusStrip.Padding = new System.Windows.Forms.Padding(8, 2, 8, 2);
+            this.statusStrip.Size = new System.Drawing.Size(1581, 24);
+            this.statusStrip.SizingGrip = false;
             this.statusStrip.TabIndex = 4;
             this.statusStrip.Text = "statusStrip1";
             // 
             // statusText
             // 
-            this.statusText.ForeColor = System.Drawing.SystemColors.Control;
             this.statusText.Name = "statusText";
             this.statusText.Size = new System.Drawing.Size(0, 17);
             // 
@@ -1784,6 +1797,7 @@ namespace OpenCAGE
             this.Controls.Add(this.dockPanel);
             this.Controls.Add(this.statusStrip);
             this.Controls.Add(this.toolStrip);
+            this.Controls.Add(this._titleBar);
             this.DoubleBuffered = true;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "CommandsEditor";
@@ -1799,11 +1813,12 @@ namespace OpenCAGE
         }
 
         #endregion
-        private System.Windows.Forms.ToolStrip toolStrip;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCToolStrip toolStrip;
         private WeifenLuo.WinFormsUI.Docking.VS2015DarkTheme vS2015DarkTheme1;
         private WeifenLuo.WinFormsUI.Docking.VS2015BlueTheme vS2015BlueTheme1;
-        private System.Windows.Forms.StatusStrip statusStrip;
-        private WeifenLuo.WinFormsUI.Docking.DockPanel dockPanel;
+        private OpenCAGE.Theming.OCStatusStrip statusStrip;
+        private OpenCAGE.Theming.OCDockPanel dockPanel;
         private System.Windows.Forms.ToolStripDropDownButton toolStripButton1;
         private System.Windows.Forms.ToolStripMenuItem loadLevel;
         private System.Windows.Forms.ToolStripMenuItem createLevelToolStripMenuItem;

@@ -11,11 +11,12 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class ScriptReadableVariableEditor : BaseWindow
+    public partial class ScriptReadableVariableEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         public ScriptReadableVariableEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             //SCRIPT_READABLE_VARIABLES.XML -> this is used by PACKAGES, where the values can be defined within script_variable_values, and then read by the ExternalVariableBool entity - useful?
 

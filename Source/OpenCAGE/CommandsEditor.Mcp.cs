@@ -24,15 +24,15 @@ namespace OpenCAGE
 
         private void SetupAiAssistantStatus()
         {
-            //First on the bar, so it is where the eye goes; the bar is dark in both themes
+            //First on the bar, so it is where the eye goes
             _aiAssistantStatus = new AiAssistantStatusLabel()
             {
                 Name = "aiAssistantStatus",
                 Visible = false,
-                BackColor = Theming.ThemeColours.Accent,
+                BackColor = Theming.OCStyle.Fill,
                 ForeColor = Color.White,
                 Margin = new Padding(0, 2, 6, 1),
-                Padding = new Padding(4, 0, 4, 0),
+                Padding = new Padding(6, 0, 6, 0),
             };
             statusStrip.Items.Insert(0, _aiAssistantStatus);
             McpServer.StatusChanged += OnMcpStatusChanged;
@@ -140,8 +140,7 @@ namespace OpenCAGE
             protected override void OnPaint(PaintEventArgs e)
             {
                 Rectangle bounds = new Rectangle(Point.Empty, Size);
-                using (SolidBrush back = new SolidBrush(BackColor))
-                    e.Graphics.FillRectangle(back, bounds);
+                Theming.OCStyle.Box(e.Graphics, new Rectangle(0, 1, Math.Max(0, Width - 1), Math.Max(0, Height - 2)), 4, BackColor, BackColor);
                 TextRenderer.DrawText(e.Graphics, Text, Font, bounds, ForeColor,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
             }

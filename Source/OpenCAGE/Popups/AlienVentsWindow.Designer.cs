@@ -28,8 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._overviewFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._summaryFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._countFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._spacingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._kindFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._networkFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._spotsFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
-            this._results = new System.Windows.Forms.TabControl();
+            this._results = new OpenCAGE.Theming.OCTabControl();
             this._overviewPage = new System.Windows.Forms.TabPage();
             this._overview = new System.Windows.Forms.ListView();
             this._overviewColumn0 = new System.Windows.Forms.ColumnHeader();
@@ -39,8 +47,8 @@
             this._overviewColumn4 = new System.Windows.Forms.ColumnHeader();
             this._spotsPage = new System.Windows.Forms.TabPage();
             this._selectionBar = new System.Windows.Forms.Panel();
-            this._all = new System.Windows.Forms.Button();
-            this._none = new System.Windows.Forms.Button();
+            this._all = new OpenCAGE.Theming.OCButton();
+            this._none = new OpenCAGE.Theming.OCButton();
             this._selectionCount = new System.Windows.Forms.Label();
             this._summary = new System.Windows.Forms.TextBox();
             this._optionsPanel = new System.Windows.Forms.Panel();
@@ -50,14 +58,14 @@
             this._spacingLabel = new System.Windows.Forms.Label();
             this._spacing = new System.Windows.Forms.NumericUpDown();
             this._kindLabel = new System.Windows.Forms.Label();
-            this._kind = new System.Windows.Forms.ComboBox();
+            this._kind = new OpenCAGE.Theming.OCComboBox();
             this._networkLabel = new System.Windows.Forms.Label();
             this._network = new System.Windows.Forms.NumericUpDown();
-            this._killtraps = new System.Windows.Forms.CheckBox();
+            this._killtraps = new OpenCAGE.Theming.OCCheckBox();
             this._intoCaption = new System.Windows.Forms.Label();
             this._intoLabel = new System.Windows.Forms.Label();
-            this._useShown = new System.Windows.Forms.Button();
-            this._useRoot = new System.Windows.Forms.Button();
+            this._useShown = new OpenCAGE.Theming.OCButton();
+            this._useRoot = new OpenCAGE.Theming.OCButton();
             this._spots = new System.Windows.Forms.ListView();
             this._colNumber = new System.Windows.Forms.ColumnHeader();
             this._colFloor = new System.Windows.Forms.ColumnHeader();
@@ -67,16 +75,23 @@
             this._colOpenAhead = new System.Windows.Forms.ColumnHeader();
             this._bottomPanel = new System.Windows.Forms.Panel();
             this._status = new System.Windows.Forms.Label();
-            this._find = new System.Windows.Forms.Button();
-            this._check = new System.Windows.Forms.Button();
-            this._place = new System.Windows.Forms.Button();
-            this._build = new System.Windows.Forms.Button();
+            this._find = new OpenCAGE.Theming.OCButton();
+            this._check = new OpenCAGE.Theming.OCButton();
+            this._place = new OpenCAGE.Theming.OCButton();
+            this._build = new OpenCAGE.Theming.OCButton();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             this._optionsPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._count)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._spacing)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._network)).BeginInit();
             this._bottomPanel.SuspendLayout();
+            this._overviewFrame.SuspendLayout();
+            this._summaryFrame.SuspendLayout();
+            this._countFrame.SuspendLayout();
+            this._spacingFrame.SuspendLayout();
+            this._kindFrame.SuspendLayout();
+            this._networkFrame.SuspendLayout();
+            this._spotsFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _results
@@ -92,15 +107,31 @@
             // _overviewPage
             //
             this._overviewPage.Name = "_overviewPage";
-            this._overviewPage.Controls.Add(this._overview);
-            this._overviewPage.Controls.Add(this._summary);
+            // _overviewFrame
+            this._overviewFrame.Name = "_overviewFrame";
+            this._overviewFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._overviewFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._overview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._overview.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._overviewFrame.Controls.Add(this._overview);
+            this._overviewPage.Controls.Add(this._overviewFrame);
+            // _summaryFrame
+            this._summaryFrame.Name = "_summaryFrame";
+            this._summaryFrame.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this._summaryFrame.Location = new System.Drawing.Point(0, 0);
+            this._summaryFrame.Size = new System.Drawing.Size(844, 84);
+            this._summaryFrame.TabIndex = 2;
+            this._summaryFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._summary.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._summary.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._summaryFrame.Controls.Add(this._summary);
+            this._overviewPage.Controls.Add(this._summaryFrame);
             this._overviewPage.Text = "Current level";
             this._overviewPage.Padding = new System.Windows.Forms.Padding(6);
             //
             // _overview
             //
             this._overview.Name = "_overview";
-            this._overview.Dock = System.Windows.Forms.DockStyle.Fill;
             this._overview.FullRowSelect = true;
             this._overview.MultiSelect = false;
             this._overview.HideSelection = false;
@@ -141,7 +172,17 @@
             // _spotsPage
             //
             this._spotsPage.Name = "_spotsPage";
-            this._spotsPage.Controls.Add(this._spots);
+            // _spotsFrame
+            this._spotsFrame.Name = "_spotsFrame";
+            this._spotsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._spotsFrame.Location = new System.Drawing.Point(0, 196);
+            this._spotsFrame.Size = new System.Drawing.Size(844, 313);
+            this._spotsFrame.TabIndex = 0;
+            this._spotsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._spots.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._spots.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._spotsFrame.Controls.Add(this._spots);
+            this._spotsPage.Controls.Add(this._spotsFrame);
             this._spotsPage.Controls.Add(this._selectionBar);
             this._spotsPage.Text = "Proposed spots";
             this._spotsPage.Padding = new System.Windows.Forms.Padding(6);
@@ -180,26 +221,53 @@
             //
             // _summary
             //
-            this._summary.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this._summary.Location = new System.Drawing.Point(0, 0);
             this._summary.Multiline = true;
             this._summary.Name = "_summary";
             this._summary.ReadOnly = true;
             this._summary.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._summary.Size = new System.Drawing.Size(844, 84);
-            this._summary.TabIndex = 2;
             //
             // _optionsPanel
             //
             this._optionsPanel.Controls.Add(this._countLabel);
-            this._optionsPanel.Controls.Add(this._count);
+            // _countFrame
+            this._countFrame.Name = "_countFrame";
+            this._countFrame.Location = new System.Drawing.Point(110, 6);
+            this._countFrame.Size = new System.Drawing.Size(60, 24);
+            this._countFrame.TabIndex = 1;
+            this._count.Size = new System.Drawing.Size(60, 20);
+            this._count.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._countFrame.Controls.Add(this._count);
+            this._optionsPanel.Controls.Add(this._countFrame);
             this._optionsPanel.Controls.Add(this._countHint);
             this._optionsPanel.Controls.Add(this._spacingLabel);
-            this._optionsPanel.Controls.Add(this._spacing);
+            // _spacingFrame
+            this._spacingFrame.Name = "_spacingFrame";
+            this._spacingFrame.Location = new System.Drawing.Point(470, 6);
+            this._spacingFrame.Size = new System.Drawing.Size(60, 24);
+            this._spacingFrame.TabIndex = 4;
+            this._spacing.Size = new System.Drawing.Size(60, 20);
+            this._spacing.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._spacingFrame.Controls.Add(this._spacing);
+            this._optionsPanel.Controls.Add(this._spacingFrame);
             this._optionsPanel.Controls.Add(this._kindLabel);
-            this._optionsPanel.Controls.Add(this._kind);
+            // _kindFrame
+            this._kindFrame.Name = "_kindFrame";
+            this._kindFrame.Location = new System.Drawing.Point(110, 36);
+            this._kindFrame.Size = new System.Drawing.Size(260, 25);
+            this._kindFrame.TabIndex = 6;
+            this._kind.Size = new System.Drawing.Size(260, 21);
+            this._kindFrame.Controls.Add(this._kind);
+            this._optionsPanel.Controls.Add(this._kindFrame);
             this._optionsPanel.Controls.Add(this._networkLabel);
-            this._optionsPanel.Controls.Add(this._network);
+            // _networkFrame
+            this._networkFrame.Name = "_networkFrame";
+            this._networkFrame.Location = new System.Drawing.Point(470, 36);
+            this._networkFrame.Size = new System.Drawing.Size(60, 24);
+            this._networkFrame.TabIndex = 8;
+            this._network.Size = new System.Drawing.Size(60, 20);
+            this._network.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._networkFrame.Controls.Add(this._network);
+            this._optionsPanel.Controls.Add(this._networkFrame);
             this._optionsPanel.Controls.Add(this._killtraps);
             this._optionsPanel.Controls.Add(this._intoCaption);
             this._optionsPanel.Controls.Add(this._intoLabel);
@@ -222,15 +290,12 @@
             //
             // _count
             //
-            this._count.Location = new System.Drawing.Point(110, 8);
             this._count.Maximum = new decimal(new int[] {
             64,
             0,
             0,
             0});
             this._count.Name = "_count";
-            this._count.Size = new System.Drawing.Size(60, 20);
-            this._count.TabIndex = 1;
             //
             // _countHint
             //
@@ -251,15 +316,12 @@
             // _spacing
             //
             this._spacing.DecimalPlaces = 1;
-            this._spacing.Location = new System.Drawing.Point(470, 8);
             this._spacing.Minimum = new decimal(new int[] {
             1,
             0,
             0,
             0});
             this._spacing.Name = "_spacing";
-            this._spacing.Size = new System.Drawing.Size(60, 20);
-            this._spacing.TabIndex = 4;
             this._spacing.Value = new decimal(new int[] {
             8,
             0,
@@ -277,10 +339,7 @@
             // _kind
             //
             this._kind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._kind.Location = new System.Drawing.Point(110, 38);
             this._kind.Name = "_kind";
-            this._kind.Size = new System.Drawing.Size(260, 21);
-            this._kind.TabIndex = 6;
             //
             // _networkLabel
             //
@@ -292,15 +351,12 @@
             //
             // _network
             //
-            this._network.Location = new System.Drawing.Point(470, 38);
             this._network.Maximum = new decimal(new int[] {
             99,
             0,
             0,
             0});
             this._network.Name = "_network";
-            this._network.Size = new System.Drawing.Size(60, 20);
-            this._network.TabIndex = 8;
             //
             // _killtraps
             //
@@ -357,13 +413,9 @@
             this._colKind,
             this._colFacing,
             this._colOpenAhead});
-            this._spots.Dock = System.Windows.Forms.DockStyle.Fill;
             this._spots.FullRowSelect = true;
             this._spots.HideSelection = false;
-            this._spots.Location = new System.Drawing.Point(0, 196);
             this._spots.Name = "_spots";
-            this._spots.Size = new System.Drawing.Size(844, 313);
-            this._spots.TabIndex = 0;
             this._spots.View = System.Windows.Forms.View.Details;
             this._spots.ItemChecked += new System.Windows.Forms.ItemCheckedEventHandler(this._spots_ItemChecked);
             //
@@ -467,13 +519,21 @@
             // AlienVentsWindow
             //
             this.AcceptButton = this._find;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(844, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(844, 601);
+            this.ClientSize = new System.Drawing.Size(844, 637);
             this.Controls.Add(this._results);
             this.Controls.Add(this._optionsPanel);
             this.Controls.Add(this._bottomPanel);
-            this.MinimumSize = new System.Drawing.Size(790, 520);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(790, 525);
             this.Name = "AlienVentsWindow";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -484,14 +544,36 @@
             ((System.ComponentModel.ISupportInitialize)(this._spacing)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this._network)).EndInit();
             this._bottomPanel.ResumeLayout(false);
+            this._overviewFrame.ResumeLayout(false);
+            this._overviewFrame.PerformLayout();
+            this._summaryFrame.ResumeLayout(false);
+            this._summaryFrame.PerformLayout();
+            this._countFrame.ResumeLayout(false);
+            this._countFrame.PerformLayout();
+            this._spacingFrame.ResumeLayout(false);
+            this._spacingFrame.PerformLayout();
+            this._kindFrame.ResumeLayout(false);
+            this._kindFrame.PerformLayout();
+            this._networkFrame.ResumeLayout(false);
+            this._networkFrame.PerformLayout();
+            this._spotsFrame.ResumeLayout(false);
+            this._spotsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _overviewFrame;
+        private OpenCAGE.Theming.OCInputFrame _summaryFrame;
+        private OpenCAGE.Theming.OCInputFrame _countFrame;
+        private OpenCAGE.Theming.OCInputFrame _spacingFrame;
+        private OpenCAGE.Theming.OCInputFrame _kindFrame;
+        private OpenCAGE.Theming.OCInputFrame _networkFrame;
+        private OpenCAGE.Theming.OCInputFrame _spotsFrame;
 
-        private System.Windows.Forms.TabControl _results;
+        private OpenCAGE.Theming.OCTabControl _results;
         private System.Windows.Forms.TabPage _overviewPage;
         private System.Windows.Forms.ListView _overview;
         private System.Windows.Forms.ColumnHeader _overviewColumn0;
@@ -501,8 +583,8 @@
         private System.Windows.Forms.ColumnHeader _overviewColumn4;
         private System.Windows.Forms.TabPage _spotsPage;
         private System.Windows.Forms.Panel _selectionBar;
-        private System.Windows.Forms.Button _all;
-        private System.Windows.Forms.Button _none;
+        private OpenCAGE.Theming.OCButton _all;
+        private OpenCAGE.Theming.OCButton _none;
         private System.Windows.Forms.Label _selectionCount;
         private System.Windows.Forms.TextBox _summary;
         private System.Windows.Forms.Panel _optionsPanel;
@@ -512,14 +594,14 @@
         private System.Windows.Forms.Label _spacingLabel;
         private System.Windows.Forms.NumericUpDown _spacing;
         private System.Windows.Forms.Label _kindLabel;
-        private System.Windows.Forms.ComboBox _kind;
+        private OpenCAGE.Theming.OCComboBox _kind;
         private System.Windows.Forms.Label _networkLabel;
         private System.Windows.Forms.NumericUpDown _network;
-        private System.Windows.Forms.CheckBox _killtraps;
+        private OpenCAGE.Theming.OCCheckBox _killtraps;
         private System.Windows.Forms.Label _intoCaption;
         private System.Windows.Forms.Label _intoLabel;
-        private System.Windows.Forms.Button _useShown;
-        private System.Windows.Forms.Button _useRoot;
+        private OpenCAGE.Theming.OCButton _useShown;
+        private OpenCAGE.Theming.OCButton _useRoot;
         private System.Windows.Forms.ListView _spots;
         private System.Windows.Forms.ColumnHeader _colNumber;
         private System.Windows.Forms.ColumnHeader _colFloor;
@@ -529,10 +611,10 @@
         private System.Windows.Forms.ColumnHeader _colOpenAhead;
         private System.Windows.Forms.Panel _bottomPanel;
         private System.Windows.Forms.Label _status;
-        private System.Windows.Forms.Button _find;
-        private System.Windows.Forms.Button _check;
-        private System.Windows.Forms.Button _place;
-        private System.Windows.Forms.Button _build;
+        private OpenCAGE.Theming.OCButton _find;
+        private OpenCAGE.Theming.OCButton _check;
+        private OpenCAGE.Theming.OCButton _place;
+        private OpenCAGE.Theming.OCButton _build;
         private System.Windows.Forms.ToolTip _tips;
     }
 }

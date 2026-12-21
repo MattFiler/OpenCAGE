@@ -13,13 +13,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class GameDirectoryManager : Form
+    public partial class GameDirectoryManager : OCGalleryWindow
     {
         Dictionary<string, GameDirectory> _directoryUIs = new Dictionary<string, GameDirectory>();
 
         public GameDirectoryManager()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/multiple-game-installs/");
             Theming.ThemeManager.ApplyToForm(this);
 

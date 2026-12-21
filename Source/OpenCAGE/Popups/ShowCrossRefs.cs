@@ -21,7 +21,7 @@ namespace OpenCAGE
 {
     //See crash logs: loads of crashes here :(
 
-    public partial class ShowCrossRefs : BaseWindow
+    public partial class ShowCrossRefs : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Composite, Entity> OnEntitySelected;
         public Action<string, Entity> OnFlowgraphSelected;
@@ -41,6 +41,7 @@ namespace OpenCAGE
             Composite open = Singleton.Editor?.CompositeDisplay?.Composite;
             _entityComposite = open != null && entity != null && open.GetEntityByID(entity.shortGUID) == entity ? open : null;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EditorIcons.ShowIn(entityList, EditorIcons.EntityList, EditorIcons.EntityList);
 
             bool hasID = entityList.Columns.ContainsKey("ID");
@@ -184,8 +185,8 @@ namespace OpenCAGE
 
             _currentDisplay = display;
 
-            entityList.Visible = _currentDisplay != CurrentDisplay.FLOWGRAPHS;
-            flowgraphList.Visible = _currentDisplay == CurrentDisplay.FLOWGRAPHS;
+            entityListFrame.Visible = _currentDisplay != CurrentDisplay.FLOWGRAPHS;
+            flowgraphListFrame.Visible = _currentDisplay == CurrentDisplay.FLOWGRAPHS;
 
             showFlowgraphs.Enabled = display != CurrentDisplay.FLOWGRAPHS;
             showLinkedProxies.Enabled = display != CurrentDisplay.PROXIES;

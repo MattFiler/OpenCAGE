@@ -11,11 +11,12 @@ using AssetKind = CathodeLib.AssetModificationInfoTable.AssetKind;
 
 namespace OpenCAGE.Popups
 {
-    public partial class GalaxyEditor : BaseWindow
+    public partial class GalaxyEditor : OCGalleryWindow
     {
         public GalaxyEditor() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/galaxy-editor/");
             SetupGridColumns();
 
@@ -31,7 +32,7 @@ namespace OpenCAGE.Popups
         /* "Sky and Outdoor Lighting..." beside Generate Galaxy: the level's sky dome and outdoor sun / fill / bounce (SkyAndSunWindow) */
         private void AddSkyButton()
         {
-            Button sky = new Button()
+            Button sky = new Theming.OCButton()
             {
                 Text = "Sky and Outdoor Lighting...",
                 Anchor = btnSave.Anchor,

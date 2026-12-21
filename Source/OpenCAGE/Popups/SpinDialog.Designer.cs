@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.rootPanel = new System.Windows.Forms.FlowLayoutPanel();
             this._title = new System.Windows.Forms.Label();
             this.introLabel = new System.Windows.Forms.Label();
@@ -43,9 +44,9 @@
             this.previewHost = new System.Windows.Forms.Panel();
             this._status = new System.Windows.Forms.Label();
             this.buttonsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._apply = new System.Windows.Forms.Button();
-            this._remove = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._apply = new OpenCAGE.Theming.OCButton();
+            this._remove = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this.rootPanel.SuspendLayout();
             this.axisRow.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._speed)).BeginInit();
@@ -63,7 +64,7 @@
             this.rootPanel.Controls.Add(this._status);
             this.rootPanel.Controls.Add(this.buttonsRow);
             this.rootPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.rootPanel.Location = new System.Drawing.Point(0, 0);
+            this.rootPanel.Location = new System.Drawing.Point(0, 36);
             this.rootPanel.Name = "rootPanel";
             this.rootPanel.Padding = new System.Windows.Forms.Padding(10);
             this.rootPanel.Size = new System.Drawing.Size(446, 378);
@@ -262,12 +263,20 @@
             //
             // SpinDialog
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(449, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(449, 381);
+            this.ClientSize = new System.Drawing.Size(449, 417);
             this.Controls.Add(this.rootPanel);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "SpinDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -285,6 +294,7 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel rootPanel;
         private System.Windows.Forms.Label _title;
@@ -301,8 +311,8 @@
         private System.Windows.Forms.Panel previewHost;
         private System.Windows.Forms.Label _status;
         private System.Windows.Forms.FlowLayoutPanel buttonsRow;
-        private System.Windows.Forms.Button _apply;
-        private System.Windows.Forms.Button _remove;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _apply;
+        private OpenCAGE.Theming.OCButton _remove;
+        private OpenCAGE.Theming.OCButton _close;
     }
 }

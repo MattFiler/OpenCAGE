@@ -99,12 +99,12 @@ namespace OpenCAGE.Popups
             }
         }
 
-        private void SwitchClick(object sender, EventArgs e) => ShowOutline(!_tree.Visible);
+        private void SwitchClick(object sender, EventArgs e) => ShowOutline(!_treeFrame.Visible);
 
         private void ShowOutline(bool outline)
         {
-            _tree.Visible = outline;
-            _full.Visible = !outline;
+            _treeFrame.Visible = outline;
+            _fullFrame.Visible = !outline;
             _switch.Text = outline ? "Show full report" : "Show overview";
         }
     }

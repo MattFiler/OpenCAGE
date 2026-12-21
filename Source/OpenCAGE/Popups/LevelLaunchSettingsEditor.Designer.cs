@@ -28,43 +28,44 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.components = new System.ComponentModel.Container();
             this.body = new System.Windows.Forms.TableLayoutPanel();
             this.textureHeading = new System.Windows.Forms.Label();
             this.heapRow = new System.Windows.Forms.FlowLayoutPanel();
-            this.heapOn = new System.Windows.Forms.CheckBox();
+            this.heapOn = new OpenCAGE.Theming.OCCheckBox();
             this.heapMB = new System.Windows.Forms.NumericUpDown();
             this.heapUnit = new System.Windows.Forms.Label();
             this.heapNote = new System.Windows.Forms.Label();
             this.collideHeading = new System.Windows.Forms.Label();
-            this.npcCollide = new System.Windows.Forms.CheckBox();
-            this.playerCollide = new System.Windows.Forms.CheckBox();
+            this.npcCollide = new OpenCAGE.Theming.OCCheckBox();
+            this.playerCollide = new OpenCAGE.Theming.OCCheckBox();
             this.collideNote = new System.Windows.Forms.Label();
             this.loadingHeading = new System.Windows.Forms.Label();
             this.playlistRow = new System.Windows.Forms.FlowLayoutPanel();
-            this.playlistOn = new System.Windows.Forms.CheckBox();
+            this.playlistOn = new OpenCAGE.Theming.OCCheckBox();
             this.playlist = new System.Windows.Forms.ComboBox();
-            this.moviesOn = new System.Windows.Forms.CheckBox();
+            this.moviesOn = new OpenCAGE.Theming.OCCheckBox();
             this.moviesRow = new System.Windows.Forms.FlowLayoutPanel();
-            this.movies = new System.Windows.Forms.ListBox();
+            this.movies = new OpenCAGE.Theming.OCListBox();
             this.movieButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.addMovieBtn = new System.Windows.Forms.Button();
-            this.removeMovieBtn = new System.Windows.Forms.Button();
-            this.moviesToEnd = new System.Windows.Forms.CheckBox();
+            this.addMovieBtn = new OpenCAGE.Theming.OCButton();
+            this.removeMovieBtn = new OpenCAGE.Theming.OCButton();
+            this.moviesToEnd = new OpenCAGE.Theming.OCCheckBox();
             this.playlistNote = new System.Windows.Forms.Label();
             this.animHeading = new System.Windows.Forms.Label();
-            this.animOn = new System.Windows.Forms.CheckBox();
+            this.animOn = new OpenCAGE.Theming.OCCheckBox();
             this.saveHeading = new System.Windows.Forms.Label();
             this.saveRow = new System.Windows.Forms.FlowLayoutPanel();
             this.saveNameLabel = new System.Windows.Forms.Label();
             this.saveName = new System.Windows.Forms.TextBox();
             this.saveNote = new System.Windows.Forms.Label();
-            this.ownSaves = new System.Windows.Forms.CheckBox();
+            this.ownSaves = new OpenCAGE.Theming.OCCheckBox();
             this.ownSavesNote = new System.Windows.Forms.Label();
             this.status = new System.Windows.Forms.Label();
             this.buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this.closeBtn = new System.Windows.Forms.Button();
-            this.saveBtn = new System.Windows.Forms.Button();
+            this.closeBtn = new OpenCAGE.Theming.OCButton();
+            this.saveBtn = new OpenCAGE.Theming.OCButton();
             this.intro = new System.Windows.Forms.Label();
             this.tips = new System.Windows.Forms.ToolTip(this.components);
             this.body.SuspendLayout();
@@ -529,17 +530,25 @@
             // LevelLaunchSettingsEditor
             //
             this.AcceptButton = this.saveBtn;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(680, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeBtn;
-            this.ClientSize = new System.Drawing.Size(680, 780);
+            this.ClientSize = new System.Drawing.Size(680, 816);
             this.Controls.Add(this.body);
             this.Controls.Add(this.status);
             this.Controls.Add(this.buttons);
             this.Controls.Add(this.intro);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(560, 420);
+            this.MinimumSize = new System.Drawing.Size(560, 425);
             this.Name = "LevelLaunchSettingsEditor";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -564,43 +573,44 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.TableLayoutPanel body;
         private System.Windows.Forms.Label textureHeading;
         private System.Windows.Forms.FlowLayoutPanel heapRow;
-        private System.Windows.Forms.CheckBox heapOn;
+        private OpenCAGE.Theming.OCCheckBox heapOn;
         private System.Windows.Forms.NumericUpDown heapMB;
         private System.Windows.Forms.Label heapUnit;
         private System.Windows.Forms.Label heapNote;
         private System.Windows.Forms.Label collideHeading;
-        private System.Windows.Forms.CheckBox npcCollide;
-        private System.Windows.Forms.CheckBox playerCollide;
+        private OpenCAGE.Theming.OCCheckBox npcCollide;
+        private OpenCAGE.Theming.OCCheckBox playerCollide;
         private System.Windows.Forms.Label collideNote;
         private System.Windows.Forms.Label loadingHeading;
         private System.Windows.Forms.FlowLayoutPanel playlistRow;
-        private System.Windows.Forms.CheckBox playlistOn;
+        private OpenCAGE.Theming.OCCheckBox playlistOn;
         private System.Windows.Forms.ComboBox playlist;
-        private System.Windows.Forms.CheckBox moviesOn;
+        private OpenCAGE.Theming.OCCheckBox moviesOn;
         private System.Windows.Forms.FlowLayoutPanel moviesRow;
-        private System.Windows.Forms.ListBox movies;
+        private OpenCAGE.Theming.OCListBox movies;
         private System.Windows.Forms.FlowLayoutPanel movieButtons;
-        private System.Windows.Forms.Button addMovieBtn;
-        private System.Windows.Forms.Button removeMovieBtn;
-        private System.Windows.Forms.CheckBox moviesToEnd;
+        private OpenCAGE.Theming.OCButton addMovieBtn;
+        private OpenCAGE.Theming.OCButton removeMovieBtn;
+        private OpenCAGE.Theming.OCCheckBox moviesToEnd;
         private System.Windows.Forms.Label playlistNote;
         private System.Windows.Forms.Label animHeading;
-        private System.Windows.Forms.CheckBox animOn;
+        private OpenCAGE.Theming.OCCheckBox animOn;
         private System.Windows.Forms.Label saveHeading;
         private System.Windows.Forms.FlowLayoutPanel saveRow;
         private System.Windows.Forms.Label saveNameLabel;
         private System.Windows.Forms.TextBox saveName;
         private System.Windows.Forms.Label saveNote;
-        private System.Windows.Forms.CheckBox ownSaves;
+        private OpenCAGE.Theming.OCCheckBox ownSaves;
         private System.Windows.Forms.Label ownSavesNote;
         private System.Windows.Forms.Label status;
         private System.Windows.Forms.FlowLayoutPanel buttons;
-        private System.Windows.Forms.Button closeBtn;
-        private System.Windows.Forms.Button saveBtn;
+        private OpenCAGE.Theming.OCButton closeBtn;
+        private OpenCAGE.Theming.OCButton saveBtn;
         private System.Windows.Forms.Label intro;
         private System.Windows.Forms.ToolTip tips;
     }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this._root = new System.Windows.Forms.FlowLayoutPanel();
             this._introLabel = new System.Windows.Forms.Label();
             this._picture = new System.Windows.Forms.PictureBox();
@@ -37,14 +38,14 @@
             this._rigLabel = new System.Windows.Forms.Label();
             this._rig = new System.Windows.Forms.TextBox();
             this._optionsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._lenient = new System.Windows.Forms.CheckBox();
-            this._keepTorso = new System.Windows.Forms.CheckBox();
-            this._player = new System.Windows.Forms.CheckBox();
+            this._lenient = new OpenCAGE.Theming.OCCheckBox();
+            this._keepTorso = new OpenCAGE.Theming.OCCheckBox();
+            this._player = new OpenCAGE.Theming.OCCheckBox();
             this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttonRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._preview = new System.Windows.Forms.Button();
-            this._make = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._preview = new OpenCAGE.Theming.OCButton();
+            this._make = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._root.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._picture)).BeginInit();
             this._nameRow.SuspendLayout();
@@ -62,7 +63,7 @@
             this._root.Controls.Add(this._report);
             this._root.Controls.Add(this._buttonRow);
             this._root.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this._root.Location = new System.Drawing.Point(0, 0);
+            this._root.Location = new System.Drawing.Point(0, 36);
             this._root.Name = "_root";
             this._root.Padding = new System.Windows.Forms.Padding(10);
             this._root.Size = new System.Drawing.Size(926, 924);
@@ -231,13 +232,21 @@
             //
             // FirstPersonBodyDialog
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(929, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.CancelButton = this._close;
-            this.ClientSize = new System.Drawing.Size(929, 927);
+            this.ClientSize = new System.Drawing.Size(929, 963);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.Name = "FirstPersonBodyDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Make a first-person body";
@@ -257,6 +266,7 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel _root;
         private System.Windows.Forms.Label _introLabel;
@@ -267,13 +277,13 @@
         private System.Windows.Forms.Label _rigLabel;
         private System.Windows.Forms.TextBox _rig;
         private System.Windows.Forms.FlowLayoutPanel _optionsRow;
-        private System.Windows.Forms.CheckBox _lenient;
-        private System.Windows.Forms.CheckBox _keepTorso;
-        private System.Windows.Forms.CheckBox _player;
+        private OpenCAGE.Theming.OCCheckBox _lenient;
+        private OpenCAGE.Theming.OCCheckBox _keepTorso;
+        private OpenCAGE.Theming.OCCheckBox _player;
         private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttonRow;
-        private System.Windows.Forms.Button _preview;
-        private System.Windows.Forms.Button _make;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _preview;
+        private OpenCAGE.Theming.OCButton _make;
+        private OpenCAGE.Theming.OCButton _close;
     }
 }

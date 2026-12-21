@@ -28,9 +28,42 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.classSelectionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.npc_accuracy_multiplierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.fixed_accuracyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_accuracy_radius_at_10_metresFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_accuracy_radius_at_10_metresFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.damage_rays_per_shotFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.projectile_units_consumed_per_shotFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.fuel_units_consumed_per_second_if_firingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.fuel_units_consumed_per_second_if_switched_onFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_distanceFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.damageRangesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.range_distanceFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.impulse_radiusFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.impulse_at_centre_of_blastFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.impulse_fall_off_powerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.character_wavefront_speedFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.BlindDurationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.EMPDurationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.StunDurationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vsPhysicsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.RagdollFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.AlienStunFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.headshotFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vsAndroidHeavyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vsAlienFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vsFHuggerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vsAndroidFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vsPlayerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.vs_NPCFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.Damage_3Frame = new OpenCAGE.Theming.OCInputFrame();
+            this.Damage_2Frame = new OpenCAGE.Theming.OCInputFrame();
+            this.Damage_1Frame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AmmoEditor));
             this.label22 = new System.Windows.Forms.Label();
-            this.classSelection = new System.Windows.Forms.ComboBox();
+            this.classSelection = new OpenCAGE.Theming.OCComboBox();
             this.npc_accuracy_multiplier = new System.Windows.Forms.NumericUpDown();
             this.fixed_accuracy = new System.Windows.Forms.NumericUpDown();
             this.max_accuracy_radius_at_10_metres = new System.Windows.Forms.NumericUpDown();
@@ -39,9 +72,9 @@
             this.projectile_units_consumed_per_shot = new System.Windows.Forms.NumericUpDown();
             this.fuel_units_consumed_per_second_if_firing = new System.Windows.Forms.NumericUpDown();
             this.fuel_units_consumed_per_second_if_switched_on = new System.Windows.Forms.NumericUpDown();
-            this.use_fixed_accuracy = new System.Windows.Forms.CheckBox();
-            this.damage_rays_blocked_by_characters = new System.Windows.Forms.CheckBox();
-            this.is_fuel = new System.Windows.Forms.CheckBox();
+            this.use_fixed_accuracy = new OpenCAGE.Theming.OCCheckBox();
+            this.damage_rays_blocked_by_characters = new OpenCAGE.Theming.OCCheckBox();
+            this.is_fuel = new OpenCAGE.Theming.OCCheckBox();
             this.label15 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
@@ -50,12 +83,12 @@
             this.label18 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.Flamethrower = new System.Windows.Forms.CheckBox();
-            this.Projectile = new System.Windows.Forms.CheckBox();
+            this.Flamethrower = new OpenCAGE.Theming.OCCheckBox();
+            this.Projectile = new OpenCAGE.Theming.OCCheckBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.min_distance = new System.Windows.Forms.NumericUpDown();
             this.label26 = new System.Windows.Forms.Label();
-            this.damageRanges = new System.Windows.Forms.ComboBox();
+            this.damageRanges = new OpenCAGE.Theming.OCComboBox();
             this.range_distance = new System.Windows.Forms.NumericUpDown();
             this.labelRangeDistance = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
@@ -63,7 +96,7 @@
             this.impulse_at_centre_of_blast = new System.Windows.Forms.NumericUpDown();
             this.impulse_fall_off_power = new System.Windows.Forms.NumericUpDown();
             this.character_wavefront_speed = new System.Windows.Forms.NumericUpDown();
-            this.has_physics_response = new System.Windows.Forms.CheckBox();
+            this.has_physics_response = new OpenCAGE.Theming.OCCheckBox();
             this.label34 = new System.Windows.Forms.Label();
             this.label35 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
@@ -84,9 +117,9 @@
             this.vsPlayer = new System.Windows.Forms.NumericUpDown();
             this.label49 = new System.Windows.Forms.Label();
             this.vs_NPC = new System.Windows.Forms.NumericUpDown();
-            this.Damage_3 = new System.Windows.Forms.ComboBox();
-            this.Damage_2 = new System.Windows.Forms.ComboBox();
-            this.Damage_1 = new System.Windows.Forms.ComboBox();
+            this.Damage_3 = new OpenCAGE.Theming.OCComboBox();
+            this.Damage_2 = new OpenCAGE.Theming.OCComboBox();
+            this.Damage_1 = new OpenCAGE.Theming.OCComboBox();
             this.label45 = new System.Windows.Forms.Label();
             this.label46 = new System.Windows.Forms.Label();
             this.label47 = new System.Windows.Forms.Label();
@@ -144,12 +177,44 @@
             this.groupBox6.SuspendLayout();
             this.groupBox7.SuspendLayout();
             this.groupBox8.SuspendLayout();
+            this.classSelectionFrame.SuspendLayout();
+            this.npc_accuracy_multiplierFrame.SuspendLayout();
+            this.fixed_accuracyFrame.SuspendLayout();
+            this.max_accuracy_radius_at_10_metresFrame.SuspendLayout();
+            this.min_accuracy_radius_at_10_metresFrame.SuspendLayout();
+            this.damage_rays_per_shotFrame.SuspendLayout();
+            this.projectile_units_consumed_per_shotFrame.SuspendLayout();
+            this.fuel_units_consumed_per_second_if_firingFrame.SuspendLayout();
+            this.fuel_units_consumed_per_second_if_switched_onFrame.SuspendLayout();
+            this.min_distanceFrame.SuspendLayout();
+            this.damageRangesFrame.SuspendLayout();
+            this.range_distanceFrame.SuspendLayout();
+            this.impulse_radiusFrame.SuspendLayout();
+            this.impulse_at_centre_of_blastFrame.SuspendLayout();
+            this.impulse_fall_off_powerFrame.SuspendLayout();
+            this.character_wavefront_speedFrame.SuspendLayout();
+            this.BlindDurationFrame.SuspendLayout();
+            this.EMPDurationFrame.SuspendLayout();
+            this.StunDurationFrame.SuspendLayout();
+            this.vsPhysicsFrame.SuspendLayout();
+            this.RagdollFrame.SuspendLayout();
+            this.AlienStunFrame.SuspendLayout();
+            this.headshotFrame.SuspendLayout();
+            this.vsAndroidHeavyFrame.SuspendLayout();
+            this.vsAlienFrame.SuspendLayout();
+            this.vsFHuggerFrame.SuspendLayout();
+            this.vsAndroidFrame.SuspendLayout();
+            this.vsPlayerFrame.SuspendLayout();
+            this.vs_NPCFrame.SuspendLayout();
+            this.Damage_3Frame.SuspendLayout();
+            this.Damage_2Frame.SuspendLayout();
+            this.Damage_1Frame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label22
             // 
             this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(288, 255);
+            this.label22.Location = new System.Drawing.Point(288, 291);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(0, 13);
             this.label22.TabIndex = 411;
@@ -158,111 +223,84 @@
             // 
             this.classSelection.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.classSelection.FormattingEnabled = true;
-            this.classSelection.Location = new System.Drawing.Point(12, 13);
             this.classSelection.Name = "classSelection";
-            this.classSelection.Size = new System.Drawing.Size(679, 21);
-            this.classSelection.TabIndex = 409;
             this.classSelection.SelectedIndexChanged += new System.EventHandler(this.classSelection_SelectedIndexChanged);
             // 
             // npc_accuracy_multiplier
             // 
             this.npc_accuracy_multiplier.DecimalPlaces = 3;
-            this.npc_accuracy_multiplier.Location = new System.Drawing.Point(16, 104);
             this.npc_accuracy_multiplier.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.npc_accuracy_multiplier.Name = "npc_accuracy_multiplier";
-            this.npc_accuracy_multiplier.Size = new System.Drawing.Size(187, 20);
-            this.npc_accuracy_multiplier.TabIndex = 478;
             // 
             // fixed_accuracy
             // 
             this.fixed_accuracy.DecimalPlaces = 3;
-            this.fixed_accuracy.Location = new System.Drawing.Point(16, 66);
             this.fixed_accuracy.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.fixed_accuracy.Name = "fixed_accuracy";
-            this.fixed_accuracy.Size = new System.Drawing.Size(187, 20);
-            this.fixed_accuracy.TabIndex = 477;
             // 
             // max_accuracy_radius_at_10_metres
             // 
             this.max_accuracy_radius_at_10_metres.DecimalPlaces = 3;
-            this.max_accuracy_radius_at_10_metres.Location = new System.Drawing.Point(150, 142);
             this.max_accuracy_radius_at_10_metres.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.max_accuracy_radius_at_10_metres.Name = "max_accuracy_radius_at_10_metres";
-            this.max_accuracy_radius_at_10_metres.Size = new System.Drawing.Size(53, 20);
-            this.max_accuracy_radius_at_10_metres.TabIndex = 476;
             // 
             // min_accuracy_radius_at_10_metres
             // 
             this.min_accuracy_radius_at_10_metres.DecimalPlaces = 3;
-            this.min_accuracy_radius_at_10_metres.Location = new System.Drawing.Point(16, 142);
             this.min_accuracy_radius_at_10_metres.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_accuracy_radius_at_10_metres.Name = "min_accuracy_radius_at_10_metres";
-            this.min_accuracy_radius_at_10_metres.Size = new System.Drawing.Size(53, 20);
-            this.min_accuracy_radius_at_10_metres.TabIndex = 475;
             // 
             // damage_rays_per_shot
             // 
-            this.damage_rays_per_shot.Location = new System.Drawing.Point(15, 40);
             this.damage_rays_per_shot.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.damage_rays_per_shot.Name = "damage_rays_per_shot";
-            this.damage_rays_per_shot.Size = new System.Drawing.Size(187, 20);
-            this.damage_rays_per_shot.TabIndex = 474;
             // 
             // projectile_units_consumed_per_shot
             // 
-            this.projectile_units_consumed_per_shot.Location = new System.Drawing.Point(14, 58);
             this.projectile_units_consumed_per_shot.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.projectile_units_consumed_per_shot.Name = "projectile_units_consumed_per_shot";
-            this.projectile_units_consumed_per_shot.Size = new System.Drawing.Size(187, 20);
-            this.projectile_units_consumed_per_shot.TabIndex = 473;
             // 
             // fuel_units_consumed_per_second_if_firing
             // 
-            this.fuel_units_consumed_per_second_if_firing.Location = new System.Drawing.Point(16, 61);
             this.fuel_units_consumed_per_second_if_firing.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.fuel_units_consumed_per_second_if_firing.Name = "fuel_units_consumed_per_second_if_firing";
-            this.fuel_units_consumed_per_second_if_firing.Size = new System.Drawing.Size(187, 20);
-            this.fuel_units_consumed_per_second_if_firing.TabIndex = 472;
             // 
             // fuel_units_consumed_per_second_if_switched_on
             // 
-            this.fuel_units_consumed_per_second_if_switched_on.Location = new System.Drawing.Point(16, 100);
             this.fuel_units_consumed_per_second_if_switched_on.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.fuel_units_consumed_per_second_if_switched_on.Name = "fuel_units_consumed_per_second_if_switched_on";
-            this.fuel_units_consumed_per_second_if_switched_on.Size = new System.Drawing.Size(187, 20);
-            this.fuel_units_consumed_per_second_if_switched_on.TabIndex = 471;
             // 
             // use_fixed_accuracy
             // 
@@ -388,9 +426,17 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.min_distance);
+            // min_distanceFrame
+            this.min_distanceFrame.Name = "min_distanceFrame";
+            this.min_distanceFrame.Location = new System.Drawing.Point(17, 39);
+            this.min_distanceFrame.Size = new System.Drawing.Size(187, 24);
+            this.min_distanceFrame.TabIndex = 479;
+            this.min_distance.Size = new System.Drawing.Size(187, 20);
+            this.min_distance.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_distanceFrame.Controls.Add(this.min_distance);
+            this.groupBox2.Controls.Add(this.min_distanceFrame);
             this.groupBox2.Controls.Add(this.label26);
-            this.groupBox2.Location = new System.Drawing.Point(12, 260);
+            this.groupBox2.Location = new System.Drawing.Point(12, 296);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(214, 80);
             this.groupBox2.TabIndex = 414;
@@ -400,15 +446,12 @@
             // min_distance
             // 
             this.min_distance.DecimalPlaces = 3;
-            this.min_distance.Location = new System.Drawing.Point(17, 41);
             this.min_distance.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_distance.Name = "min_distance";
-            this.min_distance.Size = new System.Drawing.Size(187, 20);
-            this.min_distance.TabIndex = 479;
             // 
             // label26
             // 
@@ -423,10 +466,7 @@
             // 
             this.damageRanges.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.damageRanges.FormattingEnabled = true;
-            this.damageRanges.Location = new System.Drawing.Point(13, 36);
             this.damageRanges.Name = "damageRanges";
-            this.damageRanges.Size = new System.Drawing.Size(520, 21);
-            this.damageRanges.TabIndex = 429;
             this.damageRanges.SelectedIndexChanged += new System.EventHandler(this.damageRanges_SelectedIndexChanged);
             // 
             // labelRangeDistance
@@ -441,28 +481,57 @@
             // range_distance
             // 
             this.range_distance.DecimalPlaces = 3;
-            this.range_distance.Location = new System.Drawing.Point(542, 36);
             this.range_distance.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.range_distance.Name = "range_distance";
-            this.range_distance.Size = new System.Drawing.Size(131, 20);
-            this.range_distance.TabIndex = 485;
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.impulse_radius);
-            this.groupBox3.Controls.Add(this.impulse_at_centre_of_blast);
-            this.groupBox3.Controls.Add(this.impulse_fall_off_power);
-            this.groupBox3.Controls.Add(this.character_wavefront_speed);
+            // impulse_radiusFrame
+            this.impulse_radiusFrame.Name = "impulse_radiusFrame";
+            this.impulse_radiusFrame.Location = new System.Drawing.Point(14, 58);
+            this.impulse_radiusFrame.Size = new System.Drawing.Size(187, 24);
+            this.impulse_radiusFrame.TabIndex = 483;
+            this.impulse_radius.Size = new System.Drawing.Size(187, 20);
+            this.impulse_radius.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.impulse_radiusFrame.Controls.Add(this.impulse_radius);
+            this.groupBox3.Controls.Add(this.impulse_radiusFrame);
+            // impulse_at_centre_of_blastFrame
+            this.impulse_at_centre_of_blastFrame.Name = "impulse_at_centre_of_blastFrame";
+            this.impulse_at_centre_of_blastFrame.Location = new System.Drawing.Point(14, 97);
+            this.impulse_at_centre_of_blastFrame.Size = new System.Drawing.Size(187, 24);
+            this.impulse_at_centre_of_blastFrame.TabIndex = 482;
+            this.impulse_at_centre_of_blast.Size = new System.Drawing.Size(187, 20);
+            this.impulse_at_centre_of_blast.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.impulse_at_centre_of_blastFrame.Controls.Add(this.impulse_at_centre_of_blast);
+            this.groupBox3.Controls.Add(this.impulse_at_centre_of_blastFrame);
+            // impulse_fall_off_powerFrame
+            this.impulse_fall_off_powerFrame.Name = "impulse_fall_off_powerFrame";
+            this.impulse_fall_off_powerFrame.Location = new System.Drawing.Point(14, 137);
+            this.impulse_fall_off_powerFrame.Size = new System.Drawing.Size(187, 20);
+            this.impulse_fall_off_powerFrame.TabIndex = 481;
+            this.impulse_fall_off_power.Size = new System.Drawing.Size(187, 20);
+            this.impulse_fall_off_power.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.impulse_fall_off_powerFrame.Controls.Add(this.impulse_fall_off_power);
+            this.groupBox3.Controls.Add(this.impulse_fall_off_powerFrame);
+            // character_wavefront_speedFrame
+            this.character_wavefront_speedFrame.Name = "character_wavefront_speedFrame";
+            this.character_wavefront_speedFrame.Location = new System.Drawing.Point(14, 175);
+            this.character_wavefront_speedFrame.Size = new System.Drawing.Size(187, 24);
+            this.character_wavefront_speedFrame.TabIndex = 480;
+            this.character_wavefront_speed.Size = new System.Drawing.Size(187, 20);
+            this.character_wavefront_speed.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.character_wavefront_speedFrame.Controls.Add(this.character_wavefront_speed);
+            this.groupBox3.Controls.Add(this.character_wavefront_speedFrame);
             this.groupBox3.Controls.Add(this.has_physics_response);
             this.groupBox3.Controls.Add(this.label34);
             this.groupBox3.Controls.Add(this.label35);
             this.groupBox3.Controls.Add(this.label32);
             this.groupBox3.Controls.Add(this.label33);
-            this.groupBox3.Location = new System.Drawing.Point(12, 45);
+            this.groupBox3.Location = new System.Drawing.Point(12, 81);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(214, 209);
             this.groupBox3.TabIndex = 415;
@@ -472,54 +541,42 @@
             // impulse_radius
             // 
             this.impulse_radius.DecimalPlaces = 3;
-            this.impulse_radius.Location = new System.Drawing.Point(14, 60);
             this.impulse_radius.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.impulse_radius.Name = "impulse_radius";
-            this.impulse_radius.Size = new System.Drawing.Size(187, 20);
-            this.impulse_radius.TabIndex = 483;
             // 
             // impulse_at_centre_of_blast
             // 
             this.impulse_at_centre_of_blast.DecimalPlaces = 3;
-            this.impulse_at_centre_of_blast.Location = new System.Drawing.Point(14, 99);
             this.impulse_at_centre_of_blast.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.impulse_at_centre_of_blast.Name = "impulse_at_centre_of_blast";
-            this.impulse_at_centre_of_blast.Size = new System.Drawing.Size(187, 20);
-            this.impulse_at_centre_of_blast.TabIndex = 482;
             // 
             // impulse_fall_off_power
             // 
             this.impulse_fall_off_power.DecimalPlaces = 3;
-            this.impulse_fall_off_power.Location = new System.Drawing.Point(14, 137);
             this.impulse_fall_off_power.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.impulse_fall_off_power.Name = "impulse_fall_off_power";
-            this.impulse_fall_off_power.Size = new System.Drawing.Size(187, 20);
-            this.impulse_fall_off_power.TabIndex = 481;
             // 
             // character_wavefront_speed
             // 
             this.character_wavefront_speed.DecimalPlaces = 3;
-            this.character_wavefront_speed.Location = new System.Drawing.Point(14, 177);
             this.character_wavefront_speed.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.character_wavefront_speed.Name = "character_wavefront_speed";
-            this.character_wavefront_speed.Size = new System.Drawing.Size(187, 20);
-            this.character_wavefront_speed.TabIndex = 480;
             // 
             // has_physics_response
             // 
@@ -569,27 +626,167 @@
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.BlindDuration);
-            this.groupBox4.Controls.Add(this.EMPDuration);
-            this.groupBox4.Controls.Add(this.StunDuration);
-            this.groupBox4.Controls.Add(this.vsPhysics);
-            this.groupBox4.Controls.Add(this.Ragdoll);
-            this.groupBox4.Controls.Add(this.AlienStun);
-            this.groupBox4.Controls.Add(this.headshot);
-            this.groupBox4.Controls.Add(this.vsAndroidHeavy);
-            this.groupBox4.Controls.Add(this.vsAlien);
-            this.groupBox4.Controls.Add(this.vsFHugger);
+            // BlindDurationFrame
+            this.BlindDurationFrame.Name = "BlindDurationFrame";
+            this.BlindDurationFrame.Location = new System.Drawing.Point(363, 179);
+            this.BlindDurationFrame.Size = new System.Drawing.Size(83, 24);
+            this.BlindDurationFrame.TabIndex = 465;
+            this.BlindDuration.Size = new System.Drawing.Size(83, 20);
+            this.BlindDuration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.BlindDurationFrame.Controls.Add(this.BlindDuration);
+            this.groupBox4.Controls.Add(this.BlindDurationFrame);
+            // EMPDurationFrame
+            this.EMPDurationFrame.Name = "EMPDurationFrame";
+            this.EMPDurationFrame.Location = new System.Drawing.Point(363, 142);
+            this.EMPDurationFrame.Size = new System.Drawing.Size(83, 20);
+            this.EMPDurationFrame.TabIndex = 466;
+            this.EMPDuration.Size = new System.Drawing.Size(83, 20);
+            this.EMPDuration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.EMPDurationFrame.Controls.Add(this.EMPDuration);
+            this.groupBox4.Controls.Add(this.EMPDurationFrame);
+            // StunDurationFrame
+            this.StunDurationFrame.Name = "StunDurationFrame";
+            this.StunDurationFrame.Location = new System.Drawing.Point(363, 100);
+            this.StunDurationFrame.Size = new System.Drawing.Size(83, 24);
+            this.StunDurationFrame.TabIndex = 467;
+            this.StunDuration.Size = new System.Drawing.Size(83, 20);
+            this.StunDuration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.StunDurationFrame.Controls.Add(this.StunDuration);
+            this.groupBox4.Controls.Add(this.StunDurationFrame);
+            // vsPhysicsFrame
+            this.vsPhysicsFrame.Name = "vsPhysicsFrame";
+            this.vsPhysicsFrame.Location = new System.Drawing.Point(471, 179);
+            this.vsPhysicsFrame.Size = new System.Drawing.Size(83, 24);
+            this.vsPhysicsFrame.TabIndex = 468;
+            this.vsPhysics.Size = new System.Drawing.Size(83, 20);
+            this.vsPhysics.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vsPhysicsFrame.Controls.Add(this.vsPhysics);
+            this.groupBox4.Controls.Add(this.vsPhysicsFrame);
+            // RagdollFrame
+            this.RagdollFrame.Name = "RagdollFrame";
+            this.RagdollFrame.Location = new System.Drawing.Point(471, 142);
+            this.RagdollFrame.Size = new System.Drawing.Size(83, 20);
+            this.RagdollFrame.TabIndex = 469;
+            this.Ragdoll.Size = new System.Drawing.Size(83, 20);
+            this.Ragdoll.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.RagdollFrame.Controls.Add(this.Ragdoll);
+            this.groupBox4.Controls.Add(this.RagdollFrame);
+            // AlienStunFrame
+            this.AlienStunFrame.Name = "AlienStunFrame";
+            this.AlienStunFrame.Location = new System.Drawing.Point(471, 100);
+            this.AlienStunFrame.Size = new System.Drawing.Size(83, 24);
+            this.AlienStunFrame.TabIndex = 470;
+            this.AlienStun.Size = new System.Drawing.Size(83, 20);
+            this.AlienStun.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.AlienStunFrame.Controls.Add(this.AlienStun);
+            this.groupBox4.Controls.Add(this.AlienStunFrame);
+            // headshotFrame
+            this.headshotFrame.Name = "headshotFrame";
+            this.headshotFrame.Location = new System.Drawing.Point(562, 100);
+            this.headshotFrame.Size = new System.Drawing.Size(83, 24);
+            this.headshotFrame.TabIndex = 471;
+            this.headshot.Size = new System.Drawing.Size(83, 20);
+            this.headshot.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.headshotFrame.Controls.Add(this.headshot);
+            this.groupBox4.Controls.Add(this.headshotFrame);
+            // vsAndroidHeavyFrame
+            this.vsAndroidHeavyFrame.Name = "vsAndroidHeavyFrame";
+            this.vsAndroidHeavyFrame.Location = new System.Drawing.Point(103, 100);
+            this.vsAndroidHeavyFrame.Size = new System.Drawing.Size(83, 24);
+            this.vsAndroidHeavyFrame.TabIndex = 464;
+            this.vsAndroidHeavy.Size = new System.Drawing.Size(83, 20);
+            this.vsAndroidHeavy.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vsAndroidHeavyFrame.Controls.Add(this.vsAndroidHeavy);
+            this.groupBox4.Controls.Add(this.vsAndroidHeavyFrame);
+            // vsAlienFrame
+            this.vsAlienFrame.Name = "vsAlienFrame";
+            this.vsAlienFrame.Location = new System.Drawing.Point(103, 179);
+            this.vsAlienFrame.Size = new System.Drawing.Size(83, 24);
+            this.vsAlienFrame.TabIndex = 433;
+            this.vsAlien.Size = new System.Drawing.Size(83, 20);
+            this.vsAlien.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vsAlienFrame.Controls.Add(this.vsAlien);
+            this.groupBox4.Controls.Add(this.vsAlienFrame);
+            // vsFHuggerFrame
+            this.vsFHuggerFrame.Name = "vsFHuggerFrame";
+            this.vsFHuggerFrame.Location = new System.Drawing.Point(103, 142);
+            this.vsFHuggerFrame.Size = new System.Drawing.Size(83, 20);
+            this.vsFHuggerFrame.TabIndex = 463;
+            this.vsFHugger.Size = new System.Drawing.Size(83, 20);
+            this.vsFHugger.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vsFHuggerFrame.Controls.Add(this.vsFHugger);
+            this.groupBox4.Controls.Add(this.vsFHuggerFrame);
             this.groupBox4.Controls.Add(this.label24);
-            this.groupBox4.Controls.Add(this.vsAndroid);
-            this.groupBox4.Controls.Add(this.damageRanges);
-            this.groupBox4.Controls.Add(this.range_distance);
+            // vsAndroidFrame
+            this.vsAndroidFrame.Name = "vsAndroidFrame";
+            this.vsAndroidFrame.Location = new System.Drawing.Point(13, 179);
+            this.vsAndroidFrame.Size = new System.Drawing.Size(83, 24);
+            this.vsAndroidFrame.TabIndex = 462;
+            this.vsAndroid.Size = new System.Drawing.Size(83, 20);
+            this.vsAndroid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vsAndroidFrame.Controls.Add(this.vsAndroid);
+            this.groupBox4.Controls.Add(this.vsAndroidFrame);
+            // damageRangesFrame
+            this.damageRangesFrame.Name = "damageRangesFrame";
+            this.damageRangesFrame.Location = new System.Drawing.Point(13, 34);
+            this.damageRangesFrame.Size = new System.Drawing.Size(520, 25);
+            this.damageRangesFrame.TabIndex = 429;
+            this.damageRanges.Size = new System.Drawing.Size(520, 21);
+            this.damageRangesFrame.Controls.Add(this.damageRanges);
+            this.groupBox4.Controls.Add(this.damageRangesFrame);
+            // range_distanceFrame
+            this.range_distanceFrame.Name = "range_distanceFrame";
+            this.range_distanceFrame.Location = new System.Drawing.Point(542, 34);
+            this.range_distanceFrame.Size = new System.Drawing.Size(131, 24);
+            this.range_distanceFrame.TabIndex = 485;
+            this.range_distance.Size = new System.Drawing.Size(131, 20);
+            this.range_distance.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.range_distanceFrame.Controls.Add(this.range_distance);
+            this.groupBox4.Controls.Add(this.range_distanceFrame);
             this.groupBox4.Controls.Add(this.labelRangeDistance);
-            this.groupBox4.Controls.Add(this.vsPlayer);
+            // vsPlayerFrame
+            this.vsPlayerFrame.Name = "vsPlayerFrame";
+            this.vsPlayerFrame.Location = new System.Drawing.Point(13, 142);
+            this.vsPlayerFrame.Size = new System.Drawing.Size(83, 20);
+            this.vsPlayerFrame.TabIndex = 461;
+            this.vsPlayer.Size = new System.Drawing.Size(83, 20);
+            this.vsPlayer.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vsPlayerFrame.Controls.Add(this.vsPlayer);
+            this.groupBox4.Controls.Add(this.vsPlayerFrame);
             this.groupBox4.Controls.Add(this.label49);
-            this.groupBox4.Controls.Add(this.vs_NPC);
-            this.groupBox4.Controls.Add(this.Damage_3);
-            this.groupBox4.Controls.Add(this.Damage_2);
-            this.groupBox4.Controls.Add(this.Damage_1);
+            // vs_NPCFrame
+            this.vs_NPCFrame.Name = "vs_NPCFrame";
+            this.vs_NPCFrame.Location = new System.Drawing.Point(13, 100);
+            this.vs_NPCFrame.Size = new System.Drawing.Size(83, 24);
+            this.vs_NPCFrame.TabIndex = 460;
+            this.vs_NPC.Size = new System.Drawing.Size(83, 20);
+            this.vs_NPC.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.vs_NPCFrame.Controls.Add(this.vs_NPC);
+            this.groupBox4.Controls.Add(this.vs_NPCFrame);
+            // Damage_3Frame
+            this.Damage_3Frame.Name = "Damage_3Frame";
+            this.Damage_3Frame.Location = new System.Drawing.Point(212, 179);
+            this.Damage_3Frame.Size = new System.Drawing.Size(124, 21);
+            this.Damage_3Frame.TabIndex = 456;
+            this.Damage_3.Size = new System.Drawing.Size(124, 21);
+            this.Damage_3Frame.Controls.Add(this.Damage_3);
+            this.groupBox4.Controls.Add(this.Damage_3Frame);
+            // Damage_2Frame
+            this.Damage_2Frame.Name = "Damage_2Frame";
+            this.Damage_2Frame.Location = new System.Drawing.Point(212, 141);
+            this.Damage_2Frame.Size = new System.Drawing.Size(124, 21);
+            this.Damage_2Frame.TabIndex = 455;
+            this.Damage_2.Size = new System.Drawing.Size(124, 21);
+            this.Damage_2Frame.Controls.Add(this.Damage_2);
+            this.groupBox4.Controls.Add(this.Damage_2Frame);
+            // Damage_1Frame
+            this.Damage_1Frame.Name = "Damage_1Frame";
+            this.Damage_1Frame.Location = new System.Drawing.Point(212, 102);
+            this.Damage_1Frame.Size = new System.Drawing.Size(124, 21);
+            this.Damage_1Frame.TabIndex = 454;
+            this.Damage_1.Size = new System.Drawing.Size(124, 21);
+            this.Damage_1Frame.Controls.Add(this.Damage_1);
+            this.groupBox4.Controls.Add(this.Damage_1Frame);
             this.groupBox4.Controls.Add(this.label45);
             this.groupBox4.Controls.Add(this.label46);
             this.groupBox4.Controls.Add(this.label47);
@@ -609,7 +806,7 @@
             this.groupBox4.Controls.Add(this.label2);
             this.groupBox4.Controls.Add(this.label1);
             this.groupBox4.Controls.Add(this.label6);
-            this.groupBox4.Location = new System.Drawing.Point(12, 346);
+            this.groupBox4.Location = new System.Drawing.Point(12, 382);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(679, 215);
             this.groupBox4.TabIndex = 430;
@@ -619,132 +816,102 @@
             // BlindDuration
             // 
             this.BlindDuration.DecimalPlaces = 3;
-            this.BlindDuration.Location = new System.Drawing.Point(363, 181);
             this.BlindDuration.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.BlindDuration.Name = "BlindDuration";
-            this.BlindDuration.Size = new System.Drawing.Size(83, 20);
-            this.BlindDuration.TabIndex = 465;
             // 
             // EMPDuration
             // 
             this.EMPDuration.DecimalPlaces = 3;
-            this.EMPDuration.Location = new System.Drawing.Point(363, 142);
             this.EMPDuration.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.EMPDuration.Name = "EMPDuration";
-            this.EMPDuration.Size = new System.Drawing.Size(83, 20);
-            this.EMPDuration.TabIndex = 466;
             // 
             // StunDuration
             // 
             this.StunDuration.DecimalPlaces = 3;
-            this.StunDuration.Location = new System.Drawing.Point(363, 102);
             this.StunDuration.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.StunDuration.Name = "StunDuration";
-            this.StunDuration.Size = new System.Drawing.Size(83, 20);
-            this.StunDuration.TabIndex = 467;
             // 
             // vsPhysics
             // 
             this.vsPhysics.DecimalPlaces = 3;
-            this.vsPhysics.Location = new System.Drawing.Point(471, 181);
             this.vsPhysics.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vsPhysics.Name = "vsPhysics";
-            this.vsPhysics.Size = new System.Drawing.Size(83, 20);
-            this.vsPhysics.TabIndex = 468;
             // 
             // Ragdoll
             // 
             this.Ragdoll.DecimalPlaces = 3;
-            this.Ragdoll.Location = new System.Drawing.Point(471, 142);
             this.Ragdoll.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Ragdoll.Name = "Ragdoll";
-            this.Ragdoll.Size = new System.Drawing.Size(83, 20);
-            this.Ragdoll.TabIndex = 469;
             // 
             // AlienStun
             // 
             this.AlienStun.DecimalPlaces = 3;
-            this.AlienStun.Location = new System.Drawing.Point(471, 102);
             this.AlienStun.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.AlienStun.Name = "AlienStun";
-            this.AlienStun.Size = new System.Drawing.Size(83, 20);
-            this.AlienStun.TabIndex = 470;
             // 
             // headshot
             // 
             this.headshot.DecimalPlaces = 3;
-            this.headshot.Location = new System.Drawing.Point(562, 102);
             this.headshot.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.headshot.Name = "headshot";
-            this.headshot.Size = new System.Drawing.Size(83, 20);
-            this.headshot.TabIndex = 471;
             // 
             // vsAndroidHeavy
             // 
             this.vsAndroidHeavy.DecimalPlaces = 3;
-            this.vsAndroidHeavy.Location = new System.Drawing.Point(103, 102);
             this.vsAndroidHeavy.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vsAndroidHeavy.Name = "vsAndroidHeavy";
-            this.vsAndroidHeavy.Size = new System.Drawing.Size(83, 20);
-            this.vsAndroidHeavy.TabIndex = 464;
             // 
             // vsAlien
             // 
             this.vsAlien.DecimalPlaces = 3;
-            this.vsAlien.Location = new System.Drawing.Point(103, 181);
             this.vsAlien.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vsAlien.Name = "vsAlien";
-            this.vsAlien.Size = new System.Drawing.Size(83, 20);
-            this.vsAlien.TabIndex = 433;
             // 
             // vsFHugger
             // 
             this.vsFHugger.DecimalPlaces = 3;
-            this.vsFHugger.Location = new System.Drawing.Point(103, 142);
             this.vsFHugger.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vsFHugger.Name = "vsFHugger";
-            this.vsFHugger.Size = new System.Drawing.Size(83, 20);
-            this.vsFHugger.TabIndex = 463;
             // 
             // label24
             // 
@@ -758,28 +925,22 @@
             // vsAndroid
             // 
             this.vsAndroid.DecimalPlaces = 3;
-            this.vsAndroid.Location = new System.Drawing.Point(13, 181);
             this.vsAndroid.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vsAndroid.Name = "vsAndroid";
-            this.vsAndroid.Size = new System.Drawing.Size(83, 20);
-            this.vsAndroid.TabIndex = 462;
             // 
             // vsPlayer
             // 
             this.vsPlayer.DecimalPlaces = 3;
-            this.vsPlayer.Location = new System.Drawing.Point(13, 142);
             this.vsPlayer.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vsPlayer.Name = "vsPlayer";
-            this.vsPlayer.Size = new System.Drawing.Size(83, 20);
-            this.vsPlayer.TabIndex = 461;
             // 
             // label49
             // 
@@ -793,42 +954,30 @@
             // vs_NPC
             // 
             this.vs_NPC.DecimalPlaces = 3;
-            this.vs_NPC.Location = new System.Drawing.Point(13, 102);
             this.vs_NPC.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.vs_NPC.Name = "vs_NPC";
-            this.vs_NPC.Size = new System.Drawing.Size(83, 20);
-            this.vs_NPC.TabIndex = 460;
             // 
             // Damage_3
             // 
             this.Damage_3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.Damage_3.FormattingEnabled = true;
-            this.Damage_3.Location = new System.Drawing.Point(212, 179);
             this.Damage_3.Name = "Damage_3";
-            this.Damage_3.Size = new System.Drawing.Size(124, 21);
-            this.Damage_3.TabIndex = 456;
             // 
             // Damage_2
             // 
             this.Damage_2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.Damage_2.FormattingEnabled = true;
-            this.Damage_2.Location = new System.Drawing.Point(212, 141);
             this.Damage_2.Name = "Damage_2";
-            this.Damage_2.Size = new System.Drawing.Size(124, 21);
-            this.Damage_2.TabIndex = 455;
             // 
             // Damage_1
             // 
             this.Damage_1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.Damage_1.FormattingEnabled = true;
-            this.Damage_1.Location = new System.Drawing.Point(212, 102);
             this.Damage_1.Name = "Damage_1";
-            this.Damage_1.Size = new System.Drawing.Size(124, 21);
-            this.Damage_1.TabIndex = 454;
             // 
             // label45
             // 
@@ -1007,16 +1156,48 @@
             // 
             // groupBox5
             // 
-            this.groupBox5.Controls.Add(this.npc_accuracy_multiplier);
+            // npc_accuracy_multiplierFrame
+            this.npc_accuracy_multiplierFrame.Name = "npc_accuracy_multiplierFrame";
+            this.npc_accuracy_multiplierFrame.Location = new System.Drawing.Point(16, 104);
+            this.npc_accuracy_multiplierFrame.Size = new System.Drawing.Size(187, 20);
+            this.npc_accuracy_multiplierFrame.TabIndex = 478;
+            this.npc_accuracy_multiplier.Size = new System.Drawing.Size(187, 20);
+            this.npc_accuracy_multiplier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.npc_accuracy_multiplierFrame.Controls.Add(this.npc_accuracy_multiplier);
+            this.groupBox5.Controls.Add(this.npc_accuracy_multiplierFrame);
             this.groupBox5.Controls.Add(this.use_fixed_accuracy);
-            this.groupBox5.Controls.Add(this.fixed_accuracy);
+            // fixed_accuracyFrame
+            this.fixed_accuracyFrame.Name = "fixed_accuracyFrame";
+            this.fixed_accuracyFrame.Location = new System.Drawing.Point(16, 66);
+            this.fixed_accuracyFrame.Size = new System.Drawing.Size(187, 20);
+            this.fixed_accuracyFrame.TabIndex = 477;
+            this.fixed_accuracy.Size = new System.Drawing.Size(187, 20);
+            this.fixed_accuracy.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.fixed_accuracyFrame.Controls.Add(this.fixed_accuracy);
+            this.groupBox5.Controls.Add(this.fixed_accuracyFrame);
             this.groupBox5.Controls.Add(this.label13);
-            this.groupBox5.Controls.Add(this.max_accuracy_radius_at_10_metres);
+            // max_accuracy_radius_at_10_metresFrame
+            this.max_accuracy_radius_at_10_metresFrame.Name = "max_accuracy_radius_at_10_metresFrame";
+            this.max_accuracy_radius_at_10_metresFrame.Location = new System.Drawing.Point(150, 140);
+            this.max_accuracy_radius_at_10_metresFrame.Size = new System.Drawing.Size(53, 24);
+            this.max_accuracy_radius_at_10_metresFrame.TabIndex = 476;
+            this.max_accuracy_radius_at_10_metres.Size = new System.Drawing.Size(53, 20);
+            this.max_accuracy_radius_at_10_metres.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_accuracy_radius_at_10_metresFrame.Controls.Add(this.max_accuracy_radius_at_10_metres);
+            this.groupBox5.Controls.Add(this.max_accuracy_radius_at_10_metresFrame);
             this.groupBox5.Controls.Add(this.label16);
             this.groupBox5.Controls.Add(this.label14);
-            this.groupBox5.Controls.Add(this.min_accuracy_radius_at_10_metres);
+            // min_accuracy_radius_at_10_metresFrame
+            this.min_accuracy_radius_at_10_metresFrame.Name = "min_accuracy_radius_at_10_metresFrame";
+            this.min_accuracy_radius_at_10_metresFrame.Location = new System.Drawing.Point(16, 140);
+            this.min_accuracy_radius_at_10_metresFrame.Size = new System.Drawing.Size(53, 24);
+            this.min_accuracy_radius_at_10_metresFrame.TabIndex = 475;
+            this.min_accuracy_radius_at_10_metres.Size = new System.Drawing.Size(53, 20);
+            this.min_accuracy_radius_at_10_metres.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_accuracy_radius_at_10_metresFrame.Controls.Add(this.min_accuracy_radius_at_10_metres);
+            this.groupBox5.Controls.Add(this.min_accuracy_radius_at_10_metresFrame);
             this.groupBox5.Controls.Add(this.label15);
-            this.groupBox5.Location = new System.Drawing.Point(473, 45);
+            this.groupBox5.Location = new System.Drawing.Point(473, 81);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Size = new System.Drawing.Size(218, 179);
             this.groupBox5.TabIndex = 431;
@@ -1027,8 +1208,16 @@
             // 
             this.groupBox6.Controls.Add(this.label8);
             this.groupBox6.Controls.Add(this.damage_rays_blocked_by_characters);
-            this.groupBox6.Controls.Add(this.damage_rays_per_shot);
-            this.groupBox6.Location = new System.Drawing.Point(476, 230);
+            // damage_rays_per_shotFrame
+            this.damage_rays_per_shotFrame.Name = "damage_rays_per_shotFrame";
+            this.damage_rays_per_shotFrame.Location = new System.Drawing.Point(15, 38);
+            this.damage_rays_per_shotFrame.Size = new System.Drawing.Size(187, 24);
+            this.damage_rays_per_shotFrame.TabIndex = 474;
+            this.damage_rays_per_shot.Size = new System.Drawing.Size(187, 20);
+            this.damage_rays_per_shot.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.damage_rays_per_shotFrame.Controls.Add(this.damage_rays_per_shot);
+            this.groupBox6.Controls.Add(this.damage_rays_per_shotFrame);
+            this.groupBox6.Location = new System.Drawing.Point(476, 266);
             this.groupBox6.Name = "groupBox6";
             this.groupBox6.Size = new System.Drawing.Size(215, 97);
             this.groupBox6.TabIndex = 432;
@@ -1041,9 +1230,25 @@
             this.groupBox7.Controls.Add(this.Flamethrower);
             this.groupBox7.Controls.Add(this.label18);
             this.groupBox7.Controls.Add(this.label23);
-            this.groupBox7.Controls.Add(this.fuel_units_consumed_per_second_if_firing);
-            this.groupBox7.Controls.Add(this.fuel_units_consumed_per_second_if_switched_on);
-            this.groupBox7.Location = new System.Drawing.Point(241, 140);
+            // fuel_units_consumed_per_second_if_firingFrame
+            this.fuel_units_consumed_per_second_if_firingFrame.Name = "fuel_units_consumed_per_second_if_firingFrame";
+            this.fuel_units_consumed_per_second_if_firingFrame.Location = new System.Drawing.Point(16, 59);
+            this.fuel_units_consumed_per_second_if_firingFrame.Size = new System.Drawing.Size(187, 24);
+            this.fuel_units_consumed_per_second_if_firingFrame.TabIndex = 472;
+            this.fuel_units_consumed_per_second_if_firing.Size = new System.Drawing.Size(187, 20);
+            this.fuel_units_consumed_per_second_if_firing.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.fuel_units_consumed_per_second_if_firingFrame.Controls.Add(this.fuel_units_consumed_per_second_if_firing);
+            this.groupBox7.Controls.Add(this.fuel_units_consumed_per_second_if_firingFrame);
+            // fuel_units_consumed_per_second_if_switched_onFrame
+            this.fuel_units_consumed_per_second_if_switched_onFrame.Name = "fuel_units_consumed_per_second_if_switched_onFrame";
+            this.fuel_units_consumed_per_second_if_switched_onFrame.Location = new System.Drawing.Point(16, 98);
+            this.fuel_units_consumed_per_second_if_switched_onFrame.Size = new System.Drawing.Size(187, 24);
+            this.fuel_units_consumed_per_second_if_switched_onFrame.TabIndex = 471;
+            this.fuel_units_consumed_per_second_if_switched_on.Size = new System.Drawing.Size(187, 20);
+            this.fuel_units_consumed_per_second_if_switched_on.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.fuel_units_consumed_per_second_if_switched_onFrame.Controls.Add(this.fuel_units_consumed_per_second_if_switched_on);
+            this.groupBox7.Controls.Add(this.fuel_units_consumed_per_second_if_switched_onFrame);
+            this.groupBox7.Location = new System.Drawing.Point(241, 176);
             this.groupBox7.Name = "groupBox7";
             this.groupBox7.Size = new System.Drawing.Size(217, 133);
             this.groupBox7.TabIndex = 433;
@@ -1054,8 +1259,16 @@
             // 
             this.groupBox8.Controls.Add(this.Projectile);
             this.groupBox8.Controls.Add(this.label28);
-            this.groupBox8.Controls.Add(this.projectile_units_consumed_per_shot);
-            this.groupBox8.Location = new System.Drawing.Point(241, 45);
+            // projectile_units_consumed_per_shotFrame
+            this.projectile_units_consumed_per_shotFrame.Name = "projectile_units_consumed_per_shotFrame";
+            this.projectile_units_consumed_per_shotFrame.Location = new System.Drawing.Point(14, 56);
+            this.projectile_units_consumed_per_shotFrame.Size = new System.Drawing.Size(187, 24);
+            this.projectile_units_consumed_per_shotFrame.TabIndex = 473;
+            this.projectile_units_consumed_per_shot.Size = new System.Drawing.Size(187, 20);
+            this.projectile_units_consumed_per_shot.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.projectile_units_consumed_per_shotFrame.Controls.Add(this.projectile_units_consumed_per_shot);
+            this.groupBox8.Controls.Add(this.projectile_units_consumed_per_shotFrame);
+            this.groupBox8.Location = new System.Drawing.Point(241, 81);
             this.groupBox8.Name = "groupBox8";
             this.groupBox8.Size = new System.Drawing.Size(215, 89);
             this.groupBox8.TabIndex = 474;
@@ -1063,9 +1276,16 @@
             this.groupBox8.Text = "Projectiles";            // 
             // AmmoEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(701, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(701, 572);
+            this.ClientSize = new System.Drawing.Size(701, 608);
             this.Controls.Add(this.groupBox8);
             this.Controls.Add(this.groupBox7);
             this.Controls.Add(this.groupBox6);
@@ -1074,7 +1294,15 @@
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.label22);
-            this.Controls.Add(this.classSelection);
+            // classSelectionFrame
+            this.classSelectionFrame.Name = "classSelectionFrame";
+            this.classSelectionFrame.Location = new System.Drawing.Point(12, 47);
+            this.classSelectionFrame.Size = new System.Drawing.Size(679, 25);
+            this.classSelectionFrame.TabIndex = 409;
+            this.classSelection.Size = new System.Drawing.Size(679, 21);
+            this.classSelectionFrame.Controls.Add(this.classSelection);
+            this.Controls.Add(this.classSelectionFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -1123,14 +1351,111 @@
             this.groupBox7.PerformLayout();
             this.groupBox8.ResumeLayout(false);
             this.groupBox8.PerformLayout();
+            this.classSelectionFrame.ResumeLayout(false);
+            this.classSelectionFrame.PerformLayout();
+            this.npc_accuracy_multiplierFrame.ResumeLayout(false);
+            this.npc_accuracy_multiplierFrame.PerformLayout();
+            this.fixed_accuracyFrame.ResumeLayout(false);
+            this.fixed_accuracyFrame.PerformLayout();
+            this.max_accuracy_radius_at_10_metresFrame.ResumeLayout(false);
+            this.max_accuracy_radius_at_10_metresFrame.PerformLayout();
+            this.min_accuracy_radius_at_10_metresFrame.ResumeLayout(false);
+            this.min_accuracy_radius_at_10_metresFrame.PerformLayout();
+            this.damage_rays_per_shotFrame.ResumeLayout(false);
+            this.damage_rays_per_shotFrame.PerformLayout();
+            this.projectile_units_consumed_per_shotFrame.ResumeLayout(false);
+            this.projectile_units_consumed_per_shotFrame.PerformLayout();
+            this.fuel_units_consumed_per_second_if_firingFrame.ResumeLayout(false);
+            this.fuel_units_consumed_per_second_if_firingFrame.PerformLayout();
+            this.fuel_units_consumed_per_second_if_switched_onFrame.ResumeLayout(false);
+            this.fuel_units_consumed_per_second_if_switched_onFrame.PerformLayout();
+            this.min_distanceFrame.ResumeLayout(false);
+            this.min_distanceFrame.PerformLayout();
+            this.damageRangesFrame.ResumeLayout(false);
+            this.damageRangesFrame.PerformLayout();
+            this.range_distanceFrame.ResumeLayout(false);
+            this.range_distanceFrame.PerformLayout();
+            this.impulse_radiusFrame.ResumeLayout(false);
+            this.impulse_radiusFrame.PerformLayout();
+            this.impulse_at_centre_of_blastFrame.ResumeLayout(false);
+            this.impulse_at_centre_of_blastFrame.PerformLayout();
+            this.impulse_fall_off_powerFrame.ResumeLayout(false);
+            this.impulse_fall_off_powerFrame.PerformLayout();
+            this.character_wavefront_speedFrame.ResumeLayout(false);
+            this.character_wavefront_speedFrame.PerformLayout();
+            this.BlindDurationFrame.ResumeLayout(false);
+            this.BlindDurationFrame.PerformLayout();
+            this.EMPDurationFrame.ResumeLayout(false);
+            this.EMPDurationFrame.PerformLayout();
+            this.StunDurationFrame.ResumeLayout(false);
+            this.StunDurationFrame.PerformLayout();
+            this.vsPhysicsFrame.ResumeLayout(false);
+            this.vsPhysicsFrame.PerformLayout();
+            this.RagdollFrame.ResumeLayout(false);
+            this.RagdollFrame.PerformLayout();
+            this.AlienStunFrame.ResumeLayout(false);
+            this.AlienStunFrame.PerformLayout();
+            this.headshotFrame.ResumeLayout(false);
+            this.headshotFrame.PerformLayout();
+            this.vsAndroidHeavyFrame.ResumeLayout(false);
+            this.vsAndroidHeavyFrame.PerformLayout();
+            this.vsAlienFrame.ResumeLayout(false);
+            this.vsAlienFrame.PerformLayout();
+            this.vsFHuggerFrame.ResumeLayout(false);
+            this.vsFHuggerFrame.PerformLayout();
+            this.vsAndroidFrame.ResumeLayout(false);
+            this.vsAndroidFrame.PerformLayout();
+            this.vsPlayerFrame.ResumeLayout(false);
+            this.vsPlayerFrame.PerformLayout();
+            this.vs_NPCFrame.ResumeLayout(false);
+            this.vs_NPCFrame.PerformLayout();
+            this.Damage_3Frame.ResumeLayout(false);
+            this.Damage_3Frame.PerformLayout();
+            this.Damage_2Frame.ResumeLayout(false);
+            this.Damage_2Frame.PerformLayout();
+            this.Damage_1Frame.ResumeLayout(false);
+            this.Damage_1Frame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame classSelectionFrame;
+        private OpenCAGE.Theming.OCInputFrame npc_accuracy_multiplierFrame;
+        private OpenCAGE.Theming.OCInputFrame fixed_accuracyFrame;
+        private OpenCAGE.Theming.OCInputFrame max_accuracy_radius_at_10_metresFrame;
+        private OpenCAGE.Theming.OCInputFrame min_accuracy_radius_at_10_metresFrame;
+        private OpenCAGE.Theming.OCInputFrame damage_rays_per_shotFrame;
+        private OpenCAGE.Theming.OCInputFrame projectile_units_consumed_per_shotFrame;
+        private OpenCAGE.Theming.OCInputFrame fuel_units_consumed_per_second_if_firingFrame;
+        private OpenCAGE.Theming.OCInputFrame fuel_units_consumed_per_second_if_switched_onFrame;
+        private OpenCAGE.Theming.OCInputFrame min_distanceFrame;
+        private OpenCAGE.Theming.OCInputFrame damageRangesFrame;
+        private OpenCAGE.Theming.OCInputFrame range_distanceFrame;
+        private OpenCAGE.Theming.OCInputFrame impulse_radiusFrame;
+        private OpenCAGE.Theming.OCInputFrame impulse_at_centre_of_blastFrame;
+        private OpenCAGE.Theming.OCInputFrame impulse_fall_off_powerFrame;
+        private OpenCAGE.Theming.OCInputFrame character_wavefront_speedFrame;
+        private OpenCAGE.Theming.OCInputFrame BlindDurationFrame;
+        private OpenCAGE.Theming.OCInputFrame EMPDurationFrame;
+        private OpenCAGE.Theming.OCInputFrame StunDurationFrame;
+        private OpenCAGE.Theming.OCInputFrame vsPhysicsFrame;
+        private OpenCAGE.Theming.OCInputFrame RagdollFrame;
+        private OpenCAGE.Theming.OCInputFrame AlienStunFrame;
+        private OpenCAGE.Theming.OCInputFrame headshotFrame;
+        private OpenCAGE.Theming.OCInputFrame vsAndroidHeavyFrame;
+        private OpenCAGE.Theming.OCInputFrame vsAlienFrame;
+        private OpenCAGE.Theming.OCInputFrame vsFHuggerFrame;
+        private OpenCAGE.Theming.OCInputFrame vsAndroidFrame;
+        private OpenCAGE.Theming.OCInputFrame vsPlayerFrame;
+        private OpenCAGE.Theming.OCInputFrame vs_NPCFrame;
+        private OpenCAGE.Theming.OCInputFrame Damage_3Frame;
+        private OpenCAGE.Theming.OCInputFrame Damage_2Frame;
+        private OpenCAGE.Theming.OCInputFrame Damage_1Frame;
         private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.ComboBox classSelection;
+        private OpenCAGE.Theming.OCComboBox classSelection;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label label15;
@@ -1142,7 +1467,7 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label26;
-        private System.Windows.Forms.ComboBox damageRanges;
+        private OpenCAGE.Theming.OCComboBox damageRanges;
         private System.Windows.Forms.NumericUpDown range_distance;
         private System.Windows.Forms.Label labelRangeDistance;
         private System.Windows.Forms.Label label34;
@@ -1169,17 +1494,17 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.ComboBox Damage_3;
-        private System.Windows.Forms.ComboBox Damage_2;
-        private System.Windows.Forms.ComboBox Damage_1;
+        private OpenCAGE.Theming.OCComboBox Damage_3;
+        private OpenCAGE.Theming.OCComboBox Damage_2;
+        private OpenCAGE.Theming.OCComboBox Damage_1;
         private System.Windows.Forms.Label label49;
         private System.Windows.Forms.Label label24;
-        private System.Windows.Forms.CheckBox Projectile;
-        private System.Windows.Forms.CheckBox damage_rays_blocked_by_characters;
-        private System.Windows.Forms.CheckBox is_fuel;
-        private System.Windows.Forms.CheckBox Flamethrower;
-        private System.Windows.Forms.CheckBox use_fixed_accuracy;
-        private System.Windows.Forms.CheckBox has_physics_response;
+        private OpenCAGE.Theming.OCCheckBox Projectile;
+        private OpenCAGE.Theming.OCCheckBox damage_rays_blocked_by_characters;
+        private OpenCAGE.Theming.OCCheckBox is_fuel;
+        private OpenCAGE.Theming.OCCheckBox Flamethrower;
+        private OpenCAGE.Theming.OCCheckBox use_fixed_accuracy;
+        private OpenCAGE.Theming.OCCheckBox has_physics_response;
         private System.Windows.Forms.NumericUpDown AlienStun;
         private System.Windows.Forms.NumericUpDown headshot;
         private System.Windows.Forms.NumericUpDown vsAndroidHeavy;

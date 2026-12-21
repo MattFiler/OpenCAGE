@@ -3,11 +3,12 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class ControlsWindow : Form
+    public partial class ControlsWindow : OCGalleryWindow
     {
         public ControlsWindow()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
 
             remainOnTop.Checked = SettingsManager.GetBool(Settings.ControlsWindowRemainOnTop);

@@ -13,7 +13,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class GraphicsEditor : BaseWindow
+    public partial class GraphicsEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         string _path;
         XDocument _xml;
@@ -21,6 +21,7 @@ namespace OpenCAGE.ConfigEditors
         public GraphicsEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/graphics-settings/");
 
             _path = Singleton.PathToAI + @"\DATA\ENGINE_SETTINGS.XML";

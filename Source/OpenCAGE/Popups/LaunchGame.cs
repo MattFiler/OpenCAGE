@@ -21,7 +21,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class LaunchGame : Form
+    public partial class LaunchGame : OpenCAGE.Popups.OCGalleryWindow
     {
         bool _applyingExternalSettings;
         bool _scriptingHelpersAvailable;
@@ -146,6 +146,7 @@ namespace OpenCAGE
         public LaunchGame()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/launch-game/");
             Theming.ThemeManager.ApplyToForm(this);
 

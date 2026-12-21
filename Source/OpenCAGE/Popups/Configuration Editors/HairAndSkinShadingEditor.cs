@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class HairAndSkinShadingEditor : BaseWindow
+    public partial class HairAndSkinShadingEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         //Keys the files don't have (the stock hair file has no alpha_threshold_shadow): their boxes show the editor's own default,
         //which needn't be what the game uses without the key, so such a key is only written, and sent over Live Link, once its box is changed
@@ -23,6 +23,7 @@ namespace OpenCAGE.ConfigEditors
         public HairAndSkinShadingEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/hair-and-skin-shading/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

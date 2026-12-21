@@ -28,20 +28,25 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._cageBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._offsetFrame = new OpenCAGE.Theming.OCInputFrame();
             this._notes = new System.Windows.Forms.Label();
             this.rowsTable = new System.Windows.Forms.TableLayoutPanel();
             this.cageLabel = new System.Windows.Forms.Label();
-            this._cageBox = new System.Windows.Forms.ComboBox();
+            this._cageBox = new OpenCAGE.Theming.OCComboBox();
             this.offsetLabel = new System.Windows.Forms.Label();
             this._offset = new System.Windows.Forms.NumericUpDown();
             this.introLabel = new System.Windows.Forms.Label();
             this.buttonsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this._cancel = new System.Windows.Forms.Button();
-            this._unsync = new System.Windows.Forms.Button();
-            this._sync = new System.Windows.Forms.Button();
+            this._cancel = new OpenCAGE.Theming.OCButton();
+            this._unsync = new OpenCAGE.Theming.OCButton();
+            this._sync = new OpenCAGE.Theming.OCButton();
             this.rowsTable.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._offset)).BeginInit();
             this.buttonsPanel.SuspendLayout();
+            this._cageBoxFrame.SuspendLayout();
+            this._offsetFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _notes
@@ -60,9 +65,25 @@
             this.rowsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.rowsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.rowsTable.Controls.Add(this.cageLabel, 0, 0);
-            this.rowsTable.Controls.Add(this._cageBox, 1, 0);
+            // _cageBoxFrame
+            this._cageBoxFrame.Name = "_cageBoxFrame";
+            this._cageBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this._cageBoxFrame.Location = new System.Drawing.Point(91, 3);
+            this._cageBoxFrame.Size = new System.Drawing.Size(406, 21);
+            this._cageBoxFrame.TabIndex = 1;
+            this._cageBox.Size = new System.Drawing.Size(406, 21);
+            this._cageBoxFrame.Controls.Add(this._cageBox);
+            this.rowsTable.Controls.Add(this._cageBoxFrame, 1, 0);
             this.rowsTable.Controls.Add(this.offsetLabel, 0, 1);
-            this.rowsTable.Controls.Add(this._offset, 1, 1);
+            // _offsetFrame
+            this._offsetFrame.Name = "_offsetFrame";
+            this._offsetFrame.Location = new System.Drawing.Point(91, 30);
+            this._offsetFrame.Size = new System.Drawing.Size(90, 20);
+            this._offsetFrame.TabIndex = 3;
+            this._offset.Size = new System.Drawing.Size(90, 20);
+            this._offset.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._offsetFrame.Controls.Add(this._offset);
+            this.rowsTable.Controls.Add(this._offsetFrame, 1, 1);
             this.rowsTable.Dock = System.Windows.Forms.DockStyle.Top;
             this.rowsTable.Location = new System.Drawing.Point(10, 58);
             this.rowsTable.Name = "rowsTable";
@@ -84,12 +105,8 @@
             //
             // _cageBox
             //
-            this._cageBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this._cageBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._cageBox.Location = new System.Drawing.Point(91, 3);
             this._cageBox.Name = "_cageBox";
-            this._cageBox.Size = new System.Drawing.Size(406, 21);
-            this._cageBox.TabIndex = 1;
             this._cageBox.SelectedIndexChanged += new System.EventHandler(this._cageBox_SelectedIndexChanged);
             //
             // offsetLabel
@@ -110,15 +127,12 @@
             0,
             0,
             65536});
-            this._offset.Location = new System.Drawing.Point(91, 30);
             this._offset.Maximum = new decimal(new int[] {
             36000,
             0,
             0,
             0});
             this._offset.Name = "_offset";
-            this._offset.Size = new System.Drawing.Size(90, 20);
-            this._offset.TabIndex = 3;
             this._offset.ValueChanged += new System.EventHandler(this._offset_ValueChanged);
             //
             // introLabel
@@ -175,17 +189,25 @@
             //
             // ClipSyncMenu
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(520, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this._cancel;
-            this.ClientSize = new System.Drawing.Size(520, 330);
+            this.ClientSize = new System.Drawing.Size(520, 366);
             this.Controls.Add(this._notes);
             this.Controls.Add(this.rowsTable);
             this.Controls.Add(this.introLabel);
             this.Controls.Add(this.buttonsPanel);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(420, 300);
+            this.MinimumSize = new System.Drawing.Size(420, 305);
             this.Name = "ClipSyncMenu";
             this.Padding = new System.Windows.Forms.Padding(10);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -194,23 +216,30 @@
             ((System.ComponentModel.ISupportInitialize)(this._offset)).EndInit();
             this.buttonsPanel.ResumeLayout(false);
             this.buttonsPanel.PerformLayout();
+            this._cageBoxFrame.ResumeLayout(false);
+            this._cageBoxFrame.PerformLayout();
+            this._offsetFrame.ResumeLayout(false);
+            this._offsetFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _cageBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame _offsetFrame;
 
         private System.Windows.Forms.Label _notes;
         private System.Windows.Forms.TableLayoutPanel rowsTable;
         private System.Windows.Forms.Label cageLabel;
-        private System.Windows.Forms.ComboBox _cageBox;
+        private OpenCAGE.Theming.OCComboBox _cageBox;
         private System.Windows.Forms.Label offsetLabel;
         private System.Windows.Forms.NumericUpDown _offset;
         private System.Windows.Forms.Label introLabel;
         private System.Windows.Forms.FlowLayoutPanel buttonsPanel;
-        private System.Windows.Forms.Button _cancel;
-        private System.Windows.Forms.Button _unsync;
-        private System.Windows.Forms.Button _sync;
+        private OpenCAGE.Theming.OCButton _cancel;
+        private OpenCAGE.Theming.OCButton _unsync;
+        private OpenCAGE.Theming.OCButton _sync;
     }
 }

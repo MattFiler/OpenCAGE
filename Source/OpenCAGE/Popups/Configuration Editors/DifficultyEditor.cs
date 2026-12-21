@@ -19,13 +19,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class DifficultyEditor : BaseWindow
+    public partial class DifficultyEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         List<BML> _selectedDifficulty;
 
         public DifficultyEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/difficulty-settings/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

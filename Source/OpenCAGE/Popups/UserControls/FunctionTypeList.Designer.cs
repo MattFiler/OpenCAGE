@@ -28,26 +28,24 @@ namespace OpenCAGE.Popups.UserControls
         /// </summary>
         private void InitializeComponent()
         {
+            this.functionTreeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.searchTextFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FunctionTypeList));
             this.functionTree = new System.Windows.Forms.TreeView();
-            this.clearSearchBtn = new System.Windows.Forms.Button();
+            this.clearSearchBtn = new OpenCAGE.Theming.OCButton();
             this.searchText = new System.Windows.Forms.TextBox();
+            this.functionTreeFrame.SuspendLayout();
+            this.searchTextFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // functionTree
             // 
-            this.functionTree.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.functionTree.HideSelection = false;
             this.functionTree.ImageIndex = 0;
-            this.functionTree.Location = new System.Drawing.Point(2, 26);
             this.functionTree.Name = "functionTree";
             this.functionTree.SelectedImageIndex = 0;
             this.functionTree.ShowNodeToolTips = true;
-            this.functionTree.Size = new System.Drawing.Size(626, 252);
-            this.functionTree.TabIndex = 185;
             this.functionTree.AfterCollapse += new System.Windows.Forms.TreeViewEventHandler(this.functionTree_AfterCollapse);
             this.functionTree.AfterExpand += new System.Windows.Forms.TreeViewEventHandler(this.functionTree_AfterExpand);
             this.functionTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.functionTree_AfterSelect);
@@ -66,33 +64,55 @@ namespace OpenCAGE.Popups.UserControls
             // 
             // searchText
             // 
-            this.searchText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchText.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.searchText.Location = new System.Drawing.Point(2, 2);
             this.searchText.Name = "searchText";
-            this.searchText.Size = new System.Drawing.Size(607, 20);
-            this.searchText.TabIndex = 0;
             this.searchText.TextChanged += new System.EventHandler(this.searchText_TextChanged);
             // 
             // FunctionTypeList
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.functionTree);
+            // functionTreeFrame
+            this.functionTreeFrame.Name = "functionTreeFrame";
+            this.functionTreeFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.functionTreeFrame.Location = new System.Drawing.Point(2, 26);
+            this.functionTreeFrame.Size = new System.Drawing.Size(626, 252);
+            this.functionTreeFrame.TabIndex = 185;
+            this.functionTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.functionTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.functionTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.functionTreeFrame.Controls.Add(this.functionTree);
+            this.Controls.Add(this.functionTreeFrame);
             this.Controls.Add(this.clearSearchBtn);
-            this.Controls.Add(this.searchText);
+            // searchTextFrame
+            this.searchTextFrame.Name = "searchTextFrame";
+            this.searchTextFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchTextFrame.Location = new System.Drawing.Point(2, 2);
+            this.searchTextFrame.Size = new System.Drawing.Size(607, 20);
+            this.searchTextFrame.TabIndex = 0;
+            this.searchText.Size = new System.Drawing.Size(607, 20);
+            this.searchText.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchTextFrame.Controls.Add(this.searchText);
+            this.Controls.Add(this.searchTextFrame);
             this.Name = "FunctionTypeList";
             this.Size = new System.Drawing.Size(630, 280);
+            this.functionTreeFrame.ResumeLayout(false);
+            this.functionTreeFrame.PerformLayout();
+            this.searchTextFrame.ResumeLayout(false);
+            this.searchTextFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame functionTreeFrame;
+        private OpenCAGE.Theming.OCInputFrame searchTextFrame;
 
         private System.Windows.Forms.TreeView functionTree;
-        private System.Windows.Forms.Button clearSearchBtn;
+        private OpenCAGE.Theming.OCButton clearSearchBtn;
         private System.Windows.Forms.TextBox searchText;
     }
 }

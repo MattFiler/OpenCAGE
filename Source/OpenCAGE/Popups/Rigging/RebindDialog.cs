@@ -16,7 +16,7 @@ namespace OpenCAGE.Popups.Rigging
     /// (<see cref="SkinRebind"/>), with the joint mapping editable. Rebind writes into the import window's scene, which then
     /// imports it as a mesh on that rig.
     /// </summary>
-    public partial class RebindDialog : Form
+    public partial class RebindDialog : OCGalleryWindow
     {
         private readonly Scene _scene;
         private readonly float _unitScale;
@@ -37,6 +37,7 @@ namespace OpenCAGE.Popups.Rigging
             _unitScale = unitScale > 0 ? unitScale : 1;
             _source = SourceRig.Read(scene, _unitScale);
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Text = "Rebind onto a game skeleton: " + fileName;
             Icon = SharedFormIcon.Icon;
 

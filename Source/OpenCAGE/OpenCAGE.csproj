@@ -1632,6 +1632,23 @@
     <Compile Include="Scripts\AIMarkup\AIMarkup.cs" />
     <Compile Include="Scripts\AIMarkup\AIMarkupCheck.cs" />
     <Compile Include="Scripts\MCP\McpAIMarkupTools.cs" />
+    <Compile Include="Scripts\Theming\OCControls.cs" />
+    <Compile Include="Scripts\Theming\OCDockPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Scripts\Theming\OCDockPaneStrip.cs" />
+    <Compile Include="Scripts\Theming\OCInputFrame.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Scripts\Theming\OCGalleryWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Scripts\Theming\OCTitleBar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Scripts\Theming\OCTitleBar.Designer.cs">
+      <DependentUpon>OCTitleBar.cs</DependentUpon>
+    </Compile>
     <Compile Include="Popups\ToolReportView.cs">
       <SubType>UserControl</SubType>
     </Compile>

@@ -28,24 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.parentEntityListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.childEntityListFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddOrEditLink));
             this.label3 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.selectEntityOut = new System.Windows.Forms.Button();
+            this.selectEntityOut = new OpenCAGE.Theming.OCButton();
             this.parentParameterList = new System.Windows.Forms.ComboBox();
-            this.parentEntityList = new System.Windows.Forms.ComboBox();
+            this.parentEntityList = new OpenCAGE.Theming.OCComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.selectEntityIn = new System.Windows.Forms.Button();
+            this.selectEntityIn = new OpenCAGE.Theming.OCButton();
             this.childParameterList = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.childEntityList = new System.Windows.Forms.ComboBox();
+            this.childEntityList = new OpenCAGE.Theming.OCComboBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.save_pin = new System.Windows.Forms.Button();
+            this.save_pin = new OpenCAGE.Theming.OCButton();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.parentEntityListFrame.SuspendLayout();
+            this.childEntityListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label3
@@ -64,10 +69,18 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBox1.Controls.Add(this.selectEntityOut);
             this.groupBox1.Controls.Add(this.parentParameterList);
-            this.groupBox1.Controls.Add(this.parentEntityList);
+            // parentEntityListFrame
+            this.parentEntityListFrame.Name = "parentEntityListFrame";
+            this.parentEntityListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.parentEntityListFrame.Location = new System.Drawing.Point(16, 38);
+            this.parentEntityListFrame.Size = new System.Drawing.Size(696, 25);
+            this.parentEntityListFrame.TabIndex = 6;
+            this.parentEntityList.Size = new System.Drawing.Size(696, 21);
+            this.parentEntityListFrame.Controls.Add(this.parentEntityList);
+            this.groupBox1.Controls.Add(this.parentEntityListFrame);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Location = new System.Drawing.Point(12, 12);
+            this.groupBox1.Location = new System.Drawing.Point(12, 48);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(876, 116);
             this.groupBox1.TabIndex = 9;
@@ -96,14 +109,10 @@
             // 
             // parentEntityList
             // 
-            this.parentEntityList.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.parentEntityList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.parentEntityList.Font = new System.Drawing.Font("Consolas", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.parentEntityList.FormattingEnabled = true;
-            this.parentEntityList.Location = new System.Drawing.Point(16, 40);
             this.parentEntityList.Name = "parentEntityList";
-            this.parentEntityList.Size = new System.Drawing.Size(696, 21);
-            this.parentEntityList.TabIndex = 6;
             this.parentEntityList.SelectedIndexChanged += new System.EventHandler(this.pin_out_node_SelectedIndexChanged);
             // 
             // label2
@@ -122,9 +131,17 @@
             this.groupBox2.Controls.Add(this.selectEntityIn);
             this.groupBox2.Controls.Add(this.childParameterList);
             this.groupBox2.Controls.Add(this.label1);
-            this.groupBox2.Controls.Add(this.childEntityList);
+            // childEntityListFrame
+            this.childEntityListFrame.Name = "childEntityListFrame";
+            this.childEntityListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.childEntityListFrame.Location = new System.Drawing.Point(16, 38);
+            this.childEntityListFrame.Size = new System.Drawing.Size(696, 25);
+            this.childEntityListFrame.TabIndex = 1;
+            this.childEntityList.Size = new System.Drawing.Size(696, 21);
+            this.childEntityListFrame.Controls.Add(this.childEntityList);
+            this.groupBox2.Controls.Add(this.childEntityListFrame);
             this.groupBox2.Controls.Add(this.label6);
-            this.groupBox2.Location = new System.Drawing.Point(12, 222);
+            this.groupBox2.Location = new System.Drawing.Point(12, 258);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(876, 116);
             this.groupBox2.TabIndex = 10;
@@ -162,14 +179,10 @@
             // 
             // childEntityList
             // 
-            this.childEntityList.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.childEntityList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.childEntityList.Font = new System.Drawing.Font("Consolas", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.childEntityList.FormattingEnabled = true;
-            this.childEntityList.Location = new System.Drawing.Point(16, 40);
             this.childEntityList.Name = "childEntityList";
-            this.childEntityList.Size = new System.Drawing.Size(696, 21);
-            this.childEntityList.TabIndex = 1;
             this.childEntityList.SelectedIndexChanged += new System.EventHandler(this.pin_in_node_SelectedIndexChanged);
             // 
             // label6
@@ -184,7 +197,7 @@
             // save_pin
             // 
             this.save_pin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.save_pin.Location = new System.Drawing.Point(783, 344);
+            this.save_pin.Location = new System.Drawing.Point(783, 380);
             this.save_pin.Name = "save_pin";
             this.save_pin.Size = new System.Drawing.Size(105, 23);
             this.save_pin.TabIndex = 11;
@@ -198,7 +211,7 @@
             this.pictureBox1.BackgroundImage = global::OpenCAGE.Properties.Resources.arrow;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.pictureBox1.InitialImage = global::OpenCAGE.Properties.Resources.arrow;
-            this.pictureBox1.Location = new System.Drawing.Point(431, 134);
+            this.pictureBox1.Location = new System.Drawing.Point(431, 170);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(34, 82);
             this.pictureBox1.TabIndex = 12;
@@ -206,17 +219,25 @@
             // 
             // AddOrEditLink
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(900, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 377);
+            this.ClientSize = new System.Drawing.Size(900, 413);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.save_pin);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(1500, 416);
-            this.MinimumSize = new System.Drawing.Size(500, 416);
+            this.MaximumSize = new System.Drawing.Size(1500, 421);
+            this.MinimumSize = new System.Drawing.Size(500, 421);
             this.Name = "AddOrEditLink";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Edit Entity Link";
@@ -225,24 +246,31 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.parentEntityListFrame.ResumeLayout(false);
+            this.parentEntityListFrame.PerformLayout();
+            this.childEntityListFrame.ResumeLayout(false);
+            this.childEntityListFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame parentEntityListFrame;
+        private OpenCAGE.Theming.OCInputFrame childEntityListFrame;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.ComboBox childEntityList;
+        private OpenCAGE.Theming.OCComboBox childEntityList;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button save_pin;
-        private System.Windows.Forms.ComboBox parentEntityList;
+        private OpenCAGE.Theming.OCButton save_pin;
+        private OpenCAGE.Theming.OCComboBox parentEntityList;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.ComboBox parentParameterList;
         private System.Windows.Forms.ComboBox childParameterList;
-        private System.Windows.Forms.Button selectEntityOut;
-        private System.Windows.Forms.Button selectEntityIn;
+        private OpenCAGE.Theming.OCButton selectEntityOut;
+        private OpenCAGE.Theming.OCButton selectEntityIn;
     }
 }

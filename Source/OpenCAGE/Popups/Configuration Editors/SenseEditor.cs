@@ -13,13 +13,14 @@ using System.Xml;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class SenseEditor : BaseWindow
+    public partial class SenseEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         List<BML> _selectedCharacter;
 
         public SenseEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/senses/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

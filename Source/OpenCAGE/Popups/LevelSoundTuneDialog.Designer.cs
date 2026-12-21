@@ -28,52 +28,61 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.volumeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.pitchFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.delayFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.fadeInFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.fadeOutFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.stopsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.reachFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.eventNameFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.info = new System.Windows.Forms.GroupBox();
             this.about = new OpenCAGE.Popups.ToolReportView();
             this.buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this.closeBtn = new System.Windows.Forms.Button();
-            this.revertBtn = new System.Windows.Forms.Button();
-            this.applyBtn = new System.Windows.Forms.Button();
+            this.closeBtn = new OpenCAGE.Theming.OCButton();
+            this.revertBtn = new OpenCAGE.Theming.OCButton();
+            this.applyBtn = new OpenCAGE.Theming.OCButton();
             this.grid = new System.Windows.Forms.TableLayoutPanel();
             this.volumeLabel = new System.Windows.Forms.Label();
             this.volume = new System.Windows.Forms.NumericUpDown();
-            this.volumeOn = new System.Windows.Forms.CheckBox();
+            this.volumeOn = new OpenCAGE.Theming.OCCheckBox();
             this.volumeShip = new System.Windows.Forms.Label();
             this.pitchLabel = new System.Windows.Forms.Label();
             this.pitch = new System.Windows.Forms.NumericUpDown();
-            this.pitchOn = new System.Windows.Forms.CheckBox();
+            this.pitchOn = new OpenCAGE.Theming.OCCheckBox();
             this.pitchShip = new System.Windows.Forms.Label();
             this.delayLabel = new System.Windows.Forms.Label();
             this.delay = new System.Windows.Forms.NumericUpDown();
-            this.delayOn = new System.Windows.Forms.CheckBox();
+            this.delayOn = new OpenCAGE.Theming.OCCheckBox();
             this.delayShip = new System.Windows.Forms.Label();
             this.fadeInLabel = new System.Windows.Forms.Label();
             this.fadeIn = new System.Windows.Forms.NumericUpDown();
-            this.fadeInOn = new System.Windows.Forms.CheckBox();
+            this.fadeInOn = new OpenCAGE.Theming.OCCheckBox();
             this.fadeInShip = new System.Windows.Forms.Label();
             this.fadeOutLabel = new System.Windows.Forms.Label();
             this.fadeOut = new System.Windows.Forms.NumericUpDown();
-            this.fadeOutOn = new System.Windows.Forms.CheckBox();
+            this.fadeOutOn = new OpenCAGE.Theming.OCCheckBox();
             this.fadeOutShip = new System.Windows.Forms.Label();
             this.stopsLabel = new System.Windows.Forms.Label();
-            this.stops = new System.Windows.Forms.ComboBox();
-            this.stopsOn = new System.Windows.Forms.CheckBox();
+            this.stops = new OpenCAGE.Theming.OCComboBox();
+            this.stopsOn = new OpenCAGE.Theming.OCCheckBox();
             this.stopsShip = new System.Windows.Forms.Label();
             this.loopLabel = new System.Windows.Forms.Label();
             this.loopRow = new System.Windows.Forms.FlowLayoutPanel();
-            this.loop = new System.Windows.Forms.ComboBox();
+            this.loop = new OpenCAGE.Theming.OCComboBox();
             this.loopCount = new System.Windows.Forms.NumericUpDown();
-            this.loopOn = new System.Windows.Forms.CheckBox();
+            this.loopOn = new OpenCAGE.Theming.OCCheckBox();
             this.loopShip = new System.Windows.Forms.Label();
             this.reachLabel = new System.Windows.Forms.Label();
             this.reach = new System.Windows.Forms.NumericUpDown();
-            this.reachOn = new System.Windows.Forms.CheckBox();
+            this.reachOn = new OpenCAGE.Theming.OCCheckBox();
             this.reachShip = new System.Windows.Forms.Label();
             this.eventRow = new System.Windows.Forms.TableLayoutPanel();
             this.eventLabel = new System.Windows.Forms.Label();
             this.eventName = new System.Windows.Forms.TextBox();
-            this.readBtn = new System.Windows.Forms.Button();
+            this.readBtn = new OpenCAGE.Theming.OCButton();
             this.tips = new System.Windows.Forms.ToolTip(this.components);
             this.info.SuspendLayout();
             this.buttons.SuspendLayout();
@@ -87,6 +96,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.loopCount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.reach)).BeginInit();
             this.eventRow.SuspendLayout();
+            this.volumeFrame.SuspendLayout();
+            this.pitchFrame.SuspendLayout();
+            this.delayFrame.SuspendLayout();
+            this.fadeInFrame.SuspendLayout();
+            this.fadeOutFrame.SuspendLayout();
+            this.stopsFrame.SuspendLayout();
+            this.reachFrame.SuspendLayout();
+            this.eventNameFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // info
@@ -165,27 +182,79 @@
             this.grid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.grid.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.grid.Controls.Add(this.volumeLabel, 0, 0);
-            this.grid.Controls.Add(this.volume, 1, 0);
+            // volumeFrame
+            this.volumeFrame.Name = "volumeFrame";
+            this.volumeFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.volumeFrame.Location = new System.Drawing.Point(96, 9);
+            this.volumeFrame.Size = new System.Drawing.Size(110, 20);
+            this.volumeFrame.TabIndex = 1;
+            this.volume.Size = new System.Drawing.Size(110, 20);
+            this.volume.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.volumeFrame.Controls.Add(this.volume);
+            this.grid.Controls.Add(this.volumeFrame, 1, 0);
             this.grid.Controls.Add(this.volumeOn, 2, 0);
             this.grid.Controls.Add(this.volumeShip, 3, 0);
             this.grid.Controls.Add(this.pitchLabel, 0, 1);
-            this.grid.Controls.Add(this.pitch, 1, 1);
+            // pitchFrame
+            this.pitchFrame.Name = "pitchFrame";
+            this.pitchFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.pitchFrame.Location = new System.Drawing.Point(96, 35);
+            this.pitchFrame.Size = new System.Drawing.Size(110, 20);
+            this.pitchFrame.TabIndex = 5;
+            this.pitch.Size = new System.Drawing.Size(110, 20);
+            this.pitch.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.pitchFrame.Controls.Add(this.pitch);
+            this.grid.Controls.Add(this.pitchFrame, 1, 1);
             this.grid.Controls.Add(this.pitchOn, 2, 1);
             this.grid.Controls.Add(this.pitchShip, 3, 1);
             this.grid.Controls.Add(this.delayLabel, 0, 2);
-            this.grid.Controls.Add(this.delay, 1, 2);
+            // delayFrame
+            this.delayFrame.Name = "delayFrame";
+            this.delayFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.delayFrame.Location = new System.Drawing.Point(96, 61);
+            this.delayFrame.Size = new System.Drawing.Size(110, 20);
+            this.delayFrame.TabIndex = 9;
+            this.delay.Size = new System.Drawing.Size(110, 20);
+            this.delay.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.delayFrame.Controls.Add(this.delay);
+            this.grid.Controls.Add(this.delayFrame, 1, 2);
             this.grid.Controls.Add(this.delayOn, 2, 2);
             this.grid.Controls.Add(this.delayShip, 3, 2);
             this.grid.Controls.Add(this.fadeInLabel, 0, 3);
-            this.grid.Controls.Add(this.fadeIn, 1, 3);
+            // fadeInFrame
+            this.fadeInFrame.Name = "fadeInFrame";
+            this.fadeInFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.fadeInFrame.Location = new System.Drawing.Point(96, 87);
+            this.fadeInFrame.Size = new System.Drawing.Size(110, 20);
+            this.fadeInFrame.TabIndex = 13;
+            this.fadeIn.Size = new System.Drawing.Size(110, 20);
+            this.fadeIn.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.fadeInFrame.Controls.Add(this.fadeIn);
+            this.grid.Controls.Add(this.fadeInFrame, 1, 3);
             this.grid.Controls.Add(this.fadeInOn, 2, 3);
             this.grid.Controls.Add(this.fadeInShip, 3, 3);
             this.grid.Controls.Add(this.fadeOutLabel, 0, 4);
-            this.grid.Controls.Add(this.fadeOut, 1, 4);
+            // fadeOutFrame
+            this.fadeOutFrame.Name = "fadeOutFrame";
+            this.fadeOutFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.fadeOutFrame.Location = new System.Drawing.Point(96, 113);
+            this.fadeOutFrame.Size = new System.Drawing.Size(110, 20);
+            this.fadeOutFrame.TabIndex = 17;
+            this.fadeOut.Size = new System.Drawing.Size(110, 20);
+            this.fadeOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.fadeOutFrame.Controls.Add(this.fadeOut);
+            this.grid.Controls.Add(this.fadeOutFrame, 1, 4);
             this.grid.Controls.Add(this.fadeOutOn, 2, 4);
             this.grid.Controls.Add(this.fadeOutShip, 3, 4);
             this.grid.Controls.Add(this.stopsLabel, 0, 5);
-            this.grid.Controls.Add(this.stops, 1, 5);
+            // stopsFrame
+            this.stopsFrame.Name = "stopsFrame";
+            this.stopsFrame.Location = new System.Drawing.Point(96, 139);
+            this.stopsFrame.Size = new System.Drawing.Size(260, 21);
+            this.stopsFrame.TabIndex = 21;
+            this.stops.Size = new System.Drawing.Size(260, 21);
+            this.stopsFrame.Controls.Add(this.stops);
+            this.grid.Controls.Add(this.stopsFrame, 1, 5);
             this.grid.Controls.Add(this.stopsOn, 2, 5);
             this.grid.Controls.Add(this.stopsShip, 3, 5);
             this.grid.Controls.Add(this.loopLabel, 0, 6);
@@ -193,7 +262,16 @@
             this.grid.Controls.Add(this.loopOn, 2, 6);
             this.grid.Controls.Add(this.loopShip, 3, 6);
             this.grid.Controls.Add(this.reachLabel, 0, 7);
-            this.grid.Controls.Add(this.reach, 1, 7);
+            // reachFrame
+            this.reachFrame.Name = "reachFrame";
+            this.reachFrame.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            this.reachFrame.Location = new System.Drawing.Point(96, 193);
+            this.reachFrame.Size = new System.Drawing.Size(110, 20);
+            this.reachFrame.TabIndex = 29;
+            this.reach.Size = new System.Drawing.Size(110, 20);
+            this.reach.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.reachFrame.Controls.Add(this.reach);
+            this.grid.Controls.Add(this.reachFrame, 1, 7);
             this.grid.Controls.Add(this.reachOn, 2, 7);
             this.grid.Controls.Add(this.reachShip, 3, 7);
             this.grid.Dock = System.Windows.Forms.DockStyle.Top;
@@ -224,14 +302,12 @@
             //
             // volume
             //
-            this.volume.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.volume.DecimalPlaces = 1;
             this.volume.Increment = new decimal(new int[] {
             5,
             0,
             0,
             65536});
-            this.volume.Location = new System.Drawing.Point(96, 9);
             this.volume.Maximum = new decimal(new int[] {
             24,
             0,
@@ -243,8 +319,6 @@
             0,
             -2147483648});
             this.volume.Name = "volume";
-            this.volume.Size = new System.Drawing.Size(110, 20);
-            this.volume.TabIndex = 1;
             this.tips.SetToolTip(this.volume, "The volume of what the event plays, in dB - its own: the containers above it add theirs. Negative is quieter; 6 dB is about half or double.");
             this.volume.ValueChanged += new System.EventHandler(this.volume_ValueChanged);
             //
@@ -282,13 +356,11 @@
             //
             // pitch
             //
-            this.pitch.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.pitch.Increment = new decimal(new int[] {
             50,
             0,
             0,
             0});
-            this.pitch.Location = new System.Drawing.Point(96, 35);
             this.pitch.Maximum = new decimal(new int[] {
             2400,
             0,
@@ -300,8 +372,6 @@
             0,
             -2147483648});
             this.pitch.Name = "pitch";
-            this.pitch.Size = new System.Drawing.Size(110, 20);
-            this.pitch.TabIndex = 5;
             this.tips.SetToolTip(this.pitch, "Pitch in cents: 100 is a semitone, 1200 an octave.");
             this.pitch.ValueChanged += new System.EventHandler(this.pitch_ValueChanged);
             //
@@ -339,21 +409,17 @@
             //
             // delay
             //
-            this.delay.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.delay.Increment = new decimal(new int[] {
             100,
             0,
             0,
             0});
-            this.delay.Location = new System.Drawing.Point(96, 61);
             this.delay.Maximum = new decimal(new int[] {
             600000,
             0,
             0,
             0});
             this.delay.Name = "delay";
-            this.delay.Size = new System.Drawing.Size(110, 20);
-            this.delay.TabIndex = 9;
             this.tips.SetToolTip(this.delay, "How long after the event is played its sound starts, in ms. A random delay range the game gave it is cleared.");
             this.delay.ValueChanged += new System.EventHandler(this.delay_ValueChanged);
             //
@@ -391,21 +457,17 @@
             //
             // fadeIn
             //
-            this.fadeIn.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.fadeIn.Increment = new decimal(new int[] {
             100,
             0,
             0,
             0});
-            this.fadeIn.Location = new System.Drawing.Point(96, 87);
             this.fadeIn.Maximum = new decimal(new int[] {
             600000,
             0,
             0,
             0});
             this.fadeIn.Name = "fadeIn";
-            this.fadeIn.Size = new System.Drawing.Size(110, 20);
-            this.fadeIn.TabIndex = 13;
             this.tips.SetToolTip(this.fadeIn, "How long the sound takes to fade in as it starts, in ms.");
             this.fadeIn.ValueChanged += new System.EventHandler(this.fadeIn_ValueChanged);
             //
@@ -443,21 +505,17 @@
             //
             // fadeOut
             //
-            this.fadeOut.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.fadeOut.Increment = new decimal(new int[] {
             100,
             0,
             0,
             0});
-            this.fadeOut.Location = new System.Drawing.Point(96, 113);
             this.fadeOut.Maximum = new decimal(new int[] {
             600000,
             0,
             0,
             0});
             this.fadeOut.Name = "fadeOut";
-            this.fadeOut.Size = new System.Drawing.Size(110, 20);
-            this.fadeOut.TabIndex = 17;
             this.tips.SetToolTip(this.fadeOut, "How long the sound takes to fade out when its stop event stops it, in ms (a Play event's goes on its Stop_ event). A Sound entity fades only when it has that stop_event: Sound.stop on its own is instant.");
             this.fadeOut.ValueChanged += new System.EventHandler(this.fadeOut_ValueChanged);
             //
@@ -500,10 +558,7 @@
             "Its own sound",
             "Everything under its actor-mixer",
             "Everything on its bus"});
-            this.stops.Location = new System.Drawing.Point(96, 139);
             this.stops.Name = "stops";
-            this.stops.Size = new System.Drawing.Size(260, 21);
-            this.stops.TabIndex = 21;
             this.tips.SetToolTip(this.stops, "What the stop event stops: the sound it was made for, everything under the same actor-mixer (a music system's other tracks, say), or everything playing on the same bus.");
             //
             // stopsOn
@@ -622,9 +677,7 @@
             //
             // reach
             //
-            this.reach.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.reach.DecimalPlaces = 1;
-            this.reach.Location = new System.Drawing.Point(96, 193);
             this.reach.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -636,8 +689,6 @@
             0,
             65536});
             this.reach.Name = "reach";
-            this.reach.Size = new System.Drawing.Size(110, 20);
-            this.reach.TabIndex = 29;
             this.tips.SetToolTip(this.reach, "How far away the event can be heard, in metres. Its distance curves are copied for this event alone and stretched to end here - the curve other sounds share is left as it is.");
             this.reach.Value = new decimal(new int[] {
             5,
@@ -675,7 +726,17 @@
             this.eventRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.eventRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.eventRow.Controls.Add(this.eventLabel, 0, 0);
-            this.eventRow.Controls.Add(this.eventName, 1, 0);
+            // eventNameFrame
+            this.eventNameFrame.Name = "eventNameFrame";
+            this.eventNameFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.eventNameFrame.Location = new System.Drawing.Point(86, 9);
+            this.eventNameFrame.Size = new System.Drawing.Size(589, 20);
+            this.eventNameFrame.TabIndex = 1;
+            this.eventNameFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.eventName.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.eventName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.eventNameFrame.Controls.Add(this.eventName);
+            this.eventRow.Controls.Add(this.eventNameFrame, 1, 0);
             this.eventRow.Controls.Add(this.readBtn, 2, 0);
             this.eventRow.Dock = System.Windows.Forms.DockStyle.Top;
             this.eventRow.Location = new System.Drawing.Point(0, 0);
@@ -700,11 +761,7 @@
             //
             this.eventName.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.eventName.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.CustomSource;
-            this.eventName.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.eventName.Location = new System.Drawing.Point(86, 9);
             this.eventName.Name = "eventName";
-            this.eventName.Size = new System.Drawing.Size(589, 20);
-            this.eventName.TabIndex = 1;
             this.tips.SetToolTip(this.eventName, "The sound event to tune, as a Sound entity's sound_event names it.");
             this.eventName.KeyDown += new System.Windows.Forms.KeyEventHandler(this.eventName_KeyDown);
             //
@@ -720,17 +777,25 @@
             //
             // LevelSoundTuneDialog
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(760, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeBtn;
-            this.ClientSize = new System.Drawing.Size(760, 600);
+            this.ClientSize = new System.Drawing.Size(760, 636);
             this.Controls.Add(this.info);
             this.Controls.Add(this.buttons);
             this.Controls.Add(this.grid);
             this.Controls.Add(this.eventRow);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(640, 540);
+            this.MinimumSize = new System.Drawing.Size(640, 545);
             this.Name = "LevelSoundTuneDialog";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -751,58 +816,83 @@
             ((System.ComponentModel.ISupportInitialize)(this.reach)).EndInit();
             this.eventRow.ResumeLayout(false);
             this.eventRow.PerformLayout();
+            this.volumeFrame.ResumeLayout(false);
+            this.volumeFrame.PerformLayout();
+            this.pitchFrame.ResumeLayout(false);
+            this.pitchFrame.PerformLayout();
+            this.delayFrame.ResumeLayout(false);
+            this.delayFrame.PerformLayout();
+            this.fadeInFrame.ResumeLayout(false);
+            this.fadeInFrame.PerformLayout();
+            this.fadeOutFrame.ResumeLayout(false);
+            this.fadeOutFrame.PerformLayout();
+            this.stopsFrame.ResumeLayout(false);
+            this.stopsFrame.PerformLayout();
+            this.reachFrame.ResumeLayout(false);
+            this.reachFrame.PerformLayout();
+            this.eventNameFrame.ResumeLayout(false);
+            this.eventNameFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame volumeFrame;
+        private OpenCAGE.Theming.OCInputFrame pitchFrame;
+        private OpenCAGE.Theming.OCInputFrame delayFrame;
+        private OpenCAGE.Theming.OCInputFrame fadeInFrame;
+        private OpenCAGE.Theming.OCInputFrame fadeOutFrame;
+        private OpenCAGE.Theming.OCInputFrame stopsFrame;
+        private OpenCAGE.Theming.OCInputFrame reachFrame;
+        private OpenCAGE.Theming.OCInputFrame eventNameFrame;
 
         private System.Windows.Forms.GroupBox info;
         private OpenCAGE.Popups.ToolReportView about;
         private System.Windows.Forms.FlowLayoutPanel buttons;
-        private System.Windows.Forms.Button closeBtn;
-        private System.Windows.Forms.Button revertBtn;
-        private System.Windows.Forms.Button applyBtn;
+        private OpenCAGE.Theming.OCButton closeBtn;
+        private OpenCAGE.Theming.OCButton revertBtn;
+        private OpenCAGE.Theming.OCButton applyBtn;
         private System.Windows.Forms.TableLayoutPanel grid;
         private System.Windows.Forms.Label volumeLabel;
         private System.Windows.Forms.NumericUpDown volume;
-        private System.Windows.Forms.CheckBox volumeOn;
+        private OpenCAGE.Theming.OCCheckBox volumeOn;
         private System.Windows.Forms.Label volumeShip;
         private System.Windows.Forms.Label pitchLabel;
         private System.Windows.Forms.NumericUpDown pitch;
-        private System.Windows.Forms.CheckBox pitchOn;
+        private OpenCAGE.Theming.OCCheckBox pitchOn;
         private System.Windows.Forms.Label pitchShip;
         private System.Windows.Forms.Label delayLabel;
         private System.Windows.Forms.NumericUpDown delay;
-        private System.Windows.Forms.CheckBox delayOn;
+        private OpenCAGE.Theming.OCCheckBox delayOn;
         private System.Windows.Forms.Label delayShip;
         private System.Windows.Forms.Label fadeInLabel;
         private System.Windows.Forms.NumericUpDown fadeIn;
-        private System.Windows.Forms.CheckBox fadeInOn;
+        private OpenCAGE.Theming.OCCheckBox fadeInOn;
         private System.Windows.Forms.Label fadeInShip;
         private System.Windows.Forms.Label fadeOutLabel;
         private System.Windows.Forms.NumericUpDown fadeOut;
-        private System.Windows.Forms.CheckBox fadeOutOn;
+        private OpenCAGE.Theming.OCCheckBox fadeOutOn;
         private System.Windows.Forms.Label fadeOutShip;
         private System.Windows.Forms.Label stopsLabel;
-        private System.Windows.Forms.ComboBox stops;
-        private System.Windows.Forms.CheckBox stopsOn;
+        private OpenCAGE.Theming.OCComboBox stops;
+        private OpenCAGE.Theming.OCCheckBox stopsOn;
         private System.Windows.Forms.Label stopsShip;
         private System.Windows.Forms.Label loopLabel;
         private System.Windows.Forms.FlowLayoutPanel loopRow;
-        private System.Windows.Forms.ComboBox loop;
+        private OpenCAGE.Theming.OCComboBox loop;
         private System.Windows.Forms.NumericUpDown loopCount;
-        private System.Windows.Forms.CheckBox loopOn;
+        private OpenCAGE.Theming.OCCheckBox loopOn;
         private System.Windows.Forms.Label loopShip;
         private System.Windows.Forms.Label reachLabel;
         private System.Windows.Forms.NumericUpDown reach;
-        private System.Windows.Forms.CheckBox reachOn;
+        private OpenCAGE.Theming.OCCheckBox reachOn;
         private System.Windows.Forms.Label reachShip;
         private System.Windows.Forms.TableLayoutPanel eventRow;
         private System.Windows.Forms.Label eventLabel;
         private System.Windows.Forms.TextBox eventName;
-        private System.Windows.Forms.Button readBtn;
+        private OpenCAGE.Theming.OCButton readBtn;
         private System.Windows.Forms.ToolTip tips;
     }
 }

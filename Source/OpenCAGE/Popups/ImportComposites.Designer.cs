@@ -28,29 +28,36 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.levelListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.filterBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.compositeTreeFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.label1 = new System.Windows.Forms.Label();
-            this.levelList = new System.Windows.Forms.ListBox();
+            this.levelList = new OpenCAGE.Theming.OCListBox();
             this.label2 = new System.Windows.Forms.Label();
             this.filterBox = new System.Windows.Forms.TextBox();
-            this.searchButton = new System.Windows.Forms.Button();
+            this.searchButton = new OpenCAGE.Theming.OCButton();
             this.compositeTree = new System.Windows.Forms.TreeView();
-            this.checkShown = new System.Windows.Forms.Button();
-            this.uncheckShown = new System.Windows.Forms.Button();
-            this.overwriteComposites = new System.Windows.Forms.CheckBox();
-            this.overwriteAssets = new System.Windows.Forms.CheckBox();
-            this.openAfterImport = new System.Windows.Forms.CheckBox();
+            this.checkShown = new OpenCAGE.Theming.OCButton();
+            this.uncheckShown = new OpenCAGE.Theming.OCButton();
+            this.overwriteComposites = new OpenCAGE.Theming.OCCheckBox();
+            this.overwriteAssets = new OpenCAGE.Theming.OCCheckBox();
+            this.openAfterImport = new OpenCAGE.Theming.OCCheckBox();
             this.summaryLabel = new System.Windows.Forms.Label();
-            this.importButton = new System.Windows.Forms.Button();
+            this.importButton = new OpenCAGE.Theming.OCButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.previewLabel = new System.Windows.Forms.Label();
             this.compositePreview = new OpenCAGE.Popups.UserControls.CompositePreviewPane();
+            this.levelListFrame.SuspendLayout();
+            this.filterBoxFrame.SuspendLayout();
+            this.compositeTreeFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // label1
             //
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 12);
+            this.label1.Location = new System.Drawing.Point(12, 48);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(36, 13);
             this.label1.TabIndex = 0;
@@ -58,21 +65,16 @@
             //
             // levelList
             //
-            this.levelList.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)));
             this.levelList.FormattingEnabled = true;
             this.levelList.HorizontalScrollbar = true;
             this.levelList.IntegralHeight = false;
-            this.levelList.Location = new System.Drawing.Point(15, 28);
             this.levelList.Name = "levelList";
-            this.levelList.Size = new System.Drawing.Size(217, 375);
-            this.levelList.TabIndex = 1;
             this.levelList.SelectedIndexChanged += new System.EventHandler(this.levelList_SelectedIndexChanged);
             //
             // label2
             //
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(244, 12);
+            this.label2.Location = new System.Drawing.Point(244, 48);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(105, 13);
             this.label2.TabIndex = 2;
@@ -80,19 +82,13 @@
             //
             // filterBox
             //
-            this.filterBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.filterBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.filterBox.Location = new System.Drawing.Point(247, 28);
             this.filterBox.Name = "filterBox";
-            this.filterBox.Size = new System.Drawing.Size(381, 20);
-            this.filterBox.TabIndex = 3;
             this.toolTip1.SetToolTip(this.filterBox, "Show only composites whose name contains this text: press Search (or Enter) to apply it, and empty the box to show them all again.");
             //
             // searchButton
             //
             this.searchButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchButton.Location = new System.Drawing.Point(634, 27);
+            this.searchButton.Location = new System.Drawing.Point(634, 63);
             this.searchButton.Name = "searchButton";
             this.searchButton.Size = new System.Drawing.Size(70, 23);
             this.searchButton.TabIndex = 4;
@@ -102,20 +98,14 @@
             //
             // compositeTree
             //
-            this.compositeTree.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.compositeTree.CheckBoxes = true;
             this.compositeTree.HideSelection = false;
-            this.compositeTree.Location = new System.Drawing.Point(247, 54);
             this.compositeTree.Name = "compositeTree";
-            this.compositeTree.Size = new System.Drawing.Size(457, 320);
-            this.compositeTree.TabIndex = 5;
             //
             // checkShown
             //
             this.checkShown.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.checkShown.Location = new System.Drawing.Point(247, 380);
+            this.checkShown.Location = new System.Drawing.Point(247, 416);
             this.checkShown.Name = "checkShown";
             this.checkShown.Size = new System.Drawing.Size(120, 23);
             this.checkShown.TabIndex = 6;
@@ -127,7 +117,7 @@
             // uncheckShown
             //
             this.uncheckShown.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.uncheckShown.Location = new System.Drawing.Point(373, 380);
+            this.uncheckShown.Location = new System.Drawing.Point(373, 416);
             this.uncheckShown.Name = "uncheckShown";
             this.uncheckShown.Size = new System.Drawing.Size(120, 23);
             this.uncheckShown.TabIndex = 7;
@@ -140,7 +130,7 @@
             //
             this.overwriteComposites.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.overwriteComposites.AutoSize = true;
-            this.overwriteComposites.Location = new System.Drawing.Point(15, 412);
+            this.overwriteComposites.Location = new System.Drawing.Point(15, 448);
             this.overwriteComposites.Name = "overwriteComposites";
             this.overwriteComposites.Size = new System.Drawing.Size(200, 17);
             this.overwriteComposites.TabIndex = 8;
@@ -152,7 +142,7 @@
             //
             this.overwriteAssets.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.overwriteAssets.AutoSize = true;
-            this.overwriteAssets.Location = new System.Drawing.Point(247, 412);
+            this.overwriteAssets.Location = new System.Drawing.Point(247, 448);
             this.overwriteAssets.Name = "overwriteAssets";
             this.overwriteAssets.Size = new System.Drawing.Size(196, 17);
             this.overwriteAssets.TabIndex = 9;
@@ -164,7 +154,7 @@
             //
             this.openAfterImport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.openAfterImport.AutoSize = true;
-            this.openAfterImport.Location = new System.Drawing.Point(15, 435);
+            this.openAfterImport.Location = new System.Drawing.Point(15, 471);
             this.openAfterImport.Name = "openAfterImport";
             this.openAfterImport.Size = new System.Drawing.Size(196, 17);
             this.openAfterImport.TabIndex = 10;
@@ -177,7 +167,7 @@
             //
             this.summaryLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.summaryLabel.AutoSize = true;
-            this.summaryLabel.Location = new System.Drawing.Point(244, 438);
+            this.summaryLabel.Location = new System.Drawing.Point(244, 474);
             this.summaryLabel.Name = "summaryLabel";
             this.summaryLabel.Size = new System.Drawing.Size(85, 13);
             this.summaryLabel.TabIndex = 11;
@@ -186,7 +176,7 @@
             // importButton
             //
             this.importButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.importButton.Location = new System.Drawing.Point(872, 410);
+            this.importButton.Location = new System.Drawing.Point(872, 446);
             this.importButton.Name = "importButton";
             this.importButton.Size = new System.Drawing.Size(116, 42);
             this.importButton.TabIndex = 12;
@@ -198,7 +188,7 @@
             //
             this.previewLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.previewLabel.AutoSize = true;
-            this.previewLabel.Location = new System.Drawing.Point(713, 12);
+            this.previewLabel.Location = new System.Drawing.Point(713, 48);
             this.previewLabel.Name = "previewLabel";
             this.previewLabel.Size = new System.Drawing.Size(48, 13);
             this.previewLabel.TabIndex = 13;
@@ -208,7 +198,7 @@
             //
             this.compositePreview.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.compositePreview.Location = new System.Drawing.Point(716, 28);
+            this.compositePreview.Location = new System.Drawing.Point(716, 64);
             this.compositePreview.Name = "compositePreview";
             this.compositePreview.Size = new System.Drawing.Size(272, 375);
             this.compositePreview.TabIndex = 14;
@@ -216,9 +206,16 @@
             //
             // ImportComposites
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1000, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1000, 464);
+            this.ClientSize = new System.Drawing.Size(1000, 500);
             this.Controls.Add(this.compositePreview);
             this.Controls.Add(this.previewLabel);
             this.Controls.Add(this.importButton);
@@ -228,39 +225,83 @@
             this.Controls.Add(this.overwriteComposites);
             this.Controls.Add(this.uncheckShown);
             this.Controls.Add(this.checkShown);
-            this.Controls.Add(this.compositeTree);
+            // compositeTreeFrame
+            this.compositeTreeFrame.Name = "compositeTreeFrame";
+            this.compositeTreeFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.compositeTreeFrame.Location = new System.Drawing.Point(247, 90);
+            this.compositeTreeFrame.Size = new System.Drawing.Size(457, 320);
+            this.compositeTreeFrame.TabIndex = 5;
+            this.compositeTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.compositeTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.compositeTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.compositeTreeFrame.Controls.Add(this.compositeTree);
+            this.Controls.Add(this.compositeTreeFrame);
             this.Controls.Add(this.searchButton);
-            this.Controls.Add(this.filterBox);
+            // filterBoxFrame
+            this.filterBoxFrame.Name = "filterBoxFrame";
+            this.filterBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.filterBoxFrame.Location = new System.Drawing.Point(247, 62);
+            this.filterBoxFrame.Size = new System.Drawing.Size(381, 24);
+            this.filterBoxFrame.TabIndex = 3;
+            this.filterBox.Size = new System.Drawing.Size(381, 20);
+            this.filterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.filterBoxFrame.Controls.Add(this.filterBox);
+            this.Controls.Add(this.filterBoxFrame);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.levelList);
+            // levelListFrame
+            this.levelListFrame.Name = "levelListFrame";
+            this.levelListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.levelListFrame.Location = new System.Drawing.Point(15, 64);
+            this.levelListFrame.Size = new System.Drawing.Size(217, 375);
+            this.levelListFrame.TabIndex = 1;
+            this.levelListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.levelList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.levelList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.levelListFrame.Controls.Add(this.levelList);
+            this.Controls.Add(this.levelListFrame);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(816, 440);
+            this.MinimumSize = new System.Drawing.Size(816, 445);
             this.Name = "ImportComposites";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Import Composites";
+            this.levelListFrame.ResumeLayout(false);
+            this.levelListFrame.PerformLayout();
+            this.filterBoxFrame.ResumeLayout(false);
+            this.filterBoxFrame.PerformLayout();
+            this.compositeTreeFrame.ResumeLayout(false);
+            this.compositeTreeFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame levelListFrame;
+        private OpenCAGE.Theming.OCInputFrame filterBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame compositeTreeFrame;
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ListBox levelList;
+        private OpenCAGE.Theming.OCListBox levelList;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox filterBox;
-        private System.Windows.Forms.Button searchButton;
+        private OpenCAGE.Theming.OCButton searchButton;
         private System.Windows.Forms.TreeView compositeTree;
-        private System.Windows.Forms.Button checkShown;
-        private System.Windows.Forms.Button uncheckShown;
-        private System.Windows.Forms.CheckBox overwriteComposites;
-        private System.Windows.Forms.CheckBox overwriteAssets;
-        private System.Windows.Forms.CheckBox openAfterImport;
+        private OpenCAGE.Theming.OCButton checkShown;
+        private OpenCAGE.Theming.OCButton uncheckShown;
+        private OpenCAGE.Theming.OCCheckBox overwriteComposites;
+        private OpenCAGE.Theming.OCCheckBox overwriteAssets;
+        private OpenCAGE.Theming.OCCheckBox openAfterImport;
         private System.Windows.Forms.Label summaryLabel;
-        private System.Windows.Forms.Button importButton;
+        private OpenCAGE.Theming.OCButton importButton;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Label previewLabel;
         private OpenCAGE.Popups.UserControls.CompositePreviewPane compositePreview;

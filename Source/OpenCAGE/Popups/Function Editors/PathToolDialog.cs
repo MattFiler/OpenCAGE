@@ -15,7 +15,7 @@ using System.Windows.Forms;
 namespace OpenCAGE
 {
     /// <summary>A small tool window: rows of settings, Check / Apply, and the result.</summary>
-    internal sealed partial class PathToolDialog : Form
+    internal sealed partial class PathToolDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         public Func<(string tool, JObject args)> OnApply;
         public Func<(string tool, JObject args)> OnCheck;
@@ -24,6 +24,7 @@ namespace OpenCAGE
         public PathToolDialog(string title, string about)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Text = title;
             Icon = SharedFormIcon.Icon;
             introLabel.Text = about;

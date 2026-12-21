@@ -18,7 +18,7 @@ namespace OpenCAGE
     /// each carrying on from the last and crossfading in. Save adds it to a set and writes ANIMATION.PAK. The work is
     /// <see cref="ClipSplice"/>, shared with the MCP tool splice_clips.
     /// </summary>
-    public partial class ClipSplicerWindow : BaseWindow
+    public partial class ClipSplicerWindow : OpenCAGE.Popups.OCGalleryWindow
     {
         private static ClipSplicerWindow _open;
 
@@ -79,6 +79,7 @@ namespace OpenCAGE
         private ClipSplicerWindow(CathodeLib.Animation animations, CathodeLib.Animation.AnimationSet set) : base(WindowClosesOn.NONE)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _animations = animations;
             Icon = SharedFormIcon.Icon;

@@ -28,7 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.goToButton = new System.Windows.Forms.Button();
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.linkListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.findBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.goToButton = new OpenCAGE.Theming.OCButton();
             this.linkList = new System.Windows.Forms.ListView();
             this.pinColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.orderColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -37,14 +40,16 @@
             this.findLabel = new System.Windows.Forms.Label();
             this.findBox = new System.Windows.Forms.TextBox();
             this.countLabel = new System.Windows.Forms.Label();
-            this.moveUpButton = new System.Windows.Forms.Button();
-            this.moveDownButton = new System.Windows.Forms.Button();
+            this.moveUpButton = new OpenCAGE.Theming.OCButton();
+            this.moveDownButton = new OpenCAGE.Theming.OCButton();
+            this.linkListFrame.SuspendLayout();
+            this.findBoxFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // goToButton
             //
             this.goToButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.goToButton.Location = new System.Drawing.Point(245, 544);
+            this.goToButton.Location = new System.Drawing.Point(245, 580);
             this.goToButton.Name = "goToButton";
             this.goToButton.Size = new System.Drawing.Size(132, 31);
             this.goToButton.TabIndex = 4;
@@ -54,9 +59,6 @@
             //
             // linkList
             //
-            this.linkList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.linkList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.pinColumn,
             this.orderColumn,
@@ -64,12 +66,9 @@
             this.linkedPinColumn});
             this.linkList.FullRowSelect = true;
             this.linkList.HideSelection = false;
-            this.linkList.Location = new System.Drawing.Point(12, 38);
             this.linkList.MultiSelect = false;
             this.linkList.Name = "linkList";
             this.linkList.ShowItemToolTips = true;
-            this.linkList.Size = new System.Drawing.Size(365, 467);
-            this.linkList.TabIndex = 2;
             this.linkList.UseCompatibleStateImageBehavior = false;
             this.linkList.View = System.Windows.Forms.View.Details;
             this.linkList.KeyDown += new System.Windows.Forms.KeyEventHandler(this.linkList_KeyDown);
@@ -99,7 +98,7 @@
             // findLabel
             //
             this.findLabel.AutoSize = true;
-            this.findLabel.Location = new System.Drawing.Point(12, 15);
+            this.findLabel.Location = new System.Drawing.Point(12, 51);
             this.findLabel.Name = "findLabel";
             this.findLabel.Size = new System.Drawing.Size(30, 13);
             this.findLabel.TabIndex = 0;
@@ -107,12 +106,7 @@
             //
             // findBox
             //
-            this.findBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.findBox.Location = new System.Drawing.Point(48, 12);
             this.findBox.Name = "findBox";
-            this.findBox.Size = new System.Drawing.Size(329, 20);
-            this.findBox.TabIndex = 1;
             this.findBox.TextChanged += new System.EventHandler(this.findBox_TextChanged);
             this.findBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.findBox_KeyDown);
             //
@@ -121,7 +115,7 @@
             this.countLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.countLabel.AutoEllipsis = true;
-            this.countLabel.Location = new System.Drawing.Point(12, 544);
+            this.countLabel.Location = new System.Drawing.Point(12, 580);
             this.countLabel.Name = "countLabel";
             this.countLabel.Size = new System.Drawing.Size(227, 31);
             this.countLabel.TabIndex = 3;
@@ -132,7 +126,7 @@
             //
             this.moveUpButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.moveUpButton.Enabled = false;
-            this.moveUpButton.Location = new System.Drawing.Point(12, 511);
+            this.moveUpButton.Location = new System.Drawing.Point(12, 547);
             this.moveUpButton.Name = "moveUpButton";
             this.moveUpButton.Size = new System.Drawing.Size(90, 27);
             this.moveUpButton.TabIndex = 5;
@@ -144,7 +138,7 @@
             //
             this.moveDownButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.moveDownButton.Enabled = false;
-            this.moveDownButton.Location = new System.Drawing.Point(108, 511);
+            this.moveDownButton.Location = new System.Drawing.Point(108, 547);
             this.moveDownButton.Name = "moveDownButton";
             this.moveDownButton.Size = new System.Drawing.Size(90, 27);
             this.moveDownButton.TabIndex = 6;
@@ -154,29 +148,66 @@
             //
             // ShowConnectedLinks
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(389, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(389, 587);
+            this.ClientSize = new System.Drawing.Size(389, 623);
             this.Controls.Add(this.moveDownButton);
             this.Controls.Add(this.moveUpButton);
             this.Controls.Add(this.countLabel);
-            this.Controls.Add(this.findBox);
+            // findBoxFrame
+            this.findBoxFrame.Name = "findBoxFrame";
+            this.findBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.findBoxFrame.Location = new System.Drawing.Point(48, 46);
+            this.findBoxFrame.Size = new System.Drawing.Size(329, 24);
+            this.findBoxFrame.TabIndex = 1;
+            this.findBox.Size = new System.Drawing.Size(329, 20);
+            this.findBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.findBoxFrame.Controls.Add(this.findBox);
+            this.Controls.Add(this.findBoxFrame);
             this.Controls.Add(this.findLabel);
-            this.Controls.Add(this.linkList);
+            // linkListFrame
+            this.linkListFrame.Name = "linkListFrame";
+            this.linkListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.linkListFrame.Location = new System.Drawing.Point(12, 74);
+            this.linkListFrame.Size = new System.Drawing.Size(365, 467);
+            this.linkListFrame.TabIndex = 2;
+            this.linkListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.linkList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.linkList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.linkListFrame.Controls.Add(this.linkList);
+            this.Controls.Add(this.linkListFrame);
             this.Controls.Add(this.goToButton);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "ShowConnectedLinks";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Connected Links";
+            this.linkListFrame.ResumeLayout(false);
+            this.linkListFrame.PerformLayout();
+            this.findBoxFrame.ResumeLayout(false);
+            this.findBoxFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame linkListFrame;
+        private OpenCAGE.Theming.OCInputFrame findBoxFrame;
 
-        private System.Windows.Forms.Button goToButton;
+        private OpenCAGE.Theming.OCButton goToButton;
         private System.Windows.Forms.ListView linkList;
         private System.Windows.Forms.ColumnHeader pinColumn;
         private System.Windows.Forms.ColumnHeader orderColumn;
@@ -185,7 +216,7 @@
         private System.Windows.Forms.Label findLabel;
         private System.Windows.Forms.TextBox findBox;
         private System.Windows.Forms.Label countLabel;
-        private System.Windows.Forms.Button moveUpButton;
-        private System.Windows.Forms.Button moveDownButton;
+        private OpenCAGE.Theming.OCButton moveUpButton;
+        private OpenCAGE.Theming.OCButton moveDownButton;
     }
 }

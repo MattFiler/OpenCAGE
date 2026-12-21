@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class SetPinDelay : BaseWindow
+    public partial class SetPinDelay : OCGalleryWindow
     {
         public Action<Entity, string, float, PinLocation> OnDelaySet;
 
@@ -29,6 +29,7 @@ namespace OpenCAGE.Popups
             _loc = location;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             numericUpDown1.DecimalPlaces = 6;
             NumericStepSettings.ApplyPositionStep(numericUpDown1);

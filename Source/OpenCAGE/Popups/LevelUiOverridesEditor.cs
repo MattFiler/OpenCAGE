@@ -13,7 +13,7 @@ namespace OpenCAGE
     /// A level's own UI movies (LevelUiOverrides): every movie the game opens by name, and whether the level replaces it with a .gfx
     /// in its UI folder. Changes apply from the next launch into the level.
     /// </summary>
-    public partial class LevelUiOverridesEditor : BaseWindow
+    public partial class LevelUiOverridesEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _level;
 
@@ -40,6 +40,7 @@ namespace OpenCAGE
         public LevelUiOverridesEditor(string level)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _level = level.Replace('\\', '/');
 
             Text = "Level UI Overrides - " + _level;

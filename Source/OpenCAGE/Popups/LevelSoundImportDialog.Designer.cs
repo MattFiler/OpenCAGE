@@ -28,17 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.wavPathFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.searchFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.listFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.summaryFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.root = new System.Windows.Forms.TableLayoutPanel();
             this.wavRow = new System.Windows.Forms.TableLayoutPanel();
             this.wavLabel = new System.Windows.Forms.Label();
             this.wavPath = new System.Windows.Forms.TextBox();
-            this.browseBtn = new System.Windows.Forms.Button();
+            this.browseBtn = new OpenCAGE.Theming.OCButton();
             this.replaceRadio = new System.Windows.Forms.RadioButton();
             this.searchRow = new System.Windows.Forms.TableLayoutPanel();
             this.searchLabel = new System.Windows.Forms.Label();
             this.search = new System.Windows.Forms.TextBox();
-            this.onlyBank = new System.Windows.Forms.CheckBox();
+            this.onlyBank = new OpenCAGE.Theming.OCCheckBox();
             this.list = new System.Windows.Forms.ListView();
             this.soundColumn = new System.Windows.Forms.ColumnHeader();
             this.idColumn = new System.Windows.Forms.ColumnHeader();
@@ -49,21 +54,21 @@
             this.streamId = new System.Windows.Forms.TextBox();
             this.optionsRow = new System.Windows.Forms.FlowLayoutPanel();
             this.channelsLabel = new System.Windows.Forms.Label();
-            this.channels = new System.Windows.Forms.ComboBox();
+            this.channels = new OpenCAGE.Theming.OCComboBox();
             this.rateLabel = new System.Windows.Forms.Label();
-            this.rate = new System.Windows.Forms.ComboBox();
+            this.rate = new OpenCAGE.Theming.OCComboBox();
             this.qualityLabel = new System.Windows.Forms.Label();
             this.quality = new System.Windows.Forms.NumericUpDown();
             this.gainLabel = new System.Windows.Forms.Label();
             this.gain = new System.Windows.Forms.NumericUpDown();
-            this.normalise = new System.Windows.Forms.CheckBox();
+            this.normalise = new OpenCAGE.Theming.OCCheckBox();
             this.summary = new System.Windows.Forms.TextBox();
             this.buttonRow = new System.Windows.Forms.FlowLayoutPanel();
-            this.cancelBtn = new System.Windows.Forms.Button();
-            this.importBtn = new System.Windows.Forms.Button();
-            this.stopBtn = new System.Windows.Forms.Button();
-            this.playNewBtn = new System.Windows.Forms.Button();
-            this.playOriginalBtn = new System.Windows.Forms.Button();
+            this.cancelBtn = new OpenCAGE.Theming.OCButton();
+            this.importBtn = new OpenCAGE.Theming.OCButton();
+            this.stopBtn = new OpenCAGE.Theming.OCButton();
+            this.playNewBtn = new OpenCAGE.Theming.OCButton();
+            this.playOriginalBtn = new OpenCAGE.Theming.OCButton();
             this.tips = new System.Windows.Forms.ToolTip(this.components);
             this.debounce = new System.Windows.Forms.Timer(this.components);
             this.root.SuspendLayout();
@@ -74,6 +79,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.quality)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gain)).BeginInit();
             this.buttonRow.SuspendLayout();
+            this.wavPathFrame.SuspendLayout();
+            this.searchFrame.SuspendLayout();
+            this.listFrame.SuspendLayout();
+            this.summaryFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // root
@@ -83,10 +92,32 @@
             this.root.Controls.Add(this.wavRow, 0, 0);
             this.root.Controls.Add(this.replaceRadio, 0, 1);
             this.root.Controls.Add(this.searchRow, 0, 2);
-            this.root.Controls.Add(this.list, 0, 3);
+            // listFrame
+            this.listFrame.Name = "listFrame";
+            this.listFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listFrame.Margin = new System.Windows.Forms.Padding(19, 3, 3, 3);
+            this.listFrame.Location = new System.Drawing.Point(27, 95);
+            this.listFrame.Size = new System.Drawing.Size(822, 279);
+            this.listFrame.TabIndex = 3;
+            this.listFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.list.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listFrame.Controls.Add(this.list);
+            this.root.Controls.Add(this.listFrame, 0, 3);
             this.root.Controls.Add(this.streamRow, 0, 4);
             this.root.Controls.Add(this.optionsRow, 0, 5);
-            this.root.Controls.Add(this.summary, 0, 6);
+            // summaryFrame
+            this.summaryFrame.Name = "summaryFrame";
+            this.summaryFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.summaryFrame.Margin = new System.Windows.Forms.Padding(3, 6, 3, 3);
+            this.summaryFrame.Location = new System.Drawing.Point(11, 472);
+            this.summaryFrame.Size = new System.Drawing.Size(838, 141);
+            this.summaryFrame.TabIndex = 6;
+            this.summaryFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.summary.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.summary.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.summaryFrame.Controls.Add(this.summary);
+            this.root.Controls.Add(this.summaryFrame, 0, 6);
             this.root.Controls.Add(this.buttonRow, 0, 7);
             this.root.Dock = System.Windows.Forms.DockStyle.Fill;
             this.root.Location = new System.Drawing.Point(0, 0);
@@ -112,7 +143,17 @@
             this.wavRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.wavRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.wavRow.Controls.Add(this.wavLabel, 0, 0);
-            this.wavRow.Controls.Add(this.wavPath, 1, 0);
+            // wavPathFrame
+            this.wavPathFrame.Name = "wavPathFrame";
+            this.wavPathFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.wavPathFrame.Location = new System.Drawing.Point(94, 3);
+            this.wavPathFrame.Size = new System.Drawing.Size(651, 20);
+            this.wavPathFrame.TabIndex = 1;
+            this.wavPathFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.wavPath.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.wavPath.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.wavPathFrame.Controls.Add(this.wavPath);
+            this.wavRow.Controls.Add(this.wavPathFrame, 1, 0);
             this.wavRow.Controls.Add(this.browseBtn, 2, 0);
             this.wavRow.Dock = System.Windows.Forms.DockStyle.Fill;
             this.wavRow.Location = new System.Drawing.Point(8, 8);
@@ -136,12 +177,8 @@
             //
             // wavPath
             //
-            this.wavPath.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.wavPath.Location = new System.Drawing.Point(94, 3);
             this.wavPath.Name = "wavPath";
             this.wavPath.ReadOnly = true;
-            this.wavPath.Size = new System.Drawing.Size(651, 20);
-            this.wavPath.TabIndex = 1;
             //
             // browseBtn
             //
@@ -177,7 +214,17 @@
             this.searchRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.searchRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.searchRow.Controls.Add(this.searchLabel, 0, 0);
-            this.searchRow.Controls.Add(this.search, 1, 0);
+            // searchFrame
+            this.searchFrame.Name = "searchFrame";
+            this.searchFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.searchFrame.Location = new System.Drawing.Point(144, 3);
+            this.searchFrame.Size = new System.Drawing.Size(681, 20);
+            this.searchFrame.TabIndex = 1;
+            this.searchFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.search.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.search.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchFrame.Controls.Add(this.search);
+            this.searchRow.Controls.Add(this.searchFrame, 1, 0);
             this.searchRow.Controls.Add(this.onlyBank, 2, 0);
             this.searchRow.Dock = System.Windows.Forms.DockStyle.Fill;
             this.searchRow.Location = new System.Drawing.Point(24, 66);
@@ -201,11 +248,7 @@
             //
             // search
             //
-            this.search.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.search.Location = new System.Drawing.Point(144, 3);
             this.search.Name = "search";
-            this.search.Size = new System.Drawing.Size(681, 20);
-            this.search.TabIndex = 1;
             this.search.TextChanged += new System.EventHandler(this.search_TextChanged);
             //
             // onlyBank
@@ -225,15 +268,10 @@
             this.idColumn,
             this.keptInColumn,
             this.othersColumn});
-            this.list.Dock = System.Windows.Forms.DockStyle.Fill;
             this.list.FullRowSelect = true;
             this.list.HideSelection = false;
-            this.list.Location = new System.Drawing.Point(27, 95);
-            this.list.Margin = new System.Windows.Forms.Padding(19, 3, 3, 3);
             this.list.MultiSelect = false;
             this.list.Name = "list";
-            this.list.Size = new System.Drawing.Size(822, 279);
-            this.list.TabIndex = 3;
             this.list.View = System.Windows.Forms.View.Details;
             this.list.SelectedIndexChanged += new System.EventHandler(this.list_SelectedIndexChanged);
             //
@@ -434,15 +472,10 @@
             //
             // summary
             //
-            this.summary.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.summary.Location = new System.Drawing.Point(11, 472);
-            this.summary.Margin = new System.Windows.Forms.Padding(3, 6, 3, 3);
             this.summary.Multiline = true;
             this.summary.Name = "summary";
             this.summary.ReadOnly = true;
             this.summary.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.summary.Size = new System.Drawing.Size(838, 141);
-            this.summary.TabIndex = 6;
             //
             // buttonRow
             //
@@ -525,14 +558,22 @@
             // LevelSoundImportDialog
             //
             this.AllowDrop = true;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(860, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.cancelBtn;
-            this.ClientSize = new System.Drawing.Size(860, 660);
+            this.ClientSize = new System.Drawing.Size(860, 696);
             this.Controls.Add(this.root);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(640, 520);
+            this.MinimumSize = new System.Drawing.Size(640, 525);
             this.Name = "LevelSoundImportDialog";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -552,22 +593,35 @@
             ((System.ComponentModel.ISupportInitialize)(this.quality)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gain)).EndInit();
             this.buttonRow.ResumeLayout(false);
+            this.wavPathFrame.ResumeLayout(false);
+            this.wavPathFrame.PerformLayout();
+            this.searchFrame.ResumeLayout(false);
+            this.searchFrame.PerformLayout();
+            this.listFrame.ResumeLayout(false);
+            this.listFrame.PerformLayout();
+            this.summaryFrame.ResumeLayout(false);
+            this.summaryFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame wavPathFrame;
+        private OpenCAGE.Theming.OCInputFrame searchFrame;
+        private OpenCAGE.Theming.OCInputFrame listFrame;
+        private OpenCAGE.Theming.OCInputFrame summaryFrame;
 
         private System.Windows.Forms.TableLayoutPanel root;
         private System.Windows.Forms.TableLayoutPanel wavRow;
         private System.Windows.Forms.Label wavLabel;
         private System.Windows.Forms.TextBox wavPath;
-        private System.Windows.Forms.Button browseBtn;
+        private OpenCAGE.Theming.OCButton browseBtn;
         private System.Windows.Forms.RadioButton replaceRadio;
         private System.Windows.Forms.TableLayoutPanel searchRow;
         private System.Windows.Forms.Label searchLabel;
         private System.Windows.Forms.TextBox search;
-        private System.Windows.Forms.CheckBox onlyBank;
+        private OpenCAGE.Theming.OCCheckBox onlyBank;
         private System.Windows.Forms.ListView list;
         private System.Windows.Forms.ColumnHeader soundColumn;
         private System.Windows.Forms.ColumnHeader idColumn;
@@ -578,21 +632,21 @@
         private System.Windows.Forms.TextBox streamId;
         private System.Windows.Forms.FlowLayoutPanel optionsRow;
         private System.Windows.Forms.Label channelsLabel;
-        private System.Windows.Forms.ComboBox channels;
+        private OpenCAGE.Theming.OCComboBox channels;
         private System.Windows.Forms.Label rateLabel;
-        private System.Windows.Forms.ComboBox rate;
+        private OpenCAGE.Theming.OCComboBox rate;
         private System.Windows.Forms.Label qualityLabel;
         private System.Windows.Forms.NumericUpDown quality;
         private System.Windows.Forms.Label gainLabel;
         private System.Windows.Forms.NumericUpDown gain;
-        private System.Windows.Forms.CheckBox normalise;
+        private OpenCAGE.Theming.OCCheckBox normalise;
         private System.Windows.Forms.TextBox summary;
         private System.Windows.Forms.FlowLayoutPanel buttonRow;
-        private System.Windows.Forms.Button cancelBtn;
-        private System.Windows.Forms.Button importBtn;
-        private System.Windows.Forms.Button stopBtn;
-        private System.Windows.Forms.Button playNewBtn;
-        private System.Windows.Forms.Button playOriginalBtn;
+        private OpenCAGE.Theming.OCButton cancelBtn;
+        private OpenCAGE.Theming.OCButton importBtn;
+        private OpenCAGE.Theming.OCButton stopBtn;
+        private OpenCAGE.Theming.OCButton playNewBtn;
+        private OpenCAGE.Theming.OCButton playOriginalBtn;
         private System.Windows.Forms.ToolTip tips;
         private System.Windows.Forms.Timer debounce;
     }

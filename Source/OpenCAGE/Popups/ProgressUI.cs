@@ -1,5 +1,6 @@
 using CathodeLib;
-using OpenCAGE.Popups.Base;
+using OpenCAGE.Popups;
+using OpenCAGE.Theming;
 using Microsoft.WindowsAPICodePack.Taskbar;
 using System;
 using System.Drawing;
@@ -8,7 +9,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class ProgressUI : BaseWindow
+    public partial class ProgressUI : OCGalleryWindow
     {
         private int _counter = 0;
         private Level _level;
@@ -17,11 +18,22 @@ namespace OpenCAGE
         public ProgressUI() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
+            ThemeManager.ApplyCurrent(this);
+            BackColor = OCStyle.Canvas;
 
             progressBar1.Maximum = 100;
             progressBar1.Refresh();
 
             FormClosing += ProgressUI_FormClosing;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            // The branded caption is inside the client area. Remove WinForms' native frame allowance.
+            var size = new Size(progressBar1.Right + progressBar1.Left, progressBar1.Bottom + progressBar1.Left);
+            SetBounds(Left + (Width - size.Width) / 2, Top + (Height - size.Height) / 2, size.Width, size.Height);
         }
 
         /* Never the active window: it reports, it is not worked in. Closing an active window gives
@@ -57,6 +69,7 @@ namespace OpenCAGE
 
             FormClosing -= ProgressUI_FormClosing;
 
+            _animation.Stop();
             _instancingMarquee = false;
 
             if (_level != null)
@@ -100,12 +113,12 @@ namespace OpenCAGE
             if (_instancingMarquee)
             {
                 Text = "Instancing " + level.Name + "...";
-                progressBar1.Style = ProgressBarStyle.Marquee;
+                SetMarquee(true);
             }
             else
             {
                 Text = (loading ? "Loading " : "Saving ") + level.Name + "...";
-                progressBar1.Style = ProgressBarStyle.Continuous;
+                SetMarquee(false);
                 progressBar1.Value = 0;
             }
             progressBar1.Refresh();
@@ -124,7 +137,7 @@ namespace OpenCAGE
 
             TaskbarManager.Instance.SetProgressState(TaskbarProgressBarState.Indeterminate, Handle);
 
-            progressBar1.Style = ProgressBarStyle.Marquee;
+            SetMarquee(true);
             progressBar1.Refresh();
 
             PresentOnTop();
@@ -144,7 +157,7 @@ namespace OpenCAGE
 
             SetEditorTaskbarProgress(TaskbarProgressBarState.Indeterminate);
 
-            progressBar1.Style = ProgressBarStyle.Marquee;
+            SetMarquee(true);
             progressBar1.Refresh();
 
             PresentOnTop();
@@ -164,7 +177,7 @@ namespace OpenCAGE
             _countedTotal = Math.Max(1, total);
             _countedDone = -1;
 
-            progressBar1.Style = ProgressBarStyle.Continuous;
+            SetMarquee(false);
             SetCount(0);
 
             PresentOnTop();
@@ -200,7 +213,7 @@ namespace OpenCAGE
             _stagedValue = -1;
             Text = titlebar;
 
-            progressBar1.Style = ProgressBarStyle.Continuous;
+            SetMarquee(false);
             progressBar1.Value = 0;
 
             PresentOnTop(near);
@@ -227,13 +240,16 @@ namespace OpenCAGE
             SetEditorTaskbarValue(value, progressBar1.Maximum);
         }
 
-        /* Windows animates the bar up to a new value rather than drawing it there, and moved often it falls well behind
-           (and with the UI thread busy, it doesn't animate at all). A move back is drawn straight away, so it goes one past
-           and back. */
+        private void SetMarquee(bool running)
+        {
+            _animation.Enabled = running;
+            progressBar1.Style = running ? ProgressBarStyle.Marquee : ProgressBarStyle.Continuous;
+        }
+
+        private void Animate(object sender, EventArgs e) => progressBar1.Invalidate();
+
         private void DrawValue(int value)
         {
-            if (value < progressBar1.Maximum)
-                progressBar1.Value = value + 1;
             progressBar1.Value = value;
             progressBar1.Refresh();
         }
@@ -312,7 +328,7 @@ namespace OpenCAGE
             {
                 _instancingMarquee = false;
                 Text = "Saving " + _level.Name + "...";
-                progressBar1.Style = ProgressBarStyle.Continuous;
+                SetMarquee(false);
                 progressBar1.Value = 0;
             }
 

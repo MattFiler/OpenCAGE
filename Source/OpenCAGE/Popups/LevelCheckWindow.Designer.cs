@@ -28,9 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._listFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._detailsFrame = new OpenCAGE.Theming.OCInputFrame();
             this._topPanel = new System.Windows.Forms.Panel();
-            this._run = new System.Windows.Forms.Button();
-            this._showDismissed = new System.Windows.Forms.CheckBox();
+            this._run = new OpenCAGE.Theming.OCButton();
+            this._showDismissed = new OpenCAGE.Theming.OCCheckBox();
             this._summary = new System.Windows.Forms.Label();
             this._split = new System.Windows.Forms.SplitContainer();
             this._list = new System.Windows.Forms.ListView();
@@ -39,9 +42,9 @@
             this._colFix = new System.Windows.Forms.ColumnHeader();
             this._details = new System.Windows.Forms.TextBox();
             this._buttonsPanel = new System.Windows.Forms.Panel();
-            this._fix = new System.Windows.Forms.Button();
-            this._dismiss = new System.Windows.Forms.Button();
-            this._goTo = new System.Windows.Forms.Button();
+            this._fix = new OpenCAGE.Theming.OCButton();
+            this._dismiss = new OpenCAGE.Theming.OCButton();
+            this._goTo = new OpenCAGE.Theming.OCButton();
             this._status = new System.Windows.Forms.Label();
             this._topPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._split)).BeginInit();
@@ -49,6 +52,8 @@
             this._split.Panel2.SuspendLayout();
             this._split.SuspendLayout();
             this._buttonsPanel.SuspendLayout();
+            this._listFrame.SuspendLayout();
+            this._detailsFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _topPanel
@@ -99,11 +104,31 @@
             //
             // _split.Panel1
             //
-            this._split.Panel1.Controls.Add(this._list);
+            // _listFrame
+            this._listFrame.Name = "_listFrame";
+            this._listFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._listFrame.Location = new System.Drawing.Point(0, 0);
+            this._listFrame.Size = new System.Drawing.Size(984, 369);
+            this._listFrame.TabIndex = 0;
+            this._listFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._list.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._listFrame.Controls.Add(this._list);
+            this._split.Panel1.Controls.Add(this._listFrame);
             //
             // _split.Panel2
             //
-            this._split.Panel2.Controls.Add(this._details);
+            // _detailsFrame
+            this._detailsFrame.Name = "_detailsFrame";
+            this._detailsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._detailsFrame.Location = new System.Drawing.Point(8, 4);
+            this._detailsFrame.Size = new System.Drawing.Size(968, 104);
+            this._detailsFrame.TabIndex = 0;
+            this._detailsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._details.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._details.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._detailsFrame.Controls.Add(this._details);
+            this._split.Panel2.Controls.Add(this._detailsFrame);
             this._split.Panel2.Controls.Add(this._buttonsPanel);
             this._split.Panel2.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
             this._split.Size = new System.Drawing.Size(984, 500);
@@ -116,14 +141,10 @@
             this._colSeverity,
             this._colFinding,
             this._colFix});
-            this._list.Dock = System.Windows.Forms.DockStyle.Fill;
             this._list.FullRowSelect = true;
             this._list.HideSelection = false;
-            this._list.Location = new System.Drawing.Point(0, 0);
             this._list.MultiSelect = false;
             this._list.Name = "_list";
-            this._list.Size = new System.Drawing.Size(984, 369);
-            this._list.TabIndex = 0;
             this._list.View = System.Windows.Forms.View.Details;
             this._list.SelectedIndexChanged += new System.EventHandler(this._list_SelectedIndexChanged);
             this._list.DoubleClick += new System.EventHandler(this._list_DoubleClick);
@@ -145,14 +166,10 @@
             //
             // _details
             //
-            this._details.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._details.Location = new System.Drawing.Point(8, 4);
             this._details.Multiline = true;
             this._details.Name = "_details";
             this._details.ReadOnly = true;
             this._details.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._details.Size = new System.Drawing.Size(968, 104);
-            this._details.TabIndex = 0;
             //
             // _buttonsPanel
             //
@@ -211,13 +228,21 @@
             //
             // LevelCheckWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(984, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(984, 601);
+            this.ClientSize = new System.Drawing.Size(984, 637);
             this.Controls.Add(this._split);
             this.Controls.Add(this._topPanel);
             this.Controls.Add(this._status);
-            this.MinimumSize = new System.Drawing.Size(720, 420);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(720, 425);
             this.Name = "LevelCheckWindow";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -231,16 +256,23 @@
             this._split.ResumeLayout(false);
             this._buttonsPanel.ResumeLayout(false);
             this._buttonsPanel.PerformLayout();
+            this._listFrame.ResumeLayout(false);
+            this._listFrame.PerformLayout();
+            this._detailsFrame.ResumeLayout(false);
+            this._detailsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _listFrame;
+        private OpenCAGE.Theming.OCInputFrame _detailsFrame;
 
         private System.Windows.Forms.Panel _topPanel;
-        private System.Windows.Forms.Button _run;
-        private System.Windows.Forms.CheckBox _showDismissed;
+        private OpenCAGE.Theming.OCButton _run;
+        private OpenCAGE.Theming.OCCheckBox _showDismissed;
         private System.Windows.Forms.Label _summary;
         private System.Windows.Forms.SplitContainer _split;
         private System.Windows.Forms.ListView _list;
@@ -249,9 +281,9 @@
         private System.Windows.Forms.ColumnHeader _colFix;
         private System.Windows.Forms.TextBox _details;
         private System.Windows.Forms.Panel _buttonsPanel;
-        private System.Windows.Forms.Button _fix;
-        private System.Windows.Forms.Button _dismiss;
-        private System.Windows.Forms.Button _goTo;
+        private OpenCAGE.Theming.OCButton _fix;
+        private OpenCAGE.Theming.OCButton _dismiss;
+        private OpenCAGE.Theming.OCButton _goTo;
         private System.Windows.Forms.Label _status;
     }
 }

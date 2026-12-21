@@ -28,6 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._scaleUFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._scaleVFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._offsetUFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._offsetVFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._rotationFrame = new OpenCAGE.Theming.OCInputFrame();
             this._root = new System.Windows.Forms.FlowLayoutPanel();
             this._title = new System.Windows.Forms.Label();
             this._bounds = new System.Windows.Forms.Label();
@@ -40,10 +46,10 @@
             this._sizeZ = new System.Windows.Forms.NumericUpDown();
             this._collisionRow = new System.Windows.Forms.FlowLayoutPanel();
             this._collisionCaption = new System.Windows.Forms.Label();
-            this._collision = new System.Windows.Forms.ComboBox();
-            this._doubleSided = new System.Windows.Forms.CheckBox();
+            this._collision = new OpenCAGE.Theming.OCComboBox();
+            this._doubleSided = new OpenCAGE.Theming.OCCheckBox();
             this._facesRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._faces = new System.Windows.Forms.ListBox();
+            this._faces = new OpenCAGE.Theming.OCListBox();
             this._faceTable = new System.Windows.Forms.TableLayoutPanel();
             this._materialCaption = new System.Windows.Forms.Label();
             this._material = new System.Windows.Forms.ComboBox();
@@ -57,11 +63,11 @@
             this._offsetV = new System.Windows.Forms.NumericUpDown();
             this._rotationCaption = new System.Windows.Forms.Label();
             this._rotation = new System.Windows.Forms.NumericUpDown();
-            this._allFaces = new System.Windows.Forms.Button();
+            this._allFaces = new OpenCAGE.Theming.OCButton();
             this._buttonsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._align = new System.Windows.Forms.Button();
-            this._apply = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._align = new OpenCAGE.Theming.OCButton();
+            this._apply = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._status = new System.Windows.Forms.Label();
             this._root.SuspendLayout();
             this._sizeRow.SuspendLayout();
@@ -77,6 +83,11 @@
             ((System.ComponentModel.ISupportInitialize)(this._offsetV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._rotation)).BeginInit();
             this._buttonsRow.SuspendLayout();
+            this._scaleUFrame.SuspendLayout();
+            this._scaleVFrame.SuspendLayout();
+            this._offsetUFrame.SuspendLayout();
+            this._offsetVFrame.SuspendLayout();
+            this._rotationFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _root
@@ -90,7 +101,7 @@
             this._root.Controls.Add(this._buttonsRow);
             this._root.Controls.Add(this._status);
             this._root.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this._root.Location = new System.Drawing.Point(0, 0);
+            this._root.Location = new System.Drawing.Point(0, 36);
             this._root.Name = "_root";
             this._root.Padding = new System.Windows.Forms.Padding(8);
             this._root.TabIndex = 0;
@@ -299,15 +310,50 @@
             this._faceTable.Controls.Add(this._materialCaption, 0, 0);
             this._faceTable.Controls.Add(this._material, 1, 0);
             this._faceTable.Controls.Add(this._scaleUCaption, 0, 1);
-            this._faceTable.Controls.Add(this._scaleU, 1, 1);
+            // _scaleUFrame
+            this._scaleUFrame.Name = "_scaleUFrame";
+            this._scaleUFrame.Size = new System.Drawing.Size(80, 20);
+            this._scaleUFrame.TabIndex = 3;
+            this._scaleU.Size = new System.Drawing.Size(80, 20);
+            this._scaleU.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._scaleUFrame.Controls.Add(this._scaleU);
+            this._faceTable.Controls.Add(this._scaleUFrame, 1, 1);
             this._faceTable.Controls.Add(this._scaleVCaption, 2, 1);
-            this._faceTable.Controls.Add(this._scaleV, 3, 1);
+            // _scaleVFrame
+            this._scaleVFrame.Name = "_scaleVFrame";
+            this._scaleVFrame.Size = new System.Drawing.Size(80, 20);
+            this._scaleVFrame.TabIndex = 5;
+            this._scaleV.Size = new System.Drawing.Size(80, 20);
+            this._scaleV.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._scaleVFrame.Controls.Add(this._scaleV);
+            this._faceTable.Controls.Add(this._scaleVFrame, 3, 1);
             this._faceTable.Controls.Add(this._offsetUCaption, 0, 2);
-            this._faceTable.Controls.Add(this._offsetU, 1, 2);
+            // _offsetUFrame
+            this._offsetUFrame.Name = "_offsetUFrame";
+            this._offsetUFrame.Size = new System.Drawing.Size(80, 20);
+            this._offsetUFrame.TabIndex = 7;
+            this._offsetU.Size = new System.Drawing.Size(80, 20);
+            this._offsetU.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._offsetUFrame.Controls.Add(this._offsetU);
+            this._faceTable.Controls.Add(this._offsetUFrame, 1, 2);
             this._faceTable.Controls.Add(this._offsetVCaption, 2, 2);
-            this._faceTable.Controls.Add(this._offsetV, 3, 2);
+            // _offsetVFrame
+            this._offsetVFrame.Name = "_offsetVFrame";
+            this._offsetVFrame.Size = new System.Drawing.Size(80, 20);
+            this._offsetVFrame.TabIndex = 9;
+            this._offsetV.Size = new System.Drawing.Size(80, 20);
+            this._offsetV.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._offsetVFrame.Controls.Add(this._offsetV);
+            this._faceTable.Controls.Add(this._offsetVFrame, 3, 2);
             this._faceTable.Controls.Add(this._rotationCaption, 0, 3);
-            this._faceTable.Controls.Add(this._rotation, 1, 3);
+            // _rotationFrame
+            this._rotationFrame.Name = "_rotationFrame";
+            this._rotationFrame.Size = new System.Drawing.Size(80, 20);
+            this._rotationFrame.TabIndex = 11;
+            this._rotation.Size = new System.Drawing.Size(80, 20);
+            this._rotation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._rotationFrame.Controls.Add(this._rotation);
+            this._faceTable.Controls.Add(this._rotationFrame, 1, 3);
             this._faceTable.Controls.Add(this._allFaces, 1, 4);
             this._faceTable.Name = "_faceTable";
             this._faceTable.RowCount = 5;
@@ -365,8 +411,6 @@
             0,
             -2147483648});
             this._scaleU.Name = "_scaleU";
-            this._scaleU.Size = new System.Drawing.Size(80, 20);
-            this._scaleU.TabIndex = 3;
             this._scaleU.ValueChanged += new System.EventHandler(this._faceSetting_Changed);
             //
             // _scaleVCaption
@@ -397,8 +441,6 @@
             0,
             -2147483648});
             this._scaleV.Name = "_scaleV";
-            this._scaleV.Size = new System.Drawing.Size(80, 20);
-            this._scaleV.TabIndex = 5;
             this._scaleV.ValueChanged += new System.EventHandler(this._faceSetting_Changed);
             //
             // _offsetUCaption
@@ -429,8 +471,6 @@
             0,
             -2147483648});
             this._offsetU.Name = "_offsetU";
-            this._offsetU.Size = new System.Drawing.Size(80, 20);
-            this._offsetU.TabIndex = 7;
             this._offsetU.ValueChanged += new System.EventHandler(this._faceSetting_Changed);
             //
             // _offsetVCaption
@@ -461,8 +501,6 @@
             0,
             -2147483648});
             this._offsetV.Name = "_offsetV";
-            this._offsetV.Size = new System.Drawing.Size(80, 20);
-            this._offsetV.TabIndex = 9;
             this._offsetV.ValueChanged += new System.EventHandler(this._faceSetting_Changed);
             //
             // _rotationCaption
@@ -493,8 +531,6 @@
             0,
             -2147483648});
             this._rotation.Name = "_rotation";
-            this._rotation.Size = new System.Drawing.Size(80, 20);
-            this._rotation.TabIndex = 11;
             this._rotation.ValueChanged += new System.EventHandler(this._faceSetting_Changed);
             //
             // _allFaces
@@ -551,12 +587,20 @@
             //
             // BrushEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(470, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(470, 330);
+            this.ClientSize = new System.Drawing.Size(470, 366);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.KeyPreview = true;
             this.Name = "BrushEditor";
@@ -583,12 +627,28 @@
             ((System.ComponentModel.ISupportInitialize)(this._rotation)).EndInit();
             this._buttonsRow.ResumeLayout(false);
             this._buttonsRow.PerformLayout();
+            this._scaleUFrame.ResumeLayout(false);
+            this._scaleUFrame.PerformLayout();
+            this._scaleVFrame.ResumeLayout(false);
+            this._scaleVFrame.PerformLayout();
+            this._offsetUFrame.ResumeLayout(false);
+            this._offsetUFrame.PerformLayout();
+            this._offsetVFrame.ResumeLayout(false);
+            this._offsetVFrame.PerformLayout();
+            this._rotationFrame.ResumeLayout(false);
+            this._rotationFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _scaleUFrame;
+        private OpenCAGE.Theming.OCInputFrame _scaleVFrame;
+        private OpenCAGE.Theming.OCInputFrame _offsetUFrame;
+        private OpenCAGE.Theming.OCInputFrame _offsetVFrame;
+        private OpenCAGE.Theming.OCInputFrame _rotationFrame;
 
         private System.Windows.Forms.FlowLayoutPanel _root;
         private System.Windows.Forms.Label _title;
@@ -602,10 +662,10 @@
         private System.Windows.Forms.NumericUpDown _sizeZ;
         private System.Windows.Forms.FlowLayoutPanel _collisionRow;
         private System.Windows.Forms.Label _collisionCaption;
-        private System.Windows.Forms.ComboBox _collision;
-        private System.Windows.Forms.CheckBox _doubleSided;
+        private OpenCAGE.Theming.OCComboBox _collision;
+        private OpenCAGE.Theming.OCCheckBox _doubleSided;
         private System.Windows.Forms.FlowLayoutPanel _facesRow;
-        private System.Windows.Forms.ListBox _faces;
+        private OpenCAGE.Theming.OCListBox _faces;
         private System.Windows.Forms.TableLayoutPanel _faceTable;
         private System.Windows.Forms.Label _materialCaption;
         private System.Windows.Forms.ComboBox _material;
@@ -619,11 +679,11 @@
         private System.Windows.Forms.NumericUpDown _offsetV;
         private System.Windows.Forms.Label _rotationCaption;
         private System.Windows.Forms.NumericUpDown _rotation;
-        private System.Windows.Forms.Button _allFaces;
+        private OpenCAGE.Theming.OCButton _allFaces;
         private System.Windows.Forms.FlowLayoutPanel _buttonsRow;
-        private System.Windows.Forms.Button _align;
-        private System.Windows.Forms.Button _apply;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _align;
+        private OpenCAGE.Theming.OCButton _apply;
+        private OpenCAGE.Theming.OCButton _close;
         private System.Windows.Forms.Label _status;
     }
 }

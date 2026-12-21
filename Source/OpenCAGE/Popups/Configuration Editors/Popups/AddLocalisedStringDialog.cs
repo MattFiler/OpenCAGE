@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    internal sealed partial class AddLocalisedStringDialog : Form
+    internal sealed partial class AddLocalisedStringDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         readonly TextBox[] _langBoxes;
 
@@ -14,6 +14,7 @@ namespace OpenCAGE.ConfigEditors
         public AddLocalisedStringDialog(LocalisationHandler handler)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
             _langBoxes = new[]
             {

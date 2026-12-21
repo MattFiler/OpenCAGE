@@ -17,7 +17,7 @@ using OpenCAGE.Popups.Base;
 
 namespace OpenCAGE
 {
-    public partial class AddCustomParameter : BaseWindow
+    public partial class AddCustomParameter : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string, DataType> OnSelected;
         
@@ -28,6 +28,7 @@ namespace OpenCAGE
             _entityDisplay = entityDisplay;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/");
 
             param_name.BeginUpdate();

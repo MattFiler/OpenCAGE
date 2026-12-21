@@ -28,6 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.Light_meter_fully_lit_levelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.Light_meter_partially_lit_levelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.Light_meter_dark_levelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.HorizontalAngleFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.VerticalAngleFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.LengthFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.SmokeLengthModifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.MovementEffectLowerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.MovementEffectUpperFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.StanceEffectUpperFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.StanceEffectLowerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.DistanceEffectUpperFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.DistanceEffectLowerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.SmokeEffectUpperFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.SmokeEffectLowerFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.ExposureEffectUpperFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.ExposureEffectLowerFrame = new OpenCAGE.Theming.OCInputFrame();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.Light_meter_fully_lit_level = new System.Windows.Forms.NumericUpDown();
             this.Light_meter_partially_lit_level = new System.Windows.Forms.NumericUpDown();
@@ -85,13 +102,54 @@
             ((System.ComponentModel.ISupportInitialize)(this.ExposureEffectUpper)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ExposureEffectLower)).BeginInit();
             this.groupBox4.SuspendLayout();
+            this.Light_meter_fully_lit_levelFrame.SuspendLayout();
+            this.Light_meter_partially_lit_levelFrame.SuspendLayout();
+            this.Light_meter_dark_levelFrame.SuspendLayout();
+            this.HorizontalAngleFrame.SuspendLayout();
+            this.VerticalAngleFrame.SuspendLayout();
+            this.LengthFrame.SuspendLayout();
+            this.SmokeLengthModifierFrame.SuspendLayout();
+            this.MovementEffectLowerFrame.SuspendLayout();
+            this.MovementEffectUpperFrame.SuspendLayout();
+            this.StanceEffectUpperFrame.SuspendLayout();
+            this.StanceEffectLowerFrame.SuspendLayout();
+            this.DistanceEffectUpperFrame.SuspendLayout();
+            this.DistanceEffectLowerFrame.SuspendLayout();
+            this.SmokeEffectUpperFrame.SuspendLayout();
+            this.SmokeEffectLowerFrame.SuspendLayout();
+            this.ExposureEffectUpperFrame.SuspendLayout();
+            this.ExposureEffectLowerFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.Light_meter_fully_lit_level);
-            this.groupBox3.Controls.Add(this.Light_meter_partially_lit_level);
-            this.groupBox3.Controls.Add(this.Light_meter_dark_level);
+            // Light_meter_fully_lit_levelFrame
+            this.Light_meter_fully_lit_levelFrame.Name = "Light_meter_fully_lit_levelFrame";
+            this.Light_meter_fully_lit_levelFrame.Location = new System.Drawing.Point(15, 113);
+            this.Light_meter_fully_lit_levelFrame.Size = new System.Drawing.Size(185, 24);
+            this.Light_meter_fully_lit_levelFrame.TabIndex = 490;
+            this.Light_meter_fully_lit_level.Size = new System.Drawing.Size(185, 20);
+            this.Light_meter_fully_lit_level.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Light_meter_fully_lit_levelFrame.Controls.Add(this.Light_meter_fully_lit_level);
+            this.groupBox3.Controls.Add(this.Light_meter_fully_lit_levelFrame);
+            // Light_meter_partially_lit_levelFrame
+            this.Light_meter_partially_lit_levelFrame.Name = "Light_meter_partially_lit_levelFrame";
+            this.Light_meter_partially_lit_levelFrame.Location = new System.Drawing.Point(15, 73);
+            this.Light_meter_partially_lit_levelFrame.Size = new System.Drawing.Size(185, 24);
+            this.Light_meter_partially_lit_levelFrame.TabIndex = 491;
+            this.Light_meter_partially_lit_level.Size = new System.Drawing.Size(185, 20);
+            this.Light_meter_partially_lit_level.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Light_meter_partially_lit_levelFrame.Controls.Add(this.Light_meter_partially_lit_level);
+            this.groupBox3.Controls.Add(this.Light_meter_partially_lit_levelFrame);
+            // Light_meter_dark_levelFrame
+            this.Light_meter_dark_levelFrame.Name = "Light_meter_dark_levelFrame";
+            this.Light_meter_dark_levelFrame.Location = new System.Drawing.Point(15, 34);
+            this.Light_meter_dark_levelFrame.Size = new System.Drawing.Size(185, 24);
+            this.Light_meter_dark_levelFrame.TabIndex = 492;
+            this.Light_meter_dark_level.Size = new System.Drawing.Size(185, 20);
+            this.Light_meter_dark_level.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Light_meter_dark_levelFrame.Controls.Add(this.Light_meter_dark_level);
+            this.groupBox3.Controls.Add(this.Light_meter_dark_levelFrame);
             this.groupBox3.Controls.Add(this.label31);
             this.groupBox3.Controls.Add(this.label29);
             this.groupBox3.Controls.Add(this.label30);
@@ -105,41 +163,32 @@
             // Light_meter_fully_lit_level
             // 
             this.Light_meter_fully_lit_level.DecimalPlaces = 3;
-            this.Light_meter_fully_lit_level.Location = new System.Drawing.Point(15, 115);
             this.Light_meter_fully_lit_level.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Light_meter_fully_lit_level.Name = "Light_meter_fully_lit_level";
-            this.Light_meter_fully_lit_level.Size = new System.Drawing.Size(185, 20);
-            this.Light_meter_fully_lit_level.TabIndex = 490;
             // 
             // Light_meter_partially_lit_level
             // 
             this.Light_meter_partially_lit_level.DecimalPlaces = 3;
-            this.Light_meter_partially_lit_level.Location = new System.Drawing.Point(15, 75);
             this.Light_meter_partially_lit_level.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Light_meter_partially_lit_level.Name = "Light_meter_partially_lit_level";
-            this.Light_meter_partially_lit_level.Size = new System.Drawing.Size(185, 20);
-            this.Light_meter_partially_lit_level.TabIndex = 491;
             // 
             // Light_meter_dark_level
             // 
             this.Light_meter_dark_level.DecimalPlaces = 3;
-            this.Light_meter_dark_level.Location = new System.Drawing.Point(15, 36);
             this.Light_meter_dark_level.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Light_meter_dark_level.Name = "Light_meter_dark_level";
-            this.Light_meter_dark_level.Size = new System.Drawing.Size(185, 20);
-            this.Light_meter_dark_level.TabIndex = 492;
             // 
             // label31
             // 
@@ -170,13 +219,45 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.HorizontalAngle);
-            this.groupBox2.Controls.Add(this.VerticalAngle);
-            this.groupBox2.Controls.Add(this.Length);
+            // HorizontalAngleFrame
+            this.HorizontalAngleFrame.Name = "HorizontalAngleFrame";
+            this.HorizontalAngleFrame.Location = new System.Drawing.Point(227, 34);
+            this.HorizontalAngleFrame.Size = new System.Drawing.Size(185, 24);
+            this.HorizontalAngleFrame.TabIndex = 493;
+            this.HorizontalAngle.Size = new System.Drawing.Size(185, 20);
+            this.HorizontalAngle.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.HorizontalAngleFrame.Controls.Add(this.HorizontalAngle);
+            this.groupBox2.Controls.Add(this.HorizontalAngleFrame);
+            // VerticalAngleFrame
+            this.VerticalAngleFrame.Name = "VerticalAngleFrame";
+            this.VerticalAngleFrame.Location = new System.Drawing.Point(14, 34);
+            this.VerticalAngleFrame.Size = new System.Drawing.Size(185, 24);
+            this.VerticalAngleFrame.TabIndex = 494;
+            this.VerticalAngle.Size = new System.Drawing.Size(185, 20);
+            this.VerticalAngle.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.VerticalAngleFrame.Controls.Add(this.VerticalAngle);
+            this.groupBox2.Controls.Add(this.VerticalAngleFrame);
+            // LengthFrame
+            this.LengthFrame.Name = "LengthFrame";
+            this.LengthFrame.Location = new System.Drawing.Point(14, 74);
+            this.LengthFrame.Size = new System.Drawing.Size(185, 24);
+            this.LengthFrame.TabIndex = 495;
+            this.Length.Size = new System.Drawing.Size(185, 20);
+            this.Length.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.LengthFrame.Controls.Add(this.Length);
+            this.groupBox2.Controls.Add(this.LengthFrame);
             this.groupBox2.Controls.Add(this.label16);
             this.groupBox2.Controls.Add(this.label14);
             this.groupBox2.Controls.Add(this.label15);
-            this.groupBox2.Controls.Add(this.SmokeLengthModifier);
+            // SmokeLengthModifierFrame
+            this.SmokeLengthModifierFrame.Name = "SmokeLengthModifierFrame";
+            this.SmokeLengthModifierFrame.Location = new System.Drawing.Point(227, 74);
+            this.SmokeLengthModifierFrame.Size = new System.Drawing.Size(186, 24);
+            this.SmokeLengthModifierFrame.TabIndex = 489;
+            this.SmokeLengthModifier.Size = new System.Drawing.Size(186, 20);
+            this.SmokeLengthModifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.SmokeLengthModifierFrame.Controls.Add(this.SmokeLengthModifier);
+            this.groupBox2.Controls.Add(this.SmokeLengthModifierFrame);
             this.groupBox2.Controls.Add(this.label9);
             this.groupBox2.Location = new System.Drawing.Point(3, 3);
             this.groupBox2.Name = "groupBox2";
@@ -188,41 +269,32 @@
             // HorizontalAngle
             // 
             this.HorizontalAngle.DecimalPlaces = 3;
-            this.HorizontalAngle.Location = new System.Drawing.Point(227, 36);
             this.HorizontalAngle.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.HorizontalAngle.Name = "HorizontalAngle";
-            this.HorizontalAngle.Size = new System.Drawing.Size(185, 20);
-            this.HorizontalAngle.TabIndex = 493;
             // 
             // VerticalAngle
             // 
             this.VerticalAngle.DecimalPlaces = 3;
-            this.VerticalAngle.Location = new System.Drawing.Point(14, 36);
             this.VerticalAngle.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.VerticalAngle.Name = "VerticalAngle";
-            this.VerticalAngle.Size = new System.Drawing.Size(185, 20);
-            this.VerticalAngle.TabIndex = 494;
             // 
             // Length
             // 
             this.Length.DecimalPlaces = 3;
-            this.Length.Location = new System.Drawing.Point(14, 76);
             this.Length.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Length.Name = "Length";
-            this.Length.Size = new System.Drawing.Size(185, 20);
-            this.Length.TabIndex = 495;
             // 
             // label16
             // 
@@ -254,15 +326,12 @@
             // SmokeLengthModifier
             // 
             this.SmokeLengthModifier.DecimalPlaces = 3;
-            this.SmokeLengthModifier.Location = new System.Drawing.Point(227, 76);
             this.SmokeLengthModifier.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.SmokeLengthModifier.Name = "SmokeLengthModifier";
-            this.SmokeLengthModifier.Size = new System.Drawing.Size(186, 20);
-            this.SmokeLengthModifier.TabIndex = 489;
             // 
             // label9
             // 
@@ -321,28 +390,22 @@
             // MovementEffectLower
             // 
             this.MovementEffectLower.DecimalPlaces = 3;
-            this.MovementEffectLower.Location = new System.Drawing.Point(14, 117);
             this.MovementEffectLower.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.MovementEffectLower.Name = "MovementEffectLower";
-            this.MovementEffectLower.Size = new System.Drawing.Size(48, 20);
-            this.MovementEffectLower.TabIndex = 469;
             // 
             // MovementEffectUpper
             // 
             this.MovementEffectUpper.DecimalPlaces = 3;
-            this.MovementEffectUpper.Location = new System.Drawing.Point(151, 117);
             this.MovementEffectUpper.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.MovementEffectUpper.Name = "MovementEffectUpper";
-            this.MovementEffectUpper.Size = new System.Drawing.Size(48, 20);
-            this.MovementEffectUpper.TabIndex = 470;
             // 
             // label10
             // 
@@ -365,28 +428,22 @@
             // StanceEffectUpper
             // 
             this.StanceEffectUpper.DecimalPlaces = 3;
-            this.StanceEffectUpper.Location = new System.Drawing.Point(151, 157);
             this.StanceEffectUpper.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.StanceEffectUpper.Name = "StanceEffectUpper";
-            this.StanceEffectUpper.Size = new System.Drawing.Size(48, 20);
-            this.StanceEffectUpper.TabIndex = 473;
             // 
             // StanceEffectLower
             // 
             this.StanceEffectLower.DecimalPlaces = 3;
-            this.StanceEffectLower.Location = new System.Drawing.Point(14, 157);
             this.StanceEffectLower.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.StanceEffectLower.Name = "StanceEffectLower";
-            this.StanceEffectLower.Size = new System.Drawing.Size(48, 20);
-            this.StanceEffectLower.TabIndex = 472;
             // 
             // label18
             // 
@@ -400,28 +457,22 @@
             // DistanceEffectUpper
             // 
             this.DistanceEffectUpper.DecimalPlaces = 3;
-            this.DistanceEffectUpper.Location = new System.Drawing.Point(151, 36);
             this.DistanceEffectUpper.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.DistanceEffectUpper.Name = "DistanceEffectUpper";
-            this.DistanceEffectUpper.Size = new System.Drawing.Size(48, 20);
-            this.DistanceEffectUpper.TabIndex = 479;
             // 
             // DistanceEffectLower
             // 
             this.DistanceEffectLower.DecimalPlaces = 3;
-            this.DistanceEffectLower.Location = new System.Drawing.Point(14, 36);
             this.DistanceEffectLower.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.DistanceEffectLower.Name = "DistanceEffectLower";
-            this.DistanceEffectLower.Size = new System.Drawing.Size(48, 20);
-            this.DistanceEffectLower.TabIndex = 478;
             // 
             // label20
             // 
@@ -435,28 +486,22 @@
             // SmokeEffectUpper
             // 
             this.SmokeEffectUpper.DecimalPlaces = 3;
-            this.SmokeEffectUpper.Location = new System.Drawing.Point(151, 76);
             this.SmokeEffectUpper.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.SmokeEffectUpper.Name = "SmokeEffectUpper";
-            this.SmokeEffectUpper.Size = new System.Drawing.Size(48, 20);
-            this.SmokeEffectUpper.TabIndex = 485;
             // 
             // SmokeEffectLower
             // 
             this.SmokeEffectLower.DecimalPlaces = 3;
-            this.SmokeEffectLower.Location = new System.Drawing.Point(14, 76);
             this.SmokeEffectLower.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.SmokeEffectLower.Name = "SmokeEffectLower";
-            this.SmokeEffectLower.Size = new System.Drawing.Size(48, 20);
-            this.SmokeEffectLower.TabIndex = 484;
             // 
             // label21
             // 
@@ -470,52 +515,126 @@
             // ExposureEffectUpper
             // 
             this.ExposureEffectUpper.DecimalPlaces = 3;
-            this.ExposureEffectUpper.Location = new System.Drawing.Point(151, 197);
             this.ExposureEffectUpper.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.ExposureEffectUpper.Name = "ExposureEffectUpper";
-            this.ExposureEffectUpper.Size = new System.Drawing.Size(48, 20);
-            this.ExposureEffectUpper.TabIndex = 488;
             // 
             // ExposureEffectLower
             // 
             this.ExposureEffectLower.DecimalPlaces = 3;
-            this.ExposureEffectLower.Location = new System.Drawing.Point(14, 197);
             this.ExposureEffectLower.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.ExposureEffectLower.Name = "ExposureEffectLower";
-            this.ExposureEffectLower.Size = new System.Drawing.Size(48, 20);
-            this.ExposureEffectLower.TabIndex = 487;
             // 
             // groupBox4
             // 
             this.groupBox4.Controls.Add(this.label13);
             this.groupBox4.Controls.Add(this.groupBox3);
             this.groupBox4.Controls.Add(this.label21);
-            this.groupBox4.Controls.Add(this.DistanceEffectLower);
+            // DistanceEffectLowerFrame
+            this.DistanceEffectLowerFrame.Name = "DistanceEffectLowerFrame";
+            this.DistanceEffectLowerFrame.Location = new System.Drawing.Point(14, 34);
+            this.DistanceEffectLowerFrame.Size = new System.Drawing.Size(48, 24);
+            this.DistanceEffectLowerFrame.TabIndex = 478;
+            this.DistanceEffectLower.Size = new System.Drawing.Size(48, 20);
+            this.DistanceEffectLower.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.DistanceEffectLowerFrame.Controls.Add(this.DistanceEffectLower);
+            this.groupBox4.Controls.Add(this.DistanceEffectLowerFrame);
             this.groupBox4.Controls.Add(this.label11);
             this.groupBox4.Controls.Add(this.label5);
-            this.groupBox4.Controls.Add(this.ExposureEffectUpper);
+            // ExposureEffectUpperFrame
+            this.ExposureEffectUpperFrame.Name = "ExposureEffectUpperFrame";
+            this.ExposureEffectUpperFrame.Location = new System.Drawing.Point(151, 195);
+            this.ExposureEffectUpperFrame.Size = new System.Drawing.Size(48, 24);
+            this.ExposureEffectUpperFrame.TabIndex = 488;
+            this.ExposureEffectUpper.Size = new System.Drawing.Size(48, 20);
+            this.ExposureEffectUpper.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.ExposureEffectUpperFrame.Controls.Add(this.ExposureEffectUpper);
+            this.groupBox4.Controls.Add(this.ExposureEffectUpperFrame);
             this.groupBox4.Controls.Add(this.label3);
             this.groupBox4.Controls.Add(this.label1);
             this.groupBox4.Controls.Add(this.label7);
-            this.groupBox4.Controls.Add(this.ExposureEffectLower);
-            this.groupBox4.Controls.Add(this.MovementEffectLower);
+            // ExposureEffectLowerFrame
+            this.ExposureEffectLowerFrame.Name = "ExposureEffectLowerFrame";
+            this.ExposureEffectLowerFrame.Location = new System.Drawing.Point(14, 195);
+            this.ExposureEffectLowerFrame.Size = new System.Drawing.Size(48, 24);
+            this.ExposureEffectLowerFrame.TabIndex = 487;
+            this.ExposureEffectLower.Size = new System.Drawing.Size(48, 20);
+            this.ExposureEffectLower.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.ExposureEffectLowerFrame.Controls.Add(this.ExposureEffectLower);
+            this.groupBox4.Controls.Add(this.ExposureEffectLowerFrame);
+            // MovementEffectLowerFrame
+            this.MovementEffectLowerFrame.Name = "MovementEffectLowerFrame";
+            this.MovementEffectLowerFrame.Location = new System.Drawing.Point(14, 115);
+            this.MovementEffectLowerFrame.Size = new System.Drawing.Size(48, 24);
+            this.MovementEffectLowerFrame.TabIndex = 469;
+            this.MovementEffectLower.Size = new System.Drawing.Size(48, 20);
+            this.MovementEffectLower.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.MovementEffectLowerFrame.Controls.Add(this.MovementEffectLower);
+            this.groupBox4.Controls.Add(this.MovementEffectLowerFrame);
             this.groupBox4.Controls.Add(this.label20);
-            this.groupBox4.Controls.Add(this.DistanceEffectUpper);
-            this.groupBox4.Controls.Add(this.StanceEffectUpper);
-            this.groupBox4.Controls.Add(this.MovementEffectUpper);
+            // DistanceEffectUpperFrame
+            this.DistanceEffectUpperFrame.Name = "DistanceEffectUpperFrame";
+            this.DistanceEffectUpperFrame.Location = new System.Drawing.Point(151, 34);
+            this.DistanceEffectUpperFrame.Size = new System.Drawing.Size(48, 24);
+            this.DistanceEffectUpperFrame.TabIndex = 479;
+            this.DistanceEffectUpper.Size = new System.Drawing.Size(48, 20);
+            this.DistanceEffectUpper.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.DistanceEffectUpperFrame.Controls.Add(this.DistanceEffectUpper);
+            this.groupBox4.Controls.Add(this.DistanceEffectUpperFrame);
+            // StanceEffectUpperFrame
+            this.StanceEffectUpperFrame.Name = "StanceEffectUpperFrame";
+            this.StanceEffectUpperFrame.Location = new System.Drawing.Point(151, 155);
+            this.StanceEffectUpperFrame.Size = new System.Drawing.Size(48, 24);
+            this.StanceEffectUpperFrame.TabIndex = 473;
+            this.StanceEffectUpper.Size = new System.Drawing.Size(48, 20);
+            this.StanceEffectUpper.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.StanceEffectUpperFrame.Controls.Add(this.StanceEffectUpper);
+            this.groupBox4.Controls.Add(this.StanceEffectUpperFrame);
+            // MovementEffectUpperFrame
+            this.MovementEffectUpperFrame.Name = "MovementEffectUpperFrame";
+            this.MovementEffectUpperFrame.Location = new System.Drawing.Point(151, 115);
+            this.MovementEffectUpperFrame.Size = new System.Drawing.Size(48, 24);
+            this.MovementEffectUpperFrame.TabIndex = 470;
+            this.MovementEffectUpper.Size = new System.Drawing.Size(48, 20);
+            this.MovementEffectUpper.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.MovementEffectUpperFrame.Controls.Add(this.MovementEffectUpper);
+            this.groupBox4.Controls.Add(this.MovementEffectUpperFrame);
             this.groupBox4.Controls.Add(this.label18);
-            this.groupBox4.Controls.Add(this.SmokeEffectLower);
-            this.groupBox4.Controls.Add(this.StanceEffectLower);
+            // SmokeEffectLowerFrame
+            this.SmokeEffectLowerFrame.Name = "SmokeEffectLowerFrame";
+            this.SmokeEffectLowerFrame.Location = new System.Drawing.Point(14, 74);
+            this.SmokeEffectLowerFrame.Size = new System.Drawing.Size(48, 24);
+            this.SmokeEffectLowerFrame.TabIndex = 484;
+            this.SmokeEffectLower.Size = new System.Drawing.Size(48, 20);
+            this.SmokeEffectLower.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.SmokeEffectLowerFrame.Controls.Add(this.SmokeEffectLower);
+            this.groupBox4.Controls.Add(this.SmokeEffectLowerFrame);
+            // StanceEffectLowerFrame
+            this.StanceEffectLowerFrame.Name = "StanceEffectLowerFrame";
+            this.StanceEffectLowerFrame.Location = new System.Drawing.Point(14, 157);
+            this.StanceEffectLowerFrame.Size = new System.Drawing.Size(48, 20);
+            this.StanceEffectLowerFrame.TabIndex = 472;
+            this.StanceEffectLower.Size = new System.Drawing.Size(48, 20);
+            this.StanceEffectLower.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.StanceEffectLowerFrame.Controls.Add(this.StanceEffectLower);
+            this.groupBox4.Controls.Add(this.StanceEffectLowerFrame);
             this.groupBox4.Controls.Add(this.label10);
-            this.groupBox4.Controls.Add(this.SmokeEffectUpper);
+            // SmokeEffectUpperFrame
+            this.SmokeEffectUpperFrame.Name = "SmokeEffectUpperFrame";
+            this.SmokeEffectUpperFrame.Location = new System.Drawing.Point(151, 74);
+            this.SmokeEffectUpperFrame.Size = new System.Drawing.Size(48, 24);
+            this.SmokeEffectUpperFrame.TabIndex = 485;
+            this.SmokeEffectUpper.Size = new System.Drawing.Size(48, 20);
+            this.SmokeEffectUpper.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.SmokeEffectUpperFrame.Controls.Add(this.SmokeEffectUpper);
+            this.groupBox4.Controls.Add(this.SmokeEffectUpperFrame);
             this.groupBox4.Location = new System.Drawing.Point(3, 119);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(435, 232);
@@ -554,11 +673,62 @@
             ((System.ComponentModel.ISupportInitialize)(this.ExposureEffectLower)).EndInit();
             this.groupBox4.ResumeLayout(false);
             this.groupBox4.PerformLayout();
+            this.Light_meter_fully_lit_levelFrame.ResumeLayout(false);
+            this.Light_meter_fully_lit_levelFrame.PerformLayout();
+            this.Light_meter_partially_lit_levelFrame.ResumeLayout(false);
+            this.Light_meter_partially_lit_levelFrame.PerformLayout();
+            this.Light_meter_dark_levelFrame.ResumeLayout(false);
+            this.Light_meter_dark_levelFrame.PerformLayout();
+            this.HorizontalAngleFrame.ResumeLayout(false);
+            this.HorizontalAngleFrame.PerformLayout();
+            this.VerticalAngleFrame.ResumeLayout(false);
+            this.VerticalAngleFrame.PerformLayout();
+            this.LengthFrame.ResumeLayout(false);
+            this.LengthFrame.PerformLayout();
+            this.SmokeLengthModifierFrame.ResumeLayout(false);
+            this.SmokeLengthModifierFrame.PerformLayout();
+            this.MovementEffectLowerFrame.ResumeLayout(false);
+            this.MovementEffectLowerFrame.PerformLayout();
+            this.MovementEffectUpperFrame.ResumeLayout(false);
+            this.MovementEffectUpperFrame.PerformLayout();
+            this.StanceEffectUpperFrame.ResumeLayout(false);
+            this.StanceEffectUpperFrame.PerformLayout();
+            this.StanceEffectLowerFrame.ResumeLayout(false);
+            this.StanceEffectLowerFrame.PerformLayout();
+            this.DistanceEffectUpperFrame.ResumeLayout(false);
+            this.DistanceEffectUpperFrame.PerformLayout();
+            this.DistanceEffectLowerFrame.ResumeLayout(false);
+            this.DistanceEffectLowerFrame.PerformLayout();
+            this.SmokeEffectUpperFrame.ResumeLayout(false);
+            this.SmokeEffectUpperFrame.PerformLayout();
+            this.SmokeEffectLowerFrame.ResumeLayout(false);
+            this.SmokeEffectLowerFrame.PerformLayout();
+            this.ExposureEffectUpperFrame.ResumeLayout(false);
+            this.ExposureEffectUpperFrame.PerformLayout();
+            this.ExposureEffectLowerFrame.ResumeLayout(false);
+            this.ExposureEffectLowerFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame Light_meter_fully_lit_levelFrame;
+        private OpenCAGE.Theming.OCInputFrame Light_meter_partially_lit_levelFrame;
+        private OpenCAGE.Theming.OCInputFrame Light_meter_dark_levelFrame;
+        private OpenCAGE.Theming.OCInputFrame HorizontalAngleFrame;
+        private OpenCAGE.Theming.OCInputFrame VerticalAngleFrame;
+        private OpenCAGE.Theming.OCInputFrame LengthFrame;
+        private OpenCAGE.Theming.OCInputFrame SmokeLengthModifierFrame;
+        private OpenCAGE.Theming.OCInputFrame MovementEffectLowerFrame;
+        private OpenCAGE.Theming.OCInputFrame MovementEffectUpperFrame;
+        private OpenCAGE.Theming.OCInputFrame StanceEffectUpperFrame;
+        private OpenCAGE.Theming.OCInputFrame StanceEffectLowerFrame;
+        private OpenCAGE.Theming.OCInputFrame DistanceEffectUpperFrame;
+        private OpenCAGE.Theming.OCInputFrame DistanceEffectLowerFrame;
+        private OpenCAGE.Theming.OCInputFrame SmokeEffectUpperFrame;
+        private OpenCAGE.Theming.OCInputFrame SmokeEffectLowerFrame;
+        private OpenCAGE.Theming.OCInputFrame ExposureEffectUpperFrame;
+        private OpenCAGE.Theming.OCInputFrame ExposureEffectLowerFrame;
 
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label label31;

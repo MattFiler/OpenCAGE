@@ -28,24 +28,27 @@ namespace OpenCAGE
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.modelSearchTextBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.FileTreeFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditModel));
             this.modelRendererHost = new System.Windows.Forms.Integration.ElementHost();
-            this.editGeometryBtn = new System.Windows.Forms.Button();
-            this.exportCs2Btn = new System.Windows.Forms.Button();
-            this.importModelBtn = new System.Windows.Forms.Button();
-            this.exportAllModelsBtn = new System.Windows.Forms.Button();
-            this.modelSearchClearButton = new System.Windows.Forms.Button();
-            this.modelSearchButton = new System.Windows.Forms.Button();
+            this.editGeometryBtn = new OpenCAGE.Theming.OCButton();
+            this.exportCs2Btn = new OpenCAGE.Theming.OCButton();
+            this.importModelBtn = new OpenCAGE.Theming.OCButton();
+            this.exportAllModelsBtn = new OpenCAGE.Theming.OCButton();
+            this.modelSearchClearButton = new OpenCAGE.Theming.OCButton();
+            this.modelSearchButton = new OpenCAGE.Theming.OCButton();
             this.modelSearchTextBox = new System.Windows.Forms.TextBox();
             this.FileTree = new System.Windows.Forms.TreeView();
             this.modelPreviewArea = new System.Windows.Forms.GroupBox();
-            this.useMaterials = new System.Windows.Forms.CheckBox();
-            this.selectModelBtn = new System.Windows.Forms.Button();
+            this.useMaterials = new OpenCAGE.Theming.OCCheckBox();
+            this.selectModelBtn = new OpenCAGE.Theming.OCButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.splitContainer2 = new System.Windows.Forms.SplitContainer();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            this.deleteBtn = new System.Windows.Forms.Button();
+            this.deleteBtn = new OpenCAGE.Theming.OCButton();
             this.renderFlagsGroup = new System.Windows.Forms.GroupBox();
             this.renderFlagsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.submeshFilterGroup = new System.Windows.Forms.GroupBox();
@@ -62,6 +65,8 @@ namespace OpenCAGE
             this.tableLayoutPanel2.SuspendLayout();
             this.renderFlagsGroup.SuspendLayout();
             this.submeshFilterGroup.SuspendLayout();
+            this.modelSearchTextBoxFrame.SuspendLayout();
+            this.FileTreeFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // modelRendererHost
@@ -144,26 +149,14 @@ namespace OpenCAGE
             // 
             // modelSearchTextBox
             // 
-            this.modelSearchTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.modelSearchTextBox.Location = new System.Drawing.Point(3, 8);
             this.modelSearchTextBox.Name = "modelSearchTextBox";
-            this.modelSearchTextBox.Size = new System.Drawing.Size(188, 20);
-            this.modelSearchTextBox.TabIndex = 24;
             this.modelSearchTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.modelSearchTextBox_KeyDown);
             // 
             // FileTree
             // 
-            this.FileTree.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.FileTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.FileTree.FullRowSelect = true;
             this.FileTree.HideSelection = false;
-            this.FileTree.Location = new System.Drawing.Point(0, 35);
             this.FileTree.Name = "FileTree";
-            this.FileTree.Size = new System.Drawing.Size(352, 529);
-            this.FileTree.TabIndex = 100;
             this.FileTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.FileTree_AfterSelect);
             // 
             // modelPreviewArea
@@ -209,17 +202,39 @@ namespace OpenCAGE
             this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainer1.Location = new System.Drawing.Point(7, 8);
+            this.splitContainer1.Location = new System.Drawing.Point(7, 44);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
             // 
             this.splitContainer1.Panel1.Controls.Add(this.exportAllModelsBtn);
             this.splitContainer1.Panel1.Controls.Add(this.importModelBtn);
-            this.splitContainer1.Panel1.Controls.Add(this.FileTree);
+            // FileTreeFrame
+            this.FileTreeFrame.Name = "FileTreeFrame";
+            this.FileTreeFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.FileTreeFrame.Location = new System.Drawing.Point(0, 35);
+            this.FileTreeFrame.Size = new System.Drawing.Size(352, 529);
+            this.FileTreeFrame.TabIndex = 100;
+            this.FileTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.FileTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FileTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.FileTreeFrame.Controls.Add(this.FileTree);
+            this.splitContainer1.Panel1.Controls.Add(this.FileTreeFrame);
             this.splitContainer1.Panel1.Controls.Add(this.modelSearchClearButton);
             this.splitContainer1.Panel1.Controls.Add(this.modelSearchButton);
-            this.splitContainer1.Panel1.Controls.Add(this.modelSearchTextBox);
+            // modelSearchTextBoxFrame
+            this.modelSearchTextBoxFrame.Name = "modelSearchTextBoxFrame";
+            this.modelSearchTextBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.modelSearchTextBoxFrame.Location = new System.Drawing.Point(3, 6);
+            this.modelSearchTextBoxFrame.Size = new System.Drawing.Size(188, 24);
+            this.modelSearchTextBoxFrame.TabIndex = 24;
+            this.modelSearchTextBox.Size = new System.Drawing.Size(188, 20);
+            this.modelSearchTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.modelSearchTextBoxFrame.Controls.Add(this.modelSearchTextBox);
+            this.splitContainer1.Panel1.Controls.Add(this.modelSearchTextBoxFrame);
             // 
             // splitContainer1.Panel2
             // 
@@ -328,10 +343,18 @@ namespace OpenCAGE
             // 
             // EditModel
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1069, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1069, 647);
+            this.ClientSize = new System.Drawing.Size(1069, 683);
             this.Controls.Add(this.splitContainer1);
+            this.Controls.Add(this._titleBar);
             this.DoubleBuffered = true;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "EditModel";
@@ -350,30 +373,37 @@ namespace OpenCAGE
             this.tableLayoutPanel2.ResumeLayout(false);
             this.renderFlagsGroup.ResumeLayout(false);
             this.submeshFilterGroup.ResumeLayout(false);
+            this.modelSearchTextBoxFrame.ResumeLayout(false);
+            this.modelSearchTextBoxFrame.PerformLayout();
+            this.FileTreeFrame.ResumeLayout(false);
+            this.FileTreeFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame modelSearchTextBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame FileTreeFrame;
 
         private System.Windows.Forms.Integration.ElementHost modelRendererHost;
-        private System.Windows.Forms.Button importModelBtn;
-        private System.Windows.Forms.Button exportAllModelsBtn;
-        private System.Windows.Forms.Button modelSearchClearButton;
-        private System.Windows.Forms.Button modelSearchButton;
+        private OpenCAGE.Theming.OCButton importModelBtn;
+        private OpenCAGE.Theming.OCButton exportAllModelsBtn;
+        private OpenCAGE.Theming.OCButton modelSearchClearButton;
+        private OpenCAGE.Theming.OCButton modelSearchButton;
         private System.Windows.Forms.TextBox modelSearchTextBox;
-        private System.Windows.Forms.Button exportCs2Btn;
-        private System.Windows.Forms.Button editGeometryBtn;
+        private OpenCAGE.Theming.OCButton exportCs2Btn;
+        private OpenCAGE.Theming.OCButton editGeometryBtn;
         private System.Windows.Forms.TreeView FileTree;
         private System.Windows.Forms.GroupBox modelPreviewArea;
-        private System.Windows.Forms.Button selectModelBtn;
+        private OpenCAGE.Theming.OCButton selectModelBtn;
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.SplitContainer splitContainer2;
-        private System.Windows.Forms.CheckBox useMaterials;
+        private OpenCAGE.Theming.OCCheckBox useMaterials;
         private System.Windows.Forms.GroupBox submeshFilterGroup;
         private System.Windows.Forms.Panel submeshFilterPanel;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        private System.Windows.Forms.Button deleteBtn;
+        private OpenCAGE.Theming.OCButton deleteBtn;
         private System.Windows.Forms.GroupBox renderFlagsGroup;
         private System.Windows.Forms.FlowLayoutPanel renderFlagsPanel;
     }

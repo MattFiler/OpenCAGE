@@ -119,6 +119,7 @@ namespace OpenCAGE.DockPanels
 
             dockPanel.ShowDocumentIcon = false; //todo: tabs should be smaller
             dockPanel.DocumentTabStripLocation = DocumentTabStripLocation.Bottom;
+            dockPanel.Configure(vS2015BlueTheme1, vS2015DarkTheme1);
             Theming.ThemeManager.ApplyToDockPanel(dockPanel);
 
             this.FormClosed += CompositeDisplay_FormClosed;

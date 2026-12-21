@@ -28,6 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._gridFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._reportFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._setBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._nameBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._contextBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this._middle = new System.Windows.Forms.Panel();
             this._grid = new System.Windows.Forms.DataGridView();
@@ -42,27 +48,27 @@
             this._turnColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this._carryForwardColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this._rowButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this._addBtn = new System.Windows.Forms.Button();
-            this._upBtn = new System.Windows.Forms.Button();
-            this._downBtn = new System.Windows.Forms.Button();
-            this._removeBtn = new System.Windows.Forms.Button();
+            this._addBtn = new OpenCAGE.Theming.OCButton();
+            this._upBtn = new OpenCAGE.Theming.OCButton();
+            this._downBtn = new OpenCAGE.Theming.OCButton();
+            this._removeBtn = new OpenCAGE.Theming.OCButton();
             this._bottom = new System.Windows.Forms.Panel();
             this._report = new System.Windows.Forms.TextBox();
             this._timelineHost = new System.Windows.Forms.Panel();
             this._actions = new System.Windows.Forms.FlowLayoutPanel();
-            this._saveBtn = new System.Windows.Forms.Button();
-            this._previewBtn = new System.Windows.Forms.Button();
-            this._checkBtn = new System.Windows.Forms.Button();
+            this._saveBtn = new OpenCAGE.Theming.OCButton();
+            this._previewBtn = new OpenCAGE.Theming.OCButton();
+            this._checkBtn = new OpenCAGE.Theming.OCButton();
             this._top = new System.Windows.Forms.TableLayoutPanel();
             this._setLabel = new System.Windows.Forms.Label();
-            this._setBox = new System.Windows.Forms.ComboBox();
+            this._setBox = new OpenCAGE.Theming.OCComboBox();
             this._nameLabel = new System.Windows.Forms.Label();
             this._nameBox = new System.Windows.Forms.TextBox();
             this._contextLabel = new System.Windows.Forms.Label();
-            this._contextBox = new System.Windows.Forms.ComboBox();
-            this._travel = new System.Windows.Forms.CheckBox();
-            this._fromStart = new System.Windows.Forms.CheckBox();
-            this._lockFeet = new System.Windows.Forms.CheckBox();
+            this._contextBox = new OpenCAGE.Theming.OCComboBox();
+            this._travel = new OpenCAGE.Theming.OCCheckBox();
+            this._fromStart = new OpenCAGE.Theming.OCCheckBox();
+            this._lockFeet = new OpenCAGE.Theming.OCCheckBox();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             this._middle.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._grid)).BeginInit();
@@ -70,11 +76,26 @@
             this._bottom.SuspendLayout();
             this._actions.SuspendLayout();
             this._top.SuspendLayout();
+            this._gridFrame.SuspendLayout();
+            this._reportFrame.SuspendLayout();
+            this._setBoxFrame.SuspendLayout();
+            this._nameBoxFrame.SuspendLayout();
+            this._contextBoxFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _middle
             //
-            this._middle.Controls.Add(this._grid);
+            // _gridFrame
+            this._gridFrame.Name = "_gridFrame";
+            this._gridFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._gridFrame.Location = new System.Drawing.Point(0, 0);
+            this._gridFrame.Size = new System.Drawing.Size(830, 286);
+            this._gridFrame.TabIndex = 0;
+            this._gridFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._grid.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._gridFrame.Controls.Add(this._grid);
+            this._middle.Controls.Add(this._gridFrame);
             this._middle.Controls.Add(this._rowButtons);
             this._middle.Dock = System.Windows.Forms.DockStyle.Fill;
             this._middle.Location = new System.Drawing.Point(0, 64);
@@ -98,14 +119,10 @@
             this._carryOnColumn,
             this._turnColumn,
             this._carryForwardColumn});
-            this._grid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._grid.Location = new System.Drawing.Point(0, 0);
             this._grid.MultiSelect = false;
             this._grid.Name = "_grid";
             this._grid.RowHeadersVisible = false;
             this._grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this._grid.Size = new System.Drawing.Size(830, 286);
-            this._grid.TabIndex = 0;
             this._grid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this._grid_CellValueChanged);
             //
             // _clipColumn
@@ -245,7 +262,17 @@
             //
             // _bottom
             //
-            this._bottom.Controls.Add(this._report);
+            // _reportFrame
+            this._reportFrame.Name = "_reportFrame";
+            this._reportFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._reportFrame.Location = new System.Drawing.Point(0, 50);
+            this._reportFrame.Size = new System.Drawing.Size(940, 164);
+            this._reportFrame.TabIndex = 0;
+            this._reportFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._report.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._report.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._reportFrame.Controls.Add(this._report);
+            this._bottom.Controls.Add(this._reportFrame);
             this._bottom.Controls.Add(this._timelineHost);
             this._bottom.Controls.Add(this._actions);
             this._bottom.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -256,15 +283,11 @@
             //
             // _report
             //
-            this._report.Dock = System.Windows.Forms.DockStyle.Fill;
             this._report.Font = new System.Drawing.Font("Courier New", 8.5F);
-            this._report.Location = new System.Drawing.Point(0, 50);
             this._report.Multiline = true;
             this._report.Name = "_report";
             this._report.ReadOnly = true;
             this._report.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._report.Size = new System.Drawing.Size(940, 164);
-            this._report.TabIndex = 0;
             //
             // _timelineHost
             //
@@ -330,11 +353,33 @@
             this._top.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this._top.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this._top.Controls.Add(this._setLabel, 0, 0);
-            this._top.Controls.Add(this._setBox, 1, 0);
+            // _setBoxFrame
+            this._setBoxFrame.Name = "_setBoxFrame";
+            this._setBoxFrame.Location = new System.Drawing.Point(58, 9);
+            this._setBoxFrame.Size = new System.Drawing.Size(200, 21);
+            this._setBoxFrame.TabIndex = 1;
+            this._setBox.Size = new System.Drawing.Size(200, 21);
+            this._setBoxFrame.Controls.Add(this._setBox);
+            this._top.Controls.Add(this._setBoxFrame, 1, 0);
             this._top.Controls.Add(this._nameLabel, 2, 0);
-            this._top.Controls.Add(this._nameBox, 3, 0);
+            // _nameBoxFrame
+            this._nameBoxFrame.Name = "_nameBoxFrame";
+            this._nameBoxFrame.Location = new System.Drawing.Point(305, 9);
+            this._nameBoxFrame.Size = new System.Drawing.Size(220, 20);
+            this._nameBoxFrame.TabIndex = 3;
+            this._nameBox.Size = new System.Drawing.Size(220, 20);
+            this._nameBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._nameBoxFrame.Controls.Add(this._nameBox);
+            this._top.Controls.Add(this._nameBoxFrame, 3, 0);
             this._top.Controls.Add(this._contextLabel, 4, 0);
-            this._top.Controls.Add(this._contextBox, 5, 0);
+            // _contextBoxFrame
+            this._contextBoxFrame.Name = "_contextBoxFrame";
+            this._contextBoxFrame.Location = new System.Drawing.Point(580, 9);
+            this._contextBoxFrame.Size = new System.Drawing.Size(200, 21);
+            this._contextBoxFrame.TabIndex = 5;
+            this._contextBox.Size = new System.Drawing.Size(200, 21);
+            this._contextBoxFrame.Controls.Add(this._contextBox);
+            this._top.Controls.Add(this._contextBoxFrame, 5, 0);
             this._top.Controls.Add(this._travel, 1, 1);
             this._top.Controls.Add(this._fromStart, 3, 1);
             this._top.Controls.Add(this._lockFeet, 5, 1);
@@ -361,10 +406,7 @@
             // _setBox
             //
             this._setBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._setBox.Location = new System.Drawing.Point(58, 9);
             this._setBox.Name = "_setBox";
-            this._setBox.Size = new System.Drawing.Size(200, 21);
-            this._setBox.TabIndex = 1;
             this._setBox.SelectedIndexChanged += new System.EventHandler(this._setBox_SelectedIndexChanged);
             //
             // _nameLabel
@@ -379,10 +421,7 @@
             //
             // _nameBox
             //
-            this._nameBox.Location = new System.Drawing.Point(305, 9);
             this._nameBox.Name = "_nameBox";
-            this._nameBox.Size = new System.Drawing.Size(220, 20);
-            this._nameBox.TabIndex = 3;
             this._nameBox.Text = "spliced_clip";
             //
             // _contextLabel
@@ -398,10 +437,7 @@
             // _contextBox
             //
             this._contextBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._contextBox.Location = new System.Drawing.Point(580, 9);
             this._contextBox.Name = "_contextBox";
-            this._contextBox.Size = new System.Drawing.Size(200, 21);
-            this._contextBox.TabIndex = 5;
             //
             // _travel
             //
@@ -441,13 +477,21 @@
             //
             // ClipSplicerWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(940, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(940, 600);
+            this.ClientSize = new System.Drawing.Size(940, 636);
             this.Controls.Add(this._middle);
             this.Controls.Add(this._bottom);
             this.Controls.Add(this._top);
-            this.MinimumSize = new System.Drawing.Size(760, 480);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(760, 485);
             this.Name = "ClipSplicerWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Clip Splicer";
@@ -462,11 +506,27 @@
             this._actions.PerformLayout();
             this._top.ResumeLayout(false);
             this._top.PerformLayout();
+            this._gridFrame.ResumeLayout(false);
+            this._gridFrame.PerformLayout();
+            this._reportFrame.ResumeLayout(false);
+            this._reportFrame.PerformLayout();
+            this._setBoxFrame.ResumeLayout(false);
+            this._setBoxFrame.PerformLayout();
+            this._nameBoxFrame.ResumeLayout(false);
+            this._nameBoxFrame.PerformLayout();
+            this._contextBoxFrame.ResumeLayout(false);
+            this._contextBoxFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _gridFrame;
+        private OpenCAGE.Theming.OCInputFrame _reportFrame;
+        private OpenCAGE.Theming.OCInputFrame _setBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame _nameBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame _contextBoxFrame;
 
         private System.Windows.Forms.Panel _middle;
         private System.Windows.Forms.DataGridView _grid;
@@ -481,27 +541,27 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn _turnColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn _carryForwardColumn;
         private System.Windows.Forms.FlowLayoutPanel _rowButtons;
-        private System.Windows.Forms.Button _addBtn;
-        private System.Windows.Forms.Button _upBtn;
-        private System.Windows.Forms.Button _downBtn;
-        private System.Windows.Forms.Button _removeBtn;
+        private OpenCAGE.Theming.OCButton _addBtn;
+        private OpenCAGE.Theming.OCButton _upBtn;
+        private OpenCAGE.Theming.OCButton _downBtn;
+        private OpenCAGE.Theming.OCButton _removeBtn;
         private System.Windows.Forms.Panel _bottom;
         private System.Windows.Forms.TextBox _report;
         private System.Windows.Forms.Panel _timelineHost;
         private System.Windows.Forms.FlowLayoutPanel _actions;
-        private System.Windows.Forms.Button _saveBtn;
-        private System.Windows.Forms.Button _previewBtn;
-        private System.Windows.Forms.Button _checkBtn;
+        private OpenCAGE.Theming.OCButton _saveBtn;
+        private OpenCAGE.Theming.OCButton _previewBtn;
+        private OpenCAGE.Theming.OCButton _checkBtn;
         private System.Windows.Forms.TableLayoutPanel _top;
         private System.Windows.Forms.Label _setLabel;
-        private System.Windows.Forms.ComboBox _setBox;
+        private OpenCAGE.Theming.OCComboBox _setBox;
         private System.Windows.Forms.Label _nameLabel;
         private System.Windows.Forms.TextBox _nameBox;
         private System.Windows.Forms.Label _contextLabel;
-        private System.Windows.Forms.ComboBox _contextBox;
-        private System.Windows.Forms.CheckBox _travel;
-        private System.Windows.Forms.CheckBox _fromStart;
-        private System.Windows.Forms.CheckBox _lockFeet;
+        private OpenCAGE.Theming.OCComboBox _contextBox;
+        private OpenCAGE.Theming.OCCheckBox _travel;
+        private OpenCAGE.Theming.OCCheckBox _fromStart;
+        private OpenCAGE.Theming.OCCheckBox _lockFeet;
         private System.Windows.Forms.ToolTip _tips;
     }
 }

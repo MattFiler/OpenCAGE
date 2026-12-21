@@ -17,7 +17,7 @@ namespace OpenCAGE
     /// (<see cref="BespokeShaderStageView"/>) where it can be decompiled to HLSL, edited and compiled back into the game's
     /// file. None can be added or taken away: the engine asks for each one by its place in the file.
     /// </summary>
-    public partial class BespokeShaderEditor : BaseWindow
+    public partial class BespokeShaderEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private const string Folder = "DATA/SHADERS/UBERSHADER/";
         private static readonly string[] Files = { "BESPOKESHADERS_DX11.PAK", "BESPOKESHADERS_DX11_BIN.PAK", "BESPOKESHADERS_DX11_IDX_REMAP.PAK" };
@@ -40,6 +40,7 @@ namespace OpenCAGE
         public BespokeShaderEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EnableDocumentation("https://opencage.co.uk/docs/bespoke-shader-editor/");
         }
 

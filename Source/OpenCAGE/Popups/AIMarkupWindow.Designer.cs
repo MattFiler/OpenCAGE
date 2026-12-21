@@ -5,7 +5,11 @@
         /// <summary>
         /// Required designer variable.
         /// </summary>
+        private System.Windows.Forms.Label _typesTitle;
+        private System.Windows.Forms.Label _spacingTitle;
+        private System.Windows.Forms.Label _filtersTitle;
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.ImageList _rowHeight;
 
         /// <summary>
         /// Clean up any resources being used.
@@ -26,10 +30,32 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
+        private OpenCAGE.Theming.OCInputFrame _overviewFrame;
+        private OpenCAGE.Theming.OCInputFrame _comparisonFrame;
+        private OpenCAGE.Theming.OCInputFrame _spotsFrame;
+        private OpenCAGE.Theming.OCInputFrame _comparisonDetailsFrame;
+        private OpenCAGE.Theming.OCInputFrame _summaryFrame;
+        private OpenCAGE.Theming.OCInputFrame _searchSpacingFrame;
+        private OpenCAGE.Theming.OCInputFrame _sweepSpacingFrame;
+        private OpenCAGE.Theming.OCInputFrame _highCoverSpacingFrame;
+        private OpenCAGE.Theming.OCInputFrame _lowCoverSpacingFrame;
+
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._overviewFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._comparisonFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._spotsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._comparisonDetailsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._summaryFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._searchSpacingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._sweepSpacingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._highCoverSpacingFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._lowCoverSpacingFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
-            this._results = new System.Windows.Forms.TabControl();
+            this._rowHeight = new System.Windows.Forms.ImageList(this.components);
+            this._rowHeight.ImageSize = new System.Drawing.Size(1, 28);
+            this._results = new OpenCAGE.Theming.OCTabControl();
             this._overviewPage = new System.Windows.Forms.TabPage();
             this._overview = new System.Windows.Forms.ListView();
             this._overviewColumn0 = new System.Windows.Forms.ColumnHeader();
@@ -39,8 +65,8 @@
             this._overviewColumn4 = new System.Windows.Forms.ColumnHeader();
             this._spotsPage = new System.Windows.Forms.TabPage();
             this._selectionBar = new System.Windows.Forms.Panel();
-            this._all = new System.Windows.Forms.Button();
-            this._none = new System.Windows.Forms.Button();
+            this._all = new OpenCAGE.Theming.OCButton();
+            this._none = new OpenCAGE.Theming.OCButton();
             this._selectionCount = new System.Windows.Forms.Label();
             this._comparisonPage = new System.Windows.Forms.TabPage();
             this._comparison = new System.Windows.Forms.ListView();
@@ -60,19 +86,19 @@
             this._sweepSpacing = new System.Windows.Forms.NumericUpDown();
             this._highCoverSpacingLabel = new System.Windows.Forms.Label();
             this._highCoverSpacing = new System.Windows.Forms.NumericUpDown();
-            this._search = new System.Windows.Forms.CheckBox();
-            this._sweep = new System.Windows.Forms.CheckBox();
-            this._highCover = new System.Windows.Forms.CheckBox();
-            this._lowCover = new System.Windows.Forms.CheckBox();
+            this._search = new OpenCAGE.Theming.OCCheckBox();
+            this._sweep = new OpenCAGE.Theming.OCCheckBox();
+            this._highCover = new OpenCAGE.Theming.OCCheckBox();
+            this._lowCover = new OpenCAGE.Theming.OCCheckBox();
             this._lowCoverSpacingLabel = new System.Windows.Forms.Label();
             this._lowCoverSpacing = new System.Windows.Forms.NumericUpDown();
-            this._corpseTraps = new System.Windows.Forms.CheckBox();
-            this._keepClear = new System.Windows.Forms.CheckBox();
-            this._indoors = new System.Windows.Forms.CheckBox();
+            this._corpseTraps = new OpenCAGE.Theming.OCCheckBox();
+            this._keepClear = new OpenCAGE.Theming.OCCheckBox();
+            this._indoors = new OpenCAGE.Theming.OCCheckBox();
             this._intoCaption = new System.Windows.Forms.Label();
             this._intoLabel = new System.Windows.Forms.Label();
-            this._useShown = new System.Windows.Forms.Button();
-            this._useRoot = new System.Windows.Forms.Button();
+            this._useShown = new OpenCAGE.Theming.OCButton();
+            this._useRoot = new OpenCAGE.Theming.OCButton();
             this._spots = new System.Windows.Forms.ListView();
             this._colNumber = new System.Windows.Forms.ColumnHeader();
             this._colKind = new System.Windows.Forms.ColumnHeader();
@@ -83,9 +109,12 @@
             this._colAndroid = new System.Windows.Forms.ColumnHeader();
             this._bottomPanel = new System.Windows.Forms.Panel();
             this._status = new System.Windows.Forms.Label();
-            this._find = new System.Windows.Forms.Button();
-            this._compare = new System.Windows.Forms.Button();
-            this._place = new System.Windows.Forms.Button();
+            this._find = new OpenCAGE.Theming.OCButton();
+            this._compare = new OpenCAGE.Theming.OCButton();
+            this._place = new OpenCAGE.Theming.OCButton();
+            this._typesTitle = new System.Windows.Forms.Label();
+            this._spacingTitle = new System.Windows.Forms.Label();
+            this._filtersTitle = new System.Windows.Forms.Label();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             this._optionsPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this._searchSpacing)).BeginInit();
@@ -93,10 +122,21 @@
             ((System.ComponentModel.ISupportInitialize)(this._highCoverSpacing)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._lowCoverSpacing)).BeginInit();
             this._bottomPanel.SuspendLayout();
+            this._overviewFrame.SuspendLayout();
+            this._comparisonFrame.SuspendLayout();
+            this._spotsFrame.SuspendLayout();
+            this._comparisonDetailsFrame.SuspendLayout();
+            this._summaryFrame.SuspendLayout();
+            this._searchSpacingFrame.SuspendLayout();
+            this._sweepSpacingFrame.SuspendLayout();
+            this._highCoverSpacingFrame.SuspendLayout();
+            this._lowCoverSpacingFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _results
             //
+            this._results.ItemSize = new System.Drawing.Size(172, 38);
+            this._results.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
             this._results.Name = "_results";
             this._results.Controls.Add(this._overviewPage);
             this._results.Controls.Add(this._spotsPage);
@@ -109,16 +149,33 @@
             // _overviewPage
             //
             this._overviewPage.Name = "_overviewPage";
-            this._overviewPage.Controls.Add(this._overview);
-            this._overviewPage.Controls.Add(this._summary);
+            // _overviewFrame
+            this._overviewFrame.Name = "_overviewFrame";
+            this._overviewFrame.TabIndex = 0;
+            this._overviewFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._overviewFrame.Padding = new System.Windows.Forms.Padding(6);
+            this._overview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._overviewFrame.Controls.Add(this._overview);
+            this._overviewPage.Controls.Add(this._overviewFrame);
+            // _summaryFrame
+            this._summaryFrame.Name = "_summaryFrame";
+            this._summaryFrame.TabIndex = 2;
+            this._summaryFrame.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this._summaryFrame.Size = new System.Drawing.Size(844, 68);
+            this._summaryFrame.Padding = new System.Windows.Forms.Padding(6);
+            this._summary.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._summaryFrame.Controls.Add(this._summary);
+            this._overviewPage.Controls.Add(this._summaryFrame);
             this._overviewPage.Text = "Current level";
             this._overviewPage.Padding = new System.Windows.Forms.Padding(6);
             //
             // _overview
             //
             this._overview.Name = "_overview";
-            this._overview.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._overview.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._overview.SmallImageList = this._rowHeight;
             this._overview.FullRowSelect = true;
+            this._overview.Resize += new System.EventHandler(this.TableResize);
             this._overview.MultiSelect = false;
             this._overview.HideSelection = false;
             this._overview.ShowItemToolTips = true;
@@ -135,30 +192,37 @@
             //
             this._overviewColumn1.Name = "_overviewColumn1";
             this._overviewColumn1.Text = "In level";
-            this._overviewColumn1.Width = 90;
+            this._overviewColumn1.Width = 110;
             //
             // _overviewColumn2
             //
             this._overviewColumn2.Name = "_overviewColumn2";
             this._overviewColumn2.Text = "User placed";
-            this._overviewColumn2.Width = 105;
+            this._overviewColumn2.Width = 125;
             //
             // _overviewColumn3
             //
             this._overviewColumn3.Name = "_overviewColumn3";
             this._overviewColumn3.Text = "Median spacing";
-            this._overviewColumn3.Width = 132;
+            this._overviewColumn3.Width = 148;
             //
             // _overviewColumn4
             //
             this._overviewColumn4.Name = "_overviewColumn4";
             this._overviewColumn4.Text = "Off navmesh";
-            this._overviewColumn4.Width = 120;
+            this._overviewColumn4.Width = 134;
             //
             // _spotsPage
             //
             this._spotsPage.Name = "_spotsPage";
-            this._spotsPage.Controls.Add(this._spots);
+            // _spotsFrame
+            this._spotsFrame.Name = "_spotsFrame";
+            this._spotsFrame.TabIndex = 0;
+            this._spotsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._spotsFrame.Padding = new System.Windows.Forms.Padding(6);
+            this._spots.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._spotsFrame.Controls.Add(this._spots);
+            this._spotsPage.Controls.Add(this._spotsFrame);
             this._spotsPage.Controls.Add(this._selectionBar);
             this._spotsPage.Text = "Proposed spots";
             this._spotsPage.Padding = new System.Windows.Forms.Padding(6);
@@ -198,16 +262,33 @@
             // _comparisonPage
             //
             this._comparisonPage.Name = "_comparisonPage";
-            this._comparisonPage.Controls.Add(this._comparison);
-            this._comparisonPage.Controls.Add(this._comparisonDetails);
+            // _comparisonFrame
+            this._comparisonFrame.Name = "_comparisonFrame";
+            this._comparisonFrame.TabIndex = 0;
+            this._comparisonFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._comparisonFrame.Padding = new System.Windows.Forms.Padding(6);
+            this._comparison.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._comparisonFrame.Controls.Add(this._comparison);
+            this._comparisonPage.Controls.Add(this._comparisonFrame);
+            // _comparisonDetailsFrame
+            this._comparisonDetailsFrame.Name = "_comparisonDetailsFrame";
+            this._comparisonDetailsFrame.TabIndex = 0;
+            this._comparisonDetailsFrame.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this._comparisonDetailsFrame.Size = new System.Drawing.Size(810, 76);
+            this._comparisonDetailsFrame.Padding = new System.Windows.Forms.Padding(6);
+            this._comparisonDetails.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._comparisonDetailsFrame.Controls.Add(this._comparisonDetails);
+            this._comparisonPage.Controls.Add(this._comparisonDetailsFrame);
             this._comparisonPage.Text = "Comparison";
             this._comparisonPage.Padding = new System.Windows.Forms.Padding(6);
             //
             // _comparison
             //
             this._comparison.Name = "_comparison";
-            this._comparison.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._comparison.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._comparison.SmallImageList = this._rowHeight;
             this._comparison.FullRowSelect = true;
+            this._comparison.Resize += new System.EventHandler(this.TableResize);
             this._comparison.MultiSelect = false;
             this._comparison.HideSelection = false;
             this._comparison.ShowItemToolTips = true;
@@ -260,38 +341,62 @@
             // _comparisonDetails
             //
             this._comparisonDetails.Name = "_comparisonDetails";
-            this._comparisonDetails.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this._comparisonDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this._comparisonDetails.Multiline = true;
             this._comparisonDetails.ReadOnly = true;
             this._comparisonDetails.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._comparisonDetails.Size = new System.Drawing.Size(810, 82);
             this._comparisonDetails.Text = "Compare with Level simulates spots near existing markup with avoidance off. It does not change the level or your proposed spots.";
             //
             // _summary
             //
-            this._summary.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this._summary.Location = new System.Drawing.Point(0, 0);
+            this._summary.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this._summary.Multiline = true;
             this._summary.Name = "_summary";
             this._summary.ReadOnly = true;
-            this._summary.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._summary.Size = new System.Drawing.Size(844, 84);
-            this._summary.TabIndex = 2;
+            this._summary.ScrollBars = System.Windows.Forms.ScrollBars.None;
             //
             // _optionsPanel
             //
             this._optionsPanel.Controls.Add(this._searchSpacingLabel);
-            this._optionsPanel.Controls.Add(this._searchSpacing);
+            // _searchSpacingFrame
+            this._searchSpacingFrame.Name = "_searchSpacingFrame";
+            this._searchSpacingFrame.TabIndex = 1;
+            this._searchSpacingFrame.Location = new System.Drawing.Point(290, 36);
+            this._searchSpacingFrame.Size = new System.Drawing.Size(78, 29);
+            this._searchSpacing.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._searchSpacingFrame.Controls.Add(this._searchSpacing);
+            this._optionsPanel.Controls.Add(this._searchSpacingFrame);
             this._optionsPanel.Controls.Add(this._sweepSpacingLabel);
-            this._optionsPanel.Controls.Add(this._sweepSpacing);
+            // _sweepSpacingFrame
+            this._sweepSpacingFrame.Name = "_sweepSpacingFrame";
+            this._sweepSpacingFrame.TabIndex = 3;
+            this._sweepSpacingFrame.Location = new System.Drawing.Point(290, 67);
+            this._sweepSpacingFrame.Size = new System.Drawing.Size(78, 29);
+            this._sweepSpacing.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._sweepSpacingFrame.Controls.Add(this._sweepSpacing);
+            this._optionsPanel.Controls.Add(this._sweepSpacingFrame);
             this._optionsPanel.Controls.Add(this._highCoverSpacingLabel);
-            this._optionsPanel.Controls.Add(this._highCoverSpacing);
+            // _highCoverSpacingFrame
+            this._highCoverSpacingFrame.Name = "_highCoverSpacingFrame";
+            this._highCoverSpacingFrame.TabIndex = 5;
+            this._highCoverSpacingFrame.Location = new System.Drawing.Point(290, 98);
+            this._highCoverSpacingFrame.Size = new System.Drawing.Size(78, 29);
+            this._highCoverSpacing.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._highCoverSpacingFrame.Controls.Add(this._highCoverSpacing);
+            this._optionsPanel.Controls.Add(this._highCoverSpacingFrame);
             this._optionsPanel.Controls.Add(this._search);
             this._optionsPanel.Controls.Add(this._sweep);
             this._optionsPanel.Controls.Add(this._highCover);
             this._optionsPanel.Controls.Add(this._lowCover);
             this._optionsPanel.Controls.Add(this._lowCoverSpacingLabel);
-            this._optionsPanel.Controls.Add(this._lowCoverSpacing);
+            // _lowCoverSpacingFrame
+            this._lowCoverSpacingFrame.Name = "_lowCoverSpacingFrame";
+            this._lowCoverSpacingFrame.TabIndex = 7;
+            this._lowCoverSpacingFrame.Location = new System.Drawing.Point(290, 129);
+            this._lowCoverSpacingFrame.Size = new System.Drawing.Size(78, 29);
+            this._lowCoverSpacing.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._lowCoverSpacingFrame.Controls.Add(this._lowCoverSpacing);
+            this._optionsPanel.Controls.Add(this._lowCoverSpacingFrame);
             this._optionsPanel.Controls.Add(this._corpseTraps);
             this._optionsPanel.Controls.Add(this._keepClear);
             this._optionsPanel.Controls.Add(this._indoors);
@@ -299,20 +404,38 @@
             this._optionsPanel.Controls.Add(this._intoLabel);
             this._optionsPanel.Controls.Add(this._useShown);
             this._optionsPanel.Controls.Add(this._useRoot);
+            this._optionsPanel.Controls.Add(this._typesTitle);
+            this._typesTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this._typesTitle.AutoSize = true;
+            this._typesTitle.Name = "_typesTitle";
+            this._typesTitle.Location = new System.Drawing.Point(18, 14);
+            this._typesTitle.Text = "MARKUP TYPE";
+            this._optionsPanel.Controls.Add(this._spacingTitle);
+            this._spacingTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this._spacingTitle.AutoSize = true;
+            this._spacingTitle.Name = "_spacingTitle";
+            this._spacingTitle.Location = new System.Drawing.Point(289, 14);
+            this._spacingTitle.Text = "SPACING";
+            this._optionsPanel.Controls.Add(this._filtersTitle);
+            this._filtersTitle.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
+            this._filtersTitle.AutoSize = true;
+            this._filtersTitle.Name = "_filtersTitle";
+            this._filtersTitle.Location = new System.Drawing.Point(466, 14);
+            this._filtersTitle.Text = "FILTERS";
             this._optionsPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this._optionsPanel.Location = new System.Drawing.Point(0, 0);
             this._optionsPanel.Name = "_optionsPanel";
             this._optionsPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 0);
-            this._optionsPanel.Size = new System.Drawing.Size(844, 198);
+            this._optionsPanel.Size = new System.Drawing.Size(866, 202);
             this._optionsPanel.TabIndex = 0;
             //
             // _searchSpacingLabel
             //
             this._searchSpacingLabel.AutoSize = true;
-            this._searchSpacingLabel.Location = new System.Drawing.Point(244, 12);
+            this._searchSpacingLabel.Location = new System.Drawing.Point(376, 42);
             this._searchSpacingLabel.Name = "_searchSpacingLabel";
             this._searchSpacingLabel.TabIndex = 0;
-            this._searchSpacingLabel.Text = "Spacing (m):";
+            this._searchSpacingLabel.Text = "m";
             //
             // _searchSpacing
             //
@@ -322,7 +445,6 @@
             0,
             0,
             65536});
-            this._searchSpacing.Location = new System.Drawing.Point(330, 8);
             this._searchSpacing.Maximum = new decimal(new int[] {
             50,
             0,
@@ -335,8 +457,6 @@
             0});
             this._searchSpacing.Name = "_searchSpacing";
             this._searchSpacing.ValueChanged += new System.EventHandler(this.SearchSettingsChanged);
-            this._searchSpacing.Size = new System.Drawing.Size(60, 20);
-            this._searchSpacing.TabIndex = 1;
             this._searchSpacing.Value = new decimal(new int[] {
             1,
             0,
@@ -346,10 +466,10 @@
             // _sweepSpacingLabel
             //
             this._sweepSpacingLabel.AutoSize = true;
-            this._sweepSpacingLabel.Location = new System.Drawing.Point(244, 40);
+            this._sweepSpacingLabel.Location = new System.Drawing.Point(376, 73);
             this._sweepSpacingLabel.Name = "_sweepSpacingLabel";
             this._sweepSpacingLabel.TabIndex = 2;
-            this._sweepSpacingLabel.Text = "Spacing (m):";
+            this._sweepSpacingLabel.Text = "m";
             //
             // _sweepSpacing
             //
@@ -359,7 +479,6 @@
             0,
             0,
             65536});
-            this._sweepSpacing.Location = new System.Drawing.Point(330, 36);
             this._sweepSpacing.Maximum = new decimal(new int[] {
             50,
             0,
@@ -372,8 +491,6 @@
             0});
             this._sweepSpacing.Name = "_sweepSpacing";
             this._sweepSpacing.ValueChanged += new System.EventHandler(this.SearchSettingsChanged);
-            this._sweepSpacing.Size = new System.Drawing.Size(60, 20);
-            this._sweepSpacing.TabIndex = 3;
             this._sweepSpacing.Value = new decimal(new int[] {
             1,
             0,
@@ -383,10 +500,10 @@
             // _highCoverSpacingLabel
             //
             this._highCoverSpacingLabel.AutoSize = true;
-            this._highCoverSpacingLabel.Location = new System.Drawing.Point(244, 68);
+            this._highCoverSpacingLabel.Location = new System.Drawing.Point(376, 104);
             this._highCoverSpacingLabel.Name = "_highCoverSpacingLabel";
             this._highCoverSpacingLabel.TabIndex = 4;
-            this._highCoverSpacingLabel.Text = "Spacing (m):";
+            this._highCoverSpacingLabel.Text = "m";
             //
             // _highCoverSpacing
             //
@@ -396,7 +513,6 @@
             0,
             0,
             65536});
-            this._highCoverSpacing.Location = new System.Drawing.Point(330, 64);
             this._highCoverSpacing.Maximum = new decimal(new int[] {
             50,
             0,
@@ -409,8 +525,6 @@
             0});
             this._highCoverSpacing.Name = "_highCoverSpacing";
             this._highCoverSpacing.ValueChanged += new System.EventHandler(this.SearchSettingsChanged);
-            this._highCoverSpacing.Size = new System.Drawing.Size(60, 20);
-            this._highCoverSpacing.TabIndex = 5;
             this._highCoverSpacing.Value = new decimal(new int[] {
             1,
             0,
@@ -419,55 +533,59 @@
             //
             // _search
             //
-            this._search.AutoSize = true;
+            this._search.AutoSize = false;
             this._search.Checked = true;
             this._search.CheckState = System.Windows.Forms.CheckState.Checked;
-            this._search.Location = new System.Drawing.Point(8, 10);
+            this._search.Location = new System.Drawing.Point(18, 39);
+            this._search.Size = new System.Drawing.Size(238, 24);
             this._search.Name = "_search";
             this._search.CheckedChanged += new System.EventHandler(this.MarkupTypesChanged);
-            this._search.TabIndex = 6;
+            this._search.TabIndex = 0;
             this._search.Text = "Search jobs";
             this._tips.SetToolTip(this._search, "Spots an NPC that has lost its target searches at (the alien\'s systematic search).");
             //
             // _sweep
             //
-            this._sweep.AutoSize = true;
+            this._sweep.AutoSize = false;
             this._sweep.Checked = true;
             this._sweep.CheckState = System.Windows.Forms.CheckState.Checked;
-            this._sweep.Location = new System.Drawing.Point(8, 38);
+            this._sweep.Location = new System.Drawing.Point(18, 70);
+            this._sweep.Size = new System.Drawing.Size(238, 24);
             this._sweep.Name = "_sweep";
             this._sweep.CheckedChanged += new System.EventHandler(this.MarkupTypesChanged);
-            this._sweep.TabIndex = 7;
+            this._sweep.TabIndex = 2;
             this._sweep.Text = "Area sweep jobs";
             this._tips.SetToolTip(this._sweep, "Spots an NPC sweeps over while it hunts (the alien stalking).");
             //
             // _highCover
             //
-            this._highCover.AutoSize = true;
-            this._highCover.Location = new System.Drawing.Point(8, 66);
+            this._highCover.AutoSize = false;
+            this._highCover.Location = new System.Drawing.Point(18, 101);
+            this._highCover.Size = new System.Drawing.Size(238, 24);
             this._highCover.Name = "_highCover";
             this._highCover.CheckedChanged += new System.EventHandler(this.MarkupTypesChanged);
-            this._highCover.TabIndex = 8;
-            this._highCover.Text = "Melee cover (high)";
+            this._highCover.TabIndex = 4;
+            this._highCover.Text = "High melee cover";
             this._tips.SetToolTip(this._highCover, "Where an android grabs the player and throws them against a wall: only levels with androids need it.");
             //
             // _lowCover
             //
-            this._lowCover.AutoSize = true;
-            this._lowCover.Location = new System.Drawing.Point(8, 94);
+            this._lowCover.AutoSize = false;
+            this._lowCover.Location = new System.Drawing.Point(18, 132);
+            this._lowCover.Size = new System.Drawing.Size(238, 24);
             this._lowCover.Name = "_lowCover";
             this._lowCover.CheckedChanged += new System.EventHandler(this.MarkupTypesChanged);
-            this._lowCover.TabIndex = 15;
-            this._lowCover.Text = "Melee cover (low)";
+            this._lowCover.TabIndex = 6;
+            this._lowCover.Text = "Low melee cover";
             this._tips.SetToolTip(this._lowCover, "Where an android grabs the player and throws them onto a desk, bed or counter: only levels with androids need it.");
             //
             // _lowCoverSpacingLabel
             //
             this._lowCoverSpacingLabel.AutoSize = true;
-            this._lowCoverSpacingLabel.Location = new System.Drawing.Point(244, 96);
+            this._lowCoverSpacingLabel.Location = new System.Drawing.Point(376, 135);
             this._lowCoverSpacingLabel.Name = "_lowCoverSpacingLabel";
             this._lowCoverSpacingLabel.TabIndex = 16;
-            this._lowCoverSpacingLabel.Text = "Spacing (m):";
+            this._lowCoverSpacingLabel.Text = "m";
             //
             // _lowCoverSpacing
             //
@@ -477,7 +595,6 @@
             0,
             0,
             65536});
-            this._lowCoverSpacing.Location = new System.Drawing.Point(330, 92);
             this._lowCoverSpacing.Maximum = new decimal(new int[] {
             50,
             0,
@@ -490,8 +607,6 @@
             0});
             this._lowCoverSpacing.Name = "_lowCoverSpacing";
             this._lowCoverSpacing.ValueChanged += new System.EventHandler(this.SearchSettingsChanged);
-            this._lowCoverSpacing.Size = new System.Drawing.Size(60, 20);
-            this._lowCoverSpacing.TabIndex = 17;
             this._lowCoverSpacing.Value = new decimal(new int[] {
             1,
             0,
@@ -500,22 +615,24 @@
             //
             // _corpseTraps
             //
-            this._corpseTraps.AutoSize = true;
+            this._corpseTraps.AutoSize = false;
             this._corpseTraps.Checked = true;
             this._corpseTraps.CheckState = System.Windows.Forms.CheckState.Checked;
-            this._corpseTraps.Location = new System.Drawing.Point(8, 122);
+            this._corpseTraps.Location = new System.Drawing.Point(18, 163);
+            this._corpseTraps.Size = new System.Drawing.Size(238, 24);
             this._corpseTraps.Name = "_corpseTraps";
             this._corpseTraps.CheckedChanged += new System.EventHandler(this.MarkupTypesChanged);
-            this._corpseTraps.TabIndex = 18;
+            this._corpseTraps.TabIndex = 8;
             this._corpseTraps.Text = "Corpse traps for androids playing dead";
             this._tips.SetToolTip(this._corpseTraps, "Find up to three traps per android playing dead. Traps are placed in the selected destination. Avoid existing markup skips androids with traps within 2 m.");
             //
             // _keepClear
             //
-            this._keepClear.AutoSize = true;
+            this._keepClear.AutoSize = false;
             this._keepClear.Checked = true;
             this._keepClear.CheckState = System.Windows.Forms.CheckState.Checked;
-            this._keepClear.Location = new System.Drawing.Point(450, 10);
+            this._keepClear.Location = new System.Drawing.Point(466, 39);
+            this._keepClear.Size = new System.Drawing.Size(290, 24);
             this._keepClear.Name = "_keepClear";
             this._keepClear.CheckedChanged += new System.EventHandler(this.SearchSettingsChanged);
             this._keepClear.TabIndex = 9;
@@ -524,8 +641,9 @@
             //
             // _indoors
             //
-            this._indoors.AutoSize = true;
-            this._indoors.Location = new System.Drawing.Point(450, 38);
+            this._indoors.AutoSize = false;
+            this._indoors.Location = new System.Drawing.Point(466, 70);
+            this._indoors.Size = new System.Drawing.Size(290, 24);
             this._indoors.Name = "_indoors";
             this._indoors.CheckedChanged += new System.EventHandler(this.SearchSettingsChanged);
             this._indoors.TabIndex = 10;
@@ -534,36 +652,39 @@
             //
             // _intoCaption
             //
+            this._intoCaption.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold);
             this._intoCaption.AutoSize = true;
-            this._intoCaption.Location = new System.Drawing.Point(8, 160);
+            this._intoCaption.Location = new System.Drawing.Point(466, 101);
             this._intoCaption.Name = "_intoCaption";
             this._intoCaption.TabIndex = 11;
-            this._intoCaption.Text = "Destination:";
+            this._intoCaption.Text = "DESTINATION";
             //
             // _intoLabel
             //
             this._intoLabel.UseMnemonic = false;
             this._intoLabel.AutoEllipsis = true;
-            this._intoLabel.Location = new System.Drawing.Point(110, 160);
+            this._intoLabel.Location = new System.Drawing.Point(466, 124);
             this._intoLabel.Name = "_intoLabel";
-            this._intoLabel.Size = new System.Drawing.Size(360, 18);
+            this._intoLabel.Size = new System.Drawing.Size(334, 21);
             this._intoLabel.TabIndex = 12;
             //
             // _useShown
             //
-            this._useShown.AutoSize = true;
-            this._useShown.Location = new System.Drawing.Point(476, 154);
+            this._useShown.AutoSize = false;
+            this._useShown.Location = new System.Drawing.Point(465, 150);
+            this._useShown.Size = new System.Drawing.Size(168, 32);
             this._useShown.Name = "_useShown";
-            this._useShown.TabIndex = 13;
+            this._useShown.TabIndex = 11;
             this._useShown.Text = "Use open composite";
             this._useShown.Click += new System.EventHandler(this._useShown_Click);
             //
             // _useRoot
             //
-            this._useRoot.AutoSize = true;
-            this._useRoot.Location = new System.Drawing.Point(620, 154);
+            this._useRoot.AutoSize = false;
+            this._useRoot.Location = new System.Drawing.Point(641, 150);
+            this._useRoot.Size = new System.Drawing.Size(106, 32);
             this._useRoot.Name = "_useRoot";
-            this._useRoot.TabIndex = 14;
+            this._useRoot.TabIndex = 12;
             this._useRoot.Text = "Use root";
             this._useRoot.Click += new System.EventHandler(this._useRoot_Click);
             //
@@ -579,13 +700,12 @@
             this._colFacing,
             this._colWall,
             this._colAndroid});
-            this._spots.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._spots.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._spots.SmallImageList = this._rowHeight;
             this._spots.FullRowSelect = true;
+            this._spots.Resize += new System.EventHandler(this.TableResize);
             this._spots.HideSelection = false;
-            this._spots.Location = new System.Drawing.Point(0, 282);
             this._spots.Name = "_spots";
-            this._spots.Size = new System.Drawing.Size(844, 283);
-            this._spots.TabIndex = 0;
             this._spots.View = System.Windows.Forms.View.Details;
             this._spots.ItemChecked += new System.Windows.Forms.ItemCheckedEventHandler(this._spots_ItemChecked);
             //
@@ -634,27 +754,28 @@
             this._bottomPanel.Location = new System.Drawing.Point(0, 565);
             this._bottomPanel.Name = "_bottomPanel";
             this._bottomPanel.Padding = new System.Windows.Forms.Padding(8);
-            this._bottomPanel.Size = new System.Drawing.Size(844, 92);
+            this._bottomPanel.Size = new System.Drawing.Size(866, 92);
             this._bottomPanel.TabIndex = 3;
-            this._bottomPanel.Resize += new System.EventHandler(this._bottomPanel_Resize);
+            this._optionsPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.OptionsPaint);
             //
             // _status
             //
             this._status.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this._status.Location = new System.Drawing.Point(8, 4);
+            this._status.Location = new System.Drawing.Point(18, 6);
             this._status.Name = "_status";
-            this._status.Size = new System.Drawing.Size(828, 48);
+            this._status.Size = new System.Drawing.Size(830, 38);
             this._status.UseMnemonic = false;
             this._status.TabIndex = 0;
-            this._status.Text = "Choose markup types and a destination, then use Find Spots to preview placements on the last built navmesh.";
+            this._status.Text = "Find Spots previews placements on the last built navmesh. Review the spots before placing them.";
             //
             // _find
             //
+            this._find.Primary = true;
             this._find.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this._find.Location = new System.Drawing.Point(8, 58);
+            this._find.Location = new System.Drawing.Point(16, 46);
+            this._find.Size = new System.Drawing.Size(132, 34);
             this._find.Name = "_find";
-            this._find.Size = new System.Drawing.Size(110, 28);
             this._find.TabIndex = 1;
             this._find.Text = "Find Spots";
             this._find.Click += new System.EventHandler(this._find_Click);
@@ -662,20 +783,21 @@
             // _compare
             //
             this._compare.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this._compare.Location = new System.Drawing.Point(126, 58);
+            this._compare.Location = new System.Drawing.Point(155, 46);
+            this._compare.Size = new System.Drawing.Size(178, 34);
             this._compare.Name = "_compare";
-            this._compare.Size = new System.Drawing.Size(190, 28);
             this._compare.TabIndex = 2;
             this._compare.Text = "Compare with Level";
             this._compare.Click += new System.EventHandler(this._compare_Click);
             //
             // _place
             //
+            this._place.Primary = true;
             this._place.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this._place.Enabled = false;
-            this._place.Location = new System.Drawing.Point(676, 58);
+            this._place.Location = new System.Drawing.Point(666, 46);
+            this._place.Size = new System.Drawing.Size(184, 34);
             this._place.Name = "_place";
-            this._place.Size = new System.Drawing.Size(160, 28);
             this._place.TabIndex = 3;
             this._place.Text = "Place Selected";
             this._place.Click += new System.EventHandler(this._place_Click);
@@ -683,13 +805,22 @@
             // AIMarkupWindow
             //
             this.AcceptButton = this._find;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(866, 36);
+            this._titleBar.TabStop = false;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(844, 657);
+            this.ClientSize = new System.Drawing.Size(866, 712);
             this.Controls.Add(this._results);
             this.Controls.Add(this._optionsPanel);
             this.Controls.Add(this._bottomPanel);
-            this.MinimumSize = new System.Drawing.Size(790, 576);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(842, 629);
             this.Name = "AIMarkupWindow";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -701,14 +832,33 @@
             ((System.ComponentModel.ISupportInitialize)(this._highCoverSpacing)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this._lowCoverSpacing)).EndInit();
             this._bottomPanel.ResumeLayout(false);
+            this._overviewFrame.ResumeLayout(false);
+            this._overviewFrame.PerformLayout();
+            this._comparisonFrame.ResumeLayout(false);
+            this._comparisonFrame.PerformLayout();
+            this._spotsFrame.ResumeLayout(false);
+            this._spotsFrame.PerformLayout();
+            this._comparisonDetailsFrame.ResumeLayout(false);
+            this._comparisonDetailsFrame.PerformLayout();
+            this._summaryFrame.ResumeLayout(false);
+            this._summaryFrame.PerformLayout();
+            this._searchSpacingFrame.ResumeLayout(false);
+            this._searchSpacingFrame.PerformLayout();
+            this._sweepSpacingFrame.ResumeLayout(false);
+            this._sweepSpacingFrame.PerformLayout();
+            this._highCoverSpacingFrame.ResumeLayout(false);
+            this._highCoverSpacingFrame.PerformLayout();
+            this._lowCoverSpacingFrame.ResumeLayout(false);
+            this._lowCoverSpacingFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
-        private System.Windows.Forms.TabControl _results;
+        private OpenCAGE.Theming.OCTabControl _results;
         private System.Windows.Forms.TabPage _overviewPage;
         private System.Windows.Forms.ListView _overview;
         private System.Windows.Forms.ColumnHeader _overviewColumn0;
@@ -718,8 +868,8 @@
         private System.Windows.Forms.ColumnHeader _overviewColumn4;
         private System.Windows.Forms.TabPage _spotsPage;
         private System.Windows.Forms.Panel _selectionBar;
-        private System.Windows.Forms.Button _all;
-        private System.Windows.Forms.Button _none;
+        private OpenCAGE.Theming.OCButton _all;
+        private OpenCAGE.Theming.OCButton _none;
         private System.Windows.Forms.Label _selectionCount;
         private System.Windows.Forms.TabPage _comparisonPage;
         private System.Windows.Forms.ListView _comparison;
@@ -739,20 +889,20 @@
         private System.Windows.Forms.NumericUpDown _sweepSpacing;
         private System.Windows.Forms.Label _highCoverSpacingLabel;
         private System.Windows.Forms.NumericUpDown _highCoverSpacing;
-        private System.Windows.Forms.CheckBox _search;
-        private System.Windows.Forms.CheckBox _sweep;
-        private System.Windows.Forms.CheckBox _highCover;
-        private System.Windows.Forms.CheckBox _lowCover;
+        private OpenCAGE.Theming.OCCheckBox _search;
+        private OpenCAGE.Theming.OCCheckBox _sweep;
+        private OpenCAGE.Theming.OCCheckBox _highCover;
+        private OpenCAGE.Theming.OCCheckBox _lowCover;
         private System.Windows.Forms.Label _lowCoverSpacingLabel;
         private System.Windows.Forms.NumericUpDown _lowCoverSpacing;
-        private System.Windows.Forms.CheckBox _corpseTraps;
+        private OpenCAGE.Theming.OCCheckBox _corpseTraps;
         private System.Windows.Forms.ColumnHeader _colAndroid;
-        private System.Windows.Forms.CheckBox _keepClear;
-        private System.Windows.Forms.CheckBox _indoors;
+        private OpenCAGE.Theming.OCCheckBox _keepClear;
+        private OpenCAGE.Theming.OCCheckBox _indoors;
         private System.Windows.Forms.Label _intoCaption;
         private System.Windows.Forms.Label _intoLabel;
-        private System.Windows.Forms.Button _useShown;
-        private System.Windows.Forms.Button _useRoot;
+        private OpenCAGE.Theming.OCButton _useShown;
+        private OpenCAGE.Theming.OCButton _useRoot;
         private System.Windows.Forms.ListView _spots;
         private System.Windows.Forms.ColumnHeader _colNumber;
         private System.Windows.Forms.ColumnHeader _colKind;
@@ -762,9 +912,9 @@
         private System.Windows.Forms.ColumnHeader _colWall;
         private System.Windows.Forms.Panel _bottomPanel;
         private System.Windows.Forms.Label _status;
-        private System.Windows.Forms.Button _find;
-        private System.Windows.Forms.Button _compare;
-        private System.Windows.Forms.Button _place;
+        private OpenCAGE.Theming.OCButton _find;
+        private OpenCAGE.Theming.OCButton _compare;
+        private OpenCAGE.Theming.OCButton _place;
         private System.Windows.Forms.ToolTip _tips;
     }
 }

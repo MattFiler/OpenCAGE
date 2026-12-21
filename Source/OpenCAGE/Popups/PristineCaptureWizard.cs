@@ -19,7 +19,7 @@ namespace OpenCAGE.Popups
      *
      * After this the install looks exactly as it did, but OpenCAGE holds the original of every changed file - so the
      * user's changes can be combined with mods, exported as small patches, and always cleanly put back. */
-    public partial class PristineCaptureWizard : Form
+    public partial class PristineCaptureWizard : OCGalleryWindow
     {
         private readonly ScanResult _scan;
         /* Files without an original: what this is for */
@@ -39,6 +39,7 @@ namespace OpenCAGE.Popups
             _keep = changed.Concat(scan.WithStatus(FileStatus.Managed)).Distinct().OrderBy(o => o).ToList();
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             Theming.ThemeManager.ApplyToForm(this);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/installing-mods/");

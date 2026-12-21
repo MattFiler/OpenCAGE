@@ -15,7 +15,13 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
-            this.tabKinds = new System.Windows.Forms.TabControl();
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.setListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.setSearchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.clipListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.contextBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.clipSearchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.tabKinds = new OpenCAGE.Theming.OCTabControl();
             this.tabCharacters = new System.Windows.Forms.TabPage();
             this.tabEnvironment = new System.Windows.Forms.TabPage();
             this.contentPanel = new System.Windows.Forms.Panel();
@@ -27,7 +33,7 @@ namespace OpenCAGE
             this.clipList = new System.Windows.Forms.ListView();
             this.contextPanel = new System.Windows.Forms.Panel();
             this.contextLabel = new System.Windows.Forms.Label();
-            this.contextBox = new System.Windows.Forms.ComboBox();
+            this.contextBox = new OpenCAGE.Theming.OCComboBox();
             this.clipSearchLabel = new System.Windows.Forms.Label();
             this.clipSearchBox = new System.Windows.Forms.TextBox();
             this.buttonPanel = new System.Windows.Forms.Panel();
@@ -35,14 +41,14 @@ namespace OpenCAGE
             this.actionsRow = new System.Windows.Forms.TableLayoutPanel();
             this.clipActionsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.actionsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.previewBtn = new System.Windows.Forms.Button();
-            this.metadataBtn = new System.Windows.Forms.Button();
-            this.replaceBtn = new System.Windows.Forms.Button();
-            this.deleteBtn = new System.Windows.Forms.Button();
-            this.importBtn = new System.Windows.Forms.Button();
-            this.exportBtn = new System.Windows.Forms.Button();
-            this.pickBtn = new System.Windows.Forms.Button();
-            this.statusStrip = new System.Windows.Forms.StatusStrip();
+            this.previewBtn = new OpenCAGE.Theming.OCButton();
+            this.metadataBtn = new OpenCAGE.Theming.OCButton();
+            this.replaceBtn = new OpenCAGE.Theming.OCButton();
+            this.deleteBtn = new OpenCAGE.Theming.OCButton();
+            this.importBtn = new OpenCAGE.Theming.OCButton();
+            this.exportBtn = new OpenCAGE.Theming.OCButton();
+            this.pickBtn = new OpenCAGE.Theming.OCButton();
+            this.statusStrip = new OpenCAGE.Theming.OCStatusStrip();
             this.statusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.tabKinds.SuspendLayout();
             this.contentPanel.SuspendLayout();
@@ -57,6 +63,11 @@ namespace OpenCAGE
             this.clipActionsPanel.SuspendLayout();
             this.actionsPanel.SuspendLayout();
             this.statusStrip.SuspendLayout();
+            this.setListFrame.SuspendLayout();
+            this.setSearchBoxFrame.SuspendLayout();
+            this.clipListFrame.SuspendLayout();
+            this.contextBoxFrame.SuspendLayout();
+            this.clipSearchBoxFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // tabKinds
@@ -107,10 +118,30 @@ namespace OpenCAGE
             this.splitLists.Location = new System.Drawing.Point(0, 0);
             this.splitLists.Name = "splitLists";
             this.splitLists.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.splitLists.Panel1.Controls.Add(this.setList);
+            // setListFrame
+            this.setListFrame.Name = "setListFrame";
+            this.setListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.setListFrame.Location = new System.Drawing.Point(0, 28);
+            this.setListFrame.Size = new System.Drawing.Size(986, 182);
+            this.setListFrame.TabIndex = 1;
+            this.setListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.setList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.setList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.setListFrame.Controls.Add(this.setList);
+            this.splitLists.Panel1.Controls.Add(this.setListFrame);
             this.splitLists.Panel1.Controls.Add(this.setSearchPanel);
             this.splitLists.Panel1MinSize = 90;
-            this.splitLists.Panel2.Controls.Add(this.clipList);
+            // clipListFrame
+            this.clipListFrame.Name = "clipListFrame";
+            this.clipListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.clipListFrame.Location = new System.Drawing.Point(0, 30);
+            this.clipListFrame.Size = new System.Drawing.Size(986, 296);
+            this.clipListFrame.TabIndex = 3;
+            this.clipListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.clipList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.clipList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.clipListFrame.Controls.Add(this.clipList);
+            this.splitLists.Panel2.Controls.Add(this.clipListFrame);
             this.splitLists.Panel2.Controls.Add(this.contextPanel);
             this.splitLists.Panel2MinSize = 120;
             this.splitLists.Size = new System.Drawing.Size(986, 508);
@@ -119,20 +150,26 @@ namespace OpenCAGE
             //
             // setList
             //
-            this.setList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.setList.FullRowSelect = true;
             this.setList.HideSelection = false;
-            this.setList.Location = new System.Drawing.Point(0, 28);
             this.setList.MultiSelect = false;
             this.setList.Name = "setList";
-            this.setList.Size = new System.Drawing.Size(986, 182);
-            this.setList.TabIndex = 1;
             this.setList.UseCompatibleStateImageBehavior = false;
             this.setList.View = System.Windows.Forms.View.Details;
             //
             // setSearchPanel
             //
-            this.setSearchPanel.Controls.Add(this.setSearchBox);
+            // setSearchBoxFrame
+            this.setSearchBoxFrame.Name = "setSearchBoxFrame";
+            this.setSearchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right))));
+            this.setSearchBoxFrame.Location = new System.Drawing.Point(40, 3);
+            this.setSearchBoxFrame.Size = new System.Drawing.Size(300, 20);
+            this.setSearchBoxFrame.TabIndex = 1;
+            this.setSearchBox.Size = new System.Drawing.Size(300, 20);
+            this.setSearchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.setSearchBoxFrame.Controls.Add(this.setSearchBox);
+            this.setSearchPanel.Controls.Add(this.setSearchBoxFrame);
             this.setSearchPanel.Controls.Add(this.setSearchLabel);
             this.setSearchPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.setSearchPanel.Location = new System.Drawing.Point(0, 0);
@@ -152,30 +189,38 @@ namespace OpenCAGE
             //
             // setSearchBox
             //
-            this.setSearchBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right))));
-            this.setSearchBox.Location = new System.Drawing.Point(40, 3);
             this.setSearchBox.Name = "setSearchBox";
-            this.setSearchBox.Size = new System.Drawing.Size(300, 20);
-            this.setSearchBox.TabIndex = 1;
             //
             // clipList
             //
-            this.clipList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.clipList.FullRowSelect = true;
             this.clipList.HideSelection = false;
-            this.clipList.Location = new System.Drawing.Point(0, 30);
             this.clipList.Name = "clipList";
-            this.clipList.Size = new System.Drawing.Size(986, 296);
-            this.clipList.TabIndex = 3;
             this.clipList.UseCompatibleStateImageBehavior = false;
             this.clipList.View = System.Windows.Forms.View.Details;
             //
             // contextPanel
             //
-            this.contextPanel.Controls.Add(this.clipSearchBox);
+            // clipSearchBoxFrame
+            this.clipSearchBoxFrame.Name = "clipSearchBoxFrame";
+            this.clipSearchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right))));
+            this.clipSearchBoxFrame.Location = new System.Drawing.Point(410, 2);
+            this.clipSearchBoxFrame.Size = new System.Drawing.Size(570, 24);
+            this.clipSearchBoxFrame.TabIndex = 3;
+            this.clipSearchBox.Size = new System.Drawing.Size(570, 20);
+            this.clipSearchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.clipSearchBoxFrame.Controls.Add(this.clipSearchBox);
+            this.contextPanel.Controls.Add(this.clipSearchBoxFrame);
             this.contextPanel.Controls.Add(this.clipSearchLabel);
-            this.contextPanel.Controls.Add(this.contextBox);
+            // contextBoxFrame
+            this.contextBoxFrame.Name = "contextBoxFrame";
+            this.contextBoxFrame.Location = new System.Drawing.Point(56, 2);
+            this.contextBoxFrame.Size = new System.Drawing.Size(300, 25);
+            this.contextBoxFrame.TabIndex = 1;
+            this.contextBox.Size = new System.Drawing.Size(300, 21);
+            this.contextBoxFrame.Controls.Add(this.contextBox);
+            this.contextPanel.Controls.Add(this.contextBoxFrame);
             this.contextPanel.Controls.Add(this.contextLabel);
             this.contextPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.contextPanel.Location = new System.Drawing.Point(0, 0);
@@ -197,10 +242,7 @@ namespace OpenCAGE
             //
             this.contextBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.contextBox.Enabled = false;
-            this.contextBox.Location = new System.Drawing.Point(56, 4);
             this.contextBox.Name = "contextBox";
-            this.contextBox.Size = new System.Drawing.Size(300, 21);
-            this.contextBox.TabIndex = 1;
             //
             // clipSearchLabel
             //
@@ -213,12 +255,7 @@ namespace OpenCAGE
             //
             // clipSearchBox
             //
-            this.clipSearchBox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right))));
-            this.clipSearchBox.Location = new System.Drawing.Point(410, 4);
             this.clipSearchBox.Name = "clipSearchBox";
-            this.clipSearchBox.Size = new System.Drawing.Size(570, 20);
-            this.clipSearchBox.TabIndex = 3;
             //
             // buttonPanel
             //
@@ -365,10 +402,18 @@ namespace OpenCAGE
             //
             // EditAnimations
             //
-            this.ClientSize = new System.Drawing.Size(1000, 640);
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1000, 36);
+            this._titleBar.TabStop = false;
+            this.ClientSize = new System.Drawing.Size(1000, 676);
             this.Controls.Add(this.tabKinds);
             this.Controls.Add(this.statusStrip);
-            this.MinimumSize = new System.Drawing.Size(820, 500);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(820, 505);
             this.Name = "EditAnimations";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Animations";
@@ -389,13 +434,29 @@ namespace OpenCAGE
             this.actionsPanel.ResumeLayout(false);
             this.statusStrip.ResumeLayout(false);
             this.statusStrip.PerformLayout();
+            this.setListFrame.ResumeLayout(false);
+            this.setListFrame.PerformLayout();
+            this.setSearchBoxFrame.ResumeLayout(false);
+            this.setSearchBoxFrame.PerformLayout();
+            this.clipListFrame.ResumeLayout(false);
+            this.clipListFrame.PerformLayout();
+            this.contextBoxFrame.ResumeLayout(false);
+            this.contextBoxFrame.PerformLayout();
+            this.clipSearchBoxFrame.ResumeLayout(false);
+            this.clipSearchBoxFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame setListFrame;
+        private OpenCAGE.Theming.OCInputFrame setSearchBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame clipListFrame;
+        private OpenCAGE.Theming.OCInputFrame contextBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame clipSearchBoxFrame;
 
-        private System.Windows.Forms.TabControl tabKinds;
+        private OpenCAGE.Theming.OCTabControl tabKinds;
         private System.Windows.Forms.TabPage tabCharacters;
         private System.Windows.Forms.TabPage tabEnvironment;
         private System.Windows.Forms.Panel contentPanel;
@@ -407,22 +468,22 @@ namespace OpenCAGE
         private System.Windows.Forms.ListView clipList;
         private System.Windows.Forms.Panel contextPanel;
         private System.Windows.Forms.Label contextLabel;
-        private System.Windows.Forms.ComboBox contextBox;
+        private OpenCAGE.Theming.OCComboBox contextBox;
         private System.Windows.Forms.Label clipSearchLabel;
         private System.Windows.Forms.TextBox clipSearchBox;
         private System.Windows.Forms.Panel buttonPanel;
         private System.Windows.Forms.Label summaryLabel;
-        private System.Windows.Forms.Button pickBtn;
-        private System.Windows.Forms.Button previewBtn;
-        private System.Windows.Forms.Button exportBtn;
-        private System.Windows.Forms.Button importBtn;
+        private OpenCAGE.Theming.OCButton pickBtn;
+        private OpenCAGE.Theming.OCButton previewBtn;
+        private OpenCAGE.Theming.OCButton exportBtn;
+        private OpenCAGE.Theming.OCButton importBtn;
         private System.Windows.Forms.TableLayoutPanel actionsRow;
         private System.Windows.Forms.FlowLayoutPanel clipActionsPanel;
         private System.Windows.Forms.FlowLayoutPanel actionsPanel;
-        private System.Windows.Forms.Button replaceBtn;
-        private System.Windows.Forms.Button metadataBtn;
-        private System.Windows.Forms.Button deleteBtn;
-        private System.Windows.Forms.StatusStrip statusStrip;
+        private OpenCAGE.Theming.OCButton replaceBtn;
+        private OpenCAGE.Theming.OCButton metadataBtn;
+        private OpenCAGE.Theming.OCButton deleteBtn;
+        private OpenCAGE.Theming.OCStatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel statusLabel;
     }
 }

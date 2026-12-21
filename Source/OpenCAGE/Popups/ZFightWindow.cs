@@ -22,7 +22,7 @@ namespace OpenCAGE.Popups
     /// Editor > Level Tools) or inside one model (a model's right-click in the Model Editor). Fix pushes one surface out until they are the clearance apart, as one undo step
     /// (find_z_fighting / fix_z_fighting do the same).
     /// </summary>
-    public partial class ZFightWindow : BaseWindow
+    public partial class ZFightWindow : OCGalleryWindow
     {
         private readonly Models.CS2 _model;
         private readonly Action _modelChanged;
@@ -42,6 +42,7 @@ namespace OpenCAGE.Popups
         private ZFightWindow(Models.CS2 model, Action modelChanged) : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _model = model;
             _modelChanged = modelChanged;
             Latest = this;

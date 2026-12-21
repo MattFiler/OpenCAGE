@@ -28,6 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.visual_sense_stance_effect_lower_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.visual_sense_stance_effect_upper_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.visual_sense_exposure_effect_lower_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.visual_sense_exposure_effect_upper_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
             this.visual_sense_stance_effect_lower_modifier = new System.Windows.Forms.NumericUpDown();
             this.visual_sense_stance_effect_upper_modifier = new System.Windows.Forms.NumericUpDown();
             this.visual_sense_exposure_effect_lower_modifier = new System.Windows.Forms.NumericUpDown();
@@ -40,12 +44,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_stance_effect_upper_modifier)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_exposure_effect_lower_modifier)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_exposure_effect_upper_modifier)).BeginInit();
+            this.visual_sense_stance_effect_lower_modifierFrame.SuspendLayout();
+            this.visual_sense_stance_effect_upper_modifierFrame.SuspendLayout();
+            this.visual_sense_exposure_effect_lower_modifierFrame.SuspendLayout();
+            this.visual_sense_exposure_effect_upper_modifierFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // visual_sense_stance_effect_lower_modifier
             // 
             this.visual_sense_stance_effect_lower_modifier.DecimalPlaces = 2;
-            this.visual_sense_stance_effect_lower_modifier.Location = new System.Drawing.Point(218, 21);
             this.visual_sense_stance_effect_lower_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -57,13 +64,10 @@
             0,
             -2147483648});
             this.visual_sense_stance_effect_lower_modifier.Name = "visual_sense_stance_effect_lower_modifier";
-            this.visual_sense_stance_effect_lower_modifier.Size = new System.Drawing.Size(49, 20);
-            this.visual_sense_stance_effect_lower_modifier.TabIndex = 429;
             // 
             // visual_sense_stance_effect_upper_modifier
             // 
             this.visual_sense_stance_effect_upper_modifier.DecimalPlaces = 2;
-            this.visual_sense_stance_effect_upper_modifier.Location = new System.Drawing.Point(356, 21);
             this.visual_sense_stance_effect_upper_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -75,13 +79,10 @@
             0,
             -2147483648});
             this.visual_sense_stance_effect_upper_modifier.Name = "visual_sense_stance_effect_upper_modifier";
-            this.visual_sense_stance_effect_upper_modifier.Size = new System.Drawing.Size(49, 20);
-            this.visual_sense_stance_effect_upper_modifier.TabIndex = 428;
             // 
             // visual_sense_exposure_effect_lower_modifier
             // 
             this.visual_sense_exposure_effect_lower_modifier.DecimalPlaces = 2;
-            this.visual_sense_exposure_effect_lower_modifier.Location = new System.Drawing.Point(9, 21);
             this.visual_sense_exposure_effect_lower_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -93,8 +94,6 @@
             0,
             -2147483648});
             this.visual_sense_exposure_effect_lower_modifier.Name = "visual_sense_exposure_effect_lower_modifier";
-            this.visual_sense_exposure_effect_lower_modifier.Size = new System.Drawing.Size(49, 20);
-            this.visual_sense_exposure_effect_lower_modifier.TabIndex = 421;
             // 
             // label2
             // 
@@ -108,7 +107,6 @@
             // visual_sense_exposure_effect_upper_modifier
             // 
             this.visual_sense_exposure_effect_upper_modifier.DecimalPlaces = 2;
-            this.visual_sense_exposure_effect_upper_modifier.Location = new System.Drawing.Point(147, 21);
             this.visual_sense_exposure_effect_upper_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -120,8 +118,6 @@
             0,
             -2147483648});
             this.visual_sense_exposure_effect_upper_modifier.Name = "visual_sense_exposure_effect_upper_modifier";
-            this.visual_sense_exposure_effect_upper_modifier.Size = new System.Drawing.Size(49, 20);
-            this.visual_sense_exposure_effect_upper_modifier.TabIndex = 420;
             // 
             // label4
             // 
@@ -154,26 +150,70 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.visual_sense_stance_effect_lower_modifier);
-            this.Controls.Add(this.visual_sense_stance_effect_upper_modifier);
+            // visual_sense_stance_effect_lower_modifierFrame
+            this.visual_sense_stance_effect_lower_modifierFrame.Name = "visual_sense_stance_effect_lower_modifierFrame";
+            this.visual_sense_stance_effect_lower_modifierFrame.Location = new System.Drawing.Point(218, 19);
+            this.visual_sense_stance_effect_lower_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.visual_sense_stance_effect_lower_modifierFrame.TabIndex = 429;
+            this.visual_sense_stance_effect_lower_modifier.Size = new System.Drawing.Size(49, 20);
+            this.visual_sense_stance_effect_lower_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.visual_sense_stance_effect_lower_modifierFrame.Controls.Add(this.visual_sense_stance_effect_lower_modifier);
+            this.Controls.Add(this.visual_sense_stance_effect_lower_modifierFrame);
+            // visual_sense_stance_effect_upper_modifierFrame
+            this.visual_sense_stance_effect_upper_modifierFrame.Name = "visual_sense_stance_effect_upper_modifierFrame";
+            this.visual_sense_stance_effect_upper_modifierFrame.Location = new System.Drawing.Point(356, 19);
+            this.visual_sense_stance_effect_upper_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.visual_sense_stance_effect_upper_modifierFrame.TabIndex = 428;
+            this.visual_sense_stance_effect_upper_modifier.Size = new System.Drawing.Size(49, 20);
+            this.visual_sense_stance_effect_upper_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.visual_sense_stance_effect_upper_modifierFrame.Controls.Add(this.visual_sense_stance_effect_upper_modifier);
+            this.Controls.Add(this.visual_sense_stance_effect_upper_modifierFrame);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.visual_sense_exposure_effect_lower_modifier);
+            // visual_sense_exposure_effect_lower_modifierFrame
+            this.visual_sense_exposure_effect_lower_modifierFrame.Name = "visual_sense_exposure_effect_lower_modifierFrame";
+            this.visual_sense_exposure_effect_lower_modifierFrame.Location = new System.Drawing.Point(9, 19);
+            this.visual_sense_exposure_effect_lower_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.visual_sense_exposure_effect_lower_modifierFrame.TabIndex = 421;
+            this.visual_sense_exposure_effect_lower_modifier.Size = new System.Drawing.Size(49, 20);
+            this.visual_sense_exposure_effect_lower_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.visual_sense_exposure_effect_lower_modifierFrame.Controls.Add(this.visual_sense_exposure_effect_lower_modifier);
+            this.Controls.Add(this.visual_sense_exposure_effect_lower_modifierFrame);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.visual_sense_exposure_effect_upper_modifier);
+            // visual_sense_exposure_effect_upper_modifierFrame
+            this.visual_sense_exposure_effect_upper_modifierFrame.Name = "visual_sense_exposure_effect_upper_modifierFrame";
+            this.visual_sense_exposure_effect_upper_modifierFrame.Location = new System.Drawing.Point(147, 19);
+            this.visual_sense_exposure_effect_upper_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.visual_sense_exposure_effect_upper_modifierFrame.TabIndex = 420;
+            this.visual_sense_exposure_effect_upper_modifier.Size = new System.Drawing.Size(49, 20);
+            this.visual_sense_exposure_effect_upper_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.visual_sense_exposure_effect_upper_modifierFrame.Controls.Add(this.visual_sense_exposure_effect_upper_modifier);
+            this.Controls.Add(this.visual_sense_exposure_effect_upper_modifierFrame);
             this.Name = "ViewconeDifficulty";
             this.Size = new System.Drawing.Size(414, 50);
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_stance_effect_lower_modifier)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_stance_effect_upper_modifier)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_exposure_effect_lower_modifier)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.visual_sense_exposure_effect_upper_modifier)).EndInit();
+            this.visual_sense_stance_effect_lower_modifierFrame.ResumeLayout(false);
+            this.visual_sense_stance_effect_lower_modifierFrame.PerformLayout();
+            this.visual_sense_stance_effect_upper_modifierFrame.ResumeLayout(false);
+            this.visual_sense_stance_effect_upper_modifierFrame.PerformLayout();
+            this.visual_sense_exposure_effect_lower_modifierFrame.ResumeLayout(false);
+            this.visual_sense_exposure_effect_lower_modifierFrame.PerformLayout();
+            this.visual_sense_exposure_effect_upper_modifierFrame.ResumeLayout(false);
+            this.visual_sense_exposure_effect_upper_modifierFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame visual_sense_stance_effect_lower_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame visual_sense_stance_effect_upper_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame visual_sense_exposure_effect_lower_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame visual_sense_exposure_effect_upper_modifierFrame;
         private System.Windows.Forms.NumericUpDown visual_sense_stance_effect_lower_modifier;
         private System.Windows.Forms.NumericUpDown visual_sense_stance_effect_upper_modifier;
         private System.Windows.Forms.NumericUpDown visual_sense_exposure_effect_lower_modifier;

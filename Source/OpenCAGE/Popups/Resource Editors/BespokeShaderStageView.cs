@@ -85,7 +85,7 @@ namespace OpenCAGE
 
         private void hlslText_VisibleChanged(object sender, EventArgs e)
         {
-            if (hlslText.Visible && _pendingLine >= 0)
+            if (hlslTextFrame.Visible && _pendingLine >= 0)
                 BeginInvoke((Action)(() => ShowLine(_pendingLine)));
         }
 
@@ -211,7 +211,7 @@ namespace OpenCAGE
         private void ShowLine(int index)
         {
             if (index < 0) index = 0;
-            if (!hlslText.IsHandleCreated || !hlslText.Visible)
+            if (!hlslText.IsHandleCreated || !hlslTextFrame.Visible)
             {
                 _pendingLine = index;
                 return;

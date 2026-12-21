@@ -28,33 +28,35 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._shotsFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.mainSplit = new System.Windows.Forms.SplitContainer();
             this.shotsSplit = new System.Windows.Forms.SplitContainer();
             this.listPanel = new System.Windows.Forms.Panel();
-            this._shots = new System.Windows.Forms.ListBox();
+            this._shots = new OpenCAGE.Theming.OCListBox();
             this.listButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.addShotButton = new System.Windows.Forms.Button();
-            this.copyShotButton = new System.Windows.Forms.Button();
-            this.removeShotButton = new System.Windows.Forms.Button();
-            this.upButton = new System.Windows.Forms.Button();
-            this.downButton = new System.Windows.Forms.Button();
-            this.fromViewportButton = new System.Windows.Forms.Button();
+            this.addShotButton = new OpenCAGE.Theming.OCButton();
+            this.copyShotButton = new OpenCAGE.Theming.OCButton();
+            this.removeShotButton = new OpenCAGE.Theming.OCButton();
+            this.upButton = new OpenCAGE.Theming.OCButton();
+            this.downButton = new OpenCAGE.Theming.OCButton();
+            this.fromViewportButton = new OpenCAGE.Theming.OCButton();
             this._grid = new System.Windows.Forms.PropertyGrid();
             this.resultSplit = new System.Windows.Forms.SplitContainer();
             this._report = new OpenCAGE.Popups.ToolReportView();
             this._picture = new System.Windows.Forms.PictureBox();
             this.actionsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.planButton = new System.Windows.Forms.Button();
-            this.buildButton = new System.Windows.Forms.Button();
-            this.previewShotButton = new System.Windows.Forms.Button();
-            this.readBackButton = new System.Windows.Forms.Button();
-            this.openButton = new System.Windows.Forms.Button();
-            this.saveAsButton = new System.Windows.Forms.Button();
+            this.planButton = new OpenCAGE.Theming.OCButton();
+            this.buildButton = new OpenCAGE.Theming.OCButton();
+            this.previewShotButton = new OpenCAGE.Theming.OCButton();
+            this.readBackButton = new OpenCAGE.Theming.OCButton();
+            this.openButton = new OpenCAGE.Theming.OCButton();
+            this.saveAsButton = new OpenCAGE.Theming.OCButton();
             this.optionsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this._hideHud = new System.Windows.Forms.CheckBox();
-            this._noBlur = new System.Windows.Forms.CheckBox();
-            this._dof = new System.Windows.Forms.CheckBox();
+            this._hideHud = new OpenCAGE.Theming.OCCheckBox();
+            this._noBlur = new OpenCAGE.Theming.OCCheckBox();
+            this._dof = new OpenCAGE.Theming.OCCheckBox();
             this.cuesLabel = new System.Windows.Forms.Label();
             this._cues = new System.Windows.Forms.TextBox();
             this.clipsLabel = new System.Windows.Forms.Label();
@@ -69,7 +71,7 @@
             this.startDelayLabel = new System.Windows.Forms.Label();
             this._startDelay = new System.Windows.Forms.NumericUpDown();
             this.endLabel = new System.Windows.Forms.Label();
-            this._end = new System.Windows.Forms.ComboBox();
+            this._end = new OpenCAGE.Theming.OCComboBox();
             this.blendOutLabel = new System.Windows.Forms.Label();
             this._blendOut = new System.Windows.Forms.NumericUpDown();
             this.holdLabel = new System.Windows.Forms.Label();
@@ -97,6 +99,7 @@
             ((System.ComponentModel.ISupportInitialize)(this._startDelay)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._blendOut)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this._hold)).BeginInit();
+            this._shotsFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // mainSplit
@@ -136,7 +139,17 @@
             //
             // listPanel
             //
-            this.listPanel.Controls.Add(this._shots);
+            // _shotsFrame
+            this._shotsFrame.Name = "_shotsFrame";
+            this._shotsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._shotsFrame.Location = new System.Drawing.Point(0, 0);
+            this._shotsFrame.Size = new System.Drawing.Size(320, 356);
+            this._shotsFrame.TabIndex = 0;
+            this._shotsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._shots.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._shots.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._shotsFrame.Controls.Add(this._shots);
+            this.listPanel.Controls.Add(this._shotsFrame);
             this.listPanel.Controls.Add(this.listButtons);
             this.listPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.listPanel.Location = new System.Drawing.Point(0, 0);
@@ -146,12 +159,8 @@
             //
             // _shots
             //
-            this._shots.Dock = System.Windows.Forms.DockStyle.Fill;
             this._shots.IntegralHeight = false;
-            this._shots.Location = new System.Drawing.Point(0, 0);
             this._shots.Name = "_shots";
-            this._shots.Size = new System.Drawing.Size(320, 356);
-            this._shots.TabIndex = 0;
             this._shots.SelectedIndexChanged += new System.EventHandler(this._shots_SelectedIndexChanged);
             //
             // listButtons
@@ -642,15 +651,23 @@
             //
             // CinematicShotBuilder
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1164, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1164, 841);
+            this.ClientSize = new System.Drawing.Size(1164, 877);
             this.Controls.Add(this.mainSplit);
             this.Controls.Add(this.actionsPanel);
             this.Controls.Add(this.optionsPanel);
             this.Controls.Add(this.topPanel);
             this.Controls.Add(this._status);
-            this.MinimumSize = new System.Drawing.Size(900, 640);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(900, 645);
             this.Name = "CinematicShotBuilder";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Cinematic Shot Builder";
@@ -680,39 +697,43 @@
             ((System.ComponentModel.ISupportInitialize)(this._startDelay)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this._blendOut)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this._hold)).EndInit();
+            this._shotsFrame.ResumeLayout(false);
+            this._shotsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _shotsFrame;
 
         private System.Windows.Forms.SplitContainer mainSplit;
         private System.Windows.Forms.SplitContainer shotsSplit;
         private System.Windows.Forms.Panel listPanel;
-        private System.Windows.Forms.ListBox _shots;
+        private OpenCAGE.Theming.OCListBox _shots;
         private System.Windows.Forms.FlowLayoutPanel listButtons;
-        private System.Windows.Forms.Button addShotButton;
-        private System.Windows.Forms.Button copyShotButton;
-        private System.Windows.Forms.Button removeShotButton;
-        private System.Windows.Forms.Button upButton;
-        private System.Windows.Forms.Button downButton;
-        private System.Windows.Forms.Button fromViewportButton;
+        private OpenCAGE.Theming.OCButton addShotButton;
+        private OpenCAGE.Theming.OCButton copyShotButton;
+        private OpenCAGE.Theming.OCButton removeShotButton;
+        private OpenCAGE.Theming.OCButton upButton;
+        private OpenCAGE.Theming.OCButton downButton;
+        private OpenCAGE.Theming.OCButton fromViewportButton;
         private System.Windows.Forms.PropertyGrid _grid;
         private System.Windows.Forms.SplitContainer resultSplit;
         private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.PictureBox _picture;
         private System.Windows.Forms.FlowLayoutPanel actionsPanel;
-        private System.Windows.Forms.Button planButton;
-        private System.Windows.Forms.Button buildButton;
-        private System.Windows.Forms.Button previewShotButton;
-        private System.Windows.Forms.Button readBackButton;
-        private System.Windows.Forms.Button openButton;
-        private System.Windows.Forms.Button saveAsButton;
+        private OpenCAGE.Theming.OCButton planButton;
+        private OpenCAGE.Theming.OCButton buildButton;
+        private OpenCAGE.Theming.OCButton previewShotButton;
+        private OpenCAGE.Theming.OCButton readBackButton;
+        private OpenCAGE.Theming.OCButton openButton;
+        private OpenCAGE.Theming.OCButton saveAsButton;
         private System.Windows.Forms.FlowLayoutPanel optionsPanel;
-        private System.Windows.Forms.CheckBox _hideHud;
-        private System.Windows.Forms.CheckBox _noBlur;
-        private System.Windows.Forms.CheckBox _dof;
+        private OpenCAGE.Theming.OCCheckBox _hideHud;
+        private OpenCAGE.Theming.OCCheckBox _noBlur;
+        private OpenCAGE.Theming.OCCheckBox _dof;
         private System.Windows.Forms.Label cuesLabel;
         private System.Windows.Forms.TextBox _cues;
         private System.Windows.Forms.Label clipsLabel;
@@ -727,7 +748,7 @@
         private System.Windows.Forms.Label startDelayLabel;
         private System.Windows.Forms.NumericUpDown _startDelay;
         private System.Windows.Forms.Label endLabel;
-        private System.Windows.Forms.ComboBox _end;
+        private OpenCAGE.Theming.OCComboBox _end;
         private System.Windows.Forms.Label blendOutLabel;
         private System.Windows.Forms.NumericUpDown _blendOut;
         private System.Windows.Forms.Label holdLabel;

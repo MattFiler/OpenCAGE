@@ -15,7 +15,7 @@ using static CATHODE.Scripting.CAGEAnimation;
 
 namespace OpenCAGE
 {
-    public partial class CAGEAnimationEditor : BaseWindow
+    public partial class CAGEAnimationEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         float anim_length = 0;
         CAGEAnimation animEntity = null; // unique writable instance for this editor session
@@ -93,6 +93,7 @@ namespace OpenCAGE
             foreach (CAGEAnimation.FloatTrack track in animEntity.floatTracks)
                 CageAnimationCurves.NormaliseKeyframes(track);
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/cage-animation-editor/");
 
             SetupSnapControls();
@@ -1053,7 +1054,7 @@ namespace OpenCAGE
 
         private void SetupGuidKeyframeReassignButton()
         {
-            reassignGuidEntityBtn = new Button();
+            reassignGuidEntityBtn = new Theming.OCButton();
             reassignGuidEntityBtn.Text = "Reassign…";
             reassignGuidEntityBtn.Location = new Point(10, 102);
             reassignGuidEntityBtn.Size = new Size(178, 26);
@@ -1226,7 +1227,7 @@ namespace OpenCAGE
             slot.EntityLabel.Text = "(none)";
             slot.EntityLabel.ForeColor = SystemColors.GrayText;
 
-            slot.JumpBtn = new Button();
+            slot.JumpBtn = new Theming.OCButton();
             slot.JumpBtn.Text = "Jump";
             slot.JumpBtn.Location = new Point(8, 52);
             slot.JumpBtn.Size = new Size(84, 26);
@@ -1234,7 +1235,7 @@ namespace OpenCAGE
             slot.JumpBtn.Tag = slot;
             slot.JumpBtn.Click += BindingSlot_JumpClicked;
 
-            slot.AssignBtn = new Button();
+            slot.AssignBtn = new Theming.OCButton();
             slot.AssignBtn.Text = "Assign…";
             slot.AssignBtn.Location = new Point(98, 52);
             slot.AssignBtn.Size = new Size(84, 26);

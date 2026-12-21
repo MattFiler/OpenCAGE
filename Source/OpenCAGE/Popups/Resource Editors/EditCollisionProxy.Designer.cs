@@ -15,6 +15,9 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.searchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.compoundListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.splitMain = new System.Windows.Forms.SplitContainer();
             this.searchBox = new System.Windows.Forms.TextBox();
             this.compoundList = new System.Windows.Forms.ListView();
@@ -24,9 +27,9 @@ namespace OpenCAGE
             this.columnRole = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.bottomPanel = new System.Windows.Forms.Panel();
             this.statusLabel = new System.Windows.Forms.Label();
-            this.selectButton = new System.Windows.Forms.Button();
-            this.importButton = new System.Windows.Forms.Button();
-            this.fromModelButton = new System.Windows.Forms.Button();
+            this.selectButton = new OpenCAGE.Theming.OCButton();
+            this.importButton = new OpenCAGE.Theming.OCButton();
+            this.fromModelButton = new OpenCAGE.Theming.OCButton();
             this.searchLabel = new System.Windows.Forms.Label();
             this.previewGroup = new System.Windows.Forms.GroupBox();
             this.modelRendererHost = new System.Windows.Forms.Integration.ElementHost();
@@ -37,6 +40,8 @@ namespace OpenCAGE
             this.splitMain.SuspendLayout();
             this.bottomPanel.SuspendLayout();
             this.previewGroup.SuspendLayout();
+            this.searchBoxFrame.SuspendLayout();
+            this.compoundListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // splitMain
@@ -47,8 +52,30 @@ namespace OpenCAGE
             // 
             // splitMain.Panel1
             // 
-            this.splitMain.Panel1.Controls.Add(this.compoundList);
-            this.splitMain.Panel1.Controls.Add(this.searchBox);
+            // compoundListFrame
+            this.compoundListFrame.Name = "compoundListFrame";
+            this.compoundListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.compoundListFrame.Location = new System.Drawing.Point(12, 42);
+            this.compoundListFrame.Size = new System.Drawing.Size(393, 402);
+            this.compoundListFrame.TabIndex = 2;
+            this.compoundListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.compoundList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.compoundList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.compoundListFrame.Controls.Add(this.compoundList);
+            this.splitMain.Panel1.Controls.Add(this.compoundListFrame);
+            // searchBoxFrame
+            this.searchBoxFrame.Name = "searchBoxFrame";
+            this.searchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchBoxFrame.Location = new System.Drawing.Point(50, 10);
+            this.searchBoxFrame.Size = new System.Drawing.Size(355, 24);
+            this.searchBoxFrame.TabIndex = 1;
+            this.searchBox.Size = new System.Drawing.Size(355, 20);
+            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchBoxFrame.Controls.Add(this.searchBox);
+            this.splitMain.Panel1.Controls.Add(this.searchBoxFrame);
             this.splitMain.Panel1.Controls.Add(this.searchLabel);
             this.splitMain.Panel1.Controls.Add(this.bottomPanel);
             this.splitMain.Panel1MinSize = 280;
@@ -72,19 +99,11 @@ namespace OpenCAGE
             // 
             // searchBox
             // 
-            this.searchBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchBox.Location = new System.Drawing.Point(50, 12);
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(355, 20);
-            this.searchBox.TabIndex = 1;
             this.searchBox.TextChanged += new System.EventHandler(this.searchBox_TextChanged);
             // 
             // compoundList
             // 
-            this.compoundList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.compoundList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnProxy,
             this.columnInstances,
@@ -93,11 +112,8 @@ namespace OpenCAGE
             this.compoundList.FullRowSelect = true;
             this.compoundList.GridLines = true;
             this.compoundList.HideSelection = false;
-            this.compoundList.Location = new System.Drawing.Point(12, 42);
             this.compoundList.MultiSelect = false;
             this.compoundList.Name = "compoundList";
-            this.compoundList.Size = new System.Drawing.Size(393, 402);
-            this.compoundList.TabIndex = 2;
             this.compoundList.UseCompatibleStateImageBehavior = false;
             this.compoundList.View = System.Windows.Forms.View.Details;
             this.compoundList.SelectedIndexChanged += new System.EventHandler(this.compoundList_SelectedIndexChanged);
@@ -214,10 +230,18 @@ namespace OpenCAGE
             // 
             // EditCollisionProxy
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(980, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(980, 520);
+            this.ClientSize = new System.Drawing.Size(980, 556);
             this.Controls.Add(this.splitMain);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MinimizeBox = false;
             this.Name = "EditCollisionProxy";
@@ -231,10 +255,17 @@ namespace OpenCAGE
             this.bottomPanel.ResumeLayout(false);
             this.bottomPanel.PerformLayout();
             this.previewGroup.ResumeLayout(false);
+            this.searchBoxFrame.ResumeLayout(false);
+            this.searchBoxFrame.PerformLayout();
+            this.compoundListFrame.ResumeLayout(false);
+            this.compoundListFrame.PerformLayout();
             this.ResumeLayout(false);
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame searchBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame compoundListFrame;
 
         private System.Windows.Forms.SplitContainer splitMain;
         private System.Windows.Forms.TextBox searchBox;
@@ -245,9 +276,9 @@ namespace OpenCAGE
         private System.Windows.Forms.ColumnHeader columnRole;
         private System.Windows.Forms.Panel bottomPanel;
         private System.Windows.Forms.Label statusLabel;
-        private System.Windows.Forms.Button selectButton;
-        private System.Windows.Forms.Button importButton;
-        private System.Windows.Forms.Button fromModelButton;
+        private OpenCAGE.Theming.OCButton selectButton;
+        private OpenCAGE.Theming.OCButton importButton;
+        private OpenCAGE.Theming.OCButton fromModelButton;
         private System.Windows.Forms.Label searchLabel;
         private System.Windows.Forms.GroupBox previewGroup;
         private System.Windows.Forms.Integration.ElementHost modelRendererHost;

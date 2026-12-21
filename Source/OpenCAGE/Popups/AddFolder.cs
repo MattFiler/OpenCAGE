@@ -13,7 +13,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class AddFolder : BaseWindow
+    public partial class AddFolder : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Composite> OnFolderAdded;
 
@@ -24,6 +24,7 @@ namespace OpenCAGE
         {
             _commands = editor;
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             _folder = folderPath;
             this.Text = _folder == "" ? "Create Folder" : "Create Folder Within '" + _folder + "'";

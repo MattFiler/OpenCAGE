@@ -28,37 +28,42 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.slotsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.statusFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.previewHost = new System.Windows.Forms.Panel();
             this.rightPanel = new System.Windows.Forms.Panel();
             this.grid = new System.Windows.Forms.PropertyGrid();
             this.leftPanel = new System.Windows.Forms.Panel();
-            this.slots = new System.Windows.Forms.ListBox();
+            this.slots = new OpenCAGE.Theming.OCListBox();
             this.slotButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.addButton = new System.Windows.Forms.Button();
-            this.copyButton = new System.Windows.Forms.Button();
-            this.removeButton = new System.Windows.Forms.Button();
-            this.upButton = new System.Windows.Forms.Button();
-            this.downButton = new System.Windows.Forms.Button();
+            this.addButton = new OpenCAGE.Theming.OCButton();
+            this.copyButton = new OpenCAGE.Theming.OCButton();
+            this.removeButton = new OpenCAGE.Theming.OCButton();
+            this.upButton = new OpenCAGE.Theming.OCButton();
+            this.downButton = new OpenCAGE.Theming.OCButton();
             this.status = new System.Windows.Forms.TextBox();
             this.buttonsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.closeButton = new System.Windows.Forms.Button();
-            this.saveButton = new System.Windows.Forms.Button();
-            this.checkButton = new System.Windows.Forms.Button();
-            this.exportButton = new System.Windows.Forms.Button();
-            this.removeFromLevelButton = new System.Windows.Forms.Button();
+            this.closeButton = new OpenCAGE.Theming.OCButton();
+            this.saveButton = new OpenCAGE.Theming.OCButton();
+            this.checkButton = new OpenCAGE.Theming.OCButton();
+            this.exportButton = new OpenCAGE.Theming.OCButton();
+            this.removeFromLevelButton = new OpenCAGE.Theming.OCButton();
             this.topPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.overlayLabel = new System.Windows.Forms.Label();
-            this.overlays = new System.Windows.Forms.ComboBox();
-            this.newButton = new System.Windows.Forms.Button();
-            this.importButton = new System.Windows.Forms.Button();
-            this.folderButton = new System.Windows.Forms.Button();
+            this.overlays = new OpenCAGE.Theming.OCComboBox();
+            this.newButton = new OpenCAGE.Theming.OCButton();
+            this.importButton = new OpenCAGE.Theming.OCButton();
+            this.folderButton = new OpenCAGE.Theming.OCButton();
             this.tips = new System.Windows.Forms.ToolTip(this.components);
             this.rightPanel.SuspendLayout();
             this.leftPanel.SuspendLayout();
             this.slotButtons.SuspendLayout();
             this.buttonsPanel.SuspendLayout();
             this.topPanel.SuspendLayout();
+            this.slotsFrame.SuspendLayout();
+            this.statusFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // previewHost
@@ -92,7 +97,17 @@
             //
             // leftPanel
             //
-            this.leftPanel.Controls.Add(this.slots);
+            // slotsFrame
+            this.slotsFrame.Name = "slotsFrame";
+            this.slotsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.slotsFrame.Location = new System.Drawing.Point(4, 4);
+            this.slotsFrame.Size = new System.Drawing.Size(222, 540);
+            this.slotsFrame.TabIndex = 0;
+            this.slotsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.slots.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.slots.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.slotsFrame.Controls.Add(this.slots);
+            this.leftPanel.Controls.Add(this.slotsFrame);
             this.leftPanel.Controls.Add(this.slotButtons);
             this.leftPanel.Dock = System.Windows.Forms.DockStyle.Left;
             this.leftPanel.Location = new System.Drawing.Point(0, 34);
@@ -103,12 +118,8 @@
             //
             // slots
             //
-            this.slots.Dock = System.Windows.Forms.DockStyle.Fill;
             this.slots.IntegralHeight = false;
-            this.slots.Location = new System.Drawing.Point(4, 4);
             this.slots.Name = "slots";
-            this.slots.Size = new System.Drawing.Size(222, 540);
-            this.slots.TabIndex = 0;
             this.slots.SelectedIndexChanged += new System.EventHandler(this.slots_SelectedIndexChanged);
             //
             // slotButtons
@@ -176,14 +187,10 @@
             //
             // status
             //
-            this.status.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.status.Location = new System.Drawing.Point(0, 646);
             this.status.Multiline = true;
             this.status.Name = "status";
             this.status.ReadOnly = true;
             this.status.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.status.Size = new System.Drawing.Size(1320, 96);
-            this.status.TabIndex = 3;
             //
             // buttonsPanel
             //
@@ -320,19 +327,37 @@
             //
             // HudOverlayBuilder
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1320, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeButton;
-            this.ClientSize = new System.Drawing.Size(1320, 780);
+            this.ClientSize = new System.Drawing.Size(1320, 816);
             this.Controls.Add(this.previewHost);
             this.Controls.Add(this.rightPanel);
             this.Controls.Add(this.leftPanel);
-            this.Controls.Add(this.status);
+            // statusFrame
+            this.statusFrame.Name = "statusFrame";
+            this.statusFrame.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.statusFrame.Location = new System.Drawing.Point(0, 646);
+            this.statusFrame.Size = new System.Drawing.Size(1320, 96);
+            this.statusFrame.TabIndex = 3;
+            this.statusFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.status.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.status.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.statusFrame.Controls.Add(this.status);
+            this.Controls.Add(this.statusFrame);
             this.Controls.Add(this.buttonsPanel);
             this.Controls.Add(this.topPanel);
+            this.Controls.Add(this._titleBar);
             this.KeyPreview = true;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(980, 560);
+            this.MinimumSize = new System.Drawing.Size(980, 565);
             this.Name = "HudOverlayBuilder";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -345,37 +370,44 @@
             this.buttonsPanel.ResumeLayout(false);
             this.topPanel.ResumeLayout(false);
             this.topPanel.PerformLayout();
+            this.slotsFrame.ResumeLayout(false);
+            this.slotsFrame.PerformLayout();
+            this.statusFrame.ResumeLayout(false);
+            this.statusFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame slotsFrame;
+        private OpenCAGE.Theming.OCInputFrame statusFrame;
 
         private System.Windows.Forms.Panel previewHost;
         private System.Windows.Forms.Panel rightPanel;
         private System.Windows.Forms.PropertyGrid grid;
         private System.Windows.Forms.Panel leftPanel;
-        private System.Windows.Forms.ListBox slots;
+        private OpenCAGE.Theming.OCListBox slots;
         private System.Windows.Forms.FlowLayoutPanel slotButtons;
-        private System.Windows.Forms.Button addButton;
-        private System.Windows.Forms.Button copyButton;
-        private System.Windows.Forms.Button removeButton;
-        private System.Windows.Forms.Button upButton;
-        private System.Windows.Forms.Button downButton;
+        private OpenCAGE.Theming.OCButton addButton;
+        private OpenCAGE.Theming.OCButton copyButton;
+        private OpenCAGE.Theming.OCButton removeButton;
+        private OpenCAGE.Theming.OCButton upButton;
+        private OpenCAGE.Theming.OCButton downButton;
         private System.Windows.Forms.TextBox status;
         private System.Windows.Forms.FlowLayoutPanel buttonsPanel;
-        private System.Windows.Forms.Button closeButton;
-        private System.Windows.Forms.Button saveButton;
-        private System.Windows.Forms.Button checkButton;
-        private System.Windows.Forms.Button exportButton;
-        private System.Windows.Forms.Button removeFromLevelButton;
+        private OpenCAGE.Theming.OCButton closeButton;
+        private OpenCAGE.Theming.OCButton saveButton;
+        private OpenCAGE.Theming.OCButton checkButton;
+        private OpenCAGE.Theming.OCButton exportButton;
+        private OpenCAGE.Theming.OCButton removeFromLevelButton;
         private System.Windows.Forms.FlowLayoutPanel topPanel;
         private System.Windows.Forms.Label overlayLabel;
-        private System.Windows.Forms.ComboBox overlays;
-        private System.Windows.Forms.Button newButton;
-        private System.Windows.Forms.Button importButton;
-        private System.Windows.Forms.Button folderButton;
+        private OpenCAGE.Theming.OCComboBox overlays;
+        private OpenCAGE.Theming.OCButton newButton;
+        private OpenCAGE.Theming.OCButton importButton;
+        private OpenCAGE.Theming.OCButton folderButton;
         private System.Windows.Forms.ToolTip tips;
     }
 }

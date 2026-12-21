@@ -17,21 +17,26 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.materialListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.materialSearchTextBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.duplicateMaterialBtn = new System.Windows.Forms.Button();
-            this.deleteMaterialBtn = new System.Windows.Forms.Button();
-            this.newMaterialBtn = new System.Windows.Forms.Button();
+            this.duplicateMaterialBtn = new OpenCAGE.Theming.OCButton();
+            this.deleteMaterialBtn = new OpenCAGE.Theming.OCButton();
+            this.newMaterialBtn = new OpenCAGE.Theming.OCButton();
             this.materialList = new System.Windows.Forms.ListView();
-            this.materialSearchClearButton = new System.Windows.Forms.Button();
-            this.materialSearchButton = new System.Windows.Forms.Button();
+            this.materialSearchClearButton = new OpenCAGE.Theming.OCButton();
+            this.materialSearchButton = new OpenCAGE.Theming.OCButton();
             this.materialSearchTextBox = new System.Windows.Forms.TextBox();
-            this.selectMaterialBtn = new System.Windows.Forms.Button();
+            this.selectMaterialBtn = new OpenCAGE.Theming.OCButton();
             this.elementHost1 = new System.Windows.Forms.Integration.ElementHost();
             this.MaterialInfoWPF1 = new MaterialInfoWPF();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            this.materialListFrame.SuspendLayout();
+            this.materialSearchTextBoxFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // splitContainer1
@@ -45,10 +50,32 @@ namespace OpenCAGE
             this.splitContainer1.Panel1.Controls.Add(this.duplicateMaterialBtn);
             this.splitContainer1.Panel1.Controls.Add(this.deleteMaterialBtn);
             this.splitContainer1.Panel1.Controls.Add(this.newMaterialBtn);
-            this.splitContainer1.Panel1.Controls.Add(this.materialList);
+            // materialListFrame
+            this.materialListFrame.Name = "materialListFrame";
+            this.materialListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.materialListFrame.Location = new System.Drawing.Point(3, 35);
+            this.materialListFrame.Size = new System.Drawing.Size(394, 574);
+            this.materialListFrame.TabIndex = 21;
+            this.materialListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.materialList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.materialList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.materialListFrame.Controls.Add(this.materialList);
+            this.splitContainer1.Panel1.Controls.Add(this.materialListFrame);
             this.splitContainer1.Panel1.Controls.Add(this.materialSearchClearButton);
             this.splitContainer1.Panel1.Controls.Add(this.materialSearchButton);
-            this.splitContainer1.Panel1.Controls.Add(this.materialSearchTextBox);
+            // materialSearchTextBoxFrame
+            this.materialSearchTextBoxFrame.Name = "materialSearchTextBoxFrame";
+            this.materialSearchTextBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.materialSearchTextBoxFrame.Location = new System.Drawing.Point(3, 6);
+            this.materialSearchTextBoxFrame.Size = new System.Drawing.Size(236, 24);
+            this.materialSearchTextBoxFrame.TabIndex = 24;
+            this.materialSearchTextBox.Size = new System.Drawing.Size(236, 20);
+            this.materialSearchTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.materialSearchTextBoxFrame.Controls.Add(this.materialSearchTextBox);
+            this.splitContainer1.Panel1.Controls.Add(this.materialSearchTextBoxFrame);
             // 
             // splitContainer1.Panel2
             // 
@@ -94,17 +121,11 @@ namespace OpenCAGE
             // 
             // materialList
             // 
-            this.materialList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.materialList.FullRowSelect = true;
             this.materialList.HideSelection = false;
             this.materialList.LabelWrap = false;
-            this.materialList.Location = new System.Drawing.Point(3, 35);
             this.materialList.MultiSelect = false;
             this.materialList.Name = "materialList";
-            this.materialList.Size = new System.Drawing.Size(394, 574);
-            this.materialList.TabIndex = 21;
             this.materialList.UseCompatibleStateImageBehavior = false;
             this.materialList.View = System.Windows.Forms.View.Details;
             this.materialList.SelectedIndexChanged += new System.EventHandler(this.materialList_SelectedIndexChanged);
@@ -133,12 +154,7 @@ namespace OpenCAGE
             // 
             // materialSearchTextBox
             // 
-            this.materialSearchTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.materialSearchTextBox.Location = new System.Drawing.Point(3, 8);
             this.materialSearchTextBox.Name = "materialSearchTextBox";
-            this.materialSearchTextBox.Size = new System.Drawing.Size(236, 20);
-            this.materialSearchTextBox.TabIndex = 24;
             this.materialSearchTextBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.materialSearchTextBox_KeyDown);
             // 
             // selectMaterialBtn
@@ -164,12 +180,20 @@ namespace OpenCAGE
             // 
             // EditMaterial
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(900, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 650);
+            this.ClientSize = new System.Drawing.Size(900, 686);
             this.Controls.Add(this.splitContainer1);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
-            this.MinimumSize = new System.Drawing.Size(700, 500);
+            this.MinimumSize = new System.Drawing.Size(700, 505);
             this.Name = "EditMaterial";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Material Editor";
@@ -179,22 +203,29 @@ namespace OpenCAGE
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            this.materialListFrame.ResumeLayout(false);
+            this.materialListFrame.PerformLayout();
+            this.materialSearchTextBoxFrame.ResumeLayout(false);
+            this.materialSearchTextBoxFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame materialListFrame;
+        private OpenCAGE.Theming.OCInputFrame materialSearchTextBoxFrame;
 
         private System.Windows.Forms.SplitContainer splitContainer1;
-        private System.Windows.Forms.Button duplicateMaterialBtn;
-        private System.Windows.Forms.Button deleteMaterialBtn;
-        private System.Windows.Forms.Button newMaterialBtn;
+        private OpenCAGE.Theming.OCButton duplicateMaterialBtn;
+        private OpenCAGE.Theming.OCButton deleteMaterialBtn;
+        private OpenCAGE.Theming.OCButton newMaterialBtn;
         private System.Windows.Forms.ListView materialList;
-        private System.Windows.Forms.Button materialSearchClearButton;
-        private System.Windows.Forms.Button materialSearchButton;
+        private OpenCAGE.Theming.OCButton materialSearchClearButton;
+        private OpenCAGE.Theming.OCButton materialSearchButton;
         private System.Windows.Forms.TextBox materialSearchTextBox;
         private System.Windows.Forms.Integration.ElementHost elementHost1;
         private MaterialInfoWPF MaterialInfoWPF1;
-        private System.Windows.Forms.Button selectMaterialBtn;
+        private OpenCAGE.Theming.OCButton selectMaterialBtn;
     }
 }

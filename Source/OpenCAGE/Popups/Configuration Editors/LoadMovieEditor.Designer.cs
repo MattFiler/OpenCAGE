@@ -28,25 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.movieListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.moviePlaylistsFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoadMovieEditor));
             this.funcHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.inheritHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.movieList = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.moveMovieDown = new System.Windows.Forms.Button();
-            this.moveMovieUp = new System.Windows.Forms.Button();
-            this.removeMovie = new System.Windows.Forms.Button();
-            this.addMovie = new System.Windows.Forms.Button();
+            this.moveMovieDown = new OpenCAGE.Theming.OCButton();
+            this.moveMovieUp = new OpenCAGE.Theming.OCButton();
+            this.removeMovie = new OpenCAGE.Theming.OCButton();
+            this.addMovie = new OpenCAGE.Theming.OCButton();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.endWhenLoaded = new System.Windows.Forms.CheckBox();
-            this.loop = new System.Windows.Forms.CheckBox();
-            this.allowSkip = new System.Windows.Forms.CheckBox();
-            this.shuffle = new System.Windows.Forms.CheckBox();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.moviePlaylists = new System.Windows.Forms.ComboBox();
+            this.endWhenLoaded = new OpenCAGE.Theming.OCCheckBox();
+            this.loop = new OpenCAGE.Theming.OCCheckBox();
+            this.allowSkip = new OpenCAGE.Theming.OCCheckBox();
+            this.shuffle = new OpenCAGE.Theming.OCCheckBox();
+            this.btnSave = new OpenCAGE.Theming.OCButton();
+            this.moviePlaylists = new OpenCAGE.Theming.OCComboBox();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            this.movieListFrame.SuspendLayout();
+            this.moviePlaylistsFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // funcHeader
@@ -60,12 +65,21 @@
             this.inheritHeader.Width = 48;            // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.movieList);
+            // movieListFrame
+            this.movieListFrame.Name = "movieListFrame";
+            this.movieListFrame.Location = new System.Drawing.Point(6, 19);
+            this.movieListFrame.Size = new System.Drawing.Size(427, 173);
+            this.movieListFrame.TabIndex = 348;
+            this.movieListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.movieList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.movieList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.movieListFrame.Controls.Add(this.movieList);
+            this.groupBox3.Controls.Add(this.movieListFrame);
             this.groupBox3.Controls.Add(this.moveMovieDown);
             this.groupBox3.Controls.Add(this.moveMovieUp);
             this.groupBox3.Controls.Add(this.removeMovie);
             this.groupBox3.Controls.Add(this.addMovie);
-            this.groupBox3.Location = new System.Drawing.Point(12, 113);
+            this.groupBox3.Location = new System.Drawing.Point(12, 149);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(439, 232);
             this.groupBox3.TabIndex = 347;
@@ -78,11 +92,8 @@
             this.columnHeader1});
             this.movieList.FullRowSelect = true;
             this.movieList.HideSelection = false;
-            this.movieList.Location = new System.Drawing.Point(6, 19);
             this.movieList.MultiSelect = false;
             this.movieList.Name = "movieList";
-            this.movieList.Size = new System.Drawing.Size(427, 173);
-            this.movieList.TabIndex = 348;
             this.movieList.UseCompatibleStateImageBehavior = false;
             this.movieList.View = System.Windows.Forms.View.Details;
             // 
@@ -137,7 +148,7 @@
             this.groupBox1.Controls.Add(this.loop);
             this.groupBox1.Controls.Add(this.allowSkip);
             this.groupBox1.Controls.Add(this.shuffle);
-            this.groupBox1.Location = new System.Drawing.Point(12, 39);
+            this.groupBox1.Location = new System.Drawing.Point(12, 75);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(439, 68);
             this.groupBox1.TabIndex = 330;
@@ -186,7 +197,7 @@
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(315, 351);
+            this.btnSave.Location = new System.Drawing.Point(315, 387);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(136, 33);
             this.btnSave.TabIndex = 326;
@@ -198,21 +209,33 @@
             // 
             this.moviePlaylists.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.moviePlaylists.FormattingEnabled = true;
-            this.moviePlaylists.Location = new System.Drawing.Point(12, 12);
             this.moviePlaylists.Name = "moviePlaylists";
-            this.moviePlaylists.Size = new System.Drawing.Size(439, 21);
-            this.moviePlaylists.TabIndex = 325;
             this.moviePlaylists.SelectedIndexChanged += new System.EventHandler(this.moviePlaylists_SelectedIndexChanged);
             // 
             // LoadMovieEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(460, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(460, 394);
+            this.ClientSize = new System.Drawing.Size(460, 430);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.moviePlaylists);
+            // moviePlaylistsFrame
+            this.moviePlaylistsFrame.Name = "moviePlaylistsFrame";
+            this.moviePlaylistsFrame.Location = new System.Drawing.Point(12, 46);
+            this.moviePlaylistsFrame.Size = new System.Drawing.Size(439, 25);
+            this.moviePlaylistsFrame.TabIndex = 325;
+            this.moviePlaylists.Size = new System.Drawing.Size(439, 21);
+            this.moviePlaylistsFrame.Controls.Add(this.moviePlaylists);
+            this.Controls.Add(this.moviePlaylistsFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -222,26 +245,33 @@
             this.groupBox3.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.movieListFrame.ResumeLayout(false);
+            this.movieListFrame.PerformLayout();
+            this.moviePlaylistsFrame.ResumeLayout(false);
+            this.moviePlaylistsFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.ComboBox moviePlaylists;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame movieListFrame;
+        private OpenCAGE.Theming.OCInputFrame moviePlaylistsFrame;
+        private OpenCAGE.Theming.OCButton btnSave;
+        private OpenCAGE.Theming.OCComboBox moviePlaylists;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Button addMovie;
-        private System.Windows.Forms.Button removeMovie;
+        private OpenCAGE.Theming.OCButton addMovie;
+        private OpenCAGE.Theming.OCButton removeMovie;
         private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.Button moveMovieDown;
-        private System.Windows.Forms.Button moveMovieUp;
+        private OpenCAGE.Theming.OCButton moveMovieDown;
+        private OpenCAGE.Theming.OCButton moveMovieUp;
         private System.Windows.Forms.ListView movieList;
         private System.Windows.Forms.ColumnHeader funcHeader;
         private System.Windows.Forms.ColumnHeader inheritHeader;
         private System.Windows.Forms.ColumnHeader columnHeader1;
-        private System.Windows.Forms.CheckBox endWhenLoaded;
-        private System.Windows.Forms.CheckBox loop;
-        private System.Windows.Forms.CheckBox allowSkip;
-        private System.Windows.Forms.CheckBox shuffle;
+        private OpenCAGE.Theming.OCCheckBox endWhenLoaded;
+        private OpenCAGE.Theming.OCCheckBox loop;
+        private OpenCAGE.Theming.OCCheckBox allowSkip;
+        private OpenCAGE.Theming.OCCheckBox shuffle;
     }
 }

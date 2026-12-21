@@ -28,62 +28,94 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.shirtCompositeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.trousersCompositeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.shoesCompositeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.headCompositeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.armsCompositeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.collisionCompositeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.foleyFootwearFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.foleyLegFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.buildAttrFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.foleyTorsoFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.ethnicityAttrFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.genderAttrFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.voiceActorFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.genderFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.assetTypeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.bodyTypesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.characterInstancesFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CharacterEditor));
             this.shirtComposite = new System.Windows.Forms.TextBox();
-            this.selectNewShirt = new System.Windows.Forms.Button();
+            this.selectNewShirt = new OpenCAGE.Theming.OCButton();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.selectNewTrousers = new System.Windows.Forms.Button();
+            this.selectNewTrousers = new OpenCAGE.Theming.OCButton();
             this.trousersComposite = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.selectNewShoes = new System.Windows.Forms.Button();
+            this.selectNewShoes = new OpenCAGE.Theming.OCButton();
             this.shoesComposite = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.selectNewHead = new System.Windows.Forms.Button();
+            this.selectNewHead = new OpenCAGE.Theming.OCButton();
             this.headComposite = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.selectNewArms = new System.Windows.Forms.Button();
+            this.selectNewArms = new OpenCAGE.Theming.OCButton();
             this.armsComposite = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.selectNewCollision = new System.Windows.Forms.Button();
+            this.selectNewCollision = new OpenCAGE.Theming.OCButton();
             this.collisionComposite = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label15 = new System.Windows.Forms.Label();
-            this.foleyFootwear = new System.Windows.Forms.ComboBox();
+            this.foleyFootwear = new OpenCAGE.Theming.OCComboBox();
             this.label14 = new System.Windows.Forms.Label();
-            this.foleyLeg = new System.Windows.Forms.ComboBox();
+            this.foleyLeg = new OpenCAGE.Theming.OCComboBox();
             this.label13 = new System.Windows.Forms.Label();
-            this.buildAttr = new System.Windows.Forms.ComboBox();
+            this.buildAttr = new OpenCAGE.Theming.OCComboBox();
             this.label12 = new System.Windows.Forms.Label();
-            this.foleyTorso = new System.Windows.Forms.ComboBox();
+            this.foleyTorso = new OpenCAGE.Theming.OCComboBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.ethnicityAttr = new System.Windows.Forms.ComboBox();
+            this.ethnicityAttr = new OpenCAGE.Theming.OCComboBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.genderAttr = new System.Windows.Forms.ComboBox();
+            this.genderAttr = new OpenCAGE.Theming.OCComboBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.voiceActor = new System.Windows.Forms.ComboBox();
-            this.gender = new System.Windows.Forms.ComboBox();
+            this.voiceActor = new OpenCAGE.Theming.OCComboBox();
+            this.gender = new OpenCAGE.Theming.OCComboBox();
             this.label8 = new System.Windows.Forms.Label();
-            this.assetType = new System.Windows.Forms.ComboBox();
+            this.assetType = new OpenCAGE.Theming.OCComboBox();
             this.label7 = new System.Windows.Forms.Label();
-            this.bodyTypes = new System.Windows.Forms.ComboBox();
-            this.characterInstances = new System.Windows.Forms.ComboBox();
-            this.addNewCharacter = new System.Windows.Forms.Button();
+            this.bodyTypes = new OpenCAGE.Theming.OCComboBox();
+            this.characterInstances = new OpenCAGE.Theming.OCComboBox();
+            this.addNewCharacter = new OpenCAGE.Theming.OCButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.editAssetTypes = new System.Windows.Forms.Button();
+            this.editAssetTypes = new OpenCAGE.Theming.OCButton();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
+            this.shirtCompositeFrame.SuspendLayout();
+            this.trousersCompositeFrame.SuspendLayout();
+            this.shoesCompositeFrame.SuspendLayout();
+            this.headCompositeFrame.SuspendLayout();
+            this.armsCompositeFrame.SuspendLayout();
+            this.collisionCompositeFrame.SuspendLayout();
+            this.foleyFootwearFrame.SuspendLayout();
+            this.foleyLegFrame.SuspendLayout();
+            this.buildAttrFrame.SuspendLayout();
+            this.foleyTorsoFrame.SuspendLayout();
+            this.ethnicityAttrFrame.SuspendLayout();
+            this.genderAttrFrame.SuspendLayout();
+            this.voiceActorFrame.SuspendLayout();
+            this.genderFrame.SuspendLayout();
+            this.assetTypeFrame.SuspendLayout();
+            this.bodyTypesFrame.SuspendLayout();
+            this.characterInstancesFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // shirtComposite
             // 
-            this.shirtComposite.Location = new System.Drawing.Point(19, 82);
             this.shirtComposite.Name = "shirtComposite";
             this.shirtComposite.ReadOnly = true;
-            this.shirtComposite.Size = new System.Drawing.Size(514, 20);
-            this.shirtComposite.TabIndex = 0;
             // 
             // selectNewShirt
             // 
@@ -125,11 +157,8 @@
             // 
             // trousersComposite
             // 
-            this.trousersComposite.Location = new System.Drawing.Point(19, 160);
             this.trousersComposite.Name = "trousersComposite";
             this.trousersComposite.ReadOnly = true;
-            this.trousersComposite.Size = new System.Drawing.Size(514, 20);
-            this.trousersComposite.TabIndex = 3;
             // 
             // label3
             // 
@@ -152,11 +181,8 @@
             // 
             // shoesComposite
             // 
-            this.shoesComposite.Location = new System.Drawing.Point(19, 199);
             this.shoesComposite.Name = "shoesComposite";
             this.shoesComposite.ReadOnly = true;
-            this.shoesComposite.Size = new System.Drawing.Size(514, 20);
-            this.shoesComposite.TabIndex = 6;
             // 
             // label4
             // 
@@ -179,11 +205,8 @@
             // 
             // headComposite
             // 
-            this.headComposite.Location = new System.Drawing.Point(19, 43);
             this.headComposite.Name = "headComposite";
             this.headComposite.ReadOnly = true;
-            this.headComposite.Size = new System.Drawing.Size(514, 20);
-            this.headComposite.TabIndex = 9;
             // 
             // label5
             // 
@@ -206,11 +229,8 @@
             // 
             // armsComposite
             // 
-            this.armsComposite.Location = new System.Drawing.Point(19, 121);
             this.armsComposite.Name = "armsComposite";
             this.armsComposite.ReadOnly = true;
-            this.armsComposite.Size = new System.Drawing.Size(514, 20);
-            this.armsComposite.TabIndex = 12;
             // 
             // label6
             // 
@@ -233,33 +253,78 @@
             // 
             // collisionComposite
             // 
-            this.collisionComposite.Location = new System.Drawing.Point(19, 238);
             this.collisionComposite.Name = "collisionComposite";
             this.collisionComposite.ReadOnly = true;
-            this.collisionComposite.Size = new System.Drawing.Size(514, 20);
-            this.collisionComposite.TabIndex = 15;
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.label6);
-            this.groupBox1.Controls.Add(this.shirtComposite);
+            // shirtCompositeFrame
+            this.shirtCompositeFrame.Name = "shirtCompositeFrame";
+            this.shirtCompositeFrame.Location = new System.Drawing.Point(19, 80);
+            this.shirtCompositeFrame.Size = new System.Drawing.Size(514, 24);
+            this.shirtCompositeFrame.TabIndex = 0;
+            this.shirtComposite.Size = new System.Drawing.Size(514, 20);
+            this.shirtComposite.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.shirtCompositeFrame.Controls.Add(this.shirtComposite);
+            this.groupBox1.Controls.Add(this.shirtCompositeFrame);
             this.groupBox1.Controls.Add(this.selectNewCollision);
             this.groupBox1.Controls.Add(this.selectNewShirt);
-            this.groupBox1.Controls.Add(this.collisionComposite);
+            // collisionCompositeFrame
+            this.collisionCompositeFrame.Name = "collisionCompositeFrame";
+            this.collisionCompositeFrame.Location = new System.Drawing.Point(19, 236);
+            this.collisionCompositeFrame.Size = new System.Drawing.Size(514, 24);
+            this.collisionCompositeFrame.TabIndex = 15;
+            this.collisionComposite.Size = new System.Drawing.Size(514, 20);
+            this.collisionComposite.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.collisionCompositeFrame.Controls.Add(this.collisionComposite);
+            this.groupBox1.Controls.Add(this.collisionCompositeFrame);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.label5);
-            this.groupBox1.Controls.Add(this.trousersComposite);
+            // trousersCompositeFrame
+            this.trousersCompositeFrame.Name = "trousersCompositeFrame";
+            this.trousersCompositeFrame.Location = new System.Drawing.Point(19, 158);
+            this.trousersCompositeFrame.Size = new System.Drawing.Size(514, 24);
+            this.trousersCompositeFrame.TabIndex = 3;
+            this.trousersComposite.Size = new System.Drawing.Size(514, 20);
+            this.trousersComposite.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.trousersCompositeFrame.Controls.Add(this.trousersComposite);
+            this.groupBox1.Controls.Add(this.trousersCompositeFrame);
             this.groupBox1.Controls.Add(this.selectNewArms);
             this.groupBox1.Controls.Add(this.selectNewTrousers);
-            this.groupBox1.Controls.Add(this.armsComposite);
+            // armsCompositeFrame
+            this.armsCompositeFrame.Name = "armsCompositeFrame";
+            this.armsCompositeFrame.Location = new System.Drawing.Point(19, 119);
+            this.armsCompositeFrame.Size = new System.Drawing.Size(514, 24);
+            this.armsCompositeFrame.TabIndex = 12;
+            this.armsComposite.Size = new System.Drawing.Size(514, 20);
+            this.armsComposite.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.armsCompositeFrame.Controls.Add(this.armsComposite);
+            this.groupBox1.Controls.Add(this.armsCompositeFrame);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.shoesComposite);
+            // shoesCompositeFrame
+            this.shoesCompositeFrame.Name = "shoesCompositeFrame";
+            this.shoesCompositeFrame.Location = new System.Drawing.Point(19, 197);
+            this.shoesCompositeFrame.Size = new System.Drawing.Size(514, 24);
+            this.shoesCompositeFrame.TabIndex = 6;
+            this.shoesComposite.Size = new System.Drawing.Size(514, 20);
+            this.shoesComposite.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.shoesCompositeFrame.Controls.Add(this.shoesComposite);
+            this.groupBox1.Controls.Add(this.shoesCompositeFrame);
             this.groupBox1.Controls.Add(this.selectNewHead);
             this.groupBox1.Controls.Add(this.selectNewShoes);
-            this.groupBox1.Controls.Add(this.headComposite);
+            // headCompositeFrame
+            this.headCompositeFrame.Name = "headCompositeFrame";
+            this.headCompositeFrame.Location = new System.Drawing.Point(19, 41);
+            this.headCompositeFrame.Size = new System.Drawing.Size(514, 24);
+            this.headCompositeFrame.TabIndex = 9;
+            this.headComposite.Size = new System.Drawing.Size(514, 20);
+            this.headComposite.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.headCompositeFrame.Controls.Add(this.headComposite);
+            this.groupBox1.Controls.Add(this.headCompositeFrame);
             this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Location = new System.Drawing.Point(12, 39);
+            this.groupBox1.Location = new System.Drawing.Point(12, 75);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(654, 280);
             this.groupBox1.TabIndex = 18;
@@ -270,25 +335,95 @@
             // 
             this.groupBox2.Controls.Add(this.editAssetTypes);
             this.groupBox2.Controls.Add(this.label15);
-            this.groupBox2.Controls.Add(this.foleyFootwear);
+            // foleyFootwearFrame
+            this.foleyFootwearFrame.Name = "foleyFootwearFrame";
+            this.foleyFootwearFrame.Location = new System.Drawing.Point(331, 200);
+            this.foleyFootwearFrame.Size = new System.Drawing.Size(302, 25);
+            this.foleyFootwearFrame.TabIndex = 34;
+            this.foleyFootwear.Size = new System.Drawing.Size(302, 21);
+            this.foleyFootwearFrame.Controls.Add(this.foleyFootwear);
+            this.groupBox2.Controls.Add(this.foleyFootwearFrame);
             this.groupBox2.Controls.Add(this.label14);
-            this.groupBox2.Controls.Add(this.foleyLeg);
+            // foleyLegFrame
+            this.foleyLegFrame.Name = "foleyLegFrame";
+            this.foleyLegFrame.Location = new System.Drawing.Point(19, 200);
+            this.foleyLegFrame.Size = new System.Drawing.Size(302, 25);
+            this.foleyLegFrame.TabIndex = 32;
+            this.foleyLeg.Size = new System.Drawing.Size(302, 21);
+            this.foleyLegFrame.Controls.Add(this.foleyLeg);
+            this.groupBox2.Controls.Add(this.foleyLegFrame);
             this.groupBox2.Controls.Add(this.label13);
-            this.groupBox2.Controls.Add(this.buildAttr);
+            // buildAttrFrame
+            this.buildAttrFrame.Name = "buildAttrFrame";
+            this.buildAttrFrame.Location = new System.Drawing.Point(19, 160);
+            this.buildAttrFrame.Size = new System.Drawing.Size(302, 25);
+            this.buildAttrFrame.TabIndex = 30;
+            this.buildAttr.Size = new System.Drawing.Size(302, 21);
+            this.buildAttrFrame.Controls.Add(this.buildAttr);
+            this.groupBox2.Controls.Add(this.buildAttrFrame);
             this.groupBox2.Controls.Add(this.label12);
-            this.groupBox2.Controls.Add(this.foleyTorso);
+            // foleyTorsoFrame
+            this.foleyTorsoFrame.Name = "foleyTorsoFrame";
+            this.foleyTorsoFrame.Location = new System.Drawing.Point(331, 160);
+            this.foleyTorsoFrame.Size = new System.Drawing.Size(302, 25);
+            this.foleyTorsoFrame.TabIndex = 28;
+            this.foleyTorso.Size = new System.Drawing.Size(302, 21);
+            this.foleyTorsoFrame.Controls.Add(this.foleyTorso);
+            this.groupBox2.Controls.Add(this.foleyTorsoFrame);
             this.groupBox2.Controls.Add(this.label11);
-            this.groupBox2.Controls.Add(this.ethnicityAttr);
+            // ethnicityAttrFrame
+            this.ethnicityAttrFrame.Name = "ethnicityAttrFrame";
+            this.ethnicityAttrFrame.Location = new System.Drawing.Point(331, 120);
+            this.ethnicityAttrFrame.Size = new System.Drawing.Size(302, 25);
+            this.ethnicityAttrFrame.TabIndex = 26;
+            this.ethnicityAttr.Size = new System.Drawing.Size(302, 21);
+            this.ethnicityAttrFrame.Controls.Add(this.ethnicityAttr);
+            this.groupBox2.Controls.Add(this.ethnicityAttrFrame);
             this.groupBox2.Controls.Add(this.label10);
-            this.groupBox2.Controls.Add(this.genderAttr);
+            // genderAttrFrame
+            this.genderAttrFrame.Name = "genderAttrFrame";
+            this.genderAttrFrame.Location = new System.Drawing.Point(19, 120);
+            this.genderAttrFrame.Size = new System.Drawing.Size(302, 25);
+            this.genderAttrFrame.TabIndex = 24;
+            this.genderAttr.Size = new System.Drawing.Size(302, 21);
+            this.genderAttrFrame.Controls.Add(this.genderAttr);
+            this.groupBox2.Controls.Add(this.genderAttrFrame);
             this.groupBox2.Controls.Add(this.label9);
-            this.groupBox2.Controls.Add(this.voiceActor);
-            this.groupBox2.Controls.Add(this.gender);
+            // voiceActorFrame
+            this.voiceActorFrame.Name = "voiceActorFrame";
+            this.voiceActorFrame.Location = new System.Drawing.Point(331, 80);
+            this.voiceActorFrame.Size = new System.Drawing.Size(302, 25);
+            this.voiceActorFrame.TabIndex = 22;
+            this.voiceActor.Size = new System.Drawing.Size(302, 21);
+            this.voiceActorFrame.Controls.Add(this.voiceActor);
+            this.groupBox2.Controls.Add(this.voiceActorFrame);
+            // genderFrame
+            this.genderFrame.Name = "genderFrame";
+            this.genderFrame.Location = new System.Drawing.Point(481, 40);
+            this.genderFrame.Size = new System.Drawing.Size(152, 25);
+            this.genderFrame.TabIndex = 21;
+            this.gender.Size = new System.Drawing.Size(152, 21);
+            this.genderFrame.Controls.Add(this.gender);
+            this.groupBox2.Controls.Add(this.genderFrame);
             this.groupBox2.Controls.Add(this.label8);
-            this.groupBox2.Controls.Add(this.assetType);
+            // assetTypeFrame
+            this.assetTypeFrame.Name = "assetTypeFrame";
+            this.assetTypeFrame.Location = new System.Drawing.Point(19, 80);
+            this.assetTypeFrame.Size = new System.Drawing.Size(223, 25);
+            this.assetTypeFrame.TabIndex = 19;
+            this.assetType.Size = new System.Drawing.Size(223, 21);
+            this.assetTypeFrame.Controls.Add(this.assetType);
+            this.groupBox2.Controls.Add(this.assetTypeFrame);
             this.groupBox2.Controls.Add(this.label7);
-            this.groupBox2.Controls.Add(this.bodyTypes);
-            this.groupBox2.Location = new System.Drawing.Point(12, 325);
+            // bodyTypesFrame
+            this.bodyTypesFrame.Name = "bodyTypesFrame";
+            this.bodyTypesFrame.Location = new System.Drawing.Point(19, 40);
+            this.bodyTypesFrame.Size = new System.Drawing.Size(456, 25);
+            this.bodyTypesFrame.TabIndex = 12;
+            this.bodyTypes.Size = new System.Drawing.Size(456, 21);
+            this.bodyTypesFrame.Controls.Add(this.bodyTypes);
+            this.groupBox2.Controls.Add(this.bodyTypesFrame);
+            this.groupBox2.Location = new System.Drawing.Point(12, 361);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(654, 240);
             this.groupBox2.TabIndex = 19;
@@ -308,10 +443,7 @@
             // 
             this.foleyFootwear.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.foleyFootwear.FormattingEnabled = true;
-            this.foleyFootwear.Location = new System.Drawing.Point(331, 202);
             this.foleyFootwear.Name = "foleyFootwear";
-            this.foleyFootwear.Size = new System.Drawing.Size(302, 21);
-            this.foleyFootwear.TabIndex = 34;
             this.foleyFootwear.SelectedIndexChanged += new System.EventHandler(this.foleyFootwear_SelectedIndexChanged);
             // 
             // label14
@@ -327,10 +459,7 @@
             // 
             this.foleyLeg.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.foleyLeg.FormattingEnabled = true;
-            this.foleyLeg.Location = new System.Drawing.Point(19, 202);
             this.foleyLeg.Name = "foleyLeg";
-            this.foleyLeg.Size = new System.Drawing.Size(302, 21);
-            this.foleyLeg.TabIndex = 32;
             this.foleyLeg.SelectedIndexChanged += new System.EventHandler(this.foleyLeg_SelectedIndexChanged);
             // 
             // label13
@@ -346,10 +475,7 @@
             // 
             this.buildAttr.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.buildAttr.FormattingEnabled = true;
-            this.buildAttr.Location = new System.Drawing.Point(19, 162);
             this.buildAttr.Name = "buildAttr";
-            this.buildAttr.Size = new System.Drawing.Size(302, 21);
-            this.buildAttr.TabIndex = 30;
             this.buildAttr.SelectedIndexChanged += new System.EventHandler(this.buildAttr_SelectedIndexChanged);
             // 
             // label12
@@ -365,10 +491,7 @@
             // 
             this.foleyTorso.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.foleyTorso.FormattingEnabled = true;
-            this.foleyTorso.Location = new System.Drawing.Point(331, 162);
             this.foleyTorso.Name = "foleyTorso";
-            this.foleyTorso.Size = new System.Drawing.Size(302, 21);
-            this.foleyTorso.TabIndex = 28;
             this.foleyTorso.SelectedIndexChanged += new System.EventHandler(this.foleyTorso_SelectedIndexChanged);
             // 
             // label11
@@ -384,10 +507,7 @@
             // 
             this.ethnicityAttr.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ethnicityAttr.FormattingEnabled = true;
-            this.ethnicityAttr.Location = new System.Drawing.Point(331, 122);
             this.ethnicityAttr.Name = "ethnicityAttr";
-            this.ethnicityAttr.Size = new System.Drawing.Size(302, 21);
-            this.ethnicityAttr.TabIndex = 26;
             this.ethnicityAttr.SelectedIndexChanged += new System.EventHandler(this.ethnicityAttr_SelectedIndexChanged);
             // 
             // label10
@@ -403,10 +523,7 @@
             // 
             this.genderAttr.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.genderAttr.FormattingEnabled = true;
-            this.genderAttr.Location = new System.Drawing.Point(19, 122);
             this.genderAttr.Name = "genderAttr";
-            this.genderAttr.Size = new System.Drawing.Size(302, 21);
-            this.genderAttr.TabIndex = 24;
             this.genderAttr.SelectedIndexChanged += new System.EventHandler(this.genderAttr_SelectedIndexChanged);
             // 
             // label9
@@ -422,20 +539,14 @@
             // 
             this.voiceActor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.voiceActor.FormattingEnabled = true;
-            this.voiceActor.Location = new System.Drawing.Point(331, 82);
             this.voiceActor.Name = "voiceActor";
-            this.voiceActor.Size = new System.Drawing.Size(302, 21);
-            this.voiceActor.TabIndex = 22;
             this.voiceActor.SelectedIndexChanged += new System.EventHandler(this.voiceActor_SelectedIndexChanged);
             // 
             // gender
             // 
             this.gender.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.gender.FormattingEnabled = true;
-            this.gender.Location = new System.Drawing.Point(481, 42);
             this.gender.Name = "gender";
-            this.gender.Size = new System.Drawing.Size(152, 21);
-            this.gender.TabIndex = 21;
             this.gender.SelectedIndexChanged += new System.EventHandler(this.gender_SelectedIndexChanged);
             // 
             // label8
@@ -451,10 +562,7 @@
             // 
             this.assetType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.assetType.FormattingEnabled = true;
-            this.assetType.Location = new System.Drawing.Point(19, 82);
             this.assetType.Name = "assetType";
-            this.assetType.Size = new System.Drawing.Size(223, 21);
-            this.assetType.TabIndex = 19;
             this.assetType.SelectedIndexChanged += new System.EventHandler(this.shirtDecal_SelectedIndexChanged);
             // 
             // label7
@@ -470,25 +578,19 @@
             // 
             this.bodyTypes.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.bodyTypes.FormattingEnabled = true;
-            this.bodyTypes.Location = new System.Drawing.Point(19, 42);
             this.bodyTypes.Name = "bodyTypes";
-            this.bodyTypes.Size = new System.Drawing.Size(456, 21);
-            this.bodyTypes.TabIndex = 12;
             this.bodyTypes.SelectedIndexChanged += new System.EventHandler(this.bodyTypes_SelectedIndexChanged);
             // 
             // characterInstances
             // 
             this.characterInstances.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.characterInstances.FormattingEnabled = true;
-            this.characterInstances.Location = new System.Drawing.Point(12, 12);
             this.characterInstances.Name = "characterInstances";
-            this.characterInstances.Size = new System.Drawing.Size(521, 21);
-            this.characterInstances.TabIndex = 15;
             this.characterInstances.SelectedIndexChanged += new System.EventHandler(this.characterInstances_SelectedIndexChanged);
             // 
             // addNewCharacter
             // 
-            this.addNewCharacter.Location = new System.Drawing.Point(539, 10);
+            this.addNewCharacter.Location = new System.Drawing.Point(539, 46);
             this.addNewCharacter.Name = "addNewCharacter";
             this.addNewCharacter.Size = new System.Drawing.Size(127, 23);
             this.addNewCharacter.TabIndex = 23;
@@ -511,13 +613,28 @@
             // 
             // CharacterEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(678, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(678, 575);
+            this.ClientSize = new System.Drawing.Size(678, 611);
             this.Controls.Add(this.addNewCharacter);
-            this.Controls.Add(this.characterInstances);
+            // characterInstancesFrame
+            this.characterInstancesFrame.Name = "characterInstancesFrame";
+            this.characterInstancesFrame.Location = new System.Drawing.Point(12, 46);
+            this.characterInstancesFrame.Size = new System.Drawing.Size(521, 25);
+            this.characterInstancesFrame.TabIndex = 15;
+            this.characterInstances.Size = new System.Drawing.Size(521, 21);
+            this.characterInstancesFrame.Controls.Add(this.characterInstances);
+            this.Controls.Add(this.characterInstancesFrame);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -528,54 +645,106 @@
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            this.shirtCompositeFrame.ResumeLayout(false);
+            this.shirtCompositeFrame.PerformLayout();
+            this.trousersCompositeFrame.ResumeLayout(false);
+            this.trousersCompositeFrame.PerformLayout();
+            this.shoesCompositeFrame.ResumeLayout(false);
+            this.shoesCompositeFrame.PerformLayout();
+            this.headCompositeFrame.ResumeLayout(false);
+            this.headCompositeFrame.PerformLayout();
+            this.armsCompositeFrame.ResumeLayout(false);
+            this.armsCompositeFrame.PerformLayout();
+            this.collisionCompositeFrame.ResumeLayout(false);
+            this.collisionCompositeFrame.PerformLayout();
+            this.foleyFootwearFrame.ResumeLayout(false);
+            this.foleyFootwearFrame.PerformLayout();
+            this.foleyLegFrame.ResumeLayout(false);
+            this.foleyLegFrame.PerformLayout();
+            this.buildAttrFrame.ResumeLayout(false);
+            this.buildAttrFrame.PerformLayout();
+            this.foleyTorsoFrame.ResumeLayout(false);
+            this.foleyTorsoFrame.PerformLayout();
+            this.ethnicityAttrFrame.ResumeLayout(false);
+            this.ethnicityAttrFrame.PerformLayout();
+            this.genderAttrFrame.ResumeLayout(false);
+            this.genderAttrFrame.PerformLayout();
+            this.voiceActorFrame.ResumeLayout(false);
+            this.voiceActorFrame.PerformLayout();
+            this.genderFrame.ResumeLayout(false);
+            this.genderFrame.PerformLayout();
+            this.assetTypeFrame.ResumeLayout(false);
+            this.assetTypeFrame.PerformLayout();
+            this.bodyTypesFrame.ResumeLayout(false);
+            this.bodyTypesFrame.PerformLayout();
+            this.characterInstancesFrame.ResumeLayout(false);
+            this.characterInstancesFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame shirtCompositeFrame;
+        private OpenCAGE.Theming.OCInputFrame trousersCompositeFrame;
+        private OpenCAGE.Theming.OCInputFrame shoesCompositeFrame;
+        private OpenCAGE.Theming.OCInputFrame headCompositeFrame;
+        private OpenCAGE.Theming.OCInputFrame armsCompositeFrame;
+        private OpenCAGE.Theming.OCInputFrame collisionCompositeFrame;
+        private OpenCAGE.Theming.OCInputFrame foleyFootwearFrame;
+        private OpenCAGE.Theming.OCInputFrame foleyLegFrame;
+        private OpenCAGE.Theming.OCInputFrame buildAttrFrame;
+        private OpenCAGE.Theming.OCInputFrame foleyTorsoFrame;
+        private OpenCAGE.Theming.OCInputFrame ethnicityAttrFrame;
+        private OpenCAGE.Theming.OCInputFrame genderAttrFrame;
+        private OpenCAGE.Theming.OCInputFrame voiceActorFrame;
+        private OpenCAGE.Theming.OCInputFrame genderFrame;
+        private OpenCAGE.Theming.OCInputFrame assetTypeFrame;
+        private OpenCAGE.Theming.OCInputFrame bodyTypesFrame;
+        private OpenCAGE.Theming.OCInputFrame characterInstancesFrame;
 
         private System.Windows.Forms.TextBox shirtComposite;
-        private System.Windows.Forms.Button selectNewShirt;
+        private OpenCAGE.Theming.OCButton selectNewShirt;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button selectNewTrousers;
+        private OpenCAGE.Theming.OCButton selectNewTrousers;
         private System.Windows.Forms.TextBox trousersComposite;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button selectNewShoes;
+        private OpenCAGE.Theming.OCButton selectNewShoes;
         private System.Windows.Forms.TextBox shoesComposite;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button selectNewHead;
+        private OpenCAGE.Theming.OCButton selectNewHead;
         private System.Windows.Forms.TextBox headComposite;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Button selectNewArms;
+        private OpenCAGE.Theming.OCButton selectNewArms;
         private System.Windows.Forms.TextBox armsComposite;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button selectNewCollision;
+        private OpenCAGE.Theming.OCButton selectNewCollision;
         private System.Windows.Forms.TextBox collisionComposite;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.ComboBox bodyTypes;
-        private System.Windows.Forms.ComboBox characterInstances;
-        private System.Windows.Forms.Button addNewCharacter;
+        private OpenCAGE.Theming.OCComboBox bodyTypes;
+        private OpenCAGE.Theming.OCComboBox characterInstances;
+        private OpenCAGE.Theming.OCButton addNewCharacter;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.ComboBox assetType;
+        private OpenCAGE.Theming.OCComboBox assetType;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.ComboBox gender;
+        private OpenCAGE.Theming.OCComboBox gender;
         private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.ComboBox foleyLeg;
+        private OpenCAGE.Theming.OCComboBox foleyLeg;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.ComboBox buildAttr;
+        private OpenCAGE.Theming.OCComboBox buildAttr;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.ComboBox foleyTorso;
+        private OpenCAGE.Theming.OCComboBox foleyTorso;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.ComboBox ethnicityAttr;
+        private OpenCAGE.Theming.OCComboBox ethnicityAttr;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.ComboBox genderAttr;
+        private OpenCAGE.Theming.OCComboBox genderAttr;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.ComboBox voiceActor;
+        private OpenCAGE.Theming.OCComboBox voiceActor;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.ComboBox foleyFootwear;
-        private System.Windows.Forms.Button editAssetTypes;
+        private OpenCAGE.Theming.OCComboBox foleyFootwear;
+        private OpenCAGE.Theming.OCButton editAssetTypes;
     }
 }

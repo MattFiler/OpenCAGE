@@ -18,7 +18,7 @@ namespace OpenCAGE
     /// "Rotate Continuously...": turns a prop, light or composite instance about one of its own axes at a set speed for as long as
     /// the level runs, with no keyframes. Apply is one undo step (Spinners: a looping RotateAtSpeed wired as retail's).
     /// </summary>
-    public partial class SpinDialog : BaseWindow
+    public partial class SpinDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly ShortGuid _compositeId, _entityId;
         private readonly Panel _preview = new DoubleBufferedPanel() { Dock = DockStyle.Fill, BorderStyle = BorderStyle.FixedSingle, BackColor = Color.FromArgb(32, 34, 38) };
@@ -33,6 +33,7 @@ namespace OpenCAGE
         public SpinDialog(Composite composite, Entity entity) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _compositeId = composite.shortGUID;
             _entityId = entity.shortGUID;
             Icon = SharedFormIcon.Icon;

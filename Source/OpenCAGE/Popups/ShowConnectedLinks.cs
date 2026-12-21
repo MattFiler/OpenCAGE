@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups
        Order is a link's place among the links of the pin it leaves from (on whichever node that is), across every page:
        the order a relay fires them in, and for links setting a value, the last one wins. Move Up / Move Down (Alt+Up /
        Alt+Down) change it; see LinkOrder. A link drawn since the composite was last compiled shows "new" (it goes last). */
-    public partial class ShowConnectedLinks : BaseWindow
+    public partial class ShowConnectedLinks : OCGalleryWindow
     {
         private readonly Flowgraph _flowgraph;
         private readonly STNode _node;
@@ -55,6 +55,7 @@ namespace OpenCAGE.Popups
         public ShowConnectedLinks(Flowgraph flowgraph, STNode node) : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EditorIcons.ShowIn(linkList, EditorIcons.Pins, EditorIcons.Pins);
             StayAboveEditor = true; //kept in view while links are drawn on the page behind it
 

@@ -17,16 +17,21 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.textureSearchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.FileTreeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.streamedMetaTextFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.persistentMetaTextFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditTexture));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.leftMainLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.exportAllTexturesBtn = new System.Windows.Forms.Button();
+            this.exportAllTexturesBtn = new OpenCAGE.Theming.OCButton();
             this.tableLayoutLeftHeader = new System.Windows.Forms.TableLayoutPanel();
             this.labelSearch = new System.Windows.Forms.Label();
             this.textureSearchBox = new System.Windows.Forms.TextBox();
             this.FileTree = new System.Windows.Forms.TreeView();
-            this.importTextureBtn = new System.Windows.Forms.Button();
+            this.importTextureBtn = new OpenCAGE.Theming.OCButton();
             this.splitContainer2 = new System.Windows.Forms.SplitContainer();
             this.texturePreviewArea = new System.Windows.Forms.GroupBox();
             this.previewOuterTable = new System.Windows.Forms.TableLayoutPanel();
@@ -35,9 +40,9 @@ namespace OpenCAGE
             this.cubemapMode3D = new System.Windows.Forms.RadioButton();
             this.cubemapMode2D = new System.Windows.Forms.RadioButton();
             this.cubemapSourceLabel = new System.Windows.Forms.Label();
-            this.cubemapSourceCombo = new System.Windows.Forms.ComboBox();
+            this.cubemapSourceCombo = new OpenCAGE.Theming.OCComboBox();
             this.cubemapViewerHost = new System.Windows.Forms.Integration.ElementHost();
-            this.previewTabControl = new System.Windows.Forms.TabControl();
+            this.previewTabControl = new OpenCAGE.Theming.OCTabControl();
             this.tabStreamed = new System.Windows.Forms.TabPage();
             this.streamedTabLayout = new System.Windows.Forms.TableLayoutPanel();
             this.pictureStreamed = new System.Windows.Forms.PictureBox();
@@ -49,15 +54,15 @@ namespace OpenCAGE
             this.groupPersistentMeta = new System.Windows.Forms.GroupBox();
             this.persistentMetaText = new System.Windows.Forms.TextBox();
             this.textureActionsTable = new System.Windows.Forms.TableLayoutPanel();
-            this.replaceTextureBtn = new System.Windows.Forms.Button();
+            this.replaceTextureBtn = new OpenCAGE.Theming.OCButton();
             this.metadataTable = new System.Windows.Forms.TableLayoutPanel();
             this.metaStateCaption = new System.Windows.Forms.Label();
             this.stateFlagsPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.metaUsageCaption = new System.Windows.Forms.Label();
             this.usageFlagsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.deleteTextureBtn = new System.Windows.Forms.Button();
-            this.exportTextureBtn = new System.Windows.Forms.Button();
-            this.selectTextureBtn = new System.Windows.Forms.Button();
+            this.deleteTextureBtn = new OpenCAGE.Theming.OCButton();
+            this.exportTextureBtn = new OpenCAGE.Theming.OCButton();
+            this.selectTextureBtn = new OpenCAGE.Theming.OCButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -82,6 +87,10 @@ namespace OpenCAGE
             this.groupPersistentMeta.SuspendLayout();
             this.textureActionsTable.SuspendLayout();
             this.metadataTable.SuspendLayout();
+            this.textureSearchBoxFrame.SuspendLayout();
+            this.FileTreeFrame.SuspendLayout();
+            this.streamedMetaTextFrame.SuspendLayout();
+            this.persistentMetaTextFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // splitContainer1
@@ -89,7 +98,7 @@ namespace OpenCAGE
             this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainer1.Location = new System.Drawing.Point(7, 8);
+            this.splitContainer1.Location = new System.Drawing.Point(7, 44);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -109,7 +118,17 @@ namespace OpenCAGE
             this.leftMainLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.leftMainLayout.Controls.Add(this.exportAllTexturesBtn, 0, 3);
             this.leftMainLayout.Controls.Add(this.tableLayoutLeftHeader, 0, 0);
-            this.leftMainLayout.Controls.Add(this.FileTree, 0, 1);
+            // FileTreeFrame
+            this.FileTreeFrame.Name = "FileTreeFrame";
+            this.FileTreeFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FileTreeFrame.Location = new System.Drawing.Point(3, 37);
+            this.FileTreeFrame.Size = new System.Drawing.Size(346, 528);
+            this.FileTreeFrame.TabIndex = 1;
+            this.FileTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.FileTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FileTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.FileTreeFrame.Controls.Add(this.FileTree);
+            this.leftMainLayout.Controls.Add(this.FileTreeFrame, 0, 1);
             this.leftMainLayout.Controls.Add(this.importTextureBtn, 0, 2);
             this.leftMainLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             this.leftMainLayout.Location = new System.Drawing.Point(0, 0);
@@ -140,7 +159,16 @@ namespace OpenCAGE
             this.tableLayoutLeftHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 52F));
             this.tableLayoutLeftHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutLeftHeader.Controls.Add(this.labelSearch, 0, 0);
-            this.tableLayoutLeftHeader.Controls.Add(this.textureSearchBox, 1, 0);
+            // textureSearchBoxFrame
+            this.textureSearchBoxFrame.Name = "textureSearchBoxFrame";
+            this.textureSearchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.textureSearchBoxFrame.Location = new System.Drawing.Point(55, 4);
+            this.textureSearchBoxFrame.Size = new System.Drawing.Size(288, 20);
+            this.textureSearchBoxFrame.TabIndex = 1;
+            this.textureSearchBox.Size = new System.Drawing.Size(288, 20);
+            this.textureSearchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textureSearchBoxFrame.Controls.Add(this.textureSearchBox);
+            this.tableLayoutLeftHeader.Controls.Add(this.textureSearchBoxFrame, 1, 0);
             this.tableLayoutLeftHeader.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutLeftHeader.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutLeftHeader.Name = "tableLayoutLeftHeader";
@@ -162,23 +190,14 @@ namespace OpenCAGE
             // 
             // textureSearchBox
             // 
-            this.textureSearchBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.textureSearchBox.Location = new System.Drawing.Point(55, 4);
             this.textureSearchBox.Name = "textureSearchBox";
-            this.textureSearchBox.Size = new System.Drawing.Size(288, 20);
-            this.textureSearchBox.TabIndex = 1;
             this.textureSearchBox.TextChanged += new System.EventHandler(this.textureSearchBox_TextChanged);
             // 
             // FileTree
             // 
-            this.FileTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.FileTree.Dock = System.Windows.Forms.DockStyle.Fill;
             this.FileTree.FullRowSelect = true;
             this.FileTree.HideSelection = false;
-            this.FileTree.Location = new System.Drawing.Point(3, 37);
             this.FileTree.Name = "FileTree";
-            this.FileTree.Size = new System.Drawing.Size(346, 528);
-            this.FileTree.TabIndex = 1;
             this.FileTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.FileTree_AfterSelect);
             // 
             // importTextureBtn
@@ -377,7 +396,17 @@ namespace OpenCAGE
             // 
             // groupStreamedMeta
             // 
-            this.groupStreamedMeta.Controls.Add(this.streamedMetaText);
+            // streamedMetaTextFrame
+            this.streamedMetaTextFrame.Name = "streamedMetaTextFrame";
+            this.streamedMetaTextFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.streamedMetaTextFrame.Location = new System.Drawing.Point(3, 16);
+            this.streamedMetaTextFrame.Size = new System.Drawing.Size(445, 83);
+            this.streamedMetaTextFrame.TabIndex = 0;
+            this.streamedMetaTextFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.streamedMetaText.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.streamedMetaText.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.streamedMetaTextFrame.Controls.Add(this.streamedMetaText);
+            this.groupStreamedMeta.Controls.Add(this.streamedMetaTextFrame);
             this.groupStreamedMeta.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupStreamedMeta.Location = new System.Drawing.Point(3, 413);
             this.groupStreamedMeta.Name = "groupStreamedMeta";
@@ -388,15 +417,10 @@ namespace OpenCAGE
             // 
             // streamedMetaText
             // 
-            this.streamedMetaText.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.streamedMetaText.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.streamedMetaText.Location = new System.Drawing.Point(3, 16);
             this.streamedMetaText.Multiline = true;
             this.streamedMetaText.Name = "streamedMetaText";
             this.streamedMetaText.ReadOnly = true;
             this.streamedMetaText.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.streamedMetaText.Size = new System.Drawing.Size(445, 83);
-            this.streamedMetaText.TabIndex = 0;
             this.streamedMetaText.TabStop = false;
             // 
             // tabPersistent
@@ -437,7 +461,17 @@ namespace OpenCAGE
             // 
             // groupPersistentMeta
             // 
-            this.groupPersistentMeta.Controls.Add(this.persistentMetaText);
+            // persistentMetaTextFrame
+            this.persistentMetaTextFrame.Name = "persistentMetaTextFrame";
+            this.persistentMetaTextFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.persistentMetaTextFrame.Location = new System.Drawing.Point(3, 16);
+            this.persistentMetaTextFrame.Size = new System.Drawing.Size(445, 83);
+            this.persistentMetaTextFrame.TabIndex = 0;
+            this.persistentMetaTextFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.persistentMetaText.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.persistentMetaText.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.persistentMetaTextFrame.Controls.Add(this.persistentMetaText);
+            this.groupPersistentMeta.Controls.Add(this.persistentMetaTextFrame);
             this.groupPersistentMeta.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupPersistentMeta.Location = new System.Drawing.Point(3, 433);
             this.groupPersistentMeta.Name = "groupPersistentMeta";
@@ -448,15 +482,10 @@ namespace OpenCAGE
             // 
             // persistentMetaText
             // 
-            this.persistentMetaText.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.persistentMetaText.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.persistentMetaText.Location = new System.Drawing.Point(3, 16);
             this.persistentMetaText.Multiline = true;
             this.persistentMetaText.Name = "persistentMetaText";
             this.persistentMetaText.ReadOnly = true;
             this.persistentMetaText.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.persistentMetaText.Size = new System.Drawing.Size(445, 83);
-            this.persistentMetaText.TabIndex = 0;
             this.persistentMetaText.TabStop = false;
             // 
             // textureActionsTable
@@ -587,7 +616,7 @@ namespace OpenCAGE
             // 
             this.selectTextureBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.selectTextureBtn.Enabled = false;
-            this.selectTextureBtn.Location = new System.Drawing.Point(854, 604);
+            this.selectTextureBtn.Location = new System.Drawing.Point(854, 640);
             this.selectTextureBtn.Name = "selectTextureBtn";
             this.selectTextureBtn.Size = new System.Drawing.Size(211, 38);
             this.selectTextureBtn.TabIndex = 0;
@@ -597,11 +626,19 @@ namespace OpenCAGE
             // 
             // EditTexture
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1069, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1069, 647);
+            this.ClientSize = new System.Drawing.Size(1069, 683);
             this.Controls.Add(this.selectTextureBtn);
             this.Controls.Add(this.splitContainer1);
+            this.Controls.Add(this._titleBar);
             this.DoubleBuffered = true;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "EditTexture";
@@ -639,11 +676,24 @@ namespace OpenCAGE
             this.textureActionsTable.PerformLayout();
             this.metadataTable.ResumeLayout(false);
             this.metadataTable.PerformLayout();
+            this.textureSearchBoxFrame.ResumeLayout(false);
+            this.textureSearchBoxFrame.PerformLayout();
+            this.FileTreeFrame.ResumeLayout(false);
+            this.FileTreeFrame.PerformLayout();
+            this.streamedMetaTextFrame.ResumeLayout(false);
+            this.streamedMetaTextFrame.PerformLayout();
+            this.persistentMetaTextFrame.ResumeLayout(false);
+            this.persistentMetaTextFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame textureSearchBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame FileTreeFrame;
+        private OpenCAGE.Theming.OCInputFrame streamedMetaTextFrame;
+        private OpenCAGE.Theming.OCInputFrame persistentMetaTextFrame;
 
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.TableLayoutPanel leftMainLayout;
@@ -651,7 +701,7 @@ namespace OpenCAGE
         private System.Windows.Forms.Label labelSearch;
         private System.Windows.Forms.TextBox textureSearchBox;
         private System.Windows.Forms.TreeView FileTree;
-        private System.Windows.Forms.Button importTextureBtn;
+        private OpenCAGE.Theming.OCButton importTextureBtn;
         private System.Windows.Forms.SplitContainer splitContainer2;
         private System.Windows.Forms.GroupBox texturePreviewArea;
         private System.Windows.Forms.TableLayoutPanel previewOuterTable;
@@ -660,11 +710,11 @@ namespace OpenCAGE
         private System.Windows.Forms.RadioButton cubemapMode3D;
         private System.Windows.Forms.RadioButton cubemapMode2D;
         private System.Windows.Forms.Label cubemapSourceLabel;
-        private System.Windows.Forms.ComboBox cubemapSourceCombo;
+        private OpenCAGE.Theming.OCComboBox cubemapSourceCombo;
         private System.Windows.Forms.Integration.ElementHost cubemapViewerHost;
         private System.Windows.Forms.TableLayoutPanel metadataTable;
         private System.Windows.Forms.Label metaStateCaption;
-        private System.Windows.Forms.TabControl previewTabControl;
+        private OpenCAGE.Theming.OCTabControl previewTabControl;
         private System.Windows.Forms.TabPage tabStreamed;
         private System.Windows.Forms.TabPage tabPersistent;
         private System.Windows.Forms.TableLayoutPanel streamedTabLayout;
@@ -675,14 +725,14 @@ namespace OpenCAGE
         private System.Windows.Forms.PictureBox picturePersistent;
         private System.Windows.Forms.GroupBox groupPersistentMeta;
         private System.Windows.Forms.TextBox persistentMetaText;
-        private System.Windows.Forms.Button selectTextureBtn;
+        private OpenCAGE.Theming.OCButton selectTextureBtn;
         private System.Windows.Forms.TableLayoutPanel textureActionsTable;
-        private System.Windows.Forms.Button replaceTextureBtn;
-        private System.Windows.Forms.Button deleteTextureBtn;
-        private System.Windows.Forms.Button exportTextureBtn;
+        private OpenCAGE.Theming.OCButton replaceTextureBtn;
+        private OpenCAGE.Theming.OCButton deleteTextureBtn;
+        private OpenCAGE.Theming.OCButton exportTextureBtn;
         private System.Windows.Forms.FlowLayoutPanel stateFlagsPanel;
         private System.Windows.Forms.Label metaUsageCaption;
         private System.Windows.Forms.FlowLayoutPanel usageFlagsPanel;
-        private System.Windows.Forms.Button exportAllTexturesBtn;
+        private OpenCAGE.Theming.OCButton exportAllTexturesBtn;
     }
 }

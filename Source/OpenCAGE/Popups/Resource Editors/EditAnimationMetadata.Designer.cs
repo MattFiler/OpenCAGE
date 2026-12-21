@@ -28,6 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.trackListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.entryListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.settingListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.split = new System.Windows.Forms.SplitContainer();
             this.tracksBox = new System.Windows.Forms.GroupBox();
@@ -37,9 +41,9 @@
             this.trackFiresColumn = new System.Windows.Forms.ColumnHeader();
             this.trackRow = new System.Windows.Forms.FlowLayoutPanel();
             this.trackNameBox = new System.Windows.Forms.TextBox();
-            this.addTrackBtn = new System.Windows.Forms.Button();
-            this.renameTrackBtn = new System.Windows.Forms.Button();
-            this.removeTrackBtn = new System.Windows.Forms.Button();
+            this.addTrackBtn = new OpenCAGE.Theming.OCButton();
+            this.renameTrackBtn = new OpenCAGE.Theming.OCButton();
+            this.removeTrackBtn = new OpenCAGE.Theming.OCButton();
             this.entriesBox = new System.Windows.Forms.GroupBox();
             this.entryList = new System.Windows.Forms.ListView();
             this.entryTimeColumn = new System.Windows.Forms.ColumnHeader();
@@ -50,9 +54,9 @@
             this.timeBox = new System.Windows.Forms.TextBox();
             this.firesLabel = new System.Windows.Forms.Label();
             this.firesBox = new System.Windows.Forms.ComboBox();
-            this.addEntryBtn = new System.Windows.Forms.Button();
-            this.applyEntryBtn = new System.Windows.Forms.Button();
-            this.removeEntryBtn = new System.Windows.Forms.Button();
+            this.addEntryBtn = new OpenCAGE.Theming.OCButton();
+            this.applyEntryBtn = new OpenCAGE.Theming.OCButton();
+            this.removeEntryBtn = new OpenCAGE.Theming.OCButton();
             this.settingsBox = new System.Windows.Forms.GroupBox();
             this.settingList = new System.Windows.Forms.ListView();
             this.settingNameColumn = new System.Windows.Forms.ColumnHeader();
@@ -64,24 +68,24 @@
             this.settingRow2 = new System.Windows.Forms.FlowLayoutPanel();
             this.valueLabel = new System.Windows.Forms.Label();
             this.valueBox = new System.Windows.Forms.TextBox();
-            this.addSettingBtn = new System.Windows.Forms.Button();
-            this.applySettingBtn = new System.Windows.Forms.Button();
-            this.removeSettingBtn = new System.Windows.Forms.Button();
+            this.addSettingBtn = new OpenCAGE.Theming.OCButton();
+            this.applySettingBtn = new OpenCAGE.Theming.OCButton();
+            this.removeSettingBtn = new OpenCAGE.Theming.OCButton();
             this.settingRow1 = new System.Windows.Forms.FlowLayoutPanel();
             this.settingLabel = new System.Windows.Forms.Label();
             this.settingNameBox = new System.Windows.Forms.TextBox();
             this.typeLabel = new System.Windows.Forms.Label();
-            this.typeBox = new System.Windows.Forms.ComboBox();
-            this.mirrorCheck = new System.Windows.Forms.CheckBox();
-            this.speedCheck = new System.Windows.Forms.CheckBox();
+            this.typeBox = new OpenCAGE.Theming.OCComboBox();
+            this.mirrorCheck = new OpenCAGE.Theming.OCCheckBox();
+            this.speedCheck = new OpenCAGE.Theming.OCCheckBox();
             this.bottom = new System.Windows.Forms.Panel();
             this.statusLabel = new System.Windows.Forms.Label();
             this.buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this.saveBtn = new System.Windows.Forms.Button();
-            this.cancelBtn = new System.Windows.Forms.Button();
+            this.saveBtn = new OpenCAGE.Theming.OCButton();
+            this.cancelBtn = new OpenCAGE.Theming.OCButton();
             this.blockRow = new System.Windows.Forms.FlowLayoutPanel();
             this.blockLabel = new System.Windows.Forms.Label();
-            this.blockBox = new System.Windows.Forms.ComboBox();
+            this.blockBox = new OpenCAGE.Theming.OCComboBox();
             this.infoLabel = new System.Windows.Forms.Label();
             this._tips = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.split)).BeginInit();
@@ -98,6 +102,9 @@
             this.bottom.SuspendLayout();
             this.buttons.SuspendLayout();
             this.blockRow.SuspendLayout();
+            this.trackListFrame.SuspendLayout();
+            this.entryListFrame.SuspendLayout();
+            this.settingListFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // split
@@ -120,7 +127,17 @@
             //
             // tracksBox
             //
-            this.tracksBox.Controls.Add(this.trackList);
+            // trackListFrame
+            this.trackListFrame.Name = "trackListFrame";
+            this.trackListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trackListFrame.Location = new System.Drawing.Point(6, 19);
+            this.trackListFrame.Size = new System.Drawing.Size(338, 241);
+            this.trackListFrame.TabIndex = 0;
+            this.trackListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.trackList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trackList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.trackListFrame.Controls.Add(this.trackList);
+            this.tracksBox.Controls.Add(this.trackListFrame);
             this.tracksBox.Controls.Add(this.trackRow);
             this.tracksBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tracksBox.Location = new System.Drawing.Point(0, 0);
@@ -137,14 +154,10 @@
             this.trackColumn,
             this.trackEntriesColumn,
             this.trackFiresColumn});
-            this.trackList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.trackList.FullRowSelect = true;
             this.trackList.HideSelection = false;
-            this.trackList.Location = new System.Drawing.Point(6, 19);
             this.trackList.MultiSelect = false;
             this.trackList.Name = "trackList";
-            this.trackList.Size = new System.Drawing.Size(338, 241);
-            this.trackList.TabIndex = 0;
             this.trackList.View = System.Windows.Forms.View.Details;
             this.trackList.SelectedIndexChanged += new System.EventHandler(this.trackList_SelectedIndexChanged);
             //
@@ -218,7 +231,17 @@
             //
             // entriesBox
             //
-            this.entriesBox.Controls.Add(this.entryList);
+            // entryListFrame
+            this.entryListFrame.Name = "entryListFrame";
+            this.entryListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entryListFrame.Location = new System.Drawing.Point(6, 19);
+            this.entryListFrame.Size = new System.Drawing.Size(634, 241);
+            this.entryListFrame.TabIndex = 0;
+            this.entryListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.entryList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entryList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entryListFrame.Controls.Add(this.entryList);
+            this.entriesBox.Controls.Add(this.entryListFrame);
             this.entriesBox.Controls.Add(this.entryRow);
             this.entriesBox.Dock = System.Windows.Forms.DockStyle.Fill;
             this.entriesBox.Location = new System.Drawing.Point(0, 0);
@@ -235,14 +258,10 @@
             this.entryTimeColumn,
             this.entryFiresColumn,
             this.entryWhichColumn});
-            this.entryList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.entryList.FullRowSelect = true;
             this.entryList.HideSelection = false;
-            this.entryList.Location = new System.Drawing.Point(6, 19);
             this.entryList.MultiSelect = false;
             this.entryList.Name = "entryList";
-            this.entryList.Size = new System.Drawing.Size(634, 241);
-            this.entryList.TabIndex = 0;
             this.entryList.View = System.Windows.Forms.View.Details;
             this.entryList.SelectedIndexChanged += new System.EventHandler(this.entryList_SelectedIndexChanged);
             //
@@ -346,7 +365,17 @@
             //
             // settingsBox
             //
-            this.settingsBox.Controls.Add(this.settingList);
+            // settingListFrame
+            this.settingListFrame.Name = "settingListFrame";
+            this.settingListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.settingListFrame.Location = new System.Drawing.Point(6, 19);
+            this.settingListFrame.Size = new System.Drawing.Size(988, 161);
+            this.settingListFrame.TabIndex = 0;
+            this.settingListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.settingList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.settingList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.settingListFrame.Controls.Add(this.settingList);
+            this.settingsBox.Controls.Add(this.settingListFrame);
             this.settingsBox.Controls.Add(this.settingRow2);
             this.settingsBox.Controls.Add(this.settingRow1);
             this.settingsBox.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -367,14 +396,10 @@
             this.settingMirrorsColumn,
             this.settingSpeedColumn,
             this.settingConvertColumn});
-            this.settingList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.settingList.FullRowSelect = true;
             this.settingList.HideSelection = false;
-            this.settingList.Location = new System.Drawing.Point(6, 19);
             this.settingList.MultiSelect = false;
             this.settingList.Name = "settingList";
-            this.settingList.Size = new System.Drawing.Size(988, 161);
-            this.settingList.TabIndex = 0;
             this.settingList.View = System.Windows.Forms.View.Details;
             this.settingList.SelectedIndexChanged += new System.EventHandler(this.settingList_SelectedIndexChanged);
             //
@@ -644,17 +669,25 @@
             //
             // EditAnimationMetadata
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1000, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1000, 680);
+            this.ClientSize = new System.Drawing.Size(1000, 716);
             this.Controls.Add(this.split);
             this.Controls.Add(this.settingsBox);
             this.Controls.Add(this.bottom);
             this.Controls.Add(this.blockRow);
             this.Controls.Add(this.infoLabel);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(920, 580);
+            this.MinimumSize = new System.Drawing.Size(920, 585);
             this.Name = "EditAnimationMetadata";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -678,11 +711,21 @@
             this.buttons.ResumeLayout(false);
             this.blockRow.ResumeLayout(false);
             this.blockRow.PerformLayout();
+            this.trackListFrame.ResumeLayout(false);
+            this.trackListFrame.PerformLayout();
+            this.entryListFrame.ResumeLayout(false);
+            this.entryListFrame.PerformLayout();
+            this.settingListFrame.ResumeLayout(false);
+            this.settingListFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame trackListFrame;
+        private OpenCAGE.Theming.OCInputFrame entryListFrame;
+        private OpenCAGE.Theming.OCInputFrame settingListFrame;
 
         private System.Windows.Forms.SplitContainer split;
         private System.Windows.Forms.GroupBox tracksBox;
@@ -692,9 +735,9 @@
         private System.Windows.Forms.ColumnHeader trackFiresColumn;
         private System.Windows.Forms.FlowLayoutPanel trackRow;
         private System.Windows.Forms.TextBox trackNameBox;
-        private System.Windows.Forms.Button addTrackBtn;
-        private System.Windows.Forms.Button renameTrackBtn;
-        private System.Windows.Forms.Button removeTrackBtn;
+        private OpenCAGE.Theming.OCButton addTrackBtn;
+        private OpenCAGE.Theming.OCButton renameTrackBtn;
+        private OpenCAGE.Theming.OCButton removeTrackBtn;
         private System.Windows.Forms.GroupBox entriesBox;
         private System.Windows.Forms.ListView entryList;
         private System.Windows.Forms.ColumnHeader entryTimeColumn;
@@ -705,9 +748,9 @@
         private System.Windows.Forms.TextBox timeBox;
         private System.Windows.Forms.Label firesLabel;
         private System.Windows.Forms.ComboBox firesBox;
-        private System.Windows.Forms.Button addEntryBtn;
-        private System.Windows.Forms.Button applyEntryBtn;
-        private System.Windows.Forms.Button removeEntryBtn;
+        private OpenCAGE.Theming.OCButton addEntryBtn;
+        private OpenCAGE.Theming.OCButton applyEntryBtn;
+        private OpenCAGE.Theming.OCButton removeEntryBtn;
         private System.Windows.Forms.GroupBox settingsBox;
         private System.Windows.Forms.ListView settingList;
         private System.Windows.Forms.ColumnHeader settingNameColumn;
@@ -719,24 +762,24 @@
         private System.Windows.Forms.FlowLayoutPanel settingRow2;
         private System.Windows.Forms.Label valueLabel;
         private System.Windows.Forms.TextBox valueBox;
-        private System.Windows.Forms.Button addSettingBtn;
-        private System.Windows.Forms.Button applySettingBtn;
-        private System.Windows.Forms.Button removeSettingBtn;
+        private OpenCAGE.Theming.OCButton addSettingBtn;
+        private OpenCAGE.Theming.OCButton applySettingBtn;
+        private OpenCAGE.Theming.OCButton removeSettingBtn;
         private System.Windows.Forms.FlowLayoutPanel settingRow1;
         private System.Windows.Forms.Label settingLabel;
         private System.Windows.Forms.TextBox settingNameBox;
         private System.Windows.Forms.Label typeLabel;
-        private System.Windows.Forms.ComboBox typeBox;
-        private System.Windows.Forms.CheckBox mirrorCheck;
-        private System.Windows.Forms.CheckBox speedCheck;
+        private OpenCAGE.Theming.OCComboBox typeBox;
+        private OpenCAGE.Theming.OCCheckBox mirrorCheck;
+        private OpenCAGE.Theming.OCCheckBox speedCheck;
         private System.Windows.Forms.Panel bottom;
         private System.Windows.Forms.Label statusLabel;
         private System.Windows.Forms.FlowLayoutPanel buttons;
-        private System.Windows.Forms.Button saveBtn;
-        private System.Windows.Forms.Button cancelBtn;
+        private OpenCAGE.Theming.OCButton saveBtn;
+        private OpenCAGE.Theming.OCButton cancelBtn;
         private System.Windows.Forms.FlowLayoutPanel blockRow;
         private System.Windows.Forms.Label blockLabel;
-        private System.Windows.Forms.ComboBox blockBox;
+        private OpenCAGE.Theming.OCComboBox blockBox;
         private System.Windows.Forms.Label infoLabel;
         private System.Windows.Forms.ToolTip _tips;
     }

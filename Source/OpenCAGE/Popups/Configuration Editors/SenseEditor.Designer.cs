@@ -28,8 +28,10 @@ namespace OpenCAGE.ConfigEditors
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.charactersFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SenseEditor));
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.set1Normal = new ConfigEditors.SenseSet();
             this.tabPage2 = new System.Windows.Forms.TabPage();
@@ -38,12 +40,13 @@ namespace OpenCAGE.ConfigEditors
             this.set2 = new ConfigEditors.SenseSet();
             this.tabPage4 = new System.Windows.Forms.TabPage();
             this.set3 = new ConfigEditors.SenseSet();
-            this.characters = new System.Windows.Forms.ComboBox();
+            this.characters = new OpenCAGE.Theming.OCComboBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage4.SuspendLayout();
+            this.charactersFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -52,7 +55,7 @@ namespace OpenCAGE.ConfigEditors
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Controls.Add(this.tabPage4);
-            this.tabControl1.Location = new System.Drawing.Point(11, 39);
+            this.tabControl1.Location = new System.Drawing.Point(11, 75);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(460, 419);
@@ -132,19 +135,31 @@ namespace OpenCAGE.ConfigEditors
             // 
             this.characters.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.characters.FormattingEnabled = true;
-            this.characters.Location = new System.Drawing.Point(12, 12);
             this.characters.Name = "characters";
-            this.characters.Size = new System.Drawing.Size(456, 21);
-            this.characters.TabIndex = 1;
             this.characters.SelectedIndexChanged += new System.EventHandler(this.characters_SelectedIndexChanged);
             // 
             // SenseEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(481, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(481, 466);
-            this.Controls.Add(this.characters);
+            this.ClientSize = new System.Drawing.Size(481, 502);
+            // charactersFrame
+            this.charactersFrame.Name = "charactersFrame";
+            this.charactersFrame.Location = new System.Drawing.Point(12, 46);
+            this.charactersFrame.Size = new System.Drawing.Size(456, 25);
+            this.charactersFrame.TabIndex = 1;
+            this.characters.Size = new System.Drawing.Size(456, 21);
+            this.charactersFrame.Controls.Add(this.characters);
+            this.Controls.Add(this.charactersFrame);
             this.Controls.Add(this.tabControl1);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -157,13 +172,17 @@ namespace OpenCAGE.ConfigEditors
             this.tabPage2.ResumeLayout(false);
             this.tabPage3.ResumeLayout(false);
             this.tabPage4.ResumeLayout(false);
+            this.charactersFrame.ResumeLayout(false);
+            this.charactersFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame charactersFrame;
 
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private ConfigEditors.SenseSet set1Normal;
@@ -172,6 +191,6 @@ namespace OpenCAGE.ConfigEditors
         private ConfigEditors.SenseSet set2;
         private System.Windows.Forms.TabPage tabPage4;
         private ConfigEditors.SenseSet set3;
-        private System.Windows.Forms.ComboBox characters;
+        private OpenCAGE.Theming.OCComboBox characters;
     }
 }

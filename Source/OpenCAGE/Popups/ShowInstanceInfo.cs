@@ -16,7 +16,7 @@ using CathodeLib;
 
 namespace OpenCAGE
 {
-    public partial class ShowInstanceInfo : BaseWindow
+    public partial class ShowInstanceInfo : OpenCAGE.Popups.OCGalleryWindow
     {
         private CompositeDisplay _display;
 
@@ -24,6 +24,7 @@ namespace OpenCAGE
         {
             _display = display;
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             // Use proper matrix multiplication instead of naive addition
             Matrix4x4 globalMatrix = Matrix4x4.Identity;

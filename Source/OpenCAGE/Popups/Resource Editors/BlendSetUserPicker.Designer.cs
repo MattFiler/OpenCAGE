@@ -28,22 +28,37 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._treeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._searchFrame = new OpenCAGE.Theming.OCInputFrame();
             this._body = new System.Windows.Forms.Panel();
             this._tree = new System.Windows.Forms.TreeView();
             this._top = new System.Windows.Forms.Panel();
             this._search = new System.Windows.Forms.TextBox();
             this._searchLabel = new System.Windows.Forms.Label();
             this._bottom = new System.Windows.Forms.Panel();
-            this._ok = new System.Windows.Forms.Button();
-            this._cancel = new System.Windows.Forms.Button();
+            this._ok = new OpenCAGE.Theming.OCButton();
+            this._cancel = new OpenCAGE.Theming.OCButton();
             this._body.SuspendLayout();
             this._top.SuspendLayout();
             this._bottom.SuspendLayout();
+            this._treeFrame.SuspendLayout();
+            this._searchFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _body
             //
-            this._body.Controls.Add(this._tree);
+            // _treeFrame
+            this._treeFrame.Name = "_treeFrame";
+            this._treeFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._treeFrame.Location = new System.Drawing.Point(8, 4);
+            this._treeFrame.Size = new System.Drawing.Size(444, 400);
+            this._treeFrame.TabIndex = 0;
+            this._treeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._tree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._tree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._treeFrame.Controls.Add(this._tree);
+            this._body.Controls.Add(this._treeFrame);
             this._body.Dock = System.Windows.Forms.DockStyle.Fill;
             this._body.Location = new System.Drawing.Point(0, 30);
             this._body.Name = "_body";
@@ -53,18 +68,24 @@
             //
             // _tree
             //
-            this._tree.Dock = System.Windows.Forms.DockStyle.Fill;
             this._tree.HideSelection = false;
-            this._tree.Location = new System.Drawing.Point(8, 4);
             this._tree.Name = "_tree";
-            this._tree.Size = new System.Drawing.Size(444, 400);
-            this._tree.TabIndex = 0;
             this._tree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this._tree_AfterSelect);
             this._tree.DoubleClick += new System.EventHandler(this._tree_DoubleClick);
             //
             // _top
             //
-            this._top.Controls.Add(this._search);
+            // _searchFrame
+            this._searchFrame.Name = "_searchFrame";
+            this._searchFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._searchFrame.Location = new System.Drawing.Point(54, 5);
+            this._searchFrame.Size = new System.Drawing.Size(398, 20);
+            this._searchFrame.TabIndex = 0;
+            this._searchFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._search.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._search.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._searchFrame.Controls.Add(this._search);
+            this._top.Controls.Add(this._searchFrame);
             this._top.Controls.Add(this._searchLabel);
             this._top.Dock = System.Windows.Forms.DockStyle.Top;
             this._top.Location = new System.Drawing.Point(0, 0);
@@ -75,11 +96,7 @@
             //
             // _search
             //
-            this._search.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._search.Location = new System.Drawing.Point(54, 5);
             this._search.Name = "_search";
-            this._search.Size = new System.Drawing.Size(398, 20);
-            this._search.TabIndex = 0;
             this._search.TextChanged += new System.EventHandler(this._search_TextChanged);
             //
             // _searchLabel
@@ -126,13 +143,21 @@
             // BlendSetUserPicker
             //
             this.AcceptButton = this._ok;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(460, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this._cancel;
-            this.ClientSize = new System.Drawing.Size(460, 480);
+            this.ClientSize = new System.Drawing.Size(460, 516);
             this.Controls.Add(this._body);
             this.Controls.Add(this._top);
             this.Controls.Add(this._bottom);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "BlendSetUserPicker";
@@ -141,11 +166,18 @@
             this._top.ResumeLayout(false);
             this._top.PerformLayout();
             this._bottom.ResumeLayout(false);
+            this._treeFrame.ResumeLayout(false);
+            this._treeFrame.PerformLayout();
+            this._searchFrame.ResumeLayout(false);
+            this._searchFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _treeFrame;
+        private OpenCAGE.Theming.OCInputFrame _searchFrame;
 
         private System.Windows.Forms.Panel _body;
         private System.Windows.Forms.TreeView _tree;
@@ -153,7 +185,7 @@
         private System.Windows.Forms.TextBox _search;
         private System.Windows.Forms.Label _searchLabel;
         private System.Windows.Forms.Panel _bottom;
-        private System.Windows.Forms.Button _ok;
-        private System.Windows.Forms.Button _cancel;
+        private OpenCAGE.Theming.OCButton _ok;
+        private OpenCAGE.Theming.OCButton _cancel;
     }
 }

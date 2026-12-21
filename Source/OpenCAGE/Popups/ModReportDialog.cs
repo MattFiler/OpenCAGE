@@ -12,7 +12,7 @@ using System.Windows.Forms;
 namespace OpenCAGE.Popups
 {
     /* A message too long for a message box: a scrolling text with one or two buttons */
-    public partial class ModReportDialog : Form
+    public partial class ModReportDialog : OCGalleryWindow
     {
         /// <summary>OK for the first button, Cancel for the cancel one, No for the other one (shown between them) if there is one.</summary>
         public static DialogResult Show(IWin32Window owner, string title, string text, string okText, string cancelText, string otherText = null)
@@ -24,6 +24,7 @@ namespace OpenCAGE.Popups
         private ModReportDialog(string title, string text, string okText, string cancelText, string otherText)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Text = title;
             Icon = SharedFormIcon.Icon;
 

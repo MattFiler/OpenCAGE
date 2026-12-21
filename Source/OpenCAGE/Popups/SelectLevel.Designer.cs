@@ -28,18 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.env_listFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SelectLevel));
-            this.load_commands_pak = new System.Windows.Forms.Button();
-            this.env_list = new System.Windows.Forms.ComboBox();
+            this.load_commands_pak = new OpenCAGE.Theming.OCButton();
+            this.env_list = new OpenCAGE.Theming.OCComboBox();
+            this.env_listFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // load_commands_pak
             // 
-            this.load_commands_pak.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.load_commands_pak.Location = new System.Drawing.Point(302, 11);
+            this.load_commands_pak.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.load_commands_pak.Location = new System.Drawing.Point(302, 48);
             this.load_commands_pak.Name = "load_commands_pak";
-            this.load_commands_pak.Size = new System.Drawing.Size(86, 23);
+            this.load_commands_pak.Size = new System.Drawing.Size(86, 28);
             this.load_commands_pak.TabIndex = 174;
             this.load_commands_pak.Text = "Load";
             this.load_commands_pak.UseVisualStyleBackColor = true;
@@ -47,39 +49,54 @@
             // 
             // env_list
             // 
-            this.env_list.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.env_list.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.env_list.FormattingEnabled = true;
-            this.env_list.Location = new System.Drawing.Point(12, 12);
             this.env_list.Name = "env_list";
-            this.env_list.Size = new System.Drawing.Size(284, 21);
-            this.env_list.TabIndex = 175;
             this.env_list.SelectedIndexChanged += new System.EventHandler(this.env_list_SelectedIndexChanged);
             // 
             // SelectLevel
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(400, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(400, 43);
+            this.ClientSize = new System.Drawing.Size(400, 88);
             this.Controls.Add(this.load_commands_pak);
-            this.Controls.Add(this.env_list);
+            // env_listFrame
+            this.env_listFrame.Name = "env_listFrame";
+            this.env_listFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.env_listFrame.Location = new System.Drawing.Point(12, 48);
+            this.env_listFrame.Size = new System.Drawing.Size(284, 28);
+            this.env_listFrame.TabIndex = 175;
+            this.env_list.Size = new System.Drawing.Size(278, 21);
+            this.env_listFrame.Controls.Add(this.env_list);
+            this.Controls.Add(this.env_listFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(416, 82);
+            this.MinimumSize = new System.Drawing.Size(400, 88);
             this.Name = "SelectLevel";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Select Level";
             this.TopMost = true;
+            this.env_listFrame.ResumeLayout(false);
+            this.env_listFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame env_listFrame;
 
-        private System.Windows.Forms.Button load_commands_pak;
-        private System.Windows.Forms.ComboBox env_list;
+        private OpenCAGE.Theming.OCButton load_commands_pak;
+        private OpenCAGE.Theming.OCComboBox env_list;
     }
 }

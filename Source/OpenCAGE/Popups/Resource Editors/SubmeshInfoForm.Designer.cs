@@ -17,6 +17,7 @@ namespace OpenCAGE
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.groupBoxSubmesh = new System.Windows.Forms.GroupBox();
             this.lblDecodeError = new System.Windows.Forms.Label();
             this.lblTriangleCount = new System.Windows.Forms.Label();
@@ -42,7 +43,7 @@ namespace OpenCAGE
             this.groupBoxSubmesh.Controls.Add(this.lblIndicesCaption);
             this.groupBoxSubmesh.Controls.Add(this.lblVertexCount);
             this.groupBoxSubmesh.Controls.Add(this.lblVerticesCaption);
-            this.groupBoxSubmesh.Location = new System.Drawing.Point(12, 12);
+            this.groupBoxSubmesh.Location = new System.Drawing.Point(12, 48);
             this.groupBoxSubmesh.Name = "groupBoxSubmesh";
             this.groupBoxSubmesh.Size = new System.Drawing.Size(356, 99);
             this.groupBoxSubmesh.TabIndex = 0;
@@ -124,7 +125,7 @@ namespace OpenCAGE
             this.groupBoxVertexFormat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBoxVertexFormat.Controls.Add(this.lblSupportedValue);
-            this.groupBoxVertexFormat.Location = new System.Drawing.Point(12, 117);
+            this.groupBoxVertexFormat.Location = new System.Drawing.Point(12, 153);
             this.groupBoxVertexFormat.Name = "groupBoxVertexFormat";
             this.groupBoxVertexFormat.Size = new System.Drawing.Size(356, 58);
             this.groupBoxVertexFormat.TabIndex = 1;
@@ -145,11 +146,19 @@ namespace OpenCAGE
             // 
             // SubmeshInfoForm
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(380, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(380, 186);
+            this.ClientSize = new System.Drawing.Size(380, 222);
             this.Controls.Add(this.groupBoxVertexFormat);
             this.Controls.Add(this.groupBoxSubmesh);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -167,6 +176,7 @@ namespace OpenCAGE
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.GroupBox groupBoxSubmesh;
         private System.Windows.Forms.Label lblVerticesCaption;

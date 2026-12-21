@@ -11,7 +11,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.AnimTrees
 {
-    public partial class AnimTreeEditor : Form
+    public partial class AnimTreeEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         public static DockPanel DockPanel;
 
@@ -20,8 +20,12 @@ namespace OpenCAGE.AnimTrees
         public AnimTreeEditor()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/animation-tree-editor/");
 
+            toolStrip.Elevated = true;
+            toolStrip.GripStyle = ToolStripGripStyle.Hidden;
+            dockPanel.Configure(vS2015BlueTheme1, new VS2015DarkTheme());
             Theming.ThemeManager.ApplyToForm(this);
             Theming.ThemeManager.ApplyToDockPanel(dockPanel);
 

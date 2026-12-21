@@ -6,13 +6,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class CAGEAnimation_AddKeyframeAtTime : BaseWindow
+    public partial class CAGEAnimation_AddKeyframeAtTime : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<float> OnTimeEntered;
 
         public CAGEAnimation_AddKeyframeAtTime(float defaultTime, float animLength) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_CAGEANIM_EDITOR_OPENED | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
 
             if (animLength > 0f)

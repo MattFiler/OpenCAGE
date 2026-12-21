@@ -29,15 +29,22 @@ namespace OpenCAGE.DockPanels
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
+        private OpenCAGE.Theming.OCInputFrame treeView1Frame;
+        private OpenCAGE.Theming.OCInputFrame listView1Frame;
+        private OpenCAGE.Theming.OCInputFrame entity_search_boxFrame;
+
         private void InitializeComponent()
         {
+            this.treeView1Frame = new OpenCAGE.Theming.OCInputFrame();
+            this.listView1Frame = new OpenCAGE.Theming.OCInputFrame();
+            this.entity_search_boxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CompositeBrowser));
             //the red X every other search row uses, borrowed the same way EntitySearch borrows it
             System.ComponentModel.ComponentResourceManager clearBtnResources = new System.ComponentModel.ComponentResourceManager(typeof(OpenCAGE.Popups.UserControls.CompositeEntityList));
             this.entity_search_box = new System.Windows.Forms.TextBox();
-            this.entity_search_btn = new System.Windows.Forms.Button();
-            this.entity_search_clear_btn = new System.Windows.Forms.Button();
+            this.entity_search_btn = new OpenCAGE.Theming.OCButton();
+            this.entity_search_clear_btn = new OpenCAGE.Theming.OCButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.listView1 = new System.Windows.Forms.ListView();
             this.FileBrowserContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -55,9 +62,9 @@ namespace OpenCAGE.DockPanels
             this.listToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.treeView1 = new System.Windows.Forms.TreeView();
             this.FileTreeContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.goBackOnPath = new System.Windows.Forms.Button();
+            this.goBackOnPath = new OpenCAGE.Theming.OCButton();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.toolStrip1 = new OpenCAGE.Theming.OCToolStrip();
             this.createComposite = new System.Windows.Forms.ToolStripButton();
             this.createFolder = new System.Windows.Forms.ToolStripButton();
             this.FileTreeContextMenuNew = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -76,17 +83,15 @@ namespace OpenCAGE.DockPanels
             this.splitContainer1.SuspendLayout();
             this.toolStrip1.SuspendLayout();
             this.FileTreeContextMenuNew.SuspendLayout();
+            this.treeView1Frame.SuspendLayout();
+            this.listView1Frame.SuspendLayout();
+            this.entity_search_boxFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // entity_search_box
             // 
-            this.entity_search_box.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.entity_search_box.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.entity_search_box.Location = new System.Drawing.Point(0, 1);
+            this.entity_search_box.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.entity_search_box.Name = "entity_search_box";
-            this.entity_search_box.Size = new System.Drawing.Size(237, 20);
-            this.entity_search_box.TabIndex = 159;
             this.entity_search_box.KeyDown += new System.Windows.Forms.KeyEventHandler(this.entity_search_box_KeyDown);
             this.entity_search_box.TextChanged += new System.EventHandler(this.entity_search_box_TextChanged);
             // 
@@ -119,16 +124,10 @@ namespace OpenCAGE.DockPanels
             // listView1
             // 
             this.listView1.Activation = System.Windows.Forms.ItemActivation.TwoClick;
-            this.listView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.listView1.HideSelection = false;
-            this.listView1.Location = new System.Drawing.Point(0, 19);
             this.listView1.MultiSelect = false;
             this.listView1.Name = "listView1";
             this.listView1.ShowItemToolTips = true;
-            this.listView1.Size = new System.Drawing.Size(1175, 687);
-            this.listView1.TabIndex = 179;
             this.listView1.UseCompatibleStateImageBehavior = false;
             this.listView1.ItemActivate += new System.EventHandler(this.listView1_SelectedIndexChanged);
             this.listView1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.FooListView_MouseDown);
@@ -240,18 +239,12 @@ namespace OpenCAGE.DockPanels
             //
             // treeView1
             // 
-            this.treeView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.treeView1.ContextMenuStrip = this.FileTreeContextMenu;
             this.treeView1.FullRowSelect = true;
             this.treeView1.HideSelection = false;
             this.treeView1.ImageIndex = 0;
-            this.treeView1.Location = new System.Drawing.Point(0, 24);
             this.treeView1.Name = "treeView1";
             this.treeView1.SelectedImageIndex = 0;
-            this.treeView1.Size = new System.Drawing.Size(324, 682);
-            this.treeView1.TabIndex = 180;
             this.treeView1.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.treeView1_AfterSelect);
             this.treeView1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.FileTree_MouseDown);
             this.treeView1.Resize += new System.EventHandler(this.treeView1_Resize);
@@ -280,15 +273,47 @@ namespace OpenCAGE.DockPanels
             // 
             // splitContainer1.Panel1
             // 
-            this.splitContainer1.Panel1.Controls.Add(this.treeView1);
-            this.splitContainer1.Panel1.Controls.Add(this.entity_search_box);
+            // treeView1Frame
+            this.treeView1Frame.Name = "treeView1Frame";
+            this.treeView1Frame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.treeView1Frame.Location = new System.Drawing.Point(0, 24);
+            this.treeView1Frame.Size = new System.Drawing.Size(324, 682);
+            this.treeView1Frame.TabIndex = 180;
+            this.treeView1Frame.Padding = new System.Windows.Forms.Padding(5);
+            this.treeView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.treeView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.treeView1Frame.Controls.Add(this.treeView1);
+            this.splitContainer1.Panel1.Controls.Add(this.treeView1Frame);
+            // entity_search_boxFrame
+            this.entity_search_boxFrame.Name = "entity_search_boxFrame";
+            this.entity_search_boxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entity_search_boxFrame.Location = new System.Drawing.Point(0, 1);
+            this.entity_search_boxFrame.Size = new System.Drawing.Size(237, 24);
+            this.entity_search_boxFrame.TabIndex = 159;
+            this.entity_search_boxFrame.Controls.Add(this.entity_search_box);
+            this.splitContainer1.Panel1.Controls.Add(this.entity_search_boxFrame);
             this.splitContainer1.Panel1.Controls.Add(this.entity_search_btn);
             this.splitContainer1.Panel1.Controls.Add(this.entity_search_clear_btn);
             // 
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.goBackOnPath);
-            this.splitContainer1.Panel2.Controls.Add(this.listView1);
+            // listView1Frame
+            this.listView1Frame.Name = "listView1Frame";
+            this.listView1Frame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.listView1Frame.Location = new System.Drawing.Point(0, 19);
+            this.listView1Frame.Size = new System.Drawing.Size(1175, 687);
+            this.listView1Frame.TabIndex = 179;
+            this.listView1Frame.Padding = new System.Windows.Forms.Padding(5);
+            this.listView1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listView1Frame.Controls.Add(this.listView1);
+            this.splitContainer1.Panel2.Controls.Add(this.listView1Frame);
             this.splitContainer1.Size = new System.Drawing.Size(1504, 706);
             this.splitContainer1.SplitterDistance = 324;
             this.splitContainer1.TabIndex = 183;
@@ -420,6 +445,12 @@ namespace OpenCAGE.DockPanels
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
             this.FileTreeContextMenuNew.ResumeLayout(false);
+            this.treeView1Frame.ResumeLayout(false);
+            this.treeView1Frame.PerformLayout();
+            this.listView1Frame.ResumeLayout(false);
+            this.listView1Frame.PerformLayout();
+            this.entity_search_boxFrame.ResumeLayout(false);
+            this.entity_search_boxFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -427,12 +458,12 @@ namespace OpenCAGE.DockPanels
 
         #endregion
         private System.Windows.Forms.TextBox entity_search_box;
-        private System.Windows.Forms.Button entity_search_btn;
-        private System.Windows.Forms.Button entity_search_clear_btn;
+        private OpenCAGE.Theming.OCButton entity_search_btn;
+        private OpenCAGE.Theming.OCButton entity_search_clear_btn;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.ListView listView1;
         private System.Windows.Forms.TreeView treeView1;
-        private System.Windows.Forms.Button goBackOnPath;
+        private OpenCAGE.Theming.OCButton goBackOnPath;
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.ContextMenuStrip FileBrowserContextMenu;
         private System.Windows.Forms.ContextMenuStrip FileTreeContextMenu;

@@ -13,7 +13,7 @@ namespace OpenCAGE
     /// model, there's no guessing involved: the clips name the skeleton they were authored on, so
     /// those sort to the top and everything else is there for retargeting experiments.
     /// </summary>
-    public partial class AnimationSkeletonPicker : Form
+    public partial class AnimationSkeletonPicker : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The chosen skeleton, or null if the dialog was cancelled.</summary>
         public Skeleton Result { get; private set; }
@@ -102,6 +102,7 @@ namespace OpenCAGE
             _set = set;
             _meshRig = meshRig;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Theming.ThemeManager.ApplyToForm(this);
             Icon = SharedFormIcon.Icon;
 

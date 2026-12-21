@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CompositeDisplay));
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.toolStrip1 = new OpenCAGE.Theming.OCToolStrip();
             this.createEntity = new System.Windows.Forms.ToolStripDropDownButton();
             this.createVariableEntityToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.createFunctionEntityToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -42,13 +42,13 @@
             this.renameComposite = new System.Windows.Forms.ToolStripButton();
             this.deleteComposite = new System.Windows.Forms.ToolStripButton();
             this.createFlowgraph = new System.Windows.Forms.ToolStripButton();
-            this.dockPanel = new WeifenLuo.WinFormsUI.Docking.DockPanel();
+            this.dockPanel = new OpenCAGE.Theming.OCDockPanel();
             this.vS2015DarkTheme1 = new WeifenLuo.WinFormsUI.Docking.VS2015DarkTheme();
             this.vS2015BlueTheme1 = new WeifenLuo.WinFormsUI.Docking.VS2015BlueTheme();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.closeSelected = new System.Windows.Forms.ToolStripMenuItem();
             this.pathBreadcrumb = new OpenCAGE.UserControls.CompositePathBreadcrumb();
-            this.instanceInfo = new System.Windows.Forms.Button();
+            this.instanceInfo = new OpenCAGE.Theming.OCButton();
             this.toolStrip1.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -248,7 +248,7 @@
         private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.ToolStripButton findUses;
         private System.Windows.Forms.ToolStripButton deleteComposite;
-        private WeifenLuo.WinFormsUI.Docking.DockPanel dockPanel;
+        private OpenCAGE.Theming.OCDockPanel dockPanel;
         private WeifenLuo.WinFormsUI.Docking.VS2015DarkTheme vS2015DarkTheme1;
         private WeifenLuo.WinFormsUI.Docking.VS2015BlueTheme vS2015BlueTheme1;
         private System.Windows.Forms.ToolStripButton exportComposite;
@@ -261,7 +261,7 @@
         private OpenCAGE.UserControls.CompositePathBreadcrumb pathBreadcrumb;
         private System.Windows.Forms.ToolStripMenuItem closeSelected;
         private System.Windows.Forms.ToolStripMenuItem createAliasToolStripMenuItem;
-        private System.Windows.Forms.Button instanceInfo;
+        private OpenCAGE.Theming.OCButton instanceInfo;
         private System.Windows.Forms.ToolStripButton renameComposite;
         private System.Windows.Forms.ToolStripButton createFlowgraph;
     }

@@ -16,7 +16,7 @@ namespace OpenCAGE.Popups
     /// Utilities > Calculate Alien Vents: finds spots on the navmesh for retail's vent composites (<see cref="AlienVents.Propose"/>), places the
     /// ticked ones as one undo step and runs Save &amp; Build to bake the backstage. Importing the vent composites is not undoable.
     /// </summary>
-    internal partial class AlienVentsWindow : BaseWindow
+    internal partial class AlienVentsWindow : OCGalleryWindow
     {
         private static AlienVentsWindow _open;
 
@@ -32,6 +32,7 @@ namespace OpenCAGE.Popups
         public AlienVentsWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/alien-vents/");
@@ -144,7 +145,7 @@ namespace OpenCAGE.Popups
         public void Summarise()
         {
             _overview.Items.Clear();
-            _summary.Visible = true;
+            _summaryFrame.Visible = true;
             Level level = Content?.Level;
             if (level?.Commands == null) { _summary.Text = "No level is open."; return; }
             List<string> lines = new List<string>();
@@ -177,7 +178,7 @@ namespace OpenCAGE.Popups
                 lines.Add("Could not read the level's vents: " + e.Message);
             }
             _summary.Text = string.Join(Environment.NewLine, lines);
-            _summary.Visible = lines.Count != 0;
+            _summaryFrame.Visible = lines.Count != 0;
         }
 
         private void FindSpots()

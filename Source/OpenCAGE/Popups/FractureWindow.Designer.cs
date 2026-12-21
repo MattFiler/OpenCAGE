@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this.components = new System.ComponentModel.Container();
             this._root = new System.Windows.Forms.FlowLayoutPanel();
             this._title = new System.Windows.Forms.Label();
@@ -37,21 +38,21 @@
             this._pieces = new System.Windows.Forms.NumericUpDown();
             this._cutLabel = new System.Windows.Forms.Label();
             this._seed = new System.Windows.Forms.NumericUpDown();
-            this._reseed = new System.Windows.Forms.Button();
+            this._reseed = new OpenCAGE.Theming.OCButton();
             this._cutFacesLabel = new System.Windows.Forms.Label();
-            this._interior = new System.Windows.Forms.ComboBox();
-            this._skin = new System.Windows.Forms.CheckBox();
+            this._interior = new OpenCAGE.Theming.OCComboBox();
+            this._skin = new OpenCAGE.Theming.OCCheckBox();
             this._massRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._autoMass = new System.Windows.Forms.CheckBox();
+            this._autoMass = new OpenCAGE.Theming.OCCheckBox();
             this._mass = new System.Windows.Forms.NumericUpDown();
             this._massLabel = new System.Windows.Forms.Label();
             this._kick = new System.Windows.Forms.NumericUpDown();
             this._kickUnitLabel = new System.Windows.Forms.Label();
             this._damageRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._damage = new System.Windows.Forms.CheckBox();
+            this._damage = new OpenCAGE.Theming.OCCheckBox();
             this._threshold = new System.Windows.Forms.NumericUpDown();
             this._monitorRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._monitor = new System.Windows.Forms.CheckBox();
+            this._monitor = new OpenCAGE.Theming.OCCheckBox();
             this._despawnLabel = new System.Windows.Forms.Label();
             this._despawn = new System.Windows.Forms.NumericUpDown();
             this._despawnUnitLabel = new System.Windows.Forms.Label();
@@ -62,8 +63,8 @@
             this._stats = new System.Windows.Forms.Label();
             this._status = new System.Windows.Forms.Label();
             this._buttonsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._make = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._make = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._recut = new System.Windows.Forms.Timer(this.components);
             this._root.SuspendLayout();
             this._cutRow.SuspendLayout();
@@ -97,7 +98,7 @@
             this._root.Controls.Add(this._status);
             this._root.Controls.Add(this._buttonsRow);
             this._root.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this._root.Location = new System.Drawing.Point(0, 0);
+            this._root.Location = new System.Drawing.Point(0, 36);
             this._root.Name = "_root";
             this._root.Padding = new System.Windows.Forms.Padding(10);
             this._root.TabIndex = 0;
@@ -479,12 +480,20 @@
             //
             // FractureWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(590, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.ClientSize = new System.Drawing.Size(590, 640);
+            this.ClientSize = new System.Drawing.Size(590, 676);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "FractureWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -519,6 +528,7 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel _root;
         private System.Windows.Forms.Label _title;
@@ -528,21 +538,21 @@
         private System.Windows.Forms.NumericUpDown _pieces;
         private System.Windows.Forms.Label _cutLabel;
         private System.Windows.Forms.NumericUpDown _seed;
-        private System.Windows.Forms.Button _reseed;
+        private OpenCAGE.Theming.OCButton _reseed;
         private System.Windows.Forms.Label _cutFacesLabel;
-        private System.Windows.Forms.ComboBox _interior;
-        private System.Windows.Forms.CheckBox _skin;
+        private OpenCAGE.Theming.OCComboBox _interior;
+        private OpenCAGE.Theming.OCCheckBox _skin;
         private System.Windows.Forms.FlowLayoutPanel _massRow;
-        private System.Windows.Forms.CheckBox _autoMass;
+        private OpenCAGE.Theming.OCCheckBox _autoMass;
         private System.Windows.Forms.NumericUpDown _mass;
         private System.Windows.Forms.Label _massLabel;
         private System.Windows.Forms.NumericUpDown _kick;
         private System.Windows.Forms.Label _kickUnitLabel;
         private System.Windows.Forms.FlowLayoutPanel _damageRow;
-        private System.Windows.Forms.CheckBox _damage;
+        private OpenCAGE.Theming.OCCheckBox _damage;
         private System.Windows.Forms.NumericUpDown _threshold;
         private System.Windows.Forms.FlowLayoutPanel _monitorRow;
-        private System.Windows.Forms.CheckBox _monitor;
+        private OpenCAGE.Theming.OCCheckBox _monitor;
         private System.Windows.Forms.Label _despawnLabel;
         private System.Windows.Forms.NumericUpDown _despawn;
         private System.Windows.Forms.Label _despawnUnitLabel;
@@ -553,8 +563,8 @@
         private System.Windows.Forms.Label _stats;
         private System.Windows.Forms.Label _status;
         private System.Windows.Forms.FlowLayoutPanel _buttonsRow;
-        private System.Windows.Forms.Button _make;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _make;
+        private OpenCAGE.Theming.OCButton _close;
         private System.Windows.Forms.Timer _recut;
     }
 }

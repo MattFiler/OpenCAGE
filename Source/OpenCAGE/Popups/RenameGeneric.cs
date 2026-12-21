@@ -17,7 +17,7 @@ using System.Windows.Input;
 
 namespace OpenCAGE
 {
-    public partial class RenameGeneric : BaseWindow
+    public partial class RenameGeneric : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string> OnRenamed;
         /// <summary>Optional: why a name can't be used (shown, and the window stays open), or null when it can.</summary>
@@ -26,6 +26,7 @@ namespace OpenCAGE
         public RenameGeneric(string initialText, RenameGenericContent content) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             
             entity_name.Text = initialText;
 

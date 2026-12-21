@@ -5,13 +5,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class CAGEAnimation_AddStringEvent : BaseWindow
+    public partial class CAGEAnimation_AddStringEvent : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string> OnEventNameEntered;
 
         public CAGEAnimation_AddStringEvent(float time) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_CAGEANIM_EDITOR_OPENED | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
 
             _prompt.Text = "Event name at " + time.ToString("0.###") + "s:";

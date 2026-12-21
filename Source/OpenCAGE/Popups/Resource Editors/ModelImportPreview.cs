@@ -19,7 +19,7 @@ using System.Windows.Media.Media3D;
 
 namespace AlienPAK
 {
-    public partial class ModelImportPreview : Form
+    public partial class ModelImportPreview : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly Scene _scene;
         private readonly string _sourceFileName;
@@ -106,6 +106,7 @@ namespace AlienPAK
             _materials = materials;
             _level = level;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Theming.ThemeManager.ApplyToForm(this);
             Icon = SharedFormIcon.Icon;
 
@@ -400,7 +401,7 @@ namespace AlienPAK
                 panel.Controls.Add(warning);
                 y += warning.Height + 4;
 
-                Button rebind = new Button { Text = "Rebind onto a game skeleton...", AutoSize = true, Location = new System.Drawing.Point(0, y) };
+                Button rebind = new OpenCAGE.Theming.OCButton { Text = "Rebind onto a game skeleton...", AutoSize = true, Location = new System.Drawing.Point(0, y) };
                 rebind.Click += (s, e) => OpenRebind();
                 panel.Controls.Add(rebind);
                 y += 30;

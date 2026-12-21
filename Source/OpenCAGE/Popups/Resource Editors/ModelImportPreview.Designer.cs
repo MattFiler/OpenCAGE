@@ -15,17 +15,20 @@ namespace AlienPAK
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.hierarchyTreeFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ModelImportPreview));
             this.hierarchyTree = new System.Windows.Forms.TreeView();
             this.previewHost = new System.Windows.Forms.Integration.ElementHost();
             this.modelImportPreviewWPF1 = new AlienPAK.ModelImportPreviewWPF();
-            this.importBtn = new System.Windows.Forms.Button();
-            this.cancelBtn = new System.Windows.Forms.Button();
-            this.pickMaterialBtn = new System.Windows.Forms.Button();
-            this.generateMaterialBtn = new System.Windows.Forms.Button();
+            this.importBtn = new OpenCAGE.Theming.OCButton();
+            this.cancelBtn = new OpenCAGE.Theming.OCButton();
+            this.pickMaterialBtn = new OpenCAGE.Theming.OCButton();
+            this.generateMaterialBtn = new OpenCAGE.Theming.OCButton();
             this.panelButtons = new System.Windows.Forms.Panel();
             this.statusLabel = new System.Windows.Forms.Label();
             this.panelButtons.SuspendLayout();
+            this.hierarchyTreeFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // statusLabel
@@ -39,12 +42,7 @@ namespace AlienPAK
             // 
             // hierarchyTree
             // 
-            this.hierarchyTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.hierarchyTree.Dock = System.Windows.Forms.DockStyle.Left;
-            this.hierarchyTree.Location = new System.Drawing.Point(0, 0);
             this.hierarchyTree.Name = "hierarchyTree";
-            this.hierarchyTree.Size = new System.Drawing.Size(320, 450);
-            this.hierarchyTree.TabIndex = 0;
             // 
             // previewHost
             // 
@@ -109,32 +107,54 @@ namespace AlienPAK
             // 
             // ModelImportPreview
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(800, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 495);
+            this.ClientSize = new System.Drawing.Size(800, 531);
             this.Controls.Add(this.previewHost);
-            this.Controls.Add(this.hierarchyTree);
+            // hierarchyTreeFrame
+            this.hierarchyTreeFrame.Name = "hierarchyTreeFrame";
+            this.hierarchyTreeFrame.Dock = System.Windows.Forms.DockStyle.Left;
+            this.hierarchyTreeFrame.Location = new System.Drawing.Point(0, 0);
+            this.hierarchyTreeFrame.Size = new System.Drawing.Size(320, 450);
+            this.hierarchyTreeFrame.TabIndex = 0;
+            this.hierarchyTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.hierarchyTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.hierarchyTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.hierarchyTreeFrame.Controls.Add(this.hierarchyTree);
+            this.Controls.Add(this.hierarchyTreeFrame);
             this.Controls.Add(this.panelButtons);
             this.Controls.Add(this.statusLabel);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
-            this.MinimumSize = new System.Drawing.Size(600, 400);
+            this.MinimumSize = new System.Drawing.Size(600, 405);
             this.Name = "ModelImportPreview";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Model import preview";
             this.panelButtons.ResumeLayout(false);
+            this.hierarchyTreeFrame.ResumeLayout(false);
+            this.hierarchyTreeFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame hierarchyTreeFrame;
 
         private System.Windows.Forms.TreeView hierarchyTree;
         private System.Windows.Forms.Integration.ElementHost previewHost;
-        private System.Windows.Forms.Button importBtn;
-        private System.Windows.Forms.Button cancelBtn;
-        private System.Windows.Forms.Button pickMaterialBtn;
-        private System.Windows.Forms.Button generateMaterialBtn;
+        private OpenCAGE.Theming.OCButton importBtn;
+        private OpenCAGE.Theming.OCButton cancelBtn;
+        private OpenCAGE.Theming.OCButton pickMaterialBtn;
+        private OpenCAGE.Theming.OCButton generateMaterialBtn;
         private System.Windows.Forms.Panel panelButtons;
         private System.Windows.Forms.Label statusLabel;
         private ModelImportPreviewWPF modelImportPreviewWPF1;

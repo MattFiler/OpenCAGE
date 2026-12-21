@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.listFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.searchFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.list = new System.Windows.Forms.ListView();
             this.nameColumn = new System.Windows.Forms.ColumnHeader();
@@ -36,13 +39,13 @@
             this.sizeColumn = new System.Windows.Forms.ColumnHeader();
             this.levelColumn = new System.Windows.Forms.ColumnHeader();
             this.buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this.closeBtn = new System.Windows.Forms.Button();
-            this.removeBtn = new System.Windows.Forms.Button();
-            this.exportBtn = new System.Windows.Forms.Button();
-            this.addBtn = new System.Windows.Forms.Button();
-            this.bankBtn = new System.Windows.Forms.Button();
-            this.tuneBtn = new System.Windows.Forms.Button();
-            this.importBtn = new System.Windows.Forms.Button();
+            this.closeBtn = new OpenCAGE.Theming.OCButton();
+            this.removeBtn = new OpenCAGE.Theming.OCButton();
+            this.exportBtn = new OpenCAGE.Theming.OCButton();
+            this.addBtn = new OpenCAGE.Theming.OCButton();
+            this.bankBtn = new OpenCAGE.Theming.OCButton();
+            this.tuneBtn = new OpenCAGE.Theming.OCButton();
+            this.importBtn = new OpenCAGE.Theming.OCButton();
             this.searchRow = new System.Windows.Forms.TableLayoutPanel();
             this.searchLabel = new System.Windows.Forms.Label();
             this.search = new System.Windows.Forms.TextBox();
@@ -50,6 +53,8 @@
             this.tips = new System.Windows.Forms.ToolTip(this.components);
             this.buttons.SuspendLayout();
             this.searchRow.SuspendLayout();
+            this.listFrame.SuspendLayout();
+            this.searchFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // list
@@ -60,14 +65,10 @@
             this.kindColumn,
             this.sizeColumn,
             this.levelColumn});
-            this.list.Dock = System.Windows.Forms.DockStyle.Fill;
             this.list.FullRowSelect = true;
             this.list.HideSelection = false;
-            this.list.Location = new System.Drawing.Point(0, 100);
             this.list.Name = "list";
             this.list.ShowItemToolTips = true;
-            this.list.Size = new System.Drawing.Size(1000, 322);
-            this.list.TabIndex = 0;
             this.list.View = System.Windows.Forms.View.Details;
             this.list.SelectedIndexChanged += new System.EventHandler(this.list_SelectedIndexChanged);
             this.list.DoubleClick += new System.EventHandler(this.list_DoubleClick);
@@ -198,7 +199,17 @@
             this.searchRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.searchRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.searchRow.Controls.Add(this.searchLabel, 0, 0);
-            this.searchRow.Controls.Add(this.search, 1, 0);
+            // searchFrame
+            this.searchFrame.Name = "searchFrame";
+            this.searchFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.searchFrame.Location = new System.Drawing.Point(56, 3);
+            this.searchFrame.Size = new System.Drawing.Size(938, 20);
+            this.searchFrame.TabIndex = 1;
+            this.searchFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.search.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.search.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchFrame.Controls.Add(this.search);
+            this.searchRow.Controls.Add(this.searchFrame, 1, 0);
             this.searchRow.Dock = System.Windows.Forms.DockStyle.Top;
             this.searchRow.Location = new System.Drawing.Point(0, 72);
             this.searchRow.Name = "searchRow";
@@ -221,11 +232,7 @@
             //
             // search
             //
-            this.search.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.search.Location = new System.Drawing.Point(56, 3);
             this.search.Name = "search";
-            this.search.Size = new System.Drawing.Size(938, 20);
-            this.search.TabIndex = 1;
             this.search.TextChanged += new System.EventHandler(this.search_TextChanged);
             //
             // summary
@@ -239,17 +246,35 @@
             //
             // LevelSoundOverrideEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1000, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeBtn;
-            this.ClientSize = new System.Drawing.Size(1000, 460);
-            this.Controls.Add(this.list);
+            this.ClientSize = new System.Drawing.Size(1000, 496);
+            // listFrame
+            this.listFrame.Name = "listFrame";
+            this.listFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.listFrame.Location = new System.Drawing.Point(0, 100);
+            this.listFrame.Size = new System.Drawing.Size(1000, 322);
+            this.listFrame.TabIndex = 0;
+            this.listFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.list.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listFrame.Controls.Add(this.list);
+            this.Controls.Add(this.listFrame);
             this.Controls.Add(this.buttons);
             this.Controls.Add(this.searchRow);
             this.Controls.Add(this.summary);
+            this.Controls.Add(this._titleBar);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(780, 300);
+            this.MinimumSize = new System.Drawing.Size(780, 305);
             this.Name = "LevelSoundOverrideEditor";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -259,11 +284,18 @@
             this.buttons.ResumeLayout(false);
             this.searchRow.ResumeLayout(false);
             this.searchRow.PerformLayout();
+            this.listFrame.ResumeLayout(false);
+            this.listFrame.PerformLayout();
+            this.searchFrame.ResumeLayout(false);
+            this.searchFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame listFrame;
+        private OpenCAGE.Theming.OCInputFrame searchFrame;
 
         private System.Windows.Forms.ListView list;
         private System.Windows.Forms.ColumnHeader nameColumn;
@@ -272,13 +304,13 @@
         private System.Windows.Forms.ColumnHeader sizeColumn;
         private System.Windows.Forms.ColumnHeader levelColumn;
         private System.Windows.Forms.FlowLayoutPanel buttons;
-        private System.Windows.Forms.Button closeBtn;
-        private System.Windows.Forms.Button removeBtn;
-        private System.Windows.Forms.Button exportBtn;
-        private System.Windows.Forms.Button addBtn;
-        private System.Windows.Forms.Button bankBtn;
-        private System.Windows.Forms.Button tuneBtn;
-        private System.Windows.Forms.Button importBtn;
+        private OpenCAGE.Theming.OCButton closeBtn;
+        private OpenCAGE.Theming.OCButton removeBtn;
+        private OpenCAGE.Theming.OCButton exportBtn;
+        private OpenCAGE.Theming.OCButton addBtn;
+        private OpenCAGE.Theming.OCButton bankBtn;
+        private OpenCAGE.Theming.OCButton tuneBtn;
+        private OpenCAGE.Theming.OCButton importBtn;
         private System.Windows.Forms.TableLayoutPanel searchRow;
         private System.Windows.Forms.Label searchLabel;
         private System.Windows.Forms.TextBox search;

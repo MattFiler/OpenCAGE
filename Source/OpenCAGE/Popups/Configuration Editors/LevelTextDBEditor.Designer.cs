@@ -28,29 +28,32 @@ namespace OpenCAGE.ConfigEditors
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.levelListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this.levelLabel = new System.Windows.Forms.Label();
-            this.levelList = new System.Windows.Forms.ListBox();
+            this.levelList = new OpenCAGE.Theming.OCListBox();
             this.sharedGroup = new System.Windows.Forms.GroupBox();
             this.sharedDbList = new System.Windows.Forms.CheckedListBox();
-            this.editSharedDb = new System.Windows.Forms.Button();
-            this.addStandardDbs = new System.Windows.Forms.Button();
-            this.copyLevelDbs = new System.Windows.Forms.Button();
+            this.editSharedDb = new OpenCAGE.Theming.OCButton();
+            this.addStandardDbs = new OpenCAGE.Theming.OCButton();
+            this.copyLevelDbs = new OpenCAGE.Theming.OCButton();
             this.missingLabel = new System.Windows.Forms.Label();
             this.localGroup = new System.Windows.Forms.GroupBox();
             this.localDbList = new System.Windows.Forms.CheckedListBox();
-            this.newLocalDb = new System.Windows.Forms.Button();
-            this.editLocalDb = new System.Windows.Forms.Button();
+            this.newLocalDb = new OpenCAGE.Theming.OCButton();
+            this.editLocalDb = new OpenCAGE.Theming.OCButton();
             this.localHint = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.sharedGroup.SuspendLayout();
             this.localGroup.SuspendLayout();
+            this.levelListFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // levelLabel
             //
             this.levelLabel.AutoSize = true;
-            this.levelLabel.Location = new System.Drawing.Point(12, 9);
+            this.levelLabel.Location = new System.Drawing.Point(12, 45);
             this.levelLabel.Name = "levelLabel";
             this.levelLabel.Size = new System.Drawing.Size(36, 13);
             this.levelLabel.TabIndex = 0;
@@ -60,10 +63,7 @@ namespace OpenCAGE.ConfigEditors
             //
             this.levelList.FormattingEnabled = true;
             this.levelList.IntegralHeight = false;
-            this.levelList.Location = new System.Drawing.Point(15, 28);
             this.levelList.Name = "levelList";
-            this.levelList.Size = new System.Drawing.Size(240, 500);
-            this.levelList.TabIndex = 1;
             this.toolTip1.SetToolTip(this.levelList, "The config keys a level by its folder name, so two levels with the same folder na" +
         "me would share an entry.");
             this.levelList.SelectedIndexChanged += new System.EventHandler(this.levelList_SelectedIndexChanged);
@@ -75,7 +75,7 @@ namespace OpenCAGE.ConfigEditors
             this.sharedGroup.Controls.Add(this.copyLevelDbs);
             this.sharedGroup.Controls.Add(this.editSharedDb);
             this.sharedGroup.Controls.Add(this.missingLabel);
-            this.sharedGroup.Location = new System.Drawing.Point(270, 12);
+            this.sharedGroup.Location = new System.Drawing.Point(270, 48);
             this.sharedGroup.Name = "sharedGroup";
             this.sharedGroup.Size = new System.Drawing.Size(380, 516);
             this.sharedGroup.TabIndex = 2;
@@ -141,7 +141,7 @@ namespace OpenCAGE.ConfigEditors
             this.localGroup.Controls.Add(this.newLocalDb);
             this.localGroup.Controls.Add(this.editLocalDb);
             this.localGroup.Controls.Add(this.localHint);
-            this.localGroup.Location = new System.Drawing.Point(660, 12);
+            this.localGroup.Location = new System.Drawing.Point(660, 48);
             this.localGroup.Name = "localGroup";
             this.localGroup.Size = new System.Drawing.Size(380, 516);
             this.localGroup.TabIndex = 3;
@@ -192,13 +192,30 @@ namespace OpenCAGE.ConfigEditors
             //
             // LevelTextDBEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1054, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1054, 541);
+            this.ClientSize = new System.Drawing.Size(1054, 577);
             this.Controls.Add(this.localGroup);
             this.Controls.Add(this.sharedGroup);
-            this.Controls.Add(this.levelList);
+            // levelListFrame
+            this.levelListFrame.Name = "levelListFrame";
+            this.levelListFrame.Location = new System.Drawing.Point(15, 64);
+            this.levelListFrame.Size = new System.Drawing.Size(240, 500);
+            this.levelListFrame.TabIndex = 1;
+            this.levelListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.levelList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.levelList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.levelListFrame.Controls.Add(this.levelList);
+            this.Controls.Add(this.levelListFrame);
             this.Controls.Add(this.levelLabel);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
             this.Name = "LevelTextDBEditor";
@@ -206,25 +223,29 @@ namespace OpenCAGE.ConfigEditors
             this.Text = "Level Text Database Editor";
             this.sharedGroup.ResumeLayout(false);
             this.localGroup.ResumeLayout(false);
+            this.levelListFrame.ResumeLayout(false);
+            this.levelListFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame levelListFrame;
 
         private System.Windows.Forms.Label levelLabel;
-        private System.Windows.Forms.ListBox levelList;
+        private OpenCAGE.Theming.OCListBox levelList;
         private System.Windows.Forms.GroupBox sharedGroup;
         private System.Windows.Forms.CheckedListBox sharedDbList;
-        private System.Windows.Forms.Button editSharedDb;
-        private System.Windows.Forms.Button addStandardDbs;
-        private System.Windows.Forms.Button copyLevelDbs;
+        private OpenCAGE.Theming.OCButton editSharedDb;
+        private OpenCAGE.Theming.OCButton addStandardDbs;
+        private OpenCAGE.Theming.OCButton copyLevelDbs;
         private System.Windows.Forms.Label missingLabel;
         private System.Windows.Forms.GroupBox localGroup;
         private System.Windows.Forms.CheckedListBox localDbList;
-        private System.Windows.Forms.Button newLocalDb;
-        private System.Windows.Forms.Button editLocalDb;
+        private OpenCAGE.Theming.OCButton newLocalDb;
+        private OpenCAGE.Theming.OCButton editLocalDb;
         private System.Windows.Forms.Label localHint;
         private System.Windows.Forms.ToolTip toolTip1;
     }

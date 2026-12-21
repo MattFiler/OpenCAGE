@@ -15,7 +15,7 @@ namespace OpenCAGE.Popups
      *
      * Files whose pristine bytes are held in the baseline store ship as small patches; the rest
      * ship whole. Config files ship as just the values that changed. */
-    public partial class ModExporterForm : Form
+    public partial class ModExporterForm : OCGalleryWindow
     {
         private class ConfigChange
         {
@@ -144,6 +144,7 @@ namespace OpenCAGE.Popups
             _scan = scan;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
 
             //Tick boxes drawn here rather than the tree's own, which have no "some of it" state: a level part of which goes in

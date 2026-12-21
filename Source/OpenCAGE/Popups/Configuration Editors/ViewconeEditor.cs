@@ -14,7 +14,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class ViewconeEditor : BaseWindow
+    public partial class ViewconeEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         BML _activeSet = null;
 
@@ -23,6 +23,7 @@ namespace OpenCAGE.ConfigEditors
         public ViewconeEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/viewcones/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

@@ -28,14 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._partsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._outputFrame = new OpenCAGE.Theming.OCInputFrame();
             this._root = new System.Windows.Forms.TableLayoutPanel();
             this._top = new System.Windows.Forms.FlowLayoutPanel();
             this._weaponLabel = new System.Windows.Forms.Label();
-            this._weapon = new System.Windows.Forms.ComboBox();
+            this._weapon = new OpenCAGE.Theming.OCComboBox();
             this._pathLabel = new System.Windows.Forms.Label();
             this._path = new System.Windows.Forms.TextBox();
-            this._browse = new System.Windows.Forms.Button();
-            this._reference = new System.Windows.Forms.Button();
+            this._browse = new OpenCAGE.Theming.OCButton();
+            this._reference = new OpenCAGE.Theming.OCButton();
             this._fitRow = new System.Windows.Forms.FlowLayoutPanel();
             this._oxLabel = new System.Windows.Forms.Label();
             this._ox = new System.Windows.Forms.NumericUpDown();
@@ -52,9 +55,9 @@
             this._scaleLabel = new System.Windows.Forms.Label();
             this._scale = new System.Windows.Forms.NumericUpDown();
             this._muzzleLabel = new System.Windows.Forms.Label();
-            this._muzzle = new System.Windows.Forms.ComboBox();
+            this._muzzle = new OpenCAGE.Theming.OCComboBox();
             this._physicsLabel = new System.Windows.Forms.Label();
-            this._physics = new System.Windows.Forms.ComboBox();
+            this._physics = new OpenCAGE.Theming.OCComboBox();
             this._prefixLabel = new System.Windows.Forms.Label();
             this._prefix = new System.Windows.Forms.TextBox();
             this._middle = new System.Windows.Forms.SplitContainer();
@@ -75,10 +78,10 @@
             this._npcTypes = new System.Windows.Forms.CheckedListBox();
             this._output = new System.Windows.Forms.TextBox();
             this._buttons = new System.Windows.Forms.FlowLayoutPanel();
-            this._check = new System.Windows.Forms.Button();
-            this._apply = new System.Windows.Forms.Button();
-            this._visibility = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._check = new OpenCAGE.Theming.OCButton();
+            this._apply = new OpenCAGE.Theming.OCButton();
+            this._visibility = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._status = new System.Windows.Forms.Label();
             this._root.SuspendLayout();
             this._top.SuspendLayout();
@@ -97,6 +100,8 @@
             ((System.ComponentModel.ISupportInitialize)(this._parts)).BeginInit();
             this._npcCaption.SuspendLayout();
             this._buttons.SuspendLayout();
+            this._partsFrame.SuspendLayout();
+            this._outputFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _root
@@ -106,7 +111,17 @@
             this._root.Controls.Add(this._top, 0, 0);
             this._root.Controls.Add(this._fitRow, 0, 1);
             this._root.Controls.Add(this._middle, 0, 2);
-            this._root.Controls.Add(this._output, 0, 3);
+            // _outputFrame
+            this._outputFrame.Name = "_outputFrame";
+            this._outputFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._outputFrame.Location = new System.Drawing.Point(9, 524);
+            this._outputFrame.Size = new System.Drawing.Size(1246, 252);
+            this._outputFrame.TabIndex = 3;
+            this._outputFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._output.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._output.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._outputFrame.Controls.Add(this._output);
+            this._root.Controls.Add(this._outputFrame, 0, 3);
             this._root.Controls.Add(this._buttons, 0, 4);
             this._root.Dock = System.Windows.Forms.DockStyle.Fill;
             this._root.Location = new System.Drawing.Point(0, 0);
@@ -529,7 +544,17 @@
             this._left.ColumnCount = 2;
             this._left.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this._left.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this._left.Controls.Add(this._parts, 0, 0);
+            // _partsFrame
+            this._partsFrame.Name = "_partsFrame";
+            this._partsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._partsFrame.Location = new System.Drawing.Point(3, 3);
+            this._partsFrame.Size = new System.Drawing.Size(679, 254);
+            this._partsFrame.TabIndex = 0;
+            this._partsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._parts.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._parts.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._partsFrame.Controls.Add(this._parts);
+            this._left.Controls.Add(this._partsFrame, 0, 0);
             this._left.Controls.Add(this._targetsLabel, 0, 1);
             this._left.Controls.Add(this._npcCaption, 1, 1);
             this._left.Controls.Add(this._targets, 0, 2);
@@ -543,7 +568,7 @@
             this._left.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 32F));
             this._left.Size = new System.Drawing.Size(685, 415);
             this._left.TabIndex = 0;
-            this._left.SetColumnSpan(this._parts, 2);
+            this._left.SetColumnSpan(this._partsFrame, 2);
             //
             // _parts
             //
@@ -558,14 +583,10 @@
             this._shownColumn,
             this._actionColumn,
             this._meshesColumn});
-            this._parts.Dock = System.Windows.Forms.DockStyle.Fill;
             this._parts.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
-            this._parts.Location = new System.Drawing.Point(3, 3);
             this._parts.Name = "_parts";
             this._parts.RowHeadersVisible = false;
             this._parts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this._parts.Size = new System.Drawing.Size(679, 254);
-            this._parts.TabIndex = 0;
             this._parts.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.Parts_CellValueChanged);
             this._parts.CurrentCellDirtyStateChanged += new System.EventHandler(this.Parts_CurrentCellDirtyStateChanged);
             this._parts.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.Parts_DataError);
@@ -685,15 +706,11 @@
             //
             // _output
             //
-            this._output.Dock = System.Windows.Forms.DockStyle.Fill;
             this._output.Font = new System.Drawing.Font("Courier New", 8.5F);
-            this._output.Location = new System.Drawing.Point(9, 524);
             this._output.Multiline = true;
             this._output.Name = "_output";
             this._output.ReadOnly = true;
             this._output.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            this._output.Size = new System.Drawing.Size(1246, 252);
-            this._output.TabIndex = 3;
             this._output.WordWrap = false;
             //
             // _buttons
@@ -761,12 +778,20 @@
             //
             // ReplaceWeaponModel
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1264, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1264, 821);
+            this.ClientSize = new System.Drawing.Size(1264, 857);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.KeyPreview = true;
-            this.MinimumSize = new System.Drawing.Size(900, 600);
+            this.MinimumSize = new System.Drawing.Size(900, 605);
             this.Name = "ReplaceWeaponModel";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Replace Weapon Model";
@@ -796,20 +821,27 @@
             this._npcCaption.PerformLayout();
             this._buttons.ResumeLayout(false);
             this._buttons.PerformLayout();
+            this._partsFrame.ResumeLayout(false);
+            this._partsFrame.PerformLayout();
+            this._outputFrame.ResumeLayout(false);
+            this._outputFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _partsFrame;
+        private OpenCAGE.Theming.OCInputFrame _outputFrame;
 
         private System.Windows.Forms.TableLayoutPanel _root;
         private System.Windows.Forms.FlowLayoutPanel _top;
         private System.Windows.Forms.Label _weaponLabel;
-        private System.Windows.Forms.ComboBox _weapon;
+        private OpenCAGE.Theming.OCComboBox _weapon;
         private System.Windows.Forms.Label _pathLabel;
         private System.Windows.Forms.TextBox _path;
-        private System.Windows.Forms.Button _browse;
-        private System.Windows.Forms.Button _reference;
+        private OpenCAGE.Theming.OCButton _browse;
+        private OpenCAGE.Theming.OCButton _reference;
         private System.Windows.Forms.FlowLayoutPanel _fitRow;
         private System.Windows.Forms.Label _oxLabel;
         private System.Windows.Forms.NumericUpDown _ox;
@@ -826,9 +858,9 @@
         private System.Windows.Forms.Label _scaleLabel;
         private System.Windows.Forms.NumericUpDown _scale;
         private System.Windows.Forms.Label _muzzleLabel;
-        private System.Windows.Forms.ComboBox _muzzle;
+        private OpenCAGE.Theming.OCComboBox _muzzle;
         private System.Windows.Forms.Label _physicsLabel;
-        private System.Windows.Forms.ComboBox _physics;
+        private OpenCAGE.Theming.OCComboBox _physics;
         private System.Windows.Forms.Label _prefixLabel;
         private System.Windows.Forms.TextBox _prefix;
         private System.Windows.Forms.SplitContainer _middle;
@@ -849,10 +881,10 @@
         private System.Windows.Forms.CheckedListBox _npcTypes;
         private System.Windows.Forms.TextBox _output;
         private System.Windows.Forms.FlowLayoutPanel _buttons;
-        private System.Windows.Forms.Button _check;
-        private System.Windows.Forms.Button _apply;
-        private System.Windows.Forms.Button _visibility;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _check;
+        private OpenCAGE.Theming.OCButton _apply;
+        private OpenCAGE.Theming.OCButton _visibility;
+        private OpenCAGE.Theming.OCButton _close;
         private System.Windows.Forms.Label _status;
     }
 }

@@ -16,7 +16,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class AddEntity_Function : BaseWindow
+    public partial class AddEntity_Function : OpenCAGE.Popups.OCGalleryWindow
     {
         private List<ListViewItem> _items = new List<ListViewItem>();
         private Composite _composite;
@@ -26,6 +26,7 @@ namespace OpenCAGE
         public AddEntity_Function(Composite composite, bool flowgraphMode) : base (WindowClosesOn.NEW_COMPOSITE_SELECTION | WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/cathode-entities/#entities");
             StayAboveEditor = true; //small dialog - keep it above the editor window
             _composite = composite;

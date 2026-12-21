@@ -28,6 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.scattering_radiusFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.scattering_saturationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.softening_lengthFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.alpha_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.softening_normal_biasFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.alpha_threshold_shadowFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.secondary_spec_widthFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.secondary_spec_levelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.primary_spec_widthFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.primary_spec_levelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.softening_distance_rateFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.spec_separationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.specular_aoFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.diffuse_levelFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.specular_occlusionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.scatter_dist_rateFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.occlusion_ao_inflFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.ao_absorptionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.occlusion_biasFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.absorption_rateFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.occlusion_rateFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.base_absorptionFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HairAndSkinShadingEditor));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.scattering_radius = new System.Windows.Forms.NumericUpDown();
@@ -100,15 +123,53 @@
             ((System.ComponentModel.ISupportInitialize)(this.absorption_rate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.occlusion_rate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.base_absorption)).BeginInit();
+            this.scattering_radiusFrame.SuspendLayout();
+            this.scattering_saturationFrame.SuspendLayout();
+            this.softening_lengthFrame.SuspendLayout();
+            this.alpha_thresholdFrame.SuspendLayout();
+            this.softening_normal_biasFrame.SuspendLayout();
+            this.alpha_threshold_shadowFrame.SuspendLayout();
+            this.secondary_spec_widthFrame.SuspendLayout();
+            this.secondary_spec_levelFrame.SuspendLayout();
+            this.primary_spec_widthFrame.SuspendLayout();
+            this.primary_spec_levelFrame.SuspendLayout();
+            this.softening_distance_rateFrame.SuspendLayout();
+            this.spec_separationFrame.SuspendLayout();
+            this.specular_aoFrame.SuspendLayout();
+            this.diffuse_levelFrame.SuspendLayout();
+            this.specular_occlusionFrame.SuspendLayout();
+            this.scatter_dist_rateFrame.SuspendLayout();
+            this.occlusion_ao_inflFrame.SuspendLayout();
+            this.ao_absorptionFrame.SuspendLayout();
+            this.occlusion_biasFrame.SuspendLayout();
+            this.absorption_rateFrame.SuspendLayout();
+            this.occlusion_rateFrame.SuspendLayout();
+            this.base_absorptionFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.scattering_saturation);
+            // scattering_saturationFrame
+            this.scattering_saturationFrame.Name = "scattering_saturationFrame";
+            this.scattering_saturationFrame.Location = new System.Drawing.Point(210, 36);
+            this.scattering_saturationFrame.Size = new System.Drawing.Size(187, 24);
+            this.scattering_saturationFrame.TabIndex = 442;
+            this.scattering_saturation.Size = new System.Drawing.Size(187, 20);
+            this.scattering_saturation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.scattering_saturationFrame.Controls.Add(this.scattering_saturation);
+            this.groupBox1.Controls.Add(this.scattering_saturationFrame);
             this.groupBox1.Controls.Add(this.label1);
-            this.groupBox1.Controls.Add(this.scattering_radius);
+            // scattering_radiusFrame
+            this.scattering_radiusFrame.Name = "scattering_radiusFrame";
+            this.scattering_radiusFrame.Location = new System.Drawing.Point(17, 36);
+            this.scattering_radiusFrame.Size = new System.Drawing.Size(187, 24);
+            this.scattering_radiusFrame.TabIndex = 440;
+            this.scattering_radius.Size = new System.Drawing.Size(187, 20);
+            this.scattering_radius.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.scattering_radiusFrame.Controls.Add(this.scattering_radius);
+            this.groupBox1.Controls.Add(this.scattering_radiusFrame);
             this.groupBox1.Controls.Add(this.label35);
-            this.groupBox1.Location = new System.Drawing.Point(12, 12);
+            this.groupBox1.Location = new System.Drawing.Point(12, 48);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(797, 73);
             this.groupBox1.TabIndex = 0;
@@ -118,15 +179,12 @@
             // scattering_radius
             // 
             this.scattering_radius.DecimalPlaces = 6;
-            this.scattering_radius.Location = new System.Drawing.Point(17, 38);
             this.scattering_radius.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.scattering_radius.Name = "scattering_radius";
-            this.scattering_radius.Size = new System.Drawing.Size(187, 20);
-            this.scattering_radius.TabIndex = 440;
             this.scattering_radius.Value = new decimal(new int[] {
             1,
             0,
@@ -145,15 +203,12 @@
             // scattering_saturation
             // 
             this.scattering_saturation.DecimalPlaces = 6;
-            this.scattering_saturation.Location = new System.Drawing.Point(210, 38);
             this.scattering_saturation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.scattering_saturation.Name = "scattering_saturation";
-            this.scattering_saturation.Size = new System.Drawing.Size(187, 20);
-            this.scattering_saturation.TabIndex = 442;
             this.scattering_saturation.Value = new decimal(new int[] {
             1,
             0,
@@ -171,47 +226,207 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.specular_ao);
+            // specular_aoFrame
+            this.specular_aoFrame.Name = "specular_aoFrame";
+            this.specular_aoFrame.Location = new System.Drawing.Point(596, 195);
+            this.specular_aoFrame.Size = new System.Drawing.Size(187, 24);
+            this.specular_aoFrame.TabIndex = 478;
+            this.specular_ao.Size = new System.Drawing.Size(187, 20);
+            this.specular_ao.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.specular_aoFrame.Controls.Add(this.specular_ao);
+            this.groupBox2.Controls.Add(this.specular_aoFrame);
             this.groupBox2.Controls.Add(this.label12);
-            this.groupBox2.Controls.Add(this.diffuse_level);
+            // diffuse_levelFrame
+            this.diffuse_levelFrame.Name = "diffuse_levelFrame";
+            this.diffuse_levelFrame.Location = new System.Drawing.Point(403, 195);
+            this.diffuse_levelFrame.Size = new System.Drawing.Size(187, 24);
+            this.diffuse_levelFrame.TabIndex = 476;
+            this.diffuse_level.Size = new System.Drawing.Size(187, 20);
+            this.diffuse_level.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.diffuse_levelFrame.Controls.Add(this.diffuse_level);
+            this.groupBox2.Controls.Add(this.diffuse_levelFrame);
             this.groupBox2.Controls.Add(this.label13);
-            this.groupBox2.Controls.Add(this.spec_separation);
+            // spec_separationFrame
+            this.spec_separationFrame.Name = "spec_separationFrame";
+            this.spec_separationFrame.Location = new System.Drawing.Point(17, 116);
+            this.spec_separationFrame.Size = new System.Drawing.Size(187, 24);
+            this.spec_separationFrame.TabIndex = 456;
+            this.spec_separation.Size = new System.Drawing.Size(187, 20);
+            this.spec_separation.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.spec_separationFrame.Controls.Add(this.spec_separation);
+            this.groupBox2.Controls.Add(this.spec_separationFrame);
             this.groupBox2.Controls.Add(this.label11);
-            this.groupBox2.Controls.Add(this.softening_distance_rate);
+            // softening_distance_rateFrame
+            this.softening_distance_rateFrame.Name = "softening_distance_rateFrame";
+            this.softening_distance_rateFrame.Location = new System.Drawing.Point(210, 116);
+            this.softening_distance_rateFrame.Size = new System.Drawing.Size(187, 24);
+            this.softening_distance_rateFrame.TabIndex = 458;
+            this.softening_distance_rate.Size = new System.Drawing.Size(187, 20);
+            this.softening_distance_rate.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.softening_distance_rateFrame.Controls.Add(this.softening_distance_rate);
+            this.groupBox2.Controls.Add(this.softening_distance_rateFrame);
             this.groupBox2.Controls.Add(this.label10);
-            this.groupBox2.Controls.Add(this.specular_occlusion);
+            // specular_occlusionFrame
+            this.specular_occlusionFrame.Name = "specular_occlusionFrame";
+            this.specular_occlusionFrame.Location = new System.Drawing.Point(596, 155);
+            this.specular_occlusionFrame.Size = new System.Drawing.Size(187, 24);
+            this.specular_occlusionFrame.TabIndex = 474;
+            this.specular_occlusion.Size = new System.Drawing.Size(187, 20);
+            this.specular_occlusion.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.specular_occlusionFrame.Controls.Add(this.specular_occlusion);
+            this.groupBox2.Controls.Add(this.specular_occlusionFrame);
             this.groupBox2.Controls.Add(this.label14);
-            this.groupBox2.Controls.Add(this.scatter_dist_rate);
+            // scatter_dist_rateFrame
+            this.scatter_dist_rateFrame.Name = "scatter_dist_rateFrame";
+            this.scatter_dist_rateFrame.Location = new System.Drawing.Point(403, 155);
+            this.scatter_dist_rateFrame.Size = new System.Drawing.Size(187, 24);
+            this.scatter_dist_rateFrame.TabIndex = 472;
+            this.scatter_dist_rate.Size = new System.Drawing.Size(187, 20);
+            this.scatter_dist_rate.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.scatter_dist_rateFrame.Controls.Add(this.scatter_dist_rate);
+            this.groupBox2.Controls.Add(this.scatter_dist_rateFrame);
             this.groupBox2.Controls.Add(this.label15);
-            this.groupBox2.Controls.Add(this.occlusion_ao_infl);
+            // occlusion_ao_inflFrame
+            this.occlusion_ao_inflFrame.Name = "occlusion_ao_inflFrame";
+            this.occlusion_ao_inflFrame.Location = new System.Drawing.Point(596, 115);
+            this.occlusion_ao_inflFrame.Size = new System.Drawing.Size(187, 24);
+            this.occlusion_ao_inflFrame.TabIndex = 470;
+            this.occlusion_ao_infl.Size = new System.Drawing.Size(187, 20);
+            this.occlusion_ao_infl.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.occlusion_ao_inflFrame.Controls.Add(this.occlusion_ao_infl);
+            this.groupBox2.Controls.Add(this.occlusion_ao_inflFrame);
             this.groupBox2.Controls.Add(this.label16);
-            this.groupBox2.Controls.Add(this.ao_absorption);
+            // ao_absorptionFrame
+            this.ao_absorptionFrame.Name = "ao_absorptionFrame";
+            this.ao_absorptionFrame.Location = new System.Drawing.Point(403, 115);
+            this.ao_absorptionFrame.Size = new System.Drawing.Size(187, 24);
+            this.ao_absorptionFrame.TabIndex = 468;
+            this.ao_absorption.Size = new System.Drawing.Size(187, 20);
+            this.ao_absorption.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.ao_absorptionFrame.Controls.Add(this.ao_absorption);
+            this.groupBox2.Controls.Add(this.ao_absorptionFrame);
             this.groupBox2.Controls.Add(this.label17);
-            this.groupBox2.Controls.Add(this.occlusion_bias);
+            // occlusion_biasFrame
+            this.occlusion_biasFrame.Name = "occlusion_biasFrame";
+            this.occlusion_biasFrame.Location = new System.Drawing.Point(596, 76);
+            this.occlusion_biasFrame.Size = new System.Drawing.Size(187, 24);
+            this.occlusion_biasFrame.TabIndex = 466;
+            this.occlusion_bias.Size = new System.Drawing.Size(187, 20);
+            this.occlusion_bias.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.occlusion_biasFrame.Controls.Add(this.occlusion_bias);
+            this.groupBox2.Controls.Add(this.occlusion_biasFrame);
             this.groupBox2.Controls.Add(this.label18);
-            this.groupBox2.Controls.Add(this.absorption_rate);
+            // absorption_rateFrame
+            this.absorption_rateFrame.Name = "absorption_rateFrame";
+            this.absorption_rateFrame.Location = new System.Drawing.Point(403, 76);
+            this.absorption_rateFrame.Size = new System.Drawing.Size(187, 24);
+            this.absorption_rateFrame.TabIndex = 464;
+            this.absorption_rate.Size = new System.Drawing.Size(187, 20);
+            this.absorption_rate.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.absorption_rateFrame.Controls.Add(this.absorption_rate);
+            this.groupBox2.Controls.Add(this.absorption_rateFrame);
             this.groupBox2.Controls.Add(this.label19);
-            this.groupBox2.Controls.Add(this.occlusion_rate);
+            // occlusion_rateFrame
+            this.occlusion_rateFrame.Name = "occlusion_rateFrame";
+            this.occlusion_rateFrame.Location = new System.Drawing.Point(596, 36);
+            this.occlusion_rateFrame.Size = new System.Drawing.Size(187, 24);
+            this.occlusion_rateFrame.TabIndex = 462;
+            this.occlusion_rate.Size = new System.Drawing.Size(187, 20);
+            this.occlusion_rate.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.occlusion_rateFrame.Controls.Add(this.occlusion_rate);
+            this.groupBox2.Controls.Add(this.occlusion_rateFrame);
             this.groupBox2.Controls.Add(this.label20);
-            this.groupBox2.Controls.Add(this.base_absorption);
+            // base_absorptionFrame
+            this.base_absorptionFrame.Name = "base_absorptionFrame";
+            this.base_absorptionFrame.Location = new System.Drawing.Point(403, 36);
+            this.base_absorptionFrame.Size = new System.Drawing.Size(187, 24);
+            this.base_absorptionFrame.TabIndex = 460;
+            this.base_absorption.Size = new System.Drawing.Size(187, 20);
+            this.base_absorption.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.base_absorptionFrame.Controls.Add(this.base_absorption);
+            this.groupBox2.Controls.Add(this.base_absorptionFrame);
             this.groupBox2.Controls.Add(this.label21);
-            this.groupBox2.Controls.Add(this.secondary_spec_width);
+            // secondary_spec_widthFrame
+            this.secondary_spec_widthFrame.Name = "secondary_spec_widthFrame";
+            this.secondary_spec_widthFrame.Location = new System.Drawing.Point(210, 195);
+            this.secondary_spec_widthFrame.Size = new System.Drawing.Size(187, 24);
+            this.secondary_spec_widthFrame.TabIndex = 454;
+            this.secondary_spec_width.Size = new System.Drawing.Size(187, 20);
+            this.secondary_spec_width.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.secondary_spec_widthFrame.Controls.Add(this.secondary_spec_width);
+            this.groupBox2.Controls.Add(this.secondary_spec_widthFrame);
             this.groupBox2.Controls.Add(this.label6);
-            this.groupBox2.Controls.Add(this.secondary_spec_level);
+            // secondary_spec_levelFrame
+            this.secondary_spec_levelFrame.Name = "secondary_spec_levelFrame";
+            this.secondary_spec_levelFrame.Location = new System.Drawing.Point(17, 195);
+            this.secondary_spec_levelFrame.Size = new System.Drawing.Size(187, 24);
+            this.secondary_spec_levelFrame.TabIndex = 452;
+            this.secondary_spec_level.Size = new System.Drawing.Size(187, 20);
+            this.secondary_spec_level.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.secondary_spec_levelFrame.Controls.Add(this.secondary_spec_level);
+            this.groupBox2.Controls.Add(this.secondary_spec_levelFrame);
             this.groupBox2.Controls.Add(this.label7);
-            this.groupBox2.Controls.Add(this.primary_spec_width);
+            // primary_spec_widthFrame
+            this.primary_spec_widthFrame.Name = "primary_spec_widthFrame";
+            this.primary_spec_widthFrame.Location = new System.Drawing.Point(210, 155);
+            this.primary_spec_widthFrame.Size = new System.Drawing.Size(187, 24);
+            this.primary_spec_widthFrame.TabIndex = 450;
+            this.primary_spec_width.Size = new System.Drawing.Size(187, 20);
+            this.primary_spec_width.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.primary_spec_widthFrame.Controls.Add(this.primary_spec_width);
+            this.groupBox2.Controls.Add(this.primary_spec_widthFrame);
             this.groupBox2.Controls.Add(this.label8);
-            this.groupBox2.Controls.Add(this.primary_spec_level);
+            // primary_spec_levelFrame
+            this.primary_spec_levelFrame.Name = "primary_spec_levelFrame";
+            this.primary_spec_levelFrame.Location = new System.Drawing.Point(17, 155);
+            this.primary_spec_levelFrame.Size = new System.Drawing.Size(187, 24);
+            this.primary_spec_levelFrame.TabIndex = 448;
+            this.primary_spec_level.Size = new System.Drawing.Size(187, 20);
+            this.primary_spec_level.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.primary_spec_levelFrame.Controls.Add(this.primary_spec_level);
+            this.groupBox2.Controls.Add(this.primary_spec_levelFrame);
             this.groupBox2.Controls.Add(this.label9);
-            this.groupBox2.Controls.Add(this.softening_normal_bias);
+            // softening_normal_biasFrame
+            this.softening_normal_biasFrame.Name = "softening_normal_biasFrame";
+            this.softening_normal_biasFrame.Location = new System.Drawing.Point(210, 76);
+            this.softening_normal_biasFrame.Size = new System.Drawing.Size(187, 24);
+            this.softening_normal_biasFrame.TabIndex = 446;
+            this.softening_normal_bias.Size = new System.Drawing.Size(187, 20);
+            this.softening_normal_bias.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.softening_normal_biasFrame.Controls.Add(this.softening_normal_bias);
+            this.groupBox2.Controls.Add(this.softening_normal_biasFrame);
             this.groupBox2.Controls.Add(this.label4);
-            this.groupBox2.Controls.Add(this.alpha_threshold_shadow);
+            // alpha_threshold_shadowFrame
+            this.alpha_threshold_shadowFrame.Name = "alpha_threshold_shadowFrame";
+            this.alpha_threshold_shadowFrame.Location = new System.Drawing.Point(17, 76);
+            this.alpha_threshold_shadowFrame.Size = new System.Drawing.Size(187, 24);
+            this.alpha_threshold_shadowFrame.TabIndex = 444;
+            this.alpha_threshold_shadow.Size = new System.Drawing.Size(187, 20);
+            this.alpha_threshold_shadow.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.alpha_threshold_shadowFrame.Controls.Add(this.alpha_threshold_shadow);
+            this.groupBox2.Controls.Add(this.alpha_threshold_shadowFrame);
             this.groupBox2.Controls.Add(this.label5);
-            this.groupBox2.Controls.Add(this.softening_length);
+            // softening_lengthFrame
+            this.softening_lengthFrame.Name = "softening_lengthFrame";
+            this.softening_lengthFrame.Location = new System.Drawing.Point(210, 36);
+            this.softening_lengthFrame.Size = new System.Drawing.Size(187, 24);
+            this.softening_lengthFrame.TabIndex = 442;
+            this.softening_length.Size = new System.Drawing.Size(187, 20);
+            this.softening_length.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.softening_lengthFrame.Controls.Add(this.softening_length);
+            this.groupBox2.Controls.Add(this.softening_lengthFrame);
             this.groupBox2.Controls.Add(this.label2);
-            this.groupBox2.Controls.Add(this.alpha_threshold);
+            // alpha_thresholdFrame
+            this.alpha_thresholdFrame.Name = "alpha_thresholdFrame";
+            this.alpha_thresholdFrame.Location = new System.Drawing.Point(17, 36);
+            this.alpha_thresholdFrame.Size = new System.Drawing.Size(187, 24);
+            this.alpha_thresholdFrame.TabIndex = 440;
+            this.alpha_threshold.Size = new System.Drawing.Size(187, 20);
+            this.alpha_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.alpha_thresholdFrame.Controls.Add(this.alpha_threshold);
+            this.groupBox2.Controls.Add(this.alpha_thresholdFrame);
             this.groupBox2.Controls.Add(this.label3);
-            this.groupBox2.Location = new System.Drawing.Point(12, 91);
+            this.groupBox2.Location = new System.Drawing.Point(12, 127);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(797, 234);
             this.groupBox2.TabIndex = 443;
@@ -221,15 +436,12 @@
             // softening_length
             // 
             this.softening_length.DecimalPlaces = 6;
-            this.softening_length.Location = new System.Drawing.Point(210, 38);
             this.softening_length.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.softening_length.Name = "softening_length";
-            this.softening_length.Size = new System.Drawing.Size(187, 20);
-            this.softening_length.TabIndex = 442;
             this.softening_length.Value = new decimal(new int[] {
             109,
             0,
@@ -248,15 +460,12 @@
             // alpha_threshold
             // 
             this.alpha_threshold.DecimalPlaces = 6;
-            this.alpha_threshold.Location = new System.Drawing.Point(17, 38);
             this.alpha_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.alpha_threshold.Name = "alpha_threshold";
-            this.alpha_threshold.Size = new System.Drawing.Size(187, 20);
-            this.alpha_threshold.TabIndex = 440;
             this.alpha_threshold.Value = new decimal(new int[] {
             26667,
             0,
@@ -275,15 +484,12 @@
             // softening_normal_bias
             // 
             this.softening_normal_bias.DecimalPlaces = 6;
-            this.softening_normal_bias.Location = new System.Drawing.Point(210, 78);
             this.softening_normal_bias.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.softening_normal_bias.Name = "softening_normal_bias";
-            this.softening_normal_bias.Size = new System.Drawing.Size(187, 20);
-            this.softening_normal_bias.TabIndex = 446;
             this.softening_normal_bias.Value = new decimal(new int[] {
             98333,
             0,
@@ -302,15 +508,12 @@
             // alpha_threshold_shadow
             // 
             this.alpha_threshold_shadow.DecimalPlaces = 6;
-            this.alpha_threshold_shadow.Location = new System.Drawing.Point(17, 78);
             this.alpha_threshold_shadow.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.alpha_threshold_shadow.Name = "alpha_threshold_shadow";
-            this.alpha_threshold_shadow.Size = new System.Drawing.Size(187, 20);
-            this.alpha_threshold_shadow.TabIndex = 444;
             this.alpha_threshold_shadow.Value = new decimal(new int[] {
             1,
             0,
@@ -329,15 +532,12 @@
             // secondary_spec_width
             // 
             this.secondary_spec_width.DecimalPlaces = 6;
-            this.secondary_spec_width.Location = new System.Drawing.Point(210, 197);
             this.secondary_spec_width.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.secondary_spec_width.Name = "secondary_spec_width";
-            this.secondary_spec_width.Size = new System.Drawing.Size(187, 20);
-            this.secondary_spec_width.TabIndex = 454;
             this.secondary_spec_width.Value = new decimal(new int[] {
             786667,
             0,
@@ -356,15 +556,12 @@
             // secondary_spec_level
             // 
             this.secondary_spec_level.DecimalPlaces = 6;
-            this.secondary_spec_level.Location = new System.Drawing.Point(17, 197);
             this.secondary_spec_level.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.secondary_spec_level.Name = "secondary_spec_level";
-            this.secondary_spec_level.Size = new System.Drawing.Size(187, 20);
-            this.secondary_spec_level.TabIndex = 452;
             this.secondary_spec_level.Value = new decimal(new int[] {
             10,
             0,
@@ -383,15 +580,12 @@
             // primary_spec_width
             // 
             this.primary_spec_width.DecimalPlaces = 6;
-            this.primary_spec_width.Location = new System.Drawing.Point(210, 157);
             this.primary_spec_width.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.primary_spec_width.Name = "primary_spec_width";
-            this.primary_spec_width.Size = new System.Drawing.Size(187, 20);
-            this.primary_spec_width.TabIndex = 450;
             this.primary_spec_width.Value = new decimal(new int[] {
             22,
             0,
@@ -410,15 +604,12 @@
             // primary_spec_level
             // 
             this.primary_spec_level.DecimalPlaces = 6;
-            this.primary_spec_level.Location = new System.Drawing.Point(17, 157);
             this.primary_spec_level.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.primary_spec_level.Name = "primary_spec_level";
-            this.primary_spec_level.Size = new System.Drawing.Size(187, 20);
-            this.primary_spec_level.TabIndex = 448;
             this.primary_spec_level.Value = new decimal(new int[] {
             68333,
             0,
@@ -437,15 +628,12 @@
             // softening_distance_rate
             // 
             this.softening_distance_rate.DecimalPlaces = 6;
-            this.softening_distance_rate.Location = new System.Drawing.Point(210, 118);
             this.softening_distance_rate.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.softening_distance_rate.Name = "softening_distance_rate";
-            this.softening_distance_rate.Size = new System.Drawing.Size(187, 20);
-            this.softening_distance_rate.TabIndex = 458;
             this.softening_distance_rate.Value = new decimal(new int[] {
             218333,
             0,
@@ -464,15 +652,12 @@
             // spec_separation
             // 
             this.spec_separation.DecimalPlaces = 6;
-            this.spec_separation.Location = new System.Drawing.Point(17, 118);
             this.spec_separation.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.spec_separation.Name = "spec_separation";
-            this.spec_separation.Size = new System.Drawing.Size(187, 20);
-            this.spec_separation.TabIndex = 456;
             this.spec_separation.Value = new decimal(new int[] {
             128333,
             0,
@@ -491,15 +676,12 @@
             // specular_ao
             // 
             this.specular_ao.DecimalPlaces = 6;
-            this.specular_ao.Location = new System.Drawing.Point(596, 197);
             this.specular_ao.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.specular_ao.Name = "specular_ao";
-            this.specular_ao.Size = new System.Drawing.Size(187, 20);
-            this.specular_ao.TabIndex = 478;
             this.specular_ao.Value = new decimal(new int[] {
             63,
             0,
@@ -518,15 +700,12 @@
             // diffuse_level
             // 
             this.diffuse_level.DecimalPlaces = 6;
-            this.diffuse_level.Location = new System.Drawing.Point(403, 197);
             this.diffuse_level.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.diffuse_level.Name = "diffuse_level";
-            this.diffuse_level.Size = new System.Drawing.Size(187, 20);
-            this.diffuse_level.TabIndex = 476;
             this.diffuse_level.Value = new decimal(new int[] {
             20,
             0,
@@ -545,15 +724,12 @@
             // specular_occlusion
             // 
             this.specular_occlusion.DecimalPlaces = 6;
-            this.specular_occlusion.Location = new System.Drawing.Point(596, 157);
             this.specular_occlusion.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.specular_occlusion.Name = "specular_occlusion";
-            this.specular_occlusion.Size = new System.Drawing.Size(187, 20);
-            this.specular_occlusion.TabIndex = 474;
             this.specular_occlusion.Value = new decimal(new int[] {
             48,
             0,
@@ -572,15 +748,12 @@
             // scatter_dist_rate
             // 
             this.scatter_dist_rate.DecimalPlaces = 6;
-            this.scatter_dist_rate.Location = new System.Drawing.Point(403, 157);
             this.scatter_dist_rate.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.scatter_dist_rate.Name = "scatter_dist_rate";
-            this.scatter_dist_rate.Size = new System.Drawing.Size(187, 20);
-            this.scatter_dist_rate.TabIndex = 472;
             this.scatter_dist_rate.Value = new decimal(new int[] {
             20,
             0,
@@ -599,15 +772,12 @@
             // occlusion_ao_infl
             // 
             this.occlusion_ao_infl.DecimalPlaces = 6;
-            this.occlusion_ao_infl.Location = new System.Drawing.Point(596, 117);
             this.occlusion_ao_infl.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.occlusion_ao_infl.Name = "occlusion_ao_infl";
-            this.occlusion_ao_infl.Size = new System.Drawing.Size(187, 20);
-            this.occlusion_ao_infl.TabIndex = 470;
             this.occlusion_ao_infl.Value = new decimal(new int[] {
             84,
             0,
@@ -626,15 +796,12 @@
             // ao_absorption
             // 
             this.ao_absorption.DecimalPlaces = 6;
-            this.ao_absorption.Location = new System.Drawing.Point(403, 117);
             this.ao_absorption.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.ao_absorption.Name = "ao_absorption";
-            this.ao_absorption.Size = new System.Drawing.Size(187, 20);
-            this.ao_absorption.TabIndex = 468;
             this.ao_absorption.Value = new decimal(new int[] {
             766667,
             0,
@@ -653,15 +820,12 @@
             // occlusion_bias
             // 
             this.occlusion_bias.DecimalPlaces = 6;
-            this.occlusion_bias.Location = new System.Drawing.Point(596, 78);
             this.occlusion_bias.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.occlusion_bias.Name = "occlusion_bias";
-            this.occlusion_bias.Size = new System.Drawing.Size(187, 20);
-            this.occlusion_bias.TabIndex = 466;
             this.occlusion_bias.Value = new decimal(new int[] {
             526667,
             0,
@@ -680,15 +844,12 @@
             // absorption_rate
             // 
             this.absorption_rate.DecimalPlaces = 6;
-            this.absorption_rate.Location = new System.Drawing.Point(403, 78);
             this.absorption_rate.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.absorption_rate.Name = "absorption_rate";
-            this.absorption_rate.Size = new System.Drawing.Size(187, 20);
-            this.absorption_rate.TabIndex = 464;
             this.absorption_rate.Value = new decimal(new int[] {
             150667,
             0,
@@ -707,15 +868,12 @@
             // occlusion_rate
             // 
             this.occlusion_rate.DecimalPlaces = 6;
-            this.occlusion_rate.Location = new System.Drawing.Point(596, 38);
             this.occlusion_rate.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.occlusion_rate.Name = "occlusion_rate";
-            this.occlusion_rate.Size = new System.Drawing.Size(187, 20);
-            this.occlusion_rate.TabIndex = 462;
             this.occlusion_rate.Value = new decimal(new int[] {
             1335,
             0,
@@ -734,15 +892,12 @@
             // base_absorption
             // 
             this.base_absorption.DecimalPlaces = 6;
-            this.base_absorption.Location = new System.Drawing.Point(403, 38);
             this.base_absorption.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.base_absorption.Name = "base_absorption";
-            this.base_absorption.Size = new System.Drawing.Size(187, 20);
-            this.base_absorption.TabIndex = 460;
             this.base_absorption.Value = new decimal(new int[] {
             124,
             0,
@@ -760,19 +915,27 @@
             //
             // liveStatus
             //
-            this.liveStatus.Location = new System.Drawing.Point(12, 329);
+            this.liveStatus.Location = new System.Drawing.Point(12, 365);
             this.liveStatus.Name = "liveStatus";
             this.liveStatus.Size = new System.Drawing.Size(797, 16);
             this.liveStatus.TabIndex = 470;
             //
             // HairAndSkinShadingEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(818, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(818, 350);
+            this.ClientSize = new System.Drawing.Size(818, 386);
             this.Controls.Add(this.liveStatus);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -805,11 +968,78 @@
             ((System.ComponentModel.ISupportInitialize)(this.absorption_rate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.occlusion_rate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.base_absorption)).EndInit();
+            this.scattering_radiusFrame.ResumeLayout(false);
+            this.scattering_radiusFrame.PerformLayout();
+            this.scattering_saturationFrame.ResumeLayout(false);
+            this.scattering_saturationFrame.PerformLayout();
+            this.softening_lengthFrame.ResumeLayout(false);
+            this.softening_lengthFrame.PerformLayout();
+            this.alpha_thresholdFrame.ResumeLayout(false);
+            this.alpha_thresholdFrame.PerformLayout();
+            this.softening_normal_biasFrame.ResumeLayout(false);
+            this.softening_normal_biasFrame.PerformLayout();
+            this.alpha_threshold_shadowFrame.ResumeLayout(false);
+            this.alpha_threshold_shadowFrame.PerformLayout();
+            this.secondary_spec_widthFrame.ResumeLayout(false);
+            this.secondary_spec_widthFrame.PerformLayout();
+            this.secondary_spec_levelFrame.ResumeLayout(false);
+            this.secondary_spec_levelFrame.PerformLayout();
+            this.primary_spec_widthFrame.ResumeLayout(false);
+            this.primary_spec_widthFrame.PerformLayout();
+            this.primary_spec_levelFrame.ResumeLayout(false);
+            this.primary_spec_levelFrame.PerformLayout();
+            this.softening_distance_rateFrame.ResumeLayout(false);
+            this.softening_distance_rateFrame.PerformLayout();
+            this.spec_separationFrame.ResumeLayout(false);
+            this.spec_separationFrame.PerformLayout();
+            this.specular_aoFrame.ResumeLayout(false);
+            this.specular_aoFrame.PerformLayout();
+            this.diffuse_levelFrame.ResumeLayout(false);
+            this.diffuse_levelFrame.PerformLayout();
+            this.specular_occlusionFrame.ResumeLayout(false);
+            this.specular_occlusionFrame.PerformLayout();
+            this.scatter_dist_rateFrame.ResumeLayout(false);
+            this.scatter_dist_rateFrame.PerformLayout();
+            this.occlusion_ao_inflFrame.ResumeLayout(false);
+            this.occlusion_ao_inflFrame.PerformLayout();
+            this.ao_absorptionFrame.ResumeLayout(false);
+            this.ao_absorptionFrame.PerformLayout();
+            this.occlusion_biasFrame.ResumeLayout(false);
+            this.occlusion_biasFrame.PerformLayout();
+            this.absorption_rateFrame.ResumeLayout(false);
+            this.absorption_rateFrame.PerformLayout();
+            this.occlusion_rateFrame.ResumeLayout(false);
+            this.occlusion_rateFrame.PerformLayout();
+            this.base_absorptionFrame.ResumeLayout(false);
+            this.base_absorptionFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame scattering_radiusFrame;
+        private OpenCAGE.Theming.OCInputFrame scattering_saturationFrame;
+        private OpenCAGE.Theming.OCInputFrame softening_lengthFrame;
+        private OpenCAGE.Theming.OCInputFrame alpha_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame softening_normal_biasFrame;
+        private OpenCAGE.Theming.OCInputFrame alpha_threshold_shadowFrame;
+        private OpenCAGE.Theming.OCInputFrame secondary_spec_widthFrame;
+        private OpenCAGE.Theming.OCInputFrame secondary_spec_levelFrame;
+        private OpenCAGE.Theming.OCInputFrame primary_spec_widthFrame;
+        private OpenCAGE.Theming.OCInputFrame primary_spec_levelFrame;
+        private OpenCAGE.Theming.OCInputFrame softening_distance_rateFrame;
+        private OpenCAGE.Theming.OCInputFrame spec_separationFrame;
+        private OpenCAGE.Theming.OCInputFrame specular_aoFrame;
+        private OpenCAGE.Theming.OCInputFrame diffuse_levelFrame;
+        private OpenCAGE.Theming.OCInputFrame specular_occlusionFrame;
+        private OpenCAGE.Theming.OCInputFrame scatter_dist_rateFrame;
+        private OpenCAGE.Theming.OCInputFrame occlusion_ao_inflFrame;
+        private OpenCAGE.Theming.OCInputFrame ao_absorptionFrame;
+        private OpenCAGE.Theming.OCInputFrame occlusion_biasFrame;
+        private OpenCAGE.Theming.OCInputFrame absorption_rateFrame;
+        private OpenCAGE.Theming.OCInputFrame occlusion_rateFrame;
+        private OpenCAGE.Theming.OCInputFrame base_absorptionFrame;
 
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.NumericUpDown scattering_saturation;

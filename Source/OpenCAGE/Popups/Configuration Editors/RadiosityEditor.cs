@@ -9,11 +9,12 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class RadiosityEditor : BaseWindow
+    public partial class RadiosityEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         public RadiosityEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/radiosity/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
         }

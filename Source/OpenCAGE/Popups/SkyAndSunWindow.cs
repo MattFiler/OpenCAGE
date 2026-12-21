@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups
     /// Galaxy Editor > Sky and Outdoor Lighting: a sky dome from a panorama, and a sun, sky fill and bounce for an outdoor area. Each button
     /// runs the matching MCP tool (add_sky_dome, add_outdoor_lighting) on a worker thread; Check / Plan change nothing.
     /// </summary>
-    public partial class SkyAndSunWindow : BaseWindow
+    public partial class SkyAndSunWindow : OCGalleryWindow
     {
         private static SkyAndSunWindow _open;
 
@@ -39,6 +39,7 @@ namespace OpenCAGE.Popups
         public SkyAndSunWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             EnableDocumentation("https://opencage.co.uk/docs/sky-and-outdoor-lighting/");
 

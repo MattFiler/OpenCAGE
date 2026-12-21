@@ -6,7 +6,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class LocalisationEditor : BaseWindow
+    public partial class LocalisationEditor : OpenCAGE.Popups.OCGalleryWindow
     {
 
         // todo - when i implement this i need to add it to the backup tool (?)
@@ -30,6 +30,7 @@ namespace OpenCAGE.ConfigEditors
                 : new LocalisationHandler(textFolderPath, databaseName);
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/localisation-editor/");
 
             _languageTextBoxes = new[]

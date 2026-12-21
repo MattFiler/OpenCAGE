@@ -11,13 +11,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class BlueprintEditorPopup : BaseWindow
+    public partial class BlueprintEditorPopup : OpenCAGE.Popups.OCGalleryWindow
     {
         int formType = 0;
 
         public BlueprintEditorPopup(int formLoadType) : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 
             formType = formLoadType;

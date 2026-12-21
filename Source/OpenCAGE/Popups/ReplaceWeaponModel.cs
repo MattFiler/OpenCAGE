@@ -24,7 +24,7 @@ namespace OpenCAGE.Popups
     /// Replace Weapon Model: put a model file on a weapon or held item, choosing what happens to each part and lining it up against the
     /// retail model. Everything goes through the replace_weapon_model MCP tool (Scripts\Weapons\WeaponModelReplace.cs).
     /// </summary>
-    public partial class ReplaceWeaponModel : BaseWindow
+    public partial class ReplaceWeaponModel : OCGalleryWindow
     {
         private static ReplaceWeaponModel _open;
 
@@ -69,6 +69,7 @@ namespace OpenCAGE.Popups
         public ReplaceWeaponModel() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             _middle.Panel2.Controls.Add(_view);
             _muzzle.SelectedIndex = 0;

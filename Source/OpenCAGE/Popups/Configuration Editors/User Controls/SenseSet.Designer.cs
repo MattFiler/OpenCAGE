@@ -28,11 +28,14 @@ namespace OpenCAGE.ConfigEditors
         /// </summary>
         private void InitializeComponent()
         {
+            this.viewcone_setFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_hearing_distanceFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_damage_distance_scale_toFrame = new OpenCAGE.Theming.OCInputFrame();
             this.label20 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
-            this.viewcone_set = new System.Windows.Forms.ComboBox();
+            this.viewcone_set = new OpenCAGE.Theming.OCComboBox();
             this.label17 = new System.Windows.Forms.Label();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.visualSense = new ConfigEditors.SenseType();
             this.tabPage2 = new System.Windows.Forms.TabPage();
@@ -62,6 +65,9 @@ namespace OpenCAGE.ConfigEditors
             this.tabPage8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.max_hearing_distance)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.max_damage_distance_scale_to)).BeginInit();
+            this.viewcone_setFrame.SuspendLayout();
+            this.max_hearing_distanceFrame.SuspendLayout();
+            this.max_damage_distance_scale_toFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label20
@@ -86,10 +92,7 @@ namespace OpenCAGE.ConfigEditors
             // 
             this.viewcone_set.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.viewcone_set.FormattingEnabled = true;
-            this.viewcone_set.Location = new System.Drawing.Point(16, 25);
             this.viewcone_set.Name = "viewcone_set";
-            this.viewcone_set.Size = new System.Drawing.Size(187, 21);
-            this.viewcone_set.TabIndex = 530;
             // 
             // label17
             // 
@@ -257,38 +260,55 @@ namespace OpenCAGE.ConfigEditors
             // max_hearing_distance
             // 
             this.max_hearing_distance.DecimalPlaces = 3;
-            this.max_hearing_distance.Location = new System.Drawing.Point(230, 26);
             this.max_hearing_distance.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.max_hearing_distance.Name = "max_hearing_distance";
-            this.max_hearing_distance.Size = new System.Drawing.Size(187, 20);
-            this.max_hearing_distance.TabIndex = 577;
             // 
             // max_damage_distance_scale_to
             // 
             this.max_damage_distance_scale_to.DecimalPlaces = 3;
-            this.max_damage_distance_scale_to.Location = new System.Drawing.Point(16, 65);
             this.max_damage_distance_scale_to.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.max_damage_distance_scale_to.Name = "max_damage_distance_scale_to";
-            this.max_damage_distance_scale_to.Size = new System.Drawing.Size(187, 20);
-            this.max_damage_distance_scale_to.TabIndex = 578;
             // 
             // SenseSet
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.max_damage_distance_scale_to);
-            this.Controls.Add(this.max_hearing_distance);
+            // max_damage_distance_scale_toFrame
+            this.max_damage_distance_scale_toFrame.Name = "max_damage_distance_scale_toFrame";
+            this.max_damage_distance_scale_toFrame.Location = new System.Drawing.Point(16, 63);
+            this.max_damage_distance_scale_toFrame.Size = new System.Drawing.Size(187, 24);
+            this.max_damage_distance_scale_toFrame.TabIndex = 578;
+            this.max_damage_distance_scale_to.Size = new System.Drawing.Size(187, 20);
+            this.max_damage_distance_scale_to.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_damage_distance_scale_toFrame.Controls.Add(this.max_damage_distance_scale_to);
+            this.Controls.Add(this.max_damage_distance_scale_toFrame);
+            // max_hearing_distanceFrame
+            this.max_hearing_distanceFrame.Name = "max_hearing_distanceFrame";
+            this.max_hearing_distanceFrame.Location = new System.Drawing.Point(230, 24);
+            this.max_hearing_distanceFrame.Size = new System.Drawing.Size(187, 24);
+            this.max_hearing_distanceFrame.TabIndex = 577;
+            this.max_hearing_distance.Size = new System.Drawing.Size(187, 20);
+            this.max_hearing_distance.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_hearing_distanceFrame.Controls.Add(this.max_hearing_distance);
+            this.Controls.Add(this.max_hearing_distanceFrame);
             this.Controls.Add(this.label20);
             this.Controls.Add(this.label19);
-            this.Controls.Add(this.viewcone_set);
+            // viewcone_setFrame
+            this.viewcone_setFrame.Name = "viewcone_setFrame";
+            this.viewcone_setFrame.Location = new System.Drawing.Point(16, 25);
+            this.viewcone_setFrame.Size = new System.Drawing.Size(187, 21);
+            this.viewcone_setFrame.TabIndex = 530;
+            this.viewcone_set.Size = new System.Drawing.Size(187, 21);
+            this.viewcone_setFrame.Controls.Add(this.viewcone_set);
+            this.Controls.Add(this.viewcone_setFrame);
             this.Controls.Add(this.label17);
             this.Controls.Add(this.tabControl1);
             this.Name = "SenseSet";
@@ -304,18 +324,27 @@ namespace OpenCAGE.ConfigEditors
             this.tabPage8.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.max_hearing_distance)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.max_damage_distance_scale_to)).EndInit();
+            this.viewcone_setFrame.ResumeLayout(false);
+            this.viewcone_setFrame.PerformLayout();
+            this.max_hearing_distanceFrame.ResumeLayout(false);
+            this.max_hearing_distanceFrame.PerformLayout();
+            this.max_damage_distance_scale_toFrame.ResumeLayout(false);
+            this.max_damage_distance_scale_toFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame viewcone_setFrame;
+        private OpenCAGE.Theming.OCInputFrame max_hearing_distanceFrame;
+        private OpenCAGE.Theming.OCInputFrame max_damage_distance_scale_toFrame;
 
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.ComboBox viewcone_set;
+        private OpenCAGE.Theming.OCComboBox viewcone_set;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TabPage tabPage3;

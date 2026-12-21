@@ -28,9 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dockPanel = new WeifenLuo.WinFormsUI.Docking.DockPanel();
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.dockPanel = new OpenCAGE.Theming.OCDockPanel();
             this.vS2015BlueTheme1 = new WeifenLuo.WinFormsUI.Docking.VS2015BlueTheme();
-            this.toolStrip = new System.Windows.Forms.ToolStrip();
+            this.toolStrip = new OpenCAGE.Theming.OCToolStrip();
             this.saveBtn = new System.Windows.Forms.ToolStripButton();
             this.toolStrip.SuspendLayout();
             this.SuspendLayout();
@@ -69,11 +70,19 @@
             // 
             // AnimTreeEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1279, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1279, 757);
+            this.ClientSize = new System.Drawing.Size(1279, 793);
             this.Controls.Add(this.dockPanel);
             this.Controls.Add(this.toolStrip);
+            this.Controls.Add(this._titleBar);
             this.Name = "AnimTreeEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Animation Tree Editor";
@@ -86,10 +95,11 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
-        private WeifenLuo.WinFormsUI.Docking.DockPanel dockPanel;
+        private OpenCAGE.Theming.OCDockPanel dockPanel;
         private WeifenLuo.WinFormsUI.Docking.VS2015BlueTheme vS2015BlueTheme1;
-        private System.Windows.Forms.ToolStrip toolStrip;
+        private OpenCAGE.Theming.OCToolStrip toolStrip;
         private System.Windows.Forms.ToolStripButton saveBtn;
     }
 }

@@ -22,7 +22,7 @@ namespace OpenCAGE
     /// movie, writes it to the level's UI/OVERLAYS/&lt;NAME&gt;.GFX and makes the composite HUD\&lt;Name&gt; that loads and drives it
     /// (HudScript).
     /// </summary>
-    public partial class HudOverlayBuilder : BaseWindow
+    public partial class HudOverlayBuilder : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _level;
         private HudDesign _design = HudDesign.Example();
@@ -54,6 +54,7 @@ namespace OpenCAGE
         public HudOverlayBuilder(string level)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _level = level.Replace('\\', '/');
             Text = "HUD Overlay Builder - " + _level;
             Icon = SharedFormIcon.Icon;

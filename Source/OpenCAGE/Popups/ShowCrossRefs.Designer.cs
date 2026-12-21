@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.entityListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.flowgraphListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.ListViewGroup listViewGroup1 = new System.Windows.Forms.ListViewGroup("Parameters", System.Windows.Forms.HorizontalAlignment.Left);
             System.Windows.Forms.ListViewGroup listViewGroup2 = new System.Windows.Forms.ListViewGroup("Functions", System.Windows.Forms.HorizontalAlignment.Left);
@@ -36,17 +39,17 @@
             System.Windows.Forms.ListViewGroup listViewGroup5 = new System.Windows.Forms.ListViewGroup("Aliases", System.Windows.Forms.HorizontalAlignment.Left);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ShowCrossRefs));
             this.label = new System.Windows.Forms.Label();
-            this.jumpToEntity = new System.Windows.Forms.Button();
-            this.showLinkedProxies = new System.Windows.Forms.Button();
-            this.showLinkedOverrides = new System.Windows.Forms.Button();
-            this.showLinkedTriggerSequences = new System.Windows.Forms.Button();
-            this.showLinkedCageAnimations = new System.Windows.Forms.Button();
+            this.jumpToEntity = new OpenCAGE.Theming.OCButton();
+            this.showLinkedProxies = new OpenCAGE.Theming.OCButton();
+            this.showLinkedOverrides = new OpenCAGE.Theming.OCButton();
+            this.showLinkedTriggerSequences = new OpenCAGE.Theming.OCButton();
+            this.showLinkedCageAnimations = new OpenCAGE.Theming.OCButton();
             this.entityList = new System.Windows.Forms.ListView();
             this.EntityName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.EntityType = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.showFlowgraphs = new System.Windows.Forms.Button();
+            this.showFlowgraphs = new OpenCAGE.Theming.OCButton();
             this.scopeLabel = new System.Windows.Forms.Label();
-            this.scopeSettingsBtn = new System.Windows.Forms.Button();
+            this.scopeSettingsBtn = new OpenCAGE.Theming.OCButton();
             this.flowgraphList = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -56,12 +59,14 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.removeReferenceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.referenceContextMenu.SuspendLayout();
+            this.entityListFrame.SuspendLayout();
+            this.flowgraphListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label
             // 
             this.label.AutoSize = true;
-            this.label.Location = new System.Drawing.Point(129, 11);
+            this.label.Location = new System.Drawing.Point(129, 47);
             this.label.Name = "label";
             this.label.Size = new System.Drawing.Size(139, 13);
             this.label.TabIndex = 148;
@@ -70,7 +75,7 @@
             // jumpToEntity
             // 
             this.jumpToEntity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.jumpToEntity.Location = new System.Drawing.Point(724, 416);
+            this.jumpToEntity.Location = new System.Drawing.Point(724, 452);
             this.jumpToEntity.Name = "jumpToEntity";
             this.jumpToEntity.Size = new System.Drawing.Size(147, 23);
             this.jumpToEntity.TabIndex = 150;
@@ -80,7 +85,7 @@
             // 
             // showLinkedProxies
             // 
-            this.showLinkedProxies.Location = new System.Drawing.Point(12, 76);
+            this.showLinkedProxies.Location = new System.Drawing.Point(12, 112);
             this.showLinkedProxies.Name = "showLinkedProxies";
             this.showLinkedProxies.Size = new System.Drawing.Size(114, 41);
             this.showLinkedProxies.TabIndex = 151;
@@ -90,7 +95,7 @@
             // 
             // showLinkedOverrides
             // 
-            this.showLinkedOverrides.Location = new System.Drawing.Point(12, 123);
+            this.showLinkedOverrides.Location = new System.Drawing.Point(12, 159);
             this.showLinkedOverrides.Name = "showLinkedOverrides";
             this.showLinkedOverrides.Size = new System.Drawing.Size(114, 41);
             this.showLinkedOverrides.TabIndex = 152;
@@ -100,7 +105,7 @@
             // 
             // showLinkedTriggerSequences
             // 
-            this.showLinkedTriggerSequences.Location = new System.Drawing.Point(12, 170);
+            this.showLinkedTriggerSequences.Location = new System.Drawing.Point(12, 206);
             this.showLinkedTriggerSequences.Name = "showLinkedTriggerSequences";
             this.showLinkedTriggerSequences.Size = new System.Drawing.Size(114, 41);
             this.showLinkedTriggerSequences.TabIndex = 153;
@@ -110,7 +115,7 @@
             // 
             // showLinkedCageAnimations
             // 
-            this.showLinkedCageAnimations.Location = new System.Drawing.Point(12, 217);
+            this.showLinkedCageAnimations.Location = new System.Drawing.Point(12, 253);
             this.showLinkedCageAnimations.Name = "showLinkedCageAnimations";
             this.showLinkedCageAnimations.Size = new System.Drawing.Size(114, 41);
             this.showLinkedCageAnimations.TabIndex = 154;
@@ -120,9 +125,6 @@
             // 
             // entityList
             // 
-            this.entityList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.entityList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.EntityName,
             this.EntityType});
@@ -146,10 +148,7 @@
             listViewGroup5});
             this.entityList.HideSelection = false;
             this.entityList.LabelWrap = false;
-            this.entityList.Location = new System.Drawing.Point(132, 29);
             this.entityList.Name = "entityList";
-            this.entityList.Size = new System.Drawing.Size(738, 381);
-            this.entityList.TabIndex = 178;
             this.entityList.UseCompatibleStateImageBehavior = false;
             this.entityList.View = System.Windows.Forms.View.Details;
             // 
@@ -165,7 +164,7 @@
             // 
             // showFlowgraphs
             // 
-            this.showFlowgraphs.Location = new System.Drawing.Point(12, 29);
+            this.showFlowgraphs.Location = new System.Drawing.Point(12, 65);
             this.showFlowgraphs.Name = "showFlowgraphs";
             this.showFlowgraphs.Size = new System.Drawing.Size(114, 41);
             this.showFlowgraphs.TabIndex = 179;
@@ -177,13 +176,13 @@
             // 
             this.scopeLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.scopeLabel.AutoEllipsis = true;
-            this.scopeLabel.Location = new System.Drawing.Point(46, 416);
+            this.scopeLabel.Location = new System.Drawing.Point(46, 452);
             this.scopeLabel.Name = "scopeLabel";
             this.scopeLabel.Size = new System.Drawing.Size(290, 25);
             this.scopeLabel.Text = "Search scope";
             this.scopeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.scopeSettingsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.scopeSettingsBtn.Location = new System.Drawing.Point(12, 416);
+            this.scopeSettingsBtn.Location = new System.Drawing.Point(12, 452);
             this.scopeSettingsBtn.Name = "scopeSettingsBtn";
             this.scopeSettingsBtn.Size = new System.Drawing.Size(28, 25);
             this.scopeSettingsBtn.TabIndex = 182;
@@ -191,9 +190,6 @@
             // 
             // flowgraphList
             // 
-            this.flowgraphList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.flowgraphList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnHeader1,
             this.columnHeader2});
@@ -202,11 +198,8 @@
             this.flowgraphList.GridLines = true;
             this.flowgraphList.HideSelection = false;
             this.flowgraphList.LabelWrap = false;
-            this.flowgraphList.Location = new System.Drawing.Point(132, 29);
             this.flowgraphList.Name = "flowgraphList";
             this.flowgraphList.ShowGroups = false;
-            this.flowgraphList.Size = new System.Drawing.Size(738, 381);
-            this.flowgraphList.TabIndex = 180;
             this.flowgraphList.UseCompatibleStateImageBehavior = false;
             this.flowgraphList.View = System.Windows.Forms.View.Details;
             // 
@@ -260,43 +253,82 @@
             // 
             // ShowCrossRefs
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(882, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(882, 448);
-            this.Controls.Add(this.flowgraphList);
+            this.ClientSize = new System.Drawing.Size(882, 484);
+            // flowgraphListFrame
+            this.flowgraphListFrame.Name = "flowgraphListFrame";
+            this.flowgraphListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.flowgraphListFrame.Location = new System.Drawing.Point(132, 65);
+            this.flowgraphListFrame.Size = new System.Drawing.Size(738, 381);
+            this.flowgraphListFrame.TabIndex = 180;
+            this.flowgraphListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.flowgraphList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flowgraphList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.flowgraphListFrame.Controls.Add(this.flowgraphList);
+            this.Controls.Add(this.flowgraphListFrame);
             this.Controls.Add(this.scopeLabel);
             this.Controls.Add(this.scopeSettingsBtn);
             this.Controls.Add(this.showFlowgraphs);
-            this.Controls.Add(this.entityList);
+            // entityListFrame
+            this.entityListFrame.Name = "entityListFrame";
+            this.entityListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entityListFrame.Location = new System.Drawing.Point(132, 65);
+            this.entityListFrame.Size = new System.Drawing.Size(738, 381);
+            this.entityListFrame.TabIndex = 178;
+            this.entityListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.entityList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entityList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entityListFrame.Controls.Add(this.entityList);
+            this.Controls.Add(this.entityListFrame);
             this.Controls.Add(this.showLinkedCageAnimations);
             this.Controls.Add(this.showLinkedTriggerSequences);
             this.Controls.Add(this.showLinkedOverrides);
             this.Controls.Add(this.showLinkedProxies);
             this.Controls.Add(this.jumpToEntity);
             this.Controls.Add(this.label);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "ShowCrossRefs";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Entity References";
             this.referenceContextMenu.ResumeLayout(false);
+            this.entityListFrame.ResumeLayout(false);
+            this.entityListFrame.PerformLayout();
+            this.flowgraphListFrame.ResumeLayout(false);
+            this.flowgraphListFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame entityListFrame;
+        private OpenCAGE.Theming.OCInputFrame flowgraphListFrame;
         private System.Windows.Forms.Label label;
-        private System.Windows.Forms.Button jumpToEntity;
-        private System.Windows.Forms.Button showLinkedProxies;
-        private System.Windows.Forms.Button showLinkedOverrides;
-        private System.Windows.Forms.Button showLinkedTriggerSequences;
-        private System.Windows.Forms.Button showLinkedCageAnimations;
+        private OpenCAGE.Theming.OCButton jumpToEntity;
+        private OpenCAGE.Theming.OCButton showLinkedProxies;
+        private OpenCAGE.Theming.OCButton showLinkedOverrides;
+        private OpenCAGE.Theming.OCButton showLinkedTriggerSequences;
+        private OpenCAGE.Theming.OCButton showLinkedCageAnimations;
         private System.Windows.Forms.ListView entityList;
         private System.Windows.Forms.ColumnHeader EntityName;
         private System.Windows.Forms.ColumnHeader EntityType;
-        private System.Windows.Forms.Button showFlowgraphs;
+        private OpenCAGE.Theming.OCButton showFlowgraphs;
         private System.Windows.Forms.Label scopeLabel;
-        private System.Windows.Forms.Button scopeSettingsBtn;
+        private OpenCAGE.Theming.OCButton scopeSettingsBtn;
         private System.Windows.Forms.ListView flowgraphList;
         private System.Windows.Forms.ColumnHeader columnHeader1;
         private System.Windows.Forms.ColumnHeader columnHeader2;

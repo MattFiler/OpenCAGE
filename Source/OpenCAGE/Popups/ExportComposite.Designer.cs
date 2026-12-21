@@ -28,28 +28,33 @@ namespace OpenCAGE
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.filterBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.compositeTreeFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
-            this.export = new System.Windows.Forms.Button();
+            this.export = new OpenCAGE.Theming.OCButton();
             this.levelList = new System.Windows.Forms.CheckedListBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.allLevelsButton = new System.Windows.Forms.Button();
-            this.noLevelsButton = new System.Windows.Forms.Button();
+            this.allLevelsButton = new OpenCAGE.Theming.OCButton();
+            this.noLevelsButton = new OpenCAGE.Theming.OCButton();
             this.label2 = new System.Windows.Forms.Label();
             this.filterBox = new System.Windows.Forms.TextBox();
-            this.searchButton = new System.Windows.Forms.Button();
+            this.searchButton = new OpenCAGE.Theming.OCButton();
             this.compositeTree = new System.Windows.Forms.TreeView();
-            this.checkShown = new System.Windows.Forms.Button();
-            this.uncheckShown = new System.Windows.Forms.Button();
+            this.checkShown = new OpenCAGE.Theming.OCButton();
+            this.uncheckShown = new OpenCAGE.Theming.OCButton();
             this.summaryLabel = new System.Windows.Forms.Label();
-            this.overwrite = new System.Windows.Forms.CheckBox();
-            this.overwriteAssets = new System.Windows.Forms.CheckBox();
+            this.overwrite = new OpenCAGE.Theming.OCCheckBox();
+            this.overwriteAssets = new OpenCAGE.Theming.OCCheckBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.buildAfterPort = new System.Windows.Forms.CheckBox();
+            this.buildAfterPort = new OpenCAGE.Theming.OCCheckBox();
+            this.filterBoxFrame.SuspendLayout();
+            this.compositeTreeFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // export
             //
-            this.export.Location = new System.Drawing.Point(324, 511);
+            this.export.Location = new System.Drawing.Point(324, 547);
             this.export.Name = "export";
             this.export.Size = new System.Drawing.Size(113, 42);
             this.export.TabIndex = 14;
@@ -63,7 +68,7 @@ namespace OpenCAGE
             this.levelList.CheckOnClick = true;
             this.levelList.FormattingEnabled = true;
             this.levelList.IntegralHeight = false;
-            this.levelList.Location = new System.Drawing.Point(15, 29);
+            this.levelList.Location = new System.Drawing.Point(15, 65);
             this.levelList.Name = "levelList";
             this.levelList.Size = new System.Drawing.Size(422, 100);
             this.levelList.TabIndex = 1;
@@ -72,7 +77,7 @@ namespace OpenCAGE
             // label1
             //
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 13);
+            this.label1.Location = new System.Drawing.Point(12, 49);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(133, 13);
             this.label1.TabIndex = 0;
@@ -80,7 +85,7 @@ namespace OpenCAGE
             //
             // allLevelsButton
             //
-            this.allLevelsButton.Location = new System.Drawing.Point(15, 135);
+            this.allLevelsButton.Location = new System.Drawing.Point(15, 171);
             this.allLevelsButton.Name = "allLevelsButton";
             this.allLevelsButton.Size = new System.Drawing.Size(110, 23);
             this.allLevelsButton.TabIndex = 2;
@@ -90,7 +95,7 @@ namespace OpenCAGE
             //
             // noLevelsButton
             //
-            this.noLevelsButton.Location = new System.Drawing.Point(131, 135);
+            this.noLevelsButton.Location = new System.Drawing.Point(131, 171);
             this.noLevelsButton.Name = "noLevelsButton";
             this.noLevelsButton.Size = new System.Drawing.Size(110, 23);
             this.noLevelsButton.TabIndex = 3;
@@ -100,7 +105,7 @@ namespace OpenCAGE
             // label2
             //
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 168);
+            this.label2.Location = new System.Drawing.Point(12, 204);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(105, 13);
             this.label2.TabIndex = 4;
@@ -108,16 +113,12 @@ namespace OpenCAGE
             //
             // filterBox
             //
-            this.filterBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.filterBox.Location = new System.Drawing.Point(15, 184);
             this.filterBox.Name = "filterBox";
-            this.filterBox.Size = new System.Drawing.Size(346, 20);
-            this.filterBox.TabIndex = 5;
             this.toolTip1.SetToolTip(this.filterBox, "Show only composites whose name contains this text: press Search (or Enter) to apply it, and empty the box to show them all again.");
             //
             // searchButton
             //
-            this.searchButton.Location = new System.Drawing.Point(367, 183);
+            this.searchButton.Location = new System.Drawing.Point(367, 219);
             this.searchButton.Name = "searchButton";
             this.searchButton.Size = new System.Drawing.Size(70, 23);
             this.searchButton.TabIndex = 6;
@@ -129,14 +130,11 @@ namespace OpenCAGE
             //
             this.compositeTree.CheckBoxes = true;
             this.compositeTree.HideSelection = false;
-            this.compositeTree.Location = new System.Drawing.Point(15, 210);
             this.compositeTree.Name = "compositeTree";
-            this.compositeTree.Size = new System.Drawing.Size(422, 220);
-            this.compositeTree.TabIndex = 7;
             //
             // checkShown
             //
-            this.checkShown.Location = new System.Drawing.Point(15, 436);
+            this.checkShown.Location = new System.Drawing.Point(15, 472);
             this.checkShown.Name = "checkShown";
             this.checkShown.Size = new System.Drawing.Size(110, 23);
             this.checkShown.TabIndex = 8;
@@ -147,7 +145,7 @@ namespace OpenCAGE
             //
             // uncheckShown
             //
-            this.uncheckShown.Location = new System.Drawing.Point(131, 436);
+            this.uncheckShown.Location = new System.Drawing.Point(131, 472);
             this.uncheckShown.Name = "uncheckShown";
             this.uncheckShown.Size = new System.Drawing.Size(110, 23);
             this.uncheckShown.TabIndex = 9;
@@ -159,7 +157,7 @@ namespace OpenCAGE
             // summaryLabel
             //
             this.summaryLabel.AutoSize = true;
-            this.summaryLabel.Location = new System.Drawing.Point(12, 466);
+            this.summaryLabel.Location = new System.Drawing.Point(12, 502);
             this.summaryLabel.Name = "summaryLabel";
             this.summaryLabel.Size = new System.Drawing.Size(85, 13);
             this.summaryLabel.TabIndex = 10;
@@ -170,7 +168,7 @@ namespace OpenCAGE
             this.overwrite.AutoSize = true;
             this.overwrite.Checked = true;
             this.overwrite.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.overwrite.Location = new System.Drawing.Point(15, 488);
+            this.overwrite.Location = new System.Drawing.Point(15, 524);
             this.overwrite.Name = "overwrite";
             this.overwrite.Size = new System.Drawing.Size(219, 17);
             this.overwrite.TabIndex = 11;
@@ -182,7 +180,7 @@ namespace OpenCAGE
             // overwriteAssets
             //
             this.overwriteAssets.AutoSize = true;
-            this.overwriteAssets.Location = new System.Drawing.Point(15, 511);
+            this.overwriteAssets.Location = new System.Drawing.Point(15, 547);
             this.overwriteAssets.Name = "overwriteAssets";
             this.overwriteAssets.Size = new System.Drawing.Size(196, 17);
             this.overwriteAssets.TabIndex = 12;
@@ -195,7 +193,7 @@ namespace OpenCAGE
             // buildAfterPort
             //
             this.buildAfterPort.AutoSize = true;
-            this.buildAfterPort.Location = new System.Drawing.Point(15, 534);
+            this.buildAfterPort.Location = new System.Drawing.Point(15, 570);
             this.buildAfterPort.Name = "buildAfterPort";
             this.buildAfterPort.Size = new System.Drawing.Size(180, 17);
             this.buildAfterPort.TabIndex = 13;
@@ -205,52 +203,84 @@ namespace OpenCAGE
             //
             // ExportComposite
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(449, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(449, 565);
+            this.ClientSize = new System.Drawing.Size(449, 601);
             this.Controls.Add(this.buildAfterPort);
             this.Controls.Add(this.overwriteAssets);
             this.Controls.Add(this.overwrite);
             this.Controls.Add(this.summaryLabel);
             this.Controls.Add(this.uncheckShown);
             this.Controls.Add(this.checkShown);
-            this.Controls.Add(this.compositeTree);
+            // compositeTreeFrame
+            this.compositeTreeFrame.Name = "compositeTreeFrame";
+            this.compositeTreeFrame.Location = new System.Drawing.Point(15, 246);
+            this.compositeTreeFrame.Size = new System.Drawing.Size(422, 220);
+            this.compositeTreeFrame.TabIndex = 7;
+            this.compositeTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.compositeTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.compositeTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.compositeTreeFrame.Controls.Add(this.compositeTree);
+            this.Controls.Add(this.compositeTreeFrame);
             this.Controls.Add(this.searchButton);
-            this.Controls.Add(this.filterBox);
+            // filterBoxFrame
+            this.filterBoxFrame.Name = "filterBoxFrame";
+            this.filterBoxFrame.Location = new System.Drawing.Point(15, 218);
+            this.filterBoxFrame.Size = new System.Drawing.Size(346, 24);
+            this.filterBoxFrame.TabIndex = 5;
+            this.filterBox.Size = new System.Drawing.Size(346, 20);
+            this.filterBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.filterBoxFrame.Controls.Add(this.filterBox);
+            this.Controls.Add(this.filterBoxFrame);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.noLevelsButton);
             this.Controls.Add(this.allLevelsButton);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.levelList);
             this.Controls.Add(this.export);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
             this.Name = "ExportComposite";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Port Composites";
+            this.filterBoxFrame.ResumeLayout(false);
+            this.filterBoxFrame.PerformLayout();
+            this.compositeTreeFrame.ResumeLayout(false);
+            this.compositeTreeFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame filterBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame compositeTreeFrame;
 
-        private System.Windows.Forms.Button export;
+        private OpenCAGE.Theming.OCButton export;
         private System.Windows.Forms.CheckedListBox levelList;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button allLevelsButton;
-        private System.Windows.Forms.Button noLevelsButton;
+        private OpenCAGE.Theming.OCButton allLevelsButton;
+        private OpenCAGE.Theming.OCButton noLevelsButton;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox filterBox;
-        private System.Windows.Forms.Button searchButton;
+        private OpenCAGE.Theming.OCButton searchButton;
         private System.Windows.Forms.TreeView compositeTree;
-        private System.Windows.Forms.Button checkShown;
-        private System.Windows.Forms.Button uncheckShown;
+        private OpenCAGE.Theming.OCButton checkShown;
+        private OpenCAGE.Theming.OCButton uncheckShown;
         private System.Windows.Forms.Label summaryLabel;
-        private System.Windows.Forms.CheckBox overwrite;
-        private System.Windows.Forms.CheckBox overwriteAssets;
+        private OpenCAGE.Theming.OCCheckBox overwrite;
+        private OpenCAGE.Theming.OCCheckBox overwriteAssets;
         private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.CheckBox buildAfterPort;
+        private OpenCAGE.Theming.OCCheckBox buildAfterPort;
     }
 }

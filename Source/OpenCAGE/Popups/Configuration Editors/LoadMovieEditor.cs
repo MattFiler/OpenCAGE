@@ -13,13 +13,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class LoadMovieEditor : BaseWindow
+    public partial class LoadMovieEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly BML _gblItem;
 
         public LoadMovieEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/loadscreen-movies/");
 
             _gblItem = new BML(Singleton.PathToAI + @"\DATA\GBL_ITEM.BML");

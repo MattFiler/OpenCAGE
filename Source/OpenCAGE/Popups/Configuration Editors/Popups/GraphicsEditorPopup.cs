@@ -5,13 +5,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class GraphicsEditorPopup : BaseWindow
+    public partial class GraphicsEditorPopup : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string, string, string, string> OnSaved;
 
         public GraphicsEditorPopup(string titleOne, string titleTwo, string titleThree = "") : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             TitleOne.Text = titleOne;
             TitleTwo.Text = titleTwo;
@@ -19,7 +20,7 @@ namespace OpenCAGE.ConfigEditors
 
             if (titleThree == "")
             {
-                textBox3.Visible = false;
+                textBox3Frame.Visible = false;
                 textBox3.Enabled = false;
             }
         }
@@ -36,7 +37,7 @@ namespace OpenCAGE.ConfigEditors
                 MessageBox.Show("Please fill out " + TitleTwo.Text + "!", "Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (textBox3.Visible && textBox3.Text == "")
+            if (textBox3Frame.Visible && textBox3.Text == "")
             {
                 MessageBox.Show("Please fill out " + TitleThree.Text + "!", "Incomplete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

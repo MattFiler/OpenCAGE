@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class EditSpline : BaseWindow
+    public partial class EditSpline : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<cSpline> OnSaved;
 
@@ -30,6 +30,7 @@ namespace OpenCAGE
         public EditSpline(cSpline _spline, Parameter _closed, Entity entity = null, Composite composite = null) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             spline = _spline.Copy();
             _entity = entity;
             _composite = composite;
@@ -41,7 +42,13 @@ namespace OpenCAGE
             //The viewport edits the entity where it is selected, so it needs to know which one that is
             editInViewport.Enabled = _entity != null;
             pointTransform.OnValueChanged += PointEditedInFields;
-            FormClosed += (s, e) => LeaveViewport();
+            FormClosed += (s, e) =>
+            {
+                LeaveViewport();
+                // Detach WPF/Helix child before ElementHost teardown.
+                if (modelRendererHost != null && !modelRendererHost.IsDisposed)
+                    modelRendererHost.Child = null;
+            };
 
             RefreshPointList(0, true);
         }

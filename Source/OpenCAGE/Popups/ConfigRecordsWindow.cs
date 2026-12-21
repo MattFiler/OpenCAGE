@@ -16,7 +16,7 @@ namespace OpenCAGE
     /// "Used by" and "spare records" for a global configuration table: what uses each ammo type or character attribute set, and which
     /// records nothing uses (free for a new weapon or character). Opened from the Ammo and Attributes editors' banner.
     /// </summary>
-    public partial class ConfigRecordsWindow : BaseWindow
+    public partial class ConfigRecordsWindow : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly ConfigRecords.Kind _kind;
         private ConfigRecords.Report _report;
@@ -28,6 +28,7 @@ namespace OpenCAGE
             _kind = kind;
             _select = select;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Text = kind == ConfigRecords.Kind.Ammo ? "Ammo Types: Used By / Spare" : "Character Attributes: Used By / Spare";
             Icon = SharedFormIcon.Icon;
             EnableDocumentation(kind == ConfigRecords.Kind.Ammo ? "https://opencage.co.uk/docs/configs/ammo/#spare-records" : "https://opencage.co.uk/docs/configs/attributes/#spare-records");
@@ -165,11 +166,12 @@ namespace OpenCAGE
         public static void Attach(Form editor, ConfigRecords.Kind kind, Func<string> current)
         {
             if (editor == null) return;
-            Panel banner = new Panel() { Left = 0, Top = 0, Width = editor.ClientSize.Width, Height = 46, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+            int titleOffset = editor.Controls.OfType<Theming.OCTitleBar>().FirstOrDefault()?.Height ?? 0;
+            Panel banner = new Panel() { Left = 0, Top = titleOffset, Width = editor.ClientSize.Width, Height = 46, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
             Label label = MakeLabel(kind, Math.Max(200, editor.ClientSize.Width - 200));
             label.Location = new Point(8, 4);
-            Button usedBy = new Button() { Text = "Used By...", AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Right };
-            Button spare = new Button() { Text = "Spare Records...", AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Button usedBy = new Theming.OCButton() { Text = "Used By...", AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+            Button spare = new Theming.OCButton() { Text = "Spare Records...", AutoSize = true, Anchor = AnchorStyles.Top | AnchorStyles.Right };
             usedBy.Location = new Point(banner.Width - 190, 4);
             spare.Location = new Point(banner.Width - 108, 4);
             usedBy.Click += (s, e) => new ConfigRecordsWindow(kind, current?.Invoke()).Show();

@@ -15,7 +15,7 @@ namespace OpenCAGE
     /// What a De-instance Composite Instance or Create Composite From Selected will do before it is done: anything that stops it, anything it
     /// cannot carry over exactly, and - for a new composite - its name.
     /// </summary>
-    public partial class RefactorDialog : BaseWindow
+    public partial class RefactorDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The Create Composite From Selected plan for the name that was accepted, once OK is pressed.</summary>
         public CreateCompositePlan CreatePlan { get; private set; }
@@ -28,6 +28,7 @@ namespace OpenCAGE
         private RefactorDialog() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             StayAboveEditor = true;
         }
 
@@ -86,10 +87,10 @@ namespace OpenCAGE
         {
             int shift = issuesLabel.Top - nameLabel.Top;
             nameLabel.Visible = false;
-            nameInput.Visible = false;
+            nameInputFrame.Visible = false;
             issuesLabel.Top -= shift;
-            issuesText.Top -= shift;
-            issuesText.Height += shift;
+            issuesTextFrame.Top -= shift;
+            issuesTextFrame.Height += shift;
         }
 
         private void ShowIssues(List<RefactorIssue> issues, string extraProblem)

@@ -16,13 +16,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.Popups
 {
-    public partial class SelectLevel : BaseWindow
+    public partial class SelectLevel : OCGalleryWindow
     {
         public Action<string> OnLevelSelected;
 
         public SelectLevel() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/level-names/");
             EditorUtils.PopulateLevelDropdown(env_list);
         }

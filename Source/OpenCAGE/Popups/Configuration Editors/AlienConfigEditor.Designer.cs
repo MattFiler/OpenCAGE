@@ -28,11 +28,39 @@ namespace OpenCAGE.ConfigEditors
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.classSelectionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_idle_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_idle_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_distanceFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_distanceFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.role_timeout_minFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.role_timeout_maxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.ambush_timeoutFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.killtrap_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.Vent_Attract_Time_MinFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.Vent_Attract_Time_MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_first_stalk_minFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_first_stalk_maxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_first_stalk_minFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_first_stalk_maxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.decrease_sweep_durationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.sweep_box_half_widthFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.sweep_box_min_half_lengthFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.increase_sweep_durationFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.menace_gauge_decrease_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.meance_deemed_timeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_menacesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.menace_gauge_seconds_to_fillFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AlienConfigEditor));
             this.label22 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.classSelection = new System.Windows.Forms.ComboBox();
+            this.classSelection = new OpenCAGE.Theming.OCComboBox();
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -130,12 +158,39 @@ namespace OpenCAGE.ConfigEditors
             ((System.ComponentModel.ISupportInitialize)(this.meance_deemed_time)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.max_menaces)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.menace_gauge_seconds_to_fill)).BeginInit();
+            this.classSelectionFrame.SuspendLayout();
+            this.min_idle_timeFrame.SuspendLayout();
+            this.max_idle_timeFrame.SuspendLayout();
+            this.min_distanceFrame.SuspendLayout();
+            this.max_distanceFrame.SuspendLayout();
+            this.role_timeout_minFrame.SuspendLayout();
+            this.role_timeout_maxFrame.SuspendLayout();
+            this.ambush_timeoutFrame.SuspendLayout();
+            this.killtrap_timeFrame.SuspendLayout();
+            this.Vent_Attract_Time_MinFrame.SuspendLayout();
+            this.Vent_Attract_Time_MaxFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_first_stalk_minFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.SuspendLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.SuspendLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.SuspendLayout();
+            this.near_target_exclusion_radius_first_stalk_minFrame.SuspendLayout();
+            this.near_target_exclusion_radius_first_stalk_maxFrame.SuspendLayout();
+            this.decrease_sweep_durationFrame.SuspendLayout();
+            this.sweep_box_half_widthFrame.SuspendLayout();
+            this.sweep_box_min_half_lengthFrame.SuspendLayout();
+            this.increase_sweep_durationFrame.SuspendLayout();
+            this.menace_gauge_decrease_timeFrame.SuspendLayout();
+            this.meance_deemed_timeFrame.SuspendLayout();
+            this.max_menacesFrame.SuspendLayout();
+            this.menace_gauge_seconds_to_fillFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label22
             // 
             this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(288, 252);
+            this.label22.Location = new System.Drawing.Point(288, 288);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(0, 13);
             this.label22.TabIndex = 194;
@@ -162,10 +217,7 @@ namespace OpenCAGE.ConfigEditors
             // 
             this.classSelection.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.classSelection.FormattingEnabled = true;
-            this.classSelection.Location = new System.Drawing.Point(10, 12);
             this.classSelection.Name = "classSelection";
-            this.classSelection.Size = new System.Drawing.Size(705, 21);
-            this.classSelection.TabIndex = 162;
             this.classSelection.SelectedIndexChanged += new System.EventHandler(this.classSelection_SelectedIndexChanged);
             // 
             // label7
@@ -388,7 +440,7 @@ namespace OpenCAGE.ConfigEditors
             // 
             this.groupBox3.Controls.Add(this.groupBox5);
             this.groupBox3.Controls.Add(this.groupBox4);
-            this.groupBox3.Location = new System.Drawing.Point(485, 39);
+            this.groupBox3.Location = new System.Drawing.Point(485, 75);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(230, 291);
             this.groupBox3.TabIndex = 408;
@@ -403,12 +455,60 @@ namespace OpenCAGE.ConfigEditors
             this.groupBox5.Controls.Add(this.label46);
             this.groupBox5.Controls.Add(this.label20);
             this.groupBox5.Controls.Add(this.label16);
-            this.groupBox5.Controls.Add(this.min_idle_time);
-            this.groupBox5.Controls.Add(this.max_idle_time);
-            this.groupBox5.Controls.Add(this.min_distance);
-            this.groupBox5.Controls.Add(this.max_distance);
-            this.groupBox5.Controls.Add(this.role_timeout_min);
-            this.groupBox5.Controls.Add(this.role_timeout_max);
+            // min_idle_timeFrame
+            this.min_idle_timeFrame.Name = "min_idle_timeFrame";
+            this.min_idle_timeFrame.Location = new System.Drawing.Point(16, 117);
+            this.min_idle_timeFrame.Size = new System.Drawing.Size(49, 24);
+            this.min_idle_timeFrame.TabIndex = 427;
+            this.min_idle_time.Size = new System.Drawing.Size(49, 20);
+            this.min_idle_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_idle_timeFrame.Controls.Add(this.min_idle_time);
+            this.groupBox5.Controls.Add(this.min_idle_timeFrame);
+            // max_idle_timeFrame
+            this.max_idle_timeFrame.Name = "max_idle_timeFrame";
+            this.max_idle_timeFrame.Location = new System.Drawing.Point(154, 118);
+            this.max_idle_timeFrame.Size = new System.Drawing.Size(49, 24);
+            this.max_idle_timeFrame.TabIndex = 426;
+            this.max_idle_time.Size = new System.Drawing.Size(49, 20);
+            this.max_idle_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_idle_timeFrame.Controls.Add(this.max_idle_time);
+            this.groupBox5.Controls.Add(this.max_idle_timeFrame);
+            // min_distanceFrame
+            this.min_distanceFrame.Name = "min_distanceFrame";
+            this.min_distanceFrame.Location = new System.Drawing.Point(16, 75);
+            this.min_distanceFrame.Size = new System.Drawing.Size(49, 24);
+            this.min_distanceFrame.TabIndex = 425;
+            this.min_distance.Size = new System.Drawing.Size(49, 20);
+            this.min_distance.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_distanceFrame.Controls.Add(this.min_distance);
+            this.groupBox5.Controls.Add(this.min_distanceFrame);
+            // max_distanceFrame
+            this.max_distanceFrame.Name = "max_distanceFrame";
+            this.max_distanceFrame.Location = new System.Drawing.Point(154, 76);
+            this.max_distanceFrame.Size = new System.Drawing.Size(49, 24);
+            this.max_distanceFrame.TabIndex = 424;
+            this.max_distance.Size = new System.Drawing.Size(49, 20);
+            this.max_distance.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_distanceFrame.Controls.Add(this.max_distance);
+            this.groupBox5.Controls.Add(this.max_distanceFrame);
+            // role_timeout_minFrame
+            this.role_timeout_minFrame.Name = "role_timeout_minFrame";
+            this.role_timeout_minFrame.Location = new System.Drawing.Point(16, 34);
+            this.role_timeout_minFrame.Size = new System.Drawing.Size(49, 24);
+            this.role_timeout_minFrame.TabIndex = 423;
+            this.role_timeout_min.Size = new System.Drawing.Size(49, 20);
+            this.role_timeout_min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.role_timeout_minFrame.Controls.Add(this.role_timeout_min);
+            this.groupBox5.Controls.Add(this.role_timeout_minFrame);
+            // role_timeout_maxFrame
+            this.role_timeout_maxFrame.Name = "role_timeout_maxFrame";
+            this.role_timeout_maxFrame.Location = new System.Drawing.Point(154, 34);
+            this.role_timeout_maxFrame.Size = new System.Drawing.Size(49, 24);
+            this.role_timeout_maxFrame.TabIndex = 422;
+            this.role_timeout_max.Size = new System.Drawing.Size(49, 20);
+            this.role_timeout_max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.role_timeout_maxFrame.Controls.Add(this.role_timeout_max);
+            this.groupBox5.Controls.Add(this.role_timeout_maxFrame);
             this.groupBox5.Location = new System.Drawing.Point(6, 133);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Size = new System.Drawing.Size(218, 153);
@@ -419,7 +519,6 @@ namespace OpenCAGE.ConfigEditors
             // min_idle_time
             // 
             this.min_idle_time.DecimalPlaces = 2;
-            this.min_idle_time.Location = new System.Drawing.Point(16, 119);
             this.min_idle_time.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -431,8 +530,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             0});
             this.min_idle_time.Name = "min_idle_time";
-            this.min_idle_time.Size = new System.Drawing.Size(49, 20);
-            this.min_idle_time.TabIndex = 427;
             this.min_idle_time.Value = new decimal(new int[] {
             1,
             0,
@@ -442,7 +539,6 @@ namespace OpenCAGE.ConfigEditors
             // max_idle_time
             // 
             this.max_idle_time.DecimalPlaces = 2;
-            this.max_idle_time.Location = new System.Drawing.Point(154, 120);
             this.max_idle_time.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -454,8 +550,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             0});
             this.max_idle_time.Name = "max_idle_time";
-            this.max_idle_time.Size = new System.Drawing.Size(49, 20);
-            this.max_idle_time.TabIndex = 426;
             this.max_idle_time.Value = new decimal(new int[] {
             1,
             0,
@@ -465,7 +559,6 @@ namespace OpenCAGE.ConfigEditors
             // min_distance
             // 
             this.min_distance.DecimalPlaces = 2;
-            this.min_distance.Location = new System.Drawing.Point(16, 77);
             this.min_distance.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -477,13 +570,10 @@ namespace OpenCAGE.ConfigEditors
             0,
             -2147483648});
             this.min_distance.Name = "min_distance";
-            this.min_distance.Size = new System.Drawing.Size(49, 20);
-            this.min_distance.TabIndex = 425;
             // 
             // max_distance
             // 
             this.max_distance.DecimalPlaces = 2;
-            this.max_distance.Location = new System.Drawing.Point(154, 78);
             this.max_distance.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -495,13 +585,10 @@ namespace OpenCAGE.ConfigEditors
             0,
             -2147483648});
             this.max_distance.Name = "max_distance";
-            this.max_distance.Size = new System.Drawing.Size(49, 20);
-            this.max_distance.TabIndex = 424;
             // 
             // role_timeout_min
             // 
             this.role_timeout_min.DecimalPlaces = 2;
-            this.role_timeout_min.Location = new System.Drawing.Point(16, 36);
             this.role_timeout_min.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -513,13 +600,10 @@ namespace OpenCAGE.ConfigEditors
             0,
             -2147483648});
             this.role_timeout_min.Name = "role_timeout_min";
-            this.role_timeout_min.Size = new System.Drawing.Size(49, 20);
-            this.role_timeout_min.TabIndex = 423;
             // 
             // role_timeout_max
             // 
             this.role_timeout_max.DecimalPlaces = 2;
-            this.role_timeout_max.Location = new System.Drawing.Point(154, 36);
             this.role_timeout_max.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -531,13 +615,27 @@ namespace OpenCAGE.ConfigEditors
             0,
             -2147483648});
             this.role_timeout_max.Name = "role_timeout_max";
-            this.role_timeout_max.Size = new System.Drawing.Size(49, 20);
-            this.role_timeout_max.TabIndex = 422;
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.ambush_timeout);
-            this.groupBox4.Controls.Add(this.killtrap_time);
+            // ambush_timeoutFrame
+            this.ambush_timeoutFrame.Name = "ambush_timeoutFrame";
+            this.ambush_timeoutFrame.Location = new System.Drawing.Point(15, 73);
+            this.ambush_timeoutFrame.Size = new System.Drawing.Size(187, 24);
+            this.ambush_timeoutFrame.TabIndex = 441;
+            this.ambush_timeout.Size = new System.Drawing.Size(187, 20);
+            this.ambush_timeout.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.ambush_timeoutFrame.Controls.Add(this.ambush_timeout);
+            this.groupBox4.Controls.Add(this.ambush_timeoutFrame);
+            // killtrap_timeFrame
+            this.killtrap_timeFrame.Name = "killtrap_timeFrame";
+            this.killtrap_timeFrame.Location = new System.Drawing.Point(15, 34);
+            this.killtrap_timeFrame.Size = new System.Drawing.Size(187, 24);
+            this.killtrap_timeFrame.TabIndex = 442;
+            this.killtrap_time.Size = new System.Drawing.Size(187, 20);
+            this.killtrap_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.killtrap_timeFrame.Controls.Add(this.killtrap_time);
+            this.groupBox4.Controls.Add(this.killtrap_timeFrame);
             this.groupBox4.Controls.Add(this.label51);
             this.groupBox4.Controls.Add(this.label21);
             this.groupBox4.Location = new System.Drawing.Point(6, 19);
@@ -550,7 +648,6 @@ namespace OpenCAGE.ConfigEditors
             // ambush_timeout
             // 
             this.ambush_timeout.DecimalPlaces = 3;
-            this.ambush_timeout.Location = new System.Drawing.Point(15, 75);
             this.ambush_timeout.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -562,13 +659,10 @@ namespace OpenCAGE.ConfigEditors
             0,
             -2147483648});
             this.ambush_timeout.Name = "ambush_timeout";
-            this.ambush_timeout.Size = new System.Drawing.Size(187, 20);
-            this.ambush_timeout.TabIndex = 441;
             // 
             // killtrap_time
             // 
             this.killtrap_time.DecimalPlaces = 3;
-            this.killtrap_time.Location = new System.Drawing.Point(15, 36);
             this.killtrap_time.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -580,8 +674,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             -2147483648});
             this.killtrap_time.Name = "killtrap_time";
-            this.killtrap_time.Size = new System.Drawing.Size(187, 20);
-            this.killtrap_time.TabIndex = 442;
             // 
             // groupBox2
             // 
@@ -589,7 +681,7 @@ namespace OpenCAGE.ConfigEditors
             this.groupBox2.Controls.Add(this.groupBox8);
             this.groupBox2.Controls.Add(this.groupBox7);
             this.groupBox2.Controls.Add(this.groupBox6);
-            this.groupBox2.Location = new System.Drawing.Point(12, 39);
+            this.groupBox2.Location = new System.Drawing.Point(12, 75);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(467, 412);
             this.groupBox2.TabIndex = 409;
@@ -598,10 +690,26 @@ namespace OpenCAGE.ConfigEditors
             // 
             // groupBox11
             // 
-            this.groupBox11.Controls.Add(this.Vent_Attract_Time_Min);
+            // Vent_Attract_Time_MinFrame
+            this.Vent_Attract_Time_MinFrame.Name = "Vent_Attract_Time_MinFrame";
+            this.Vent_Attract_Time_MinFrame.Location = new System.Drawing.Point(21, 34);
+            this.Vent_Attract_Time_MinFrame.Size = new System.Drawing.Size(49, 24);
+            this.Vent_Attract_Time_MinFrame.TabIndex = 450;
+            this.Vent_Attract_Time_Min.Size = new System.Drawing.Size(49, 20);
+            this.Vent_Attract_Time_Min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Vent_Attract_Time_MinFrame.Controls.Add(this.Vent_Attract_Time_Min);
+            this.groupBox11.Controls.Add(this.Vent_Attract_Time_MinFrame);
             this.groupBox11.Controls.Add(this.label39);
             this.groupBox11.Controls.Add(this.label40);
-            this.groupBox11.Controls.Add(this.Vent_Attract_Time_Max);
+            // Vent_Attract_Time_MaxFrame
+            this.Vent_Attract_Time_MaxFrame.Name = "Vent_Attract_Time_MaxFrame";
+            this.Vent_Attract_Time_MaxFrame.Location = new System.Drawing.Point(159, 34);
+            this.Vent_Attract_Time_MaxFrame.Size = new System.Drawing.Size(49, 24);
+            this.Vent_Attract_Time_MaxFrame.TabIndex = 421;
+            this.Vent_Attract_Time_Max.Size = new System.Drawing.Size(49, 20);
+            this.Vent_Attract_Time_Max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Vent_Attract_Time_MaxFrame.Controls.Add(this.Vent_Attract_Time_Max);
+            this.groupBox11.Controls.Add(this.Vent_Attract_Time_MaxFrame);
             this.groupBox11.Location = new System.Drawing.Point(230, 273);
             this.groupBox11.Name = "groupBox11";
             this.groupBox11.Size = new System.Drawing.Size(231, 68);
@@ -612,28 +720,22 @@ namespace OpenCAGE.ConfigEditors
             // Vent_Attract_Time_Min
             // 
             this.Vent_Attract_Time_Min.DecimalPlaces = 2;
-            this.Vent_Attract_Time_Min.Location = new System.Drawing.Point(21, 36);
             this.Vent_Attract_Time_Min.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Vent_Attract_Time_Min.Name = "Vent_Attract_Time_Min";
-            this.Vent_Attract_Time_Min.Size = new System.Drawing.Size(49, 20);
-            this.Vent_Attract_Time_Min.TabIndex = 450;
             // 
             // Vent_Attract_Time_Max
             // 
             this.Vent_Attract_Time_Max.DecimalPlaces = 2;
-            this.Vent_Attract_Time_Max.Location = new System.Drawing.Point(159, 36);
             this.Vent_Attract_Time_Max.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.Vent_Attract_Time_Max.Name = "Vent_Attract_Time_Max";
-            this.Vent_Attract_Time_Max.Size = new System.Drawing.Size(49, 20);
-            this.Vent_Attract_Time_Max.TabIndex = 421;
             // 
             // groupBox8
             // 
@@ -652,10 +754,42 @@ namespace OpenCAGE.ConfigEditors
             this.groupBox10.Controls.Add(this.label5);
             this.groupBox10.Controls.Add(this.label11);
             this.groupBox10.Controls.Add(this.label12);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_min);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_max);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_min);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_max);
+            // near_objective_exclusion_radius_subsequent_stalk_minFrame
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.Name = "near_objective_exclusion_radius_subsequent_stalk_minFrame";
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.Location = new System.Drawing.Point(15, 75);
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.TabIndex = 420;
+            this.near_objective_exclusion_radius_subsequent_stalk_min.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_subsequent_stalk_min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_min);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_minFrame);
+            // near_objective_exclusion_radius_subsequent_stalk_maxFrame
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.Name = "near_objective_exclusion_radius_subsequent_stalk_maxFrame";
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.Location = new System.Drawing.Point(153, 76);
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.TabIndex = 419;
+            this.near_objective_exclusion_radius_subsequent_stalk_max.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_subsequent_stalk_max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_max);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_maxFrame);
+            // near_objective_exclusion_radius_first_stalk_minFrame
+            this.near_objective_exclusion_radius_first_stalk_minFrame.Name = "near_objective_exclusion_radius_first_stalk_minFrame";
+            this.near_objective_exclusion_radius_first_stalk_minFrame.Location = new System.Drawing.Point(15, 36);
+            this.near_objective_exclusion_radius_first_stalk_minFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_first_stalk_minFrame.TabIndex = 418;
+            this.near_objective_exclusion_radius_first_stalk_min.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_first_stalk_min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_first_stalk_minFrame.Controls.Add(this.near_objective_exclusion_radius_first_stalk_min);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_minFrame);
+            // near_objective_exclusion_radius_first_stalk_maxFrame
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.Name = "near_objective_exclusion_radius_first_stalk_maxFrame";
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.Location = new System.Drawing.Point(153, 36);
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.TabIndex = 417;
+            this.near_objective_exclusion_radius_first_stalk_max.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_first_stalk_max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.Controls.Add(this.near_objective_exclusion_radius_first_stalk_max);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_maxFrame);
             this.groupBox10.Location = new System.Drawing.Point(6, 131);
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.Size = new System.Drawing.Size(218, 107);
@@ -666,54 +800,42 @@ namespace OpenCAGE.ConfigEditors
             // near_objective_exclusion_radius_subsequent_stalk_min
             // 
             this.near_objective_exclusion_radius_subsequent_stalk_min.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_subsequent_stalk_min.Location = new System.Drawing.Point(15, 77);
             this.near_objective_exclusion_radius_subsequent_stalk_min.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_objective_exclusion_radius_subsequent_stalk_min.Name = "near_objective_exclusion_radius_subsequent_stalk_min";
-            this.near_objective_exclusion_radius_subsequent_stalk_min.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_subsequent_stalk_min.TabIndex = 420;
             // 
             // near_objective_exclusion_radius_subsequent_stalk_max
             // 
             this.near_objective_exclusion_radius_subsequent_stalk_max.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_subsequent_stalk_max.Location = new System.Drawing.Point(153, 78);
             this.near_objective_exclusion_radius_subsequent_stalk_max.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_objective_exclusion_radius_subsequent_stalk_max.Name = "near_objective_exclusion_radius_subsequent_stalk_max";
-            this.near_objective_exclusion_radius_subsequent_stalk_max.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_subsequent_stalk_max.TabIndex = 419;
             // 
             // near_objective_exclusion_radius_first_stalk_min
             // 
             this.near_objective_exclusion_radius_first_stalk_min.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_first_stalk_min.Location = new System.Drawing.Point(15, 38);
             this.near_objective_exclusion_radius_first_stalk_min.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_objective_exclusion_radius_first_stalk_min.Name = "near_objective_exclusion_radius_first_stalk_min";
-            this.near_objective_exclusion_radius_first_stalk_min.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_first_stalk_min.TabIndex = 418;
             // 
             // near_objective_exclusion_radius_first_stalk_max
             // 
             this.near_objective_exclusion_radius_first_stalk_max.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_first_stalk_max.Location = new System.Drawing.Point(153, 38);
             this.near_objective_exclusion_radius_first_stalk_max.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_objective_exclusion_radius_first_stalk_max.Name = "near_objective_exclusion_radius_first_stalk_max";
-            this.near_objective_exclusion_radius_first_stalk_max.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_first_stalk_max.TabIndex = 417;
             // 
             // groupBox9
             // 
@@ -721,10 +843,42 @@ namespace OpenCAGE.ConfigEditors
             this.groupBox9.Controls.Add(this.label8);
             this.groupBox9.Controls.Add(this.label9);
             this.groupBox9.Controls.Add(this.label10);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_min);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_max);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_min);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_max);
+            // near_target_exclusion_radius_subsequent_stalk_minFrame
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.Name = "near_target_exclusion_radius_subsequent_stalk_minFrame";
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.Location = new System.Drawing.Point(14, 73);
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.TabIndex = 416;
+            this.near_target_exclusion_radius_subsequent_stalk_min.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_subsequent_stalk_min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_min);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_minFrame);
+            // near_target_exclusion_radius_subsequent_stalk_maxFrame
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.Name = "near_target_exclusion_radius_subsequent_stalk_maxFrame";
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.Location = new System.Drawing.Point(153, 74);
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.TabIndex = 412;
+            this.near_target_exclusion_radius_subsequent_stalk_max.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_subsequent_stalk_max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_max);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_maxFrame);
+            // near_target_exclusion_radius_first_stalk_minFrame
+            this.near_target_exclusion_radius_first_stalk_minFrame.Name = "near_target_exclusion_radius_first_stalk_minFrame";
+            this.near_target_exclusion_radius_first_stalk_minFrame.Location = new System.Drawing.Point(14, 34);
+            this.near_target_exclusion_radius_first_stalk_minFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_first_stalk_minFrame.TabIndex = 415;
+            this.near_target_exclusion_radius_first_stalk_min.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_first_stalk_min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_first_stalk_minFrame.Controls.Add(this.near_target_exclusion_radius_first_stalk_min);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_minFrame);
+            // near_target_exclusion_radius_first_stalk_maxFrame
+            this.near_target_exclusion_radius_first_stalk_maxFrame.Name = "near_target_exclusion_radius_first_stalk_maxFrame";
+            this.near_target_exclusion_radius_first_stalk_maxFrame.Location = new System.Drawing.Point(153, 34);
+            this.near_target_exclusion_radius_first_stalk_maxFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_first_stalk_maxFrame.TabIndex = 414;
+            this.near_target_exclusion_radius_first_stalk_max.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_first_stalk_max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_first_stalk_maxFrame.Controls.Add(this.near_target_exclusion_radius_first_stalk_max);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_maxFrame);
             this.groupBox9.Location = new System.Drawing.Point(6, 18);
             this.groupBox9.Name = "groupBox9";
             this.groupBox9.Size = new System.Drawing.Size(218, 107);
@@ -735,65 +889,85 @@ namespace OpenCAGE.ConfigEditors
             // near_target_exclusion_radius_subsequent_stalk_min
             // 
             this.near_target_exclusion_radius_subsequent_stalk_min.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_subsequent_stalk_min.Location = new System.Drawing.Point(14, 75);
             this.near_target_exclusion_radius_subsequent_stalk_min.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_target_exclusion_radius_subsequent_stalk_min.Name = "near_target_exclusion_radius_subsequent_stalk_min";
-            this.near_target_exclusion_radius_subsequent_stalk_min.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_subsequent_stalk_min.TabIndex = 416;
             // 
             // near_target_exclusion_radius_subsequent_stalk_max
             // 
             this.near_target_exclusion_radius_subsequent_stalk_max.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_subsequent_stalk_max.Location = new System.Drawing.Point(153, 76);
             this.near_target_exclusion_radius_subsequent_stalk_max.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_target_exclusion_radius_subsequent_stalk_max.Name = "near_target_exclusion_radius_subsequent_stalk_max";
-            this.near_target_exclusion_radius_subsequent_stalk_max.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_subsequent_stalk_max.TabIndex = 412;
             // 
             // near_target_exclusion_radius_first_stalk_min
             // 
             this.near_target_exclusion_radius_first_stalk_min.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_first_stalk_min.Location = new System.Drawing.Point(14, 36);
             this.near_target_exclusion_radius_first_stalk_min.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_target_exclusion_radius_first_stalk_min.Name = "near_target_exclusion_radius_first_stalk_min";
-            this.near_target_exclusion_radius_first_stalk_min.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_first_stalk_min.TabIndex = 415;
             // 
             // near_target_exclusion_radius_first_stalk_max
             // 
             this.near_target_exclusion_radius_first_stalk_max.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_first_stalk_max.Location = new System.Drawing.Point(153, 36);
             this.near_target_exclusion_radius_first_stalk_max.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.near_target_exclusion_radius_first_stalk_max.Name = "near_target_exclusion_radius_first_stalk_max";
-            this.near_target_exclusion_radius_first_stalk_max.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_first_stalk_max.TabIndex = 414;
             // 
             // groupBox7
             // 
-            this.groupBox7.Controls.Add(this.decrease_sweep_duration);
-            this.groupBox7.Controls.Add(this.sweep_box_half_width);
-            this.groupBox7.Controls.Add(this.sweep_box_min_half_length);
+            // decrease_sweep_durationFrame
+            this.decrease_sweep_durationFrame.Name = "decrease_sweep_durationFrame";
+            this.decrease_sweep_durationFrame.Location = new System.Drawing.Point(15, 76);
+            this.decrease_sweep_durationFrame.Size = new System.Drawing.Size(187, 24);
+            this.decrease_sweep_durationFrame.TabIndex = 438;
+            this.decrease_sweep_duration.Size = new System.Drawing.Size(187, 20);
+            this.decrease_sweep_duration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.decrease_sweep_durationFrame.Controls.Add(this.decrease_sweep_duration);
+            this.groupBox7.Controls.Add(this.decrease_sweep_durationFrame);
+            // sweep_box_half_widthFrame
+            this.sweep_box_half_widthFrame.Name = "sweep_box_half_widthFrame";
+            this.sweep_box_half_widthFrame.Location = new System.Drawing.Point(15, 116);
+            this.sweep_box_half_widthFrame.Size = new System.Drawing.Size(187, 24);
+            this.sweep_box_half_widthFrame.TabIndex = 439;
+            this.sweep_box_half_width.Size = new System.Drawing.Size(187, 20);
+            this.sweep_box_half_width.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.sweep_box_half_widthFrame.Controls.Add(this.sweep_box_half_width);
+            this.groupBox7.Controls.Add(this.sweep_box_half_widthFrame);
+            // sweep_box_min_half_lengthFrame
+            this.sweep_box_min_half_lengthFrame.Name = "sweep_box_min_half_lengthFrame";
+            this.sweep_box_min_half_lengthFrame.Location = new System.Drawing.Point(15, 155);
+            this.sweep_box_min_half_lengthFrame.Size = new System.Drawing.Size(187, 24);
+            this.sweep_box_min_half_lengthFrame.TabIndex = 440;
+            this.sweep_box_min_half_length.Size = new System.Drawing.Size(187, 20);
+            this.sweep_box_min_half_length.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.sweep_box_min_half_lengthFrame.Controls.Add(this.sweep_box_min_half_length);
+            this.groupBox7.Controls.Add(this.sweep_box_min_half_lengthFrame);
             this.groupBox7.Controls.Add(this.label2);
             this.groupBox7.Controls.Add(this.label34);
             this.groupBox7.Controls.Add(this.label35);
             this.groupBox7.Controls.Add(this.label3);
-            this.groupBox7.Controls.Add(this.increase_sweep_duration);
+            // increase_sweep_durationFrame
+            this.increase_sweep_durationFrame.Name = "increase_sweep_durationFrame";
+            this.increase_sweep_durationFrame.Location = new System.Drawing.Point(15, 38);
+            this.increase_sweep_durationFrame.Size = new System.Drawing.Size(187, 20);
+            this.increase_sweep_durationFrame.TabIndex = 413;
+            this.increase_sweep_duration.Size = new System.Drawing.Size(187, 20);
+            this.increase_sweep_duration.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.increase_sweep_durationFrame.Controls.Add(this.increase_sweep_duration);
+            this.groupBox7.Controls.Add(this.increase_sweep_durationFrame);
             this.groupBox7.Location = new System.Drawing.Point(6, 214);
             this.groupBox7.Name = "groupBox7";
             this.groupBox7.Size = new System.Drawing.Size(218, 192);
@@ -804,7 +978,6 @@ namespace OpenCAGE.ConfigEditors
             // decrease_sweep_duration
             // 
             this.decrease_sweep_duration.DecimalPlaces = 3;
-            this.decrease_sweep_duration.Location = new System.Drawing.Point(15, 78);
             this.decrease_sweep_duration.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -816,8 +989,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             0});
             this.decrease_sweep_duration.Name = "decrease_sweep_duration";
-            this.decrease_sweep_duration.Size = new System.Drawing.Size(187, 20);
-            this.decrease_sweep_duration.TabIndex = 438;
             this.decrease_sweep_duration.Value = new decimal(new int[] {
             5,
             0,
@@ -827,7 +998,6 @@ namespace OpenCAGE.ConfigEditors
             // sweep_box_half_width
             // 
             this.sweep_box_half_width.DecimalPlaces = 3;
-            this.sweep_box_half_width.Location = new System.Drawing.Point(15, 118);
             this.sweep_box_half_width.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -839,8 +1009,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             0});
             this.sweep_box_half_width.Name = "sweep_box_half_width";
-            this.sweep_box_half_width.Size = new System.Drawing.Size(187, 20);
-            this.sweep_box_half_width.TabIndex = 439;
             this.sweep_box_half_width.Value = new decimal(new int[] {
             5,
             0,
@@ -850,7 +1018,6 @@ namespace OpenCAGE.ConfigEditors
             // sweep_box_min_half_length
             // 
             this.sweep_box_min_half_length.DecimalPlaces = 3;
-            this.sweep_box_min_half_length.Location = new System.Drawing.Point(15, 157);
             this.sweep_box_min_half_length.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -862,8 +1029,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             0});
             this.sweep_box_min_half_length.Name = "sweep_box_min_half_length";
-            this.sweep_box_min_half_length.Size = new System.Drawing.Size(187, 20);
-            this.sweep_box_min_half_length.TabIndex = 440;
             this.sweep_box_min_half_length.Value = new decimal(new int[] {
             5,
             0,
@@ -873,7 +1038,6 @@ namespace OpenCAGE.ConfigEditors
             // increase_sweep_duration
             // 
             this.increase_sweep_duration.DecimalPlaces = 3;
-            this.increase_sweep_duration.Location = new System.Drawing.Point(15, 38);
             this.increase_sweep_duration.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -885,8 +1049,6 @@ namespace OpenCAGE.ConfigEditors
             0,
             0});
             this.increase_sweep_duration.Name = "increase_sweep_duration";
-            this.increase_sweep_duration.Size = new System.Drawing.Size(187, 20);
-            this.increase_sweep_duration.TabIndex = 413;
             this.increase_sweep_duration.Value = new decimal(new int[] {
             5,
             0,
@@ -895,10 +1057,42 @@ namespace OpenCAGE.ConfigEditors
             // 
             // groupBox6
             // 
-            this.groupBox6.Controls.Add(this.menace_gauge_decrease_time);
-            this.groupBox6.Controls.Add(this.meance_deemed_time);
-            this.groupBox6.Controls.Add(this.max_menaces);
-            this.groupBox6.Controls.Add(this.menace_gauge_seconds_to_fill);
+            // menace_gauge_decrease_timeFrame
+            this.menace_gauge_decrease_timeFrame.Name = "menace_gauge_decrease_timeFrame";
+            this.menace_gauge_decrease_timeFrame.Location = new System.Drawing.Point(15, 36);
+            this.menace_gauge_decrease_timeFrame.Size = new System.Drawing.Size(187, 20);
+            this.menace_gauge_decrease_timeFrame.TabIndex = 434;
+            this.menace_gauge_decrease_time.Size = new System.Drawing.Size(187, 20);
+            this.menace_gauge_decrease_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.menace_gauge_decrease_timeFrame.Controls.Add(this.menace_gauge_decrease_time);
+            this.groupBox6.Controls.Add(this.menace_gauge_decrease_timeFrame);
+            // meance_deemed_timeFrame
+            this.meance_deemed_timeFrame.Name = "meance_deemed_timeFrame";
+            this.meance_deemed_timeFrame.Location = new System.Drawing.Point(15, 75);
+            this.meance_deemed_timeFrame.Size = new System.Drawing.Size(187, 24);
+            this.meance_deemed_timeFrame.TabIndex = 435;
+            this.meance_deemed_time.Size = new System.Drawing.Size(187, 20);
+            this.meance_deemed_time.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.meance_deemed_timeFrame.Controls.Add(this.meance_deemed_time);
+            this.groupBox6.Controls.Add(this.meance_deemed_timeFrame);
+            // max_menacesFrame
+            this.max_menacesFrame.Name = "max_menacesFrame";
+            this.max_menacesFrame.Location = new System.Drawing.Point(15, 114);
+            this.max_menacesFrame.Size = new System.Drawing.Size(187, 24);
+            this.max_menacesFrame.TabIndex = 436;
+            this.max_menaces.Size = new System.Drawing.Size(187, 20);
+            this.max_menaces.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_menacesFrame.Controls.Add(this.max_menaces);
+            this.groupBox6.Controls.Add(this.max_menacesFrame);
+            // menace_gauge_seconds_to_fillFrame
+            this.menace_gauge_seconds_to_fillFrame.Name = "menace_gauge_seconds_to_fillFrame";
+            this.menace_gauge_seconds_to_fillFrame.Location = new System.Drawing.Point(15, 153);
+            this.menace_gauge_seconds_to_fillFrame.Size = new System.Drawing.Size(187, 24);
+            this.menace_gauge_seconds_to_fillFrame.TabIndex = 437;
+            this.menace_gauge_seconds_to_fill.Size = new System.Drawing.Size(187, 20);
+            this.menace_gauge_seconds_to_fill.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.menace_gauge_seconds_to_fillFrame.Controls.Add(this.menace_gauge_seconds_to_fill);
+            this.groupBox6.Controls.Add(this.menace_gauge_seconds_to_fillFrame);
             this.groupBox6.Controls.Add(this.label14);
             this.groupBox6.Controls.Add(this.label24);
             this.groupBox6.Controls.Add(this.label17);
@@ -913,72 +1107,75 @@ namespace OpenCAGE.ConfigEditors
             // menace_gauge_decrease_time
             // 
             this.menace_gauge_decrease_time.DecimalPlaces = 3;
-            this.menace_gauge_decrease_time.Location = new System.Drawing.Point(15, 36);
             this.menace_gauge_decrease_time.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.menace_gauge_decrease_time.Name = "menace_gauge_decrease_time";
-            this.menace_gauge_decrease_time.Size = new System.Drawing.Size(187, 20);
-            this.menace_gauge_decrease_time.TabIndex = 434;
             // 
             // meance_deemed_time
             // 
             this.meance_deemed_time.DecimalPlaces = 3;
-            this.meance_deemed_time.Location = new System.Drawing.Point(15, 77);
             this.meance_deemed_time.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.meance_deemed_time.Name = "meance_deemed_time";
-            this.meance_deemed_time.Size = new System.Drawing.Size(187, 20);
-            this.meance_deemed_time.TabIndex = 435;
             // 
             // max_menaces
             // 
             this.max_menaces.DecimalPlaces = 3;
-            this.max_menaces.Location = new System.Drawing.Point(15, 116);
             this.max_menaces.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.max_menaces.Name = "max_menaces";
-            this.max_menaces.Size = new System.Drawing.Size(187, 20);
-            this.max_menaces.TabIndex = 436;
             // 
             // menace_gauge_seconds_to_fill
             // 
             this.menace_gauge_seconds_to_fill.DecimalPlaces = 3;
-            this.menace_gauge_seconds_to_fill.Location = new System.Drawing.Point(15, 155);
             this.menace_gauge_seconds_to_fill.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.menace_gauge_seconds_to_fill.Name = "menace_gauge_seconds_to_fill";
-            this.menace_gauge_seconds_to_fill.Size = new System.Drawing.Size(187, 20);
-            this.menace_gauge_seconds_to_fill.TabIndex = 437;
             // 
             // liveStatus
             // 
-            this.liveStatus.Location = new System.Drawing.Point(488, 337);
+            this.liveStatus.Location = new System.Drawing.Point(488, 373);
             this.liveStatus.Name = "liveStatus";
             this.liveStatus.Size = new System.Drawing.Size(227, 114);
             this.liveStatus.TabIndex = 451;
             // 
             // AlienConfigEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(724, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(724, 461);
+            this.ClientSize = new System.Drawing.Size(724, 497);
             this.Controls.Add(this.liveStatus);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.label22);
-            this.Controls.Add(this.classSelection);
+            // classSelectionFrame
+            this.classSelectionFrame.Name = "classSelectionFrame";
+            this.classSelectionFrame.Location = new System.Drawing.Point(10, 46);
+            this.classSelectionFrame.Size = new System.Drawing.Size(705, 25);
+            this.classSelectionFrame.TabIndex = 162;
+            this.classSelection.Size = new System.Drawing.Size(705, 21);
+            this.classSelectionFrame.Controls.Add(this.classSelection);
+            this.Controls.Add(this.classSelectionFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -1029,16 +1226,98 @@ namespace OpenCAGE.ConfigEditors
             ((System.ComponentModel.ISupportInitialize)(this.meance_deemed_time)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.max_menaces)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.menace_gauge_seconds_to_fill)).EndInit();
+            this.classSelectionFrame.ResumeLayout(false);
+            this.classSelectionFrame.PerformLayout();
+            this.min_idle_timeFrame.ResumeLayout(false);
+            this.min_idle_timeFrame.PerformLayout();
+            this.max_idle_timeFrame.ResumeLayout(false);
+            this.max_idle_timeFrame.PerformLayout();
+            this.min_distanceFrame.ResumeLayout(false);
+            this.min_distanceFrame.PerformLayout();
+            this.max_distanceFrame.ResumeLayout(false);
+            this.max_distanceFrame.PerformLayout();
+            this.role_timeout_minFrame.ResumeLayout(false);
+            this.role_timeout_minFrame.PerformLayout();
+            this.role_timeout_maxFrame.ResumeLayout(false);
+            this.role_timeout_maxFrame.PerformLayout();
+            this.ambush_timeoutFrame.ResumeLayout(false);
+            this.ambush_timeoutFrame.PerformLayout();
+            this.killtrap_timeFrame.ResumeLayout(false);
+            this.killtrap_timeFrame.PerformLayout();
+            this.Vent_Attract_Time_MinFrame.ResumeLayout(false);
+            this.Vent_Attract_Time_MinFrame.PerformLayout();
+            this.Vent_Attract_Time_MaxFrame.ResumeLayout(false);
+            this.Vent_Attract_Time_MaxFrame.PerformLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_subsequent_stalk_minFrame.PerformLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_subsequent_stalk_maxFrame.PerformLayout();
+            this.near_objective_exclusion_radius_first_stalk_minFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_first_stalk_minFrame.PerformLayout();
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_first_stalk_maxFrame.PerformLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_subsequent_stalk_minFrame.PerformLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_subsequent_stalk_maxFrame.PerformLayout();
+            this.near_target_exclusion_radius_first_stalk_minFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_first_stalk_minFrame.PerformLayout();
+            this.near_target_exclusion_radius_first_stalk_maxFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_first_stalk_maxFrame.PerformLayout();
+            this.decrease_sweep_durationFrame.ResumeLayout(false);
+            this.decrease_sweep_durationFrame.PerformLayout();
+            this.sweep_box_half_widthFrame.ResumeLayout(false);
+            this.sweep_box_half_widthFrame.PerformLayout();
+            this.sweep_box_min_half_lengthFrame.ResumeLayout(false);
+            this.sweep_box_min_half_lengthFrame.PerformLayout();
+            this.increase_sweep_durationFrame.ResumeLayout(false);
+            this.increase_sweep_durationFrame.PerformLayout();
+            this.menace_gauge_decrease_timeFrame.ResumeLayout(false);
+            this.menace_gauge_decrease_timeFrame.PerformLayout();
+            this.meance_deemed_timeFrame.ResumeLayout(false);
+            this.meance_deemed_timeFrame.PerformLayout();
+            this.max_menacesFrame.ResumeLayout(false);
+            this.max_menacesFrame.PerformLayout();
+            this.menace_gauge_seconds_to_fillFrame.ResumeLayout(false);
+            this.menace_gauge_seconds_to_fillFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame classSelectionFrame;
+        private OpenCAGE.Theming.OCInputFrame min_idle_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame max_idle_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame min_distanceFrame;
+        private OpenCAGE.Theming.OCInputFrame max_distanceFrame;
+        private OpenCAGE.Theming.OCInputFrame role_timeout_minFrame;
+        private OpenCAGE.Theming.OCInputFrame role_timeout_maxFrame;
+        private OpenCAGE.Theming.OCInputFrame ambush_timeoutFrame;
+        private OpenCAGE.Theming.OCInputFrame killtrap_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame Vent_Attract_Time_MinFrame;
+        private OpenCAGE.Theming.OCInputFrame Vent_Attract_Time_MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_subsequent_stalk_minFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_subsequent_stalk_maxFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_first_stalk_minFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_first_stalk_maxFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_subsequent_stalk_minFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_subsequent_stalk_maxFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_first_stalk_minFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_first_stalk_maxFrame;
+        private OpenCAGE.Theming.OCInputFrame decrease_sweep_durationFrame;
+        private OpenCAGE.Theming.OCInputFrame sweep_box_half_widthFrame;
+        private OpenCAGE.Theming.OCInputFrame sweep_box_min_half_lengthFrame;
+        private OpenCAGE.Theming.OCInputFrame increase_sweep_durationFrame;
+        private OpenCAGE.Theming.OCInputFrame menace_gauge_decrease_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame meance_deemed_timeFrame;
+        private OpenCAGE.Theming.OCInputFrame max_menacesFrame;
+        private OpenCAGE.Theming.OCInputFrame menace_gauge_seconds_to_fillFrame;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox classSelection;
+        private OpenCAGE.Theming.OCComboBox classSelection;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;

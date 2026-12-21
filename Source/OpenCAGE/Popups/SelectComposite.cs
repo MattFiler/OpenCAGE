@@ -14,7 +14,7 @@ using OpenCAGE.Popups.Base;
 
 namespace OpenCAGE
 {
-    public partial class SelectComposite : BaseWindow
+    public partial class SelectComposite : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Composite> OnCompositeGenerated;
 
@@ -25,6 +25,7 @@ namespace OpenCAGE
         public SelectComposite(string starting = null) : base(WindowClosesOn.NEW_COMPOSITE_SELECTION | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             FileTree.ImageList = EditorIcons.CompositeTree;
 
             //The same preview as Create Composite Instance Entity's, shown or hidden by the same Show Preview setting

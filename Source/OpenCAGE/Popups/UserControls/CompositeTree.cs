@@ -321,7 +321,8 @@ namespace OpenCAGE.Popups.UserControls
                 if (tree.IsHandleCreated)
                     Attach();
                 tree.HandleCreated += (s, e) => Attach();
-                tree.HandleDestroyed += (s, e) => ReleaseHandle();
+                // Let NativeWindow's built-in WM_NCDESTROY release the handle safely without
+                // mutating GWL_WNDPROC during WM_DESTROY.
             }
 
             private void Attach()

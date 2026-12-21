@@ -13,7 +13,7 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class InventoryItemEditor : BaseWindow
+    public partial class InventoryItemEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly BML _gblItem;
         private string _ogName;
@@ -22,6 +22,7 @@ namespace OpenCAGE.ConfigEditors
         public InventoryItemEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/inventory-items/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

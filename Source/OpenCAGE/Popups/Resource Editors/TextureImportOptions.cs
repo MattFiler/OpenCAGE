@@ -19,7 +19,7 @@ namespace OpenCAGE
     /// slot as the game shipped it. A brand new texture has nothing to follow, and defaults to BC7 -
     /// the format seven of every ten textures in the game already use.
     /// </summary>
-    public partial class TextureImportOptions : Form
+    public partial class TextureImportOptions : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>The format the user settled on.</summary>
         public TextureFormat Format { get; private set; }
@@ -46,6 +46,7 @@ namespace OpenCAGE
                                     Func<IEnumerable<string>> takenNames = null)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             if (replacing != null) Text = "Replace texture";
             Icon = SharedFormIcon.Icon;

@@ -15,7 +15,7 @@ namespace OpenCAGE.Popups
     /// floors; the user names them and moves their heights; Preview draws each as the game will; Generate writes the map's movies into
     /// the level's UI folder and sets the anchor, floor boxes and map items' floors as one undo step.
     /// </summary>
-    internal partial class MapAssetsWindow : BaseWindow
+    internal partial class MapAssetsWindow : OCGalleryWindow
     {
         private static MapAssetsWindow _open;
 
@@ -24,6 +24,7 @@ namespace OpenCAGE.Popups
         public MapAssetsWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/map-assets/");

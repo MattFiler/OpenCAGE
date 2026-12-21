@@ -28,12 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
             this._root = new System.Windows.Forms.FlowLayoutPanel();
             this._introLabel = new System.Windows.Forms.Label();
             this._fileRow = new System.Windows.Forms.FlowLayoutPanel();
             this._fileLabel = new System.Windows.Forms.Label();
             this._file = new System.Windows.Forms.TextBox();
-            this._browse = new System.Windows.Forms.Button();
+            this._browse = new OpenCAGE.Theming.OCButton();
             this._nameRow = new System.Windows.Forms.FlowLayoutPanel();
             this._nameLabel = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
@@ -45,13 +46,13 @@
             this._playRow = new System.Windows.Forms.FlowLayoutPanel();
             this._playLabel = new System.Windows.Forms.Label();
             this._play = new System.Windows.Forms.TextBox();
-            this._loop = new System.Windows.Forms.CheckBox();
-            this._place = new System.Windows.Forms.CheckBox();
+            this._loop = new OpenCAGE.Theming.OCCheckBox();
+            this._place = new OpenCAGE.Theming.OCCheckBox();
             this._report = new OpenCAGE.Popups.ToolReportView();
             this._buttonRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._check = new System.Windows.Forms.Button();
-            this._import = new System.Windows.Forms.Button();
-            this._close = new System.Windows.Forms.Button();
+            this._check = new OpenCAGE.Theming.OCButton();
+            this._import = new OpenCAGE.Theming.OCButton();
+            this._close = new OpenCAGE.Theming.OCButton();
             this._root.SuspendLayout();
             this._fileRow.SuspendLayout();
             this._nameRow.SuspendLayout();
@@ -73,7 +74,7 @@
             this._root.Controls.Add(this._report);
             this._root.Controls.Add(this._buttonRow);
             this._root.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this._root.Location = new System.Drawing.Point(0, 0);
+            this._root.Location = new System.Drawing.Point(0, 36);
             this._root.Name = "_root";
             this._root.Padding = new System.Windows.Forms.Padding(10);
             this._root.Size = new System.Drawing.Size(666, 494);
@@ -320,13 +321,21 @@
             //
             // PropImportDialog
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(669, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.CancelButton = this._close;
-            this.ClientSize = new System.Drawing.Size(669, 497);
+            this.ClientSize = new System.Drawing.Size(669, 533);
             this.Controls.Add(this._root);
+            this.Controls.Add(this._titleBar);
             this.Name = "PropImportDialog";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Import animated prop";
@@ -349,13 +358,14 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
         private System.Windows.Forms.FlowLayoutPanel _root;
         private System.Windows.Forms.Label _introLabel;
         private System.Windows.Forms.FlowLayoutPanel _fileRow;
         private System.Windows.Forms.Label _fileLabel;
         private System.Windows.Forms.TextBox _file;
-        private System.Windows.Forms.Button _browse;
+        private OpenCAGE.Theming.OCButton _browse;
         private System.Windows.Forms.FlowLayoutPanel _nameRow;
         private System.Windows.Forms.Label _nameLabel;
         private System.Windows.Forms.TextBox _name;
@@ -367,12 +377,12 @@
         private System.Windows.Forms.FlowLayoutPanel _playRow;
         private System.Windows.Forms.Label _playLabel;
         private System.Windows.Forms.TextBox _play;
-        private System.Windows.Forms.CheckBox _loop;
-        private System.Windows.Forms.CheckBox _place;
+        private OpenCAGE.Theming.OCCheckBox _loop;
+        private OpenCAGE.Theming.OCCheckBox _place;
         private OpenCAGE.Popups.ToolReportView _report;
         private System.Windows.Forms.FlowLayoutPanel _buttonRow;
-        private System.Windows.Forms.Button _check;
-        private System.Windows.Forms.Button _import;
-        private System.Windows.Forms.Button _close;
+        private OpenCAGE.Theming.OCButton _check;
+        private OpenCAGE.Theming.OCButton _import;
+        private OpenCAGE.Theming.OCButton _close;
     }
 }

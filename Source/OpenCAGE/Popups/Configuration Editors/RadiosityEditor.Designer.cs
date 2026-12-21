@@ -28,6 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.gRadiosityAlbedoSaturationAmountFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.gRadiositySpecularGlossScaleFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.gRadiosityMultiBounceScaleFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.gRadiosityEmissiveSurfaceScaleFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.gRadiosityAlbedoOverbrightAmountFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.gRadiosityFirstBounceScaleFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RadiosityEditor));
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -50,6 +57,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.gRadiosityEmissiveSurfaceScale)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gRadiosityAlbedoOverbrightAmount)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gRadiosityFirstBounceScale)).BeginInit();
+            this.gRadiosityAlbedoSaturationAmountFrame.SuspendLayout();
+            this.gRadiositySpecularGlossScaleFrame.SuspendLayout();
+            this.gRadiosityMultiBounceScaleFrame.SuspendLayout();
+            this.gRadiosityEmissiveSurfaceScaleFrame.SuspendLayout();
+            this.gRadiosityAlbedoOverbrightAmountFrame.SuspendLayout();
+            this.gRadiosityFirstBounceScaleFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label2
@@ -108,19 +121,66 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.gRadiosityAlbedoSaturationAmount);
+            // gRadiosityAlbedoSaturationAmountFrame
+            this.gRadiosityAlbedoSaturationAmountFrame.Name = "gRadiosityAlbedoSaturationAmountFrame";
+            this.gRadiosityAlbedoSaturationAmountFrame.Location = new System.Drawing.Point(19, 119);
+            this.gRadiosityAlbedoSaturationAmountFrame.Size = new System.Drawing.Size(187, 24);
+            this.gRadiosityAlbedoSaturationAmountFrame.TabIndex = 440;
+            this.gRadiosityAlbedoSaturationAmount.Size = new System.Drawing.Size(187, 20);
+            this.gRadiosityAlbedoSaturationAmount.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gRadiosityAlbedoSaturationAmountFrame.Controls.Add(this.gRadiosityAlbedoSaturationAmount);
+            this.groupBox2.Controls.Add(this.gRadiosityAlbedoSaturationAmountFrame);
             this.groupBox2.Controls.Add(this.label2);
-            this.groupBox2.Controls.Add(this.gRadiositySpecularGlossScale);
+            // gRadiositySpecularGlossScaleFrame
+            this.gRadiositySpecularGlossScaleFrame.Name = "gRadiositySpecularGlossScaleFrame";
+            this.gRadiositySpecularGlossScaleFrame.Location = new System.Drawing.Point(211, 119);
+            this.gRadiositySpecularGlossScaleFrame.Size = new System.Drawing.Size(187, 24);
+            this.gRadiositySpecularGlossScaleFrame.TabIndex = 439;
+            this.gRadiositySpecularGlossScale.Size = new System.Drawing.Size(187, 20);
+            this.gRadiositySpecularGlossScale.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gRadiositySpecularGlossScaleFrame.Controls.Add(this.gRadiositySpecularGlossScale);
+            this.groupBox2.Controls.Add(this.gRadiositySpecularGlossScaleFrame);
             this.groupBox2.Controls.Add(this.label34);
-            this.groupBox2.Controls.Add(this.gRadiosityMultiBounceScale);
-            this.groupBox2.Controls.Add(this.gRadiosityEmissiveSurfaceScale);
-            this.groupBox2.Controls.Add(this.gRadiosityAlbedoOverbrightAmount);
+            // gRadiosityMultiBounceScaleFrame
+            this.gRadiosityMultiBounceScaleFrame.Name = "gRadiosityMultiBounceScaleFrame";
+            this.gRadiosityMultiBounceScaleFrame.Location = new System.Drawing.Point(211, 39);
+            this.gRadiosityMultiBounceScaleFrame.Size = new System.Drawing.Size(187, 24);
+            this.gRadiosityMultiBounceScaleFrame.TabIndex = 438;
+            this.gRadiosityMultiBounceScale.Size = new System.Drawing.Size(187, 20);
+            this.gRadiosityMultiBounceScale.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gRadiosityMultiBounceScaleFrame.Controls.Add(this.gRadiosityMultiBounceScale);
+            this.groupBox2.Controls.Add(this.gRadiosityMultiBounceScaleFrame);
+            // gRadiosityEmissiveSurfaceScaleFrame
+            this.gRadiosityEmissiveSurfaceScaleFrame.Name = "gRadiosityEmissiveSurfaceScaleFrame";
+            this.gRadiosityEmissiveSurfaceScaleFrame.Location = new System.Drawing.Point(19, 39);
+            this.gRadiosityEmissiveSurfaceScaleFrame.Size = new System.Drawing.Size(187, 24);
+            this.gRadiosityEmissiveSurfaceScaleFrame.TabIndex = 436;
+            this.gRadiosityEmissiveSurfaceScale.Size = new System.Drawing.Size(187, 20);
+            this.gRadiosityEmissiveSurfaceScale.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gRadiosityEmissiveSurfaceScaleFrame.Controls.Add(this.gRadiosityEmissiveSurfaceScale);
+            this.groupBox2.Controls.Add(this.gRadiosityEmissiveSurfaceScaleFrame);
+            // gRadiosityAlbedoOverbrightAmountFrame
+            this.gRadiosityAlbedoOverbrightAmountFrame.Name = "gRadiosityAlbedoOverbrightAmountFrame";
+            this.gRadiosityAlbedoOverbrightAmountFrame.Location = new System.Drawing.Point(211, 79);
+            this.gRadiosityAlbedoOverbrightAmountFrame.Size = new System.Drawing.Size(187, 24);
+            this.gRadiosityAlbedoOverbrightAmountFrame.TabIndex = 437;
+            this.gRadiosityAlbedoOverbrightAmount.Size = new System.Drawing.Size(187, 20);
+            this.gRadiosityAlbedoOverbrightAmount.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gRadiosityAlbedoOverbrightAmountFrame.Controls.Add(this.gRadiosityAlbedoOverbrightAmount);
+            this.groupBox2.Controls.Add(this.gRadiosityAlbedoOverbrightAmountFrame);
             this.groupBox2.Controls.Add(this.label35);
-            this.groupBox2.Controls.Add(this.gRadiosityFirstBounceScale);
+            // gRadiosityFirstBounceScaleFrame
+            this.gRadiosityFirstBounceScaleFrame.Name = "gRadiosityFirstBounceScaleFrame";
+            this.gRadiosityFirstBounceScaleFrame.Location = new System.Drawing.Point(19, 79);
+            this.gRadiosityFirstBounceScaleFrame.Size = new System.Drawing.Size(187, 24);
+            this.gRadiosityFirstBounceScale.Size = new System.Drawing.Size(187, 20);
+            this.gRadiosityFirstBounceScale.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gRadiosityFirstBounceScaleFrame.Controls.Add(this.gRadiosityFirstBounceScale);
+            this.groupBox2.Controls.Add(this.gRadiosityFirstBounceScaleFrame);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Controls.Add(this.label5);
-            this.groupBox2.Location = new System.Drawing.Point(12, 12);
+            this.groupBox2.Location = new System.Drawing.Point(12, 48);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(417, 155);
             this.groupBox2.TabIndex = 431;
@@ -130,94 +190,85 @@
             // gRadiosityAlbedoSaturationAmount
             // 
             this.gRadiosityAlbedoSaturationAmount.DecimalPlaces = 6;
-            this.gRadiosityAlbedoSaturationAmount.Location = new System.Drawing.Point(19, 121);
             this.gRadiosityAlbedoSaturationAmount.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.gRadiosityAlbedoSaturationAmount.Name = "gRadiosityAlbedoSaturationAmount";
-            this.gRadiosityAlbedoSaturationAmount.Size = new System.Drawing.Size(187, 20);
-            this.gRadiosityAlbedoSaturationAmount.TabIndex = 440;
             // 
             // gRadiositySpecularGlossScale
             // 
             this.gRadiositySpecularGlossScale.DecimalPlaces = 6;
-            this.gRadiositySpecularGlossScale.Location = new System.Drawing.Point(211, 121);
             this.gRadiositySpecularGlossScale.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.gRadiositySpecularGlossScale.Name = "gRadiositySpecularGlossScale";
-            this.gRadiositySpecularGlossScale.Size = new System.Drawing.Size(187, 20);
-            this.gRadiositySpecularGlossScale.TabIndex = 439;
             // 
             // gRadiosityMultiBounceScale
             // 
             this.gRadiosityMultiBounceScale.DecimalPlaces = 6;
-            this.gRadiosityMultiBounceScale.Location = new System.Drawing.Point(211, 41);
             this.gRadiosityMultiBounceScale.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.gRadiosityMultiBounceScale.Name = "gRadiosityMultiBounceScale";
-            this.gRadiosityMultiBounceScale.Size = new System.Drawing.Size(187, 20);
-            this.gRadiosityMultiBounceScale.TabIndex = 438;
             // 
             // gRadiosityEmissiveSurfaceScale
             // 
             this.gRadiosityEmissiveSurfaceScale.DecimalPlaces = 6;
-            this.gRadiosityEmissiveSurfaceScale.Location = new System.Drawing.Point(19, 41);
             this.gRadiosityEmissiveSurfaceScale.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.gRadiosityEmissiveSurfaceScale.Name = "gRadiosityEmissiveSurfaceScale";
-            this.gRadiosityEmissiveSurfaceScale.Size = new System.Drawing.Size(187, 20);
-            this.gRadiosityEmissiveSurfaceScale.TabIndex = 436;
             // 
             // gRadiosityAlbedoOverbrightAmount
             // 
             this.gRadiosityAlbedoOverbrightAmount.DecimalPlaces = 6;
-            this.gRadiosityAlbedoOverbrightAmount.Location = new System.Drawing.Point(211, 81);
             this.gRadiosityAlbedoOverbrightAmount.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.gRadiosityAlbedoOverbrightAmount.Name = "gRadiosityAlbedoOverbrightAmount";
-            this.gRadiosityAlbedoOverbrightAmount.Size = new System.Drawing.Size(187, 20);
-            this.gRadiosityAlbedoOverbrightAmount.TabIndex = 437;
             // 
             // gRadiosityFirstBounceScale
             // 
             this.gRadiosityFirstBounceScale.DecimalPlaces = 6;
-            this.gRadiosityFirstBounceScale.Location = new System.Drawing.Point(19, 81);
             this.gRadiosityFirstBounceScale.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.gRadiosityFirstBounceScale.Name = "gRadiosityFirstBounceScale";
-            this.gRadiosityFirstBounceScale.Size = new System.Drawing.Size(187, 20);
             this.gRadiosityFirstBounceScale.TabIndex = 435;            //
             // liveStatus
             //
-            this.liveStatus.Location = new System.Drawing.Point(12, 170);
+            this.liveStatus.Location = new System.Drawing.Point(12, 206);
             this.liveStatus.Name = "liveStatus";
             this.liveStatus.Size = new System.Drawing.Size(417, 26);
             this.liveStatus.TabIndex = 436;
             //
             // RadiosityEditor
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(440, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(440, 200);
+            this.ClientSize = new System.Drawing.Size(440, 236);
             this.Controls.Add(this.liveStatus);
             this.Controls.Add(this.groupBox2);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -233,11 +284,30 @@
             ((System.ComponentModel.ISupportInitialize)(this.gRadiosityEmissiveSurfaceScale)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gRadiosityAlbedoOverbrightAmount)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.gRadiosityFirstBounceScale)).EndInit();
+            this.gRadiosityAlbedoSaturationAmountFrame.ResumeLayout(false);
+            this.gRadiosityAlbedoSaturationAmountFrame.PerformLayout();
+            this.gRadiositySpecularGlossScaleFrame.ResumeLayout(false);
+            this.gRadiositySpecularGlossScaleFrame.PerformLayout();
+            this.gRadiosityMultiBounceScaleFrame.ResumeLayout(false);
+            this.gRadiosityMultiBounceScaleFrame.PerformLayout();
+            this.gRadiosityEmissiveSurfaceScaleFrame.ResumeLayout(false);
+            this.gRadiosityEmissiveSurfaceScaleFrame.PerformLayout();
+            this.gRadiosityAlbedoOverbrightAmountFrame.ResumeLayout(false);
+            this.gRadiosityAlbedoOverbrightAmountFrame.PerformLayout();
+            this.gRadiosityFirstBounceScaleFrame.ResumeLayout(false);
+            this.gRadiosityFirstBounceScaleFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame gRadiosityAlbedoSaturationAmountFrame;
+        private OpenCAGE.Theming.OCInputFrame gRadiositySpecularGlossScaleFrame;
+        private OpenCAGE.Theming.OCInputFrame gRadiosityMultiBounceScaleFrame;
+        private OpenCAGE.Theming.OCInputFrame gRadiosityEmissiveSurfaceScaleFrame;
+        private OpenCAGE.Theming.OCInputFrame gRadiosityAlbedoOverbrightAmountFrame;
+        private OpenCAGE.Theming.OCInputFrame gRadiosityFirstBounceScaleFrame;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label35;

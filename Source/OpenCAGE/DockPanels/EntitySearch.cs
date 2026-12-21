@@ -334,11 +334,11 @@ namespace OpenCAGE.DockPanels
             _currentMode = mode;
             UpdateScopeLabel();
 
-            nameSearchBox.Visible = mode == SearchMode.ByName;
+            nameSearchBoxFrame.Visible = mode == SearchMode.ByName;
             clearSearchBtn.Visible = mode == SearchMode.ByName && !string.IsNullOrEmpty(_currentNameSearch);
-            functionTypeCombo.Visible = mode == SearchMode.ByFunction;
+            functionTypeComboFrame.Visible = mode == SearchMode.ByFunction;
             browseFunctionButton.Visible = mode == SearchMode.ByFunction;
-            compositeNameBox.Visible = mode == SearchMode.ByComposite;
+            compositeNameBoxFrame.Visible = mode == SearchMode.ByComposite;
             browseCompositeButton.Visible = mode == SearchMode.ByComposite;
 
             if (runSearch)

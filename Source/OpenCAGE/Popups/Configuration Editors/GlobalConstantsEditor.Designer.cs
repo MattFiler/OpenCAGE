@@ -28,6 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.interaction_distance_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_time_between_squad_shots_lower_boundFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_time_between_squad_shots_upper_boundFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_time_suspicious_reaction_loopFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.min_time_suspicious_reaction_loopFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.stealth_light_meter_full_light_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.stealth_light_meter_full_dark_thresholdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.stealth_light_meter_timeout_when_detectedFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.glowRateFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.glowPowerFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GlobalConstantsEditor));
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -51,7 +61,7 @@
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.glowColour = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.setGlowColour = new System.Windows.Forms.Button();
+            this.setGlowColour = new OpenCAGE.Theming.OCButton();
             this.label4 = new System.Windows.Forms.Label();
             this.glowRate = new System.Windows.Forms.NumericUpDown();
             this.glowPower = new System.Windows.Forms.NumericUpDown();
@@ -74,6 +84,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.glowRate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.glowPower)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.colourAlpha)).BeginInit();
+            this.interaction_distance_thresholdFrame.SuspendLayout();
+            this.min_time_between_squad_shots_lower_boundFrame.SuspendLayout();
+            this.min_time_between_squad_shots_upper_boundFrame.SuspendLayout();
+            this.max_time_suspicious_reaction_loopFrame.SuspendLayout();
+            this.min_time_suspicious_reaction_loopFrame.SuspendLayout();
+            this.stealth_light_meter_full_light_thresholdFrame.SuspendLayout();
+            this.stealth_light_meter_full_dark_thresholdFrame.SuspendLayout();
+            this.stealth_light_meter_timeout_when_detectedFrame.SuspendLayout();
+            this.glowRateFrame.SuspendLayout();
+            this.glowPowerFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label10
@@ -151,115 +171,115 @@
             // interaction_distance_threshold
             // 
             this.interaction_distance_threshold.DecimalPlaces = 5;
-            this.interaction_distance_threshold.Location = new System.Drawing.Point(13, 37);
             this.interaction_distance_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.interaction_distance_threshold.Name = "interaction_distance_threshold";
-            this.interaction_distance_threshold.Size = new System.Drawing.Size(187, 20);
-            this.interaction_distance_threshold.TabIndex = 359;
             // 
             // min_time_between_squad_shots_lower_bound
             // 
             this.min_time_between_squad_shots_lower_bound.DecimalPlaces = 3;
-            this.min_time_between_squad_shots_lower_bound.Location = new System.Drawing.Point(14, 38);
             this.min_time_between_squad_shots_lower_bound.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_time_between_squad_shots_lower_bound.Name = "min_time_between_squad_shots_lower_bound";
-            this.min_time_between_squad_shots_lower_bound.Size = new System.Drawing.Size(49, 20);
-            this.min_time_between_squad_shots_lower_bound.TabIndex = 360;
             // 
             // min_time_between_squad_shots_upper_bound
             // 
             this.min_time_between_squad_shots_upper_bound.DecimalPlaces = 3;
-            this.min_time_between_squad_shots_upper_bound.Location = new System.Drawing.Point(151, 38);
             this.min_time_between_squad_shots_upper_bound.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_time_between_squad_shots_upper_bound.Name = "min_time_between_squad_shots_upper_bound";
-            this.min_time_between_squad_shots_upper_bound.Size = new System.Drawing.Size(49, 20);
-            this.min_time_between_squad_shots_upper_bound.TabIndex = 361;
             // 
             // max_time_suspicious_reaction_loop
             // 
             this.max_time_suspicious_reaction_loop.DecimalPlaces = 3;
-            this.max_time_suspicious_reaction_loop.Location = new System.Drawing.Point(151, 38);
             this.max_time_suspicious_reaction_loop.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.max_time_suspicious_reaction_loop.Name = "max_time_suspicious_reaction_loop";
-            this.max_time_suspicious_reaction_loop.Size = new System.Drawing.Size(49, 20);
-            this.max_time_suspicious_reaction_loop.TabIndex = 363;
             // 
             // min_time_suspicious_reaction_loop
             // 
             this.min_time_suspicious_reaction_loop.DecimalPlaces = 3;
-            this.min_time_suspicious_reaction_loop.Location = new System.Drawing.Point(14, 38);
             this.min_time_suspicious_reaction_loop.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.min_time_suspicious_reaction_loop.Name = "min_time_suspicious_reaction_loop";
-            this.min_time_suspicious_reaction_loop.Size = new System.Drawing.Size(49, 20);
-            this.min_time_suspicious_reaction_loop.TabIndex = 362;
             // 
             // stealth_light_meter_full_light_threshold
             // 
             this.stealth_light_meter_full_light_threshold.DecimalPlaces = 3;
-            this.stealth_light_meter_full_light_threshold.Location = new System.Drawing.Point(14, 116);
             this.stealth_light_meter_full_light_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.stealth_light_meter_full_light_threshold.Name = "stealth_light_meter_full_light_threshold";
-            this.stealth_light_meter_full_light_threshold.Size = new System.Drawing.Size(186, 20);
-            this.stealth_light_meter_full_light_threshold.TabIndex = 364;
             // 
             // stealth_light_meter_full_dark_threshold
             // 
             this.stealth_light_meter_full_dark_threshold.DecimalPlaces = 3;
-            this.stealth_light_meter_full_dark_threshold.Location = new System.Drawing.Point(14, 77);
             this.stealth_light_meter_full_dark_threshold.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.stealth_light_meter_full_dark_threshold.Name = "stealth_light_meter_full_dark_threshold";
-            this.stealth_light_meter_full_dark_threshold.Size = new System.Drawing.Size(186, 20);
-            this.stealth_light_meter_full_dark_threshold.TabIndex = 365;
             // 
             // stealth_light_meter_timeout_when_detected
             // 
             this.stealth_light_meter_timeout_when_detected.DecimalPlaces = 3;
-            this.stealth_light_meter_timeout_when_detected.Location = new System.Drawing.Point(14, 38);
             this.stealth_light_meter_timeout_when_detected.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.stealth_light_meter_timeout_when_detected.Name = "stealth_light_meter_timeout_when_detected";
-            this.stealth_light_meter_timeout_when_detected.Size = new System.Drawing.Size(186, 20);
-            this.stealth_light_meter_timeout_when_detected.TabIndex = 366;
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.label5);
-            this.groupBox1.Controls.Add(this.stealth_light_meter_timeout_when_detected);
+            // stealth_light_meter_timeout_when_detectedFrame
+            this.stealth_light_meter_timeout_when_detectedFrame.Name = "stealth_light_meter_timeout_when_detectedFrame";
+            this.stealth_light_meter_timeout_when_detectedFrame.Location = new System.Drawing.Point(14, 36);
+            this.stealth_light_meter_timeout_when_detectedFrame.Size = new System.Drawing.Size(186, 24);
+            this.stealth_light_meter_timeout_when_detectedFrame.TabIndex = 366;
+            this.stealth_light_meter_timeout_when_detected.Size = new System.Drawing.Size(186, 20);
+            this.stealth_light_meter_timeout_when_detected.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.stealth_light_meter_timeout_when_detectedFrame.Controls.Add(this.stealth_light_meter_timeout_when_detected);
+            this.groupBox1.Controls.Add(this.stealth_light_meter_timeout_when_detectedFrame);
             this.groupBox1.Controls.Add(this.label7);
-            this.groupBox1.Controls.Add(this.stealth_light_meter_full_dark_threshold);
+            // stealth_light_meter_full_dark_thresholdFrame
+            this.stealth_light_meter_full_dark_thresholdFrame.Name = "stealth_light_meter_full_dark_thresholdFrame";
+            this.stealth_light_meter_full_dark_thresholdFrame.Location = new System.Drawing.Point(14, 75);
+            this.stealth_light_meter_full_dark_thresholdFrame.Size = new System.Drawing.Size(186, 24);
+            this.stealth_light_meter_full_dark_thresholdFrame.TabIndex = 365;
+            this.stealth_light_meter_full_dark_threshold.Size = new System.Drawing.Size(186, 20);
+            this.stealth_light_meter_full_dark_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.stealth_light_meter_full_dark_thresholdFrame.Controls.Add(this.stealth_light_meter_full_dark_threshold);
+            this.groupBox1.Controls.Add(this.stealth_light_meter_full_dark_thresholdFrame);
             this.groupBox1.Controls.Add(this.label8);
-            this.groupBox1.Controls.Add(this.stealth_light_meter_full_light_threshold);
+            // stealth_light_meter_full_light_thresholdFrame
+            this.stealth_light_meter_full_light_thresholdFrame.Name = "stealth_light_meter_full_light_thresholdFrame";
+            this.stealth_light_meter_full_light_thresholdFrame.Location = new System.Drawing.Point(14, 114);
+            this.stealth_light_meter_full_light_thresholdFrame.Size = new System.Drawing.Size(186, 24);
+            this.stealth_light_meter_full_light_thresholdFrame.TabIndex = 364;
+            this.stealth_light_meter_full_light_threshold.Size = new System.Drawing.Size(186, 20);
+            this.stealth_light_meter_full_light_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.stealth_light_meter_full_light_thresholdFrame.Controls.Add(this.stealth_light_meter_full_light_threshold);
+            this.groupBox1.Controls.Add(this.stealth_light_meter_full_light_thresholdFrame);
             this.groupBox1.Location = new System.Drawing.Point(231, 90);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(213, 148);
@@ -271,8 +291,24 @@
             // 
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.label3);
-            this.groupBox2.Controls.Add(this.min_time_between_squad_shots_lower_bound);
-            this.groupBox2.Controls.Add(this.min_time_between_squad_shots_upper_bound);
+            // min_time_between_squad_shots_lower_boundFrame
+            this.min_time_between_squad_shots_lower_boundFrame.Name = "min_time_between_squad_shots_lower_boundFrame";
+            this.min_time_between_squad_shots_lower_boundFrame.Location = new System.Drawing.Point(14, 36);
+            this.min_time_between_squad_shots_lower_boundFrame.Size = new System.Drawing.Size(49, 24);
+            this.min_time_between_squad_shots_lower_boundFrame.TabIndex = 360;
+            this.min_time_between_squad_shots_lower_bound.Size = new System.Drawing.Size(49, 20);
+            this.min_time_between_squad_shots_lower_bound.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_time_between_squad_shots_lower_boundFrame.Controls.Add(this.min_time_between_squad_shots_lower_bound);
+            this.groupBox2.Controls.Add(this.min_time_between_squad_shots_lower_boundFrame);
+            // min_time_between_squad_shots_upper_boundFrame
+            this.min_time_between_squad_shots_upper_boundFrame.Name = "min_time_between_squad_shots_upper_boundFrame";
+            this.min_time_between_squad_shots_upper_boundFrame.Location = new System.Drawing.Point(151, 36);
+            this.min_time_between_squad_shots_upper_boundFrame.Size = new System.Drawing.Size(49, 24);
+            this.min_time_between_squad_shots_upper_boundFrame.TabIndex = 361;
+            this.min_time_between_squad_shots_upper_bound.Size = new System.Drawing.Size(49, 20);
+            this.min_time_between_squad_shots_upper_bound.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_time_between_squad_shots_upper_boundFrame.Controls.Add(this.min_time_between_squad_shots_upper_bound);
+            this.groupBox2.Controls.Add(this.min_time_between_squad_shots_upper_boundFrame);
             this.groupBox2.Location = new System.Drawing.Point(231, 12);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(213, 72);
@@ -284,8 +320,24 @@
             // 
             this.groupBox3.Controls.Add(this.label10);
             this.groupBox3.Controls.Add(this.label9);
-            this.groupBox3.Controls.Add(this.min_time_suspicious_reaction_loop);
-            this.groupBox3.Controls.Add(this.max_time_suspicious_reaction_loop);
+            // min_time_suspicious_reaction_loopFrame
+            this.min_time_suspicious_reaction_loopFrame.Name = "min_time_suspicious_reaction_loopFrame";
+            this.min_time_suspicious_reaction_loopFrame.Location = new System.Drawing.Point(14, 36);
+            this.min_time_suspicious_reaction_loopFrame.Size = new System.Drawing.Size(49, 24);
+            this.min_time_suspicious_reaction_loopFrame.TabIndex = 362;
+            this.min_time_suspicious_reaction_loop.Size = new System.Drawing.Size(49, 20);
+            this.min_time_suspicious_reaction_loop.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.min_time_suspicious_reaction_loopFrame.Controls.Add(this.min_time_suspicious_reaction_loop);
+            this.groupBox3.Controls.Add(this.min_time_suspicious_reaction_loopFrame);
+            // max_time_suspicious_reaction_loopFrame
+            this.max_time_suspicious_reaction_loopFrame.Name = "max_time_suspicious_reaction_loopFrame";
+            this.max_time_suspicious_reaction_loopFrame.Location = new System.Drawing.Point(151, 36);
+            this.max_time_suspicious_reaction_loopFrame.Size = new System.Drawing.Size(49, 24);
+            this.max_time_suspicious_reaction_loopFrame.TabIndex = 363;
+            this.max_time_suspicious_reaction_loop.Size = new System.Drawing.Size(49, 20);
+            this.max_time_suspicious_reaction_loop.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_time_suspicious_reaction_loopFrame.Controls.Add(this.max_time_suspicious_reaction_loop);
+            this.groupBox3.Controls.Add(this.max_time_suspicious_reaction_loopFrame);
             this.groupBox3.Location = new System.Drawing.Point(12, 12);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(213, 72);
@@ -295,15 +347,39 @@
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.glowPower);
+            // glowPowerFrame
+            this.glowPowerFrame.Name = "glowPowerFrame";
+            this.glowPowerFrame.Location = new System.Drawing.Point(13, 212);
+            this.glowPowerFrame.Size = new System.Drawing.Size(187, 24);
+            this.glowPowerFrame.TabIndex = 366;
+            this.glowPower.Size = new System.Drawing.Size(187, 20);
+            this.glowPower.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.glowPowerFrame.Controls.Add(this.glowPower);
+            this.groupBox4.Controls.Add(this.glowPowerFrame);
             this.groupBox4.Controls.Add(this.label6);
-            this.groupBox4.Controls.Add(this.glowRate);
+            // glowRateFrame
+            this.glowRateFrame.Name = "glowRateFrame";
+            this.glowRateFrame.Location = new System.Drawing.Point(13, 173);
+            this.glowRateFrame.Size = new System.Drawing.Size(187, 24);
+            this.glowRateFrame.TabIndex = 364;
+            this.glowRate.Size = new System.Drawing.Size(187, 20);
+            this.glowRate.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.glowRateFrame.Controls.Add(this.glowRate);
+            this.groupBox4.Controls.Add(this.glowRateFrame);
             this.groupBox4.Controls.Add(this.label4);
             this.groupBox4.Controls.Add(this.colourAlpha);
             this.groupBox4.Controls.Add(this.setGlowColour);
             this.groupBox4.Controls.Add(this.label1);
             this.groupBox4.Controls.Add(this.glowColour);
-            this.groupBox4.Controls.Add(this.interaction_distance_threshold);
+            // interaction_distance_thresholdFrame
+            this.interaction_distance_thresholdFrame.Name = "interaction_distance_thresholdFrame";
+            this.interaction_distance_thresholdFrame.Location = new System.Drawing.Point(13, 35);
+            this.interaction_distance_thresholdFrame.Size = new System.Drawing.Size(187, 24);
+            this.interaction_distance_thresholdFrame.TabIndex = 359;
+            this.interaction_distance_threshold.Size = new System.Drawing.Size(187, 20);
+            this.interaction_distance_threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.interaction_distance_thresholdFrame.Controls.Add(this.interaction_distance_threshold);
+            this.groupBox4.Controls.Add(this.interaction_distance_thresholdFrame);
             this.groupBox4.Controls.Add(this.label34);
             this.groupBox4.Location = new System.Drawing.Point(12, 90);
             this.groupBox4.Name = "groupBox4";
@@ -350,28 +426,22 @@
             // glowRate
             // 
             this.glowRate.DecimalPlaces = 5;
-            this.glowRate.Location = new System.Drawing.Point(13, 175);
             this.glowRate.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.glowRate.Name = "glowRate";
-            this.glowRate.Size = new System.Drawing.Size(187, 20);
-            this.glowRate.TabIndex = 364;
             // 
             // glowPower
             // 
             this.glowPower.DecimalPlaces = 5;
-            this.glowPower.Location = new System.Drawing.Point(13, 214);
             this.glowPower.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.glowPower.Name = "glowPower";
-            this.glowPower.Size = new System.Drawing.Size(187, 20);
-            this.glowPower.TabIndex = 366;
             // 
             // label6
             // 
@@ -434,11 +504,41 @@
             ((System.ComponentModel.ISupportInitialize)(this.glowRate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.glowPower)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.colourAlpha)).EndInit();
+            this.interaction_distance_thresholdFrame.ResumeLayout(false);
+            this.interaction_distance_thresholdFrame.PerformLayout();
+            this.min_time_between_squad_shots_lower_boundFrame.ResumeLayout(false);
+            this.min_time_between_squad_shots_lower_boundFrame.PerformLayout();
+            this.min_time_between_squad_shots_upper_boundFrame.ResumeLayout(false);
+            this.min_time_between_squad_shots_upper_boundFrame.PerformLayout();
+            this.max_time_suspicious_reaction_loopFrame.ResumeLayout(false);
+            this.max_time_suspicious_reaction_loopFrame.PerformLayout();
+            this.min_time_suspicious_reaction_loopFrame.ResumeLayout(false);
+            this.min_time_suspicious_reaction_loopFrame.PerformLayout();
+            this.stealth_light_meter_full_light_thresholdFrame.ResumeLayout(false);
+            this.stealth_light_meter_full_light_thresholdFrame.PerformLayout();
+            this.stealth_light_meter_full_dark_thresholdFrame.ResumeLayout(false);
+            this.stealth_light_meter_full_dark_thresholdFrame.PerformLayout();
+            this.stealth_light_meter_timeout_when_detectedFrame.ResumeLayout(false);
+            this.stealth_light_meter_timeout_when_detectedFrame.PerformLayout();
+            this.glowRateFrame.ResumeLayout(false);
+            this.glowRateFrame.PerformLayout();
+            this.glowPowerFrame.ResumeLayout(false);
+            this.glowPowerFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame interaction_distance_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame min_time_between_squad_shots_lower_boundFrame;
+        private OpenCAGE.Theming.OCInputFrame min_time_between_squad_shots_upper_boundFrame;
+        private OpenCAGE.Theming.OCInputFrame max_time_suspicious_reaction_loopFrame;
+        private OpenCAGE.Theming.OCInputFrame min_time_suspicious_reaction_loopFrame;
+        private OpenCAGE.Theming.OCInputFrame stealth_light_meter_full_light_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame stealth_light_meter_full_dark_thresholdFrame;
+        private OpenCAGE.Theming.OCInputFrame stealth_light_meter_timeout_when_detectedFrame;
+        private OpenCAGE.Theming.OCInputFrame glowRateFrame;
+        private OpenCAGE.Theming.OCInputFrame glowPowerFrame;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label2;
@@ -459,7 +559,7 @@
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.GroupBox groupBox4;
-        private System.Windows.Forms.Button setGlowColour;
+        private OpenCAGE.Theming.OCButton setGlowColour;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox glowColour;
         private System.Windows.Forms.NumericUpDown glowPower;

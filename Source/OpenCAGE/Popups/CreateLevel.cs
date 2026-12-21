@@ -18,7 +18,7 @@ namespace OpenCAGE
     /// from FRONTEND, the menu level nothing else edits), optionally port chosen composites (and the
     /// assets they use) from any number of existing levels into it, then open it.
     /// </summary>
-    public partial class CreateLevel : BaseWindow
+    public partial class CreateLevel : OpenCAGE.Popups.OCGalleryWindow
     {
         //New levels live directly under DATA/ENV, so their launch path is the name alone. The launcher takes 42
         //characters (PatchManager.MaxLaunchMapNameLength), but new levels keep the 32 they were built and tested at.
@@ -32,6 +32,7 @@ namespace OpenCAGE
         public CreateLevel() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/create-level/");
 
             //The launcher patches "Production/NAME" into a fixed byte run in the game executable, so a

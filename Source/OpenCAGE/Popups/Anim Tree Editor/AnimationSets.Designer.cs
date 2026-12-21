@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.animSetsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.animTreesFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.treeSearchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.animSets = new System.Windows.Forms.ListView();
             this.columnSets = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.animTrees = new System.Windows.Forms.ListView();
@@ -42,21 +45,20 @@
             this.splitContainer1.SuspendLayout();
             this.treesPanel.SuspendLayout();
             this.treeSearchHost.SuspendLayout();
+            this.animSetsFrame.SuspendLayout();
+            this.animTreesFrame.SuspendLayout();
+            this.treeSearchBoxFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // animSets
             // 
             this.animSets.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnSets});
-            this.animSets.Dock = System.Windows.Forms.DockStyle.Fill;
             this.animSets.FullRowSelect = true;
             this.animSets.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.animSets.HideSelection = false;
-            this.animSets.Location = new System.Drawing.Point(0, 0);
             this.animSets.MultiSelect = false;
             this.animSets.Name = "animSets";
-            this.animSets.Size = new System.Drawing.Size(408, 96);
-            this.animSets.TabIndex = 0;
             this.animSets.UseCompatibleStateImageBehavior = false;
             this.animSets.View = System.Windows.Forms.View.Details;
             this.animSets.SelectedIndexChanged += new System.EventHandler(this.animSets_SelectedIndexChanged);
@@ -70,15 +72,11 @@
             // 
             this.animTrees.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.columnTrees});
-            this.animTrees.Dock = System.Windows.Forms.DockStyle.Fill;
             this.animTrees.FullRowSelect = true;
             this.animTrees.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.animTrees.HideSelection = false;
-            this.animTrees.Location = new System.Drawing.Point(0, 26);
             this.animTrees.MultiSelect = false;
             this.animTrees.Name = "animTrees";
-            this.animTrees.Size = new System.Drawing.Size(408, 331);
-            this.animTrees.TabIndex = 1;
             this.animTrees.UseCompatibleStateImageBehavior = false;
             this.animTrees.View = System.Windows.Forms.View.Details;
             this.animTrees.SelectedIndexChanged += new System.EventHandler(this.animTrees_SelectedIndexChanged);
@@ -99,7 +97,17 @@
             // 
             // splitContainer1.Panel1
             // 
-            this.splitContainer1.Panel1.Controls.Add(this.animSets);
+            // animSetsFrame
+            this.animSetsFrame.Name = "animSetsFrame";
+            this.animSetsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.animSetsFrame.Location = new System.Drawing.Point(0, 0);
+            this.animSetsFrame.Size = new System.Drawing.Size(408, 96);
+            this.animSetsFrame.TabIndex = 0;
+            this.animSetsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.animSets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.animSets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.animSetsFrame.Controls.Add(this.animSets);
+            this.splitContainer1.Panel1.Controls.Add(this.animSetsFrame);
             // 
             // splitContainer1.Panel2
             // 
@@ -110,7 +118,17 @@
             // 
             // treesPanel
             // 
-            this.treesPanel.Controls.Add(this.animTrees);
+            // animTreesFrame
+            this.animTreesFrame.Name = "animTreesFrame";
+            this.animTreesFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.animTreesFrame.Location = new System.Drawing.Point(0, 26);
+            this.animTreesFrame.Size = new System.Drawing.Size(408, 331);
+            this.animTreesFrame.TabIndex = 1;
+            this.animTreesFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.animTrees.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.animTrees.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.animTreesFrame.Controls.Add(this.animTrees);
+            this.treesPanel.Controls.Add(this.animTreesFrame);
             this.treesPanel.Controls.Add(this.treeSearchHost);
             this.treesPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.treesPanel.Location = new System.Drawing.Point(0, 0);
@@ -120,7 +138,17 @@
             // 
             // treeSearchHost
             // 
-            this.treeSearchHost.Controls.Add(this.treeSearchBox);
+            // treeSearchBoxFrame
+            this.treeSearchBoxFrame.Name = "treeSearchBoxFrame";
+            this.treeSearchBoxFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.treeSearchBoxFrame.Location = new System.Drawing.Point(0, 0);
+            this.treeSearchBoxFrame.Size = new System.Drawing.Size(408, 20);
+            this.treeSearchBoxFrame.TabIndex = 0;
+            this.treeSearchBoxFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.treeSearchBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.treeSearchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.treeSearchBoxFrame.Controls.Add(this.treeSearchBox);
+            this.treeSearchHost.Controls.Add(this.treeSearchBoxFrame);
             this.treeSearchHost.Dock = System.Windows.Forms.DockStyle.Top;
             this.treeSearchHost.Location = new System.Drawing.Point(0, 0);
             this.treeSearchHost.Name = "treeSearchHost";
@@ -130,11 +158,7 @@
             // 
             // treeSearchBox
             // 
-            this.treeSearchBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.treeSearchBox.Location = new System.Drawing.Point(0, 0);
             this.treeSearchBox.Name = "treeSearchBox";
-            this.treeSearchBox.Size = new System.Drawing.Size(408, 20);
-            this.treeSearchBox.TabIndex = 0;
             this.treeSearchBox.TextChanged += new System.EventHandler(this.treeSearchBox_TextChanged);
             // 
             // AnimationSets
@@ -153,11 +177,20 @@
             this.treesPanel.ResumeLayout(false);
             this.treeSearchHost.ResumeLayout(false);
             this.treeSearchHost.PerformLayout();
+            this.animSetsFrame.ResumeLayout(false);
+            this.animSetsFrame.PerformLayout();
+            this.animTreesFrame.ResumeLayout(false);
+            this.animTreesFrame.PerformLayout();
+            this.treeSearchBoxFrame.ResumeLayout(false);
+            this.treeSearchBoxFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCInputFrame animSetsFrame;
+        private OpenCAGE.Theming.OCInputFrame animTreesFrame;
+        private OpenCAGE.Theming.OCInputFrame treeSearchBoxFrame;
 
         private System.Windows.Forms.ListView animSets;
         private System.Windows.Forms.ColumnHeader columnSets;

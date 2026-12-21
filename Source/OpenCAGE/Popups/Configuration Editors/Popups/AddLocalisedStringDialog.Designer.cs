@@ -17,10 +17,22 @@
 
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.comboMissionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textStringIdFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangCzechFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangEnglishFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangFrenchFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangGermanFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangItalianFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangPolishFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangPortugueseFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangRussianFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.textLangSpanishFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddLocalisedStringDialog));
             this.tableLayoutRoot = new System.Windows.Forms.TableLayoutPanel();
             this.labelMission = new System.Windows.Forms.Label();
-            this.comboMission = new System.Windows.Forms.ComboBox();
+            this.comboMission = new OpenCAGE.Theming.OCComboBox();
             this.labelStringId = new System.Windows.Forms.Label();
             this.textStringId = new System.Windows.Forms.TextBox();
             this.panelLangScroll = new System.Windows.Forms.Panel();
@@ -44,12 +56,23 @@
             this.labelLangSpanish = new System.Windows.Forms.Label();
             this.textLangSpanish = new System.Windows.Forms.TextBox();
             this.flowLayoutButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.buttonOK = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
+            this.buttonOK = new OpenCAGE.Theming.OCButton();
+            this.buttonCancel = new OpenCAGE.Theming.OCButton();
             this.tableLayoutRoot.SuspendLayout();
             this.panelLangScroll.SuspendLayout();
             this.tableLayoutLang.SuspendLayout();
             this.flowLayoutButtons.SuspendLayout();
+            this.comboMissionFrame.SuspendLayout();
+            this.textStringIdFrame.SuspendLayout();
+            this.textLangCzechFrame.SuspendLayout();
+            this.textLangEnglishFrame.SuspendLayout();
+            this.textLangFrenchFrame.SuspendLayout();
+            this.textLangGermanFrame.SuspendLayout();
+            this.textLangItalianFrame.SuspendLayout();
+            this.textLangPolishFrame.SuspendLayout();
+            this.textLangPortugueseFrame.SuspendLayout();
+            this.textLangRussianFrame.SuspendLayout();
+            this.textLangSpanishFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // tableLayoutRoot
@@ -58,9 +81,30 @@
             this.tableLayoutRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 118F));
             this.tableLayoutRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutRoot.Controls.Add(this.labelMission, 0, 0);
-            this.tableLayoutRoot.Controls.Add(this.comboMission, 1, 0);
+            // comboMissionFrame
+            this.comboMissionFrame.Name = "comboMissionFrame";
+            this.comboMissionFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.comboMissionFrame.Margin = new System.Windows.Forms.Padding(0, 4, 0, 6);
+            this.comboMissionFrame.Location = new System.Drawing.Point(128, 14);
+            this.comboMissionFrame.Size = new System.Drawing.Size(402, 21);
+            this.comboMissionFrame.TabIndex = 0;
+            this.comboMissionFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.comboMission.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.comboMissionFrame.Controls.Add(this.comboMission);
+            this.tableLayoutRoot.Controls.Add(this.comboMissionFrame, 1, 0);
             this.tableLayoutRoot.Controls.Add(this.labelStringId, 0, 1);
-            this.tableLayoutRoot.Controls.Add(this.textStringId, 1, 1);
+            // textStringIdFrame
+            this.textStringIdFrame.Name = "textStringIdFrame";
+            this.textStringIdFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textStringIdFrame.Margin = new System.Windows.Forms.Padding(0, 4, 0, 6);
+            this.textStringIdFrame.Location = new System.Drawing.Point(128, 45);
+            this.textStringIdFrame.Size = new System.Drawing.Size(402, 20);
+            this.textStringIdFrame.TabIndex = 1;
+            this.textStringIdFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textStringId.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textStringId.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textStringIdFrame.Controls.Add(this.textStringId);
+            this.tableLayoutRoot.Controls.Add(this.textStringIdFrame, 1, 1);
             this.tableLayoutRoot.Controls.Add(this.panelLangScroll, 0, 2);
             this.tableLayoutRoot.Controls.Add(this.flowLayoutButtons, 0, 3);
             this.tableLayoutRoot.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -88,14 +132,9 @@
             // 
             // comboMission
             // 
-            this.comboMission.Dock = System.Windows.Forms.DockStyle.Fill;
             this.comboMission.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboMission.FormattingEnabled = true;
-            this.comboMission.Location = new System.Drawing.Point(128, 14);
-            this.comboMission.Margin = new System.Windows.Forms.Padding(0, 4, 0, 6);
             this.comboMission.Name = "comboMission";
-            this.comboMission.Size = new System.Drawing.Size(402, 21);
-            this.comboMission.TabIndex = 0;
             // 
             // labelStringId
             // 
@@ -110,12 +149,7 @@
             // 
             // textStringId
             // 
-            this.textStringId.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textStringId.Location = new System.Drawing.Point(128, 45);
-            this.textStringId.Margin = new System.Windows.Forms.Padding(0, 4, 0, 6);
             this.textStringId.Name = "textStringId";
-            this.textStringId.Size = new System.Drawing.Size(402, 20);
-            this.textStringId.TabIndex = 1;
             // 
             // panelLangScroll
             // 
@@ -137,23 +171,122 @@
             this.tableLayoutLang.ColumnCount = 1;
             this.tableLayoutLang.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutLang.Controls.Add(this.labelLangCzech, 0, 0);
-            this.tableLayoutLang.Controls.Add(this.textLangCzech, 0, 1);
+            // textLangCzechFrame
+            this.textLangCzechFrame.Name = "textLangCzechFrame";
+            this.textLangCzechFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangCzechFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangCzechFrame.Location = new System.Drawing.Point(3, 23);
+            this.textLangCzechFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangCzechFrame.TabIndex = 2;
+            this.textLangCzechFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangCzech.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangCzech.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangCzechFrame.Controls.Add(this.textLangCzech);
+            this.tableLayoutLang.Controls.Add(this.textLangCzechFrame, 0, 1);
             this.tableLayoutLang.Controls.Add(this.labelLangEnglish, 0, 2);
-            this.tableLayoutLang.Controls.Add(this.textLangEnglish, 0, 3);
+            // textLangEnglishFrame
+            this.textLangEnglishFrame.Name = "textLangEnglishFrame";
+            this.textLangEnglishFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangEnglishFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangEnglishFrame.Location = new System.Drawing.Point(3, 118);
+            this.textLangEnglishFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangEnglishFrame.TabIndex = 3;
+            this.textLangEnglishFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangEnglish.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangEnglish.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangEnglishFrame.Controls.Add(this.textLangEnglish);
+            this.tableLayoutLang.Controls.Add(this.textLangEnglishFrame, 0, 3);
             this.tableLayoutLang.Controls.Add(this.labelLangFrench, 0, 4);
-            this.tableLayoutLang.Controls.Add(this.textLangFrench, 0, 5);
+            // textLangFrenchFrame
+            this.textLangFrenchFrame.Name = "textLangFrenchFrame";
+            this.textLangFrenchFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangFrenchFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangFrenchFrame.Location = new System.Drawing.Point(3, 213);
+            this.textLangFrenchFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangFrenchFrame.TabIndex = 4;
+            this.textLangFrenchFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangFrench.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangFrench.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangFrenchFrame.Controls.Add(this.textLangFrench);
+            this.tableLayoutLang.Controls.Add(this.textLangFrenchFrame, 0, 5);
             this.tableLayoutLang.Controls.Add(this.labelLangGerman, 0, 6);
-            this.tableLayoutLang.Controls.Add(this.textLangGerman, 0, 7);
+            // textLangGermanFrame
+            this.textLangGermanFrame.Name = "textLangGermanFrame";
+            this.textLangGermanFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangGermanFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangGermanFrame.Location = new System.Drawing.Point(3, 308);
+            this.textLangGermanFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangGermanFrame.TabIndex = 5;
+            this.textLangGermanFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangGerman.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangGerman.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangGermanFrame.Controls.Add(this.textLangGerman);
+            this.tableLayoutLang.Controls.Add(this.textLangGermanFrame, 0, 7);
             this.tableLayoutLang.Controls.Add(this.labelLangItalian, 0, 8);
-            this.tableLayoutLang.Controls.Add(this.textLangItalian, 0, 9);
+            // textLangItalianFrame
+            this.textLangItalianFrame.Name = "textLangItalianFrame";
+            this.textLangItalianFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangItalianFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangItalianFrame.Location = new System.Drawing.Point(3, 403);
+            this.textLangItalianFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangItalianFrame.TabIndex = 6;
+            this.textLangItalianFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangItalian.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangItalian.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangItalianFrame.Controls.Add(this.textLangItalian);
+            this.tableLayoutLang.Controls.Add(this.textLangItalianFrame, 0, 9);
             this.tableLayoutLang.Controls.Add(this.labelLangPolish, 0, 10);
-            this.tableLayoutLang.Controls.Add(this.textLangPolish, 0, 11);
+            // textLangPolishFrame
+            this.textLangPolishFrame.Name = "textLangPolishFrame";
+            this.textLangPolishFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangPolishFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangPolishFrame.Location = new System.Drawing.Point(3, 498);
+            this.textLangPolishFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangPolishFrame.TabIndex = 7;
+            this.textLangPolishFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangPolish.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangPolish.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangPolishFrame.Controls.Add(this.textLangPolish);
+            this.tableLayoutLang.Controls.Add(this.textLangPolishFrame, 0, 11);
             this.tableLayoutLang.Controls.Add(this.labelLangPortuguese, 0, 12);
-            this.tableLayoutLang.Controls.Add(this.textLangPortuguese, 0, 13);
+            // textLangPortugueseFrame
+            this.textLangPortugueseFrame.Name = "textLangPortugueseFrame";
+            this.textLangPortugueseFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangPortugueseFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangPortugueseFrame.Location = new System.Drawing.Point(3, 593);
+            this.textLangPortugueseFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangPortugueseFrame.TabIndex = 8;
+            this.textLangPortugueseFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangPortuguese.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangPortuguese.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangPortugueseFrame.Controls.Add(this.textLangPortuguese);
+            this.tableLayoutLang.Controls.Add(this.textLangPortugueseFrame, 0, 13);
             this.tableLayoutLang.Controls.Add(this.labelLangRussian, 0, 14);
-            this.tableLayoutLang.Controls.Add(this.textLangRussian, 0, 15);
+            // textLangRussianFrame
+            this.textLangRussianFrame.Name = "textLangRussianFrame";
+            this.textLangRussianFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangRussianFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangRussianFrame.Location = new System.Drawing.Point(3, 688);
+            this.textLangRussianFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangRussianFrame.TabIndex = 9;
+            this.textLangRussianFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangRussian.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangRussian.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangRussianFrame.Controls.Add(this.textLangRussian);
+            this.tableLayoutLang.Controls.Add(this.textLangRussianFrame, 0, 15);
             this.tableLayoutLang.Controls.Add(this.labelLangSpanish, 0, 16);
-            this.tableLayoutLang.Controls.Add(this.textLangSpanish, 0, 17);
+            // textLangSpanishFrame
+            this.textLangSpanishFrame.Name = "textLangSpanishFrame";
+            this.textLangSpanishFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangSpanishFrame.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
+            this.textLangSpanishFrame.Location = new System.Drawing.Point(3, 783);
+            this.textLangSpanishFrame.Size = new System.Drawing.Size(497, 66);
+            this.textLangSpanishFrame.TabIndex = 10;
+            this.textLangSpanishFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.textLangSpanish.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textLangSpanish.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textLangSpanishFrame.Controls.Add(this.textLangSpanish);
+            this.tableLayoutLang.Controls.Add(this.textLangSpanishFrame, 0, 17);
             this.tableLayoutLang.Dock = System.Windows.Forms.DockStyle.Top;
             this.tableLayoutLang.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutLang.Name = "tableLayoutLang";
@@ -191,14 +324,9 @@
             // 
             // textLangCzech
             // 
-            this.textLangCzech.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangCzech.Location = new System.Drawing.Point(3, 23);
-            this.textLangCzech.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangCzech.Multiline = true;
             this.textLangCzech.Name = "textLangCzech";
             this.textLangCzech.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangCzech.Size = new System.Drawing.Size(497, 66);
-            this.textLangCzech.TabIndex = 2;
             // 
             // labelLangEnglish
             // 
@@ -212,14 +340,9 @@
             // 
             // textLangEnglish
             // 
-            this.textLangEnglish.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangEnglish.Location = new System.Drawing.Point(3, 118);
-            this.textLangEnglish.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangEnglish.Multiline = true;
             this.textLangEnglish.Name = "textLangEnglish";
             this.textLangEnglish.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangEnglish.Size = new System.Drawing.Size(497, 66);
-            this.textLangEnglish.TabIndex = 3;
             // 
             // labelLangFrench
             // 
@@ -233,14 +356,9 @@
             // 
             // textLangFrench
             // 
-            this.textLangFrench.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangFrench.Location = new System.Drawing.Point(3, 213);
-            this.textLangFrench.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangFrench.Multiline = true;
             this.textLangFrench.Name = "textLangFrench";
             this.textLangFrench.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangFrench.Size = new System.Drawing.Size(497, 66);
-            this.textLangFrench.TabIndex = 4;
             // 
             // labelLangGerman
             // 
@@ -254,14 +372,9 @@
             // 
             // textLangGerman
             // 
-            this.textLangGerman.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangGerman.Location = new System.Drawing.Point(3, 308);
-            this.textLangGerman.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangGerman.Multiline = true;
             this.textLangGerman.Name = "textLangGerman";
             this.textLangGerman.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangGerman.Size = new System.Drawing.Size(497, 66);
-            this.textLangGerman.TabIndex = 5;
             // 
             // labelLangItalian
             // 
@@ -275,14 +388,9 @@
             // 
             // textLangItalian
             // 
-            this.textLangItalian.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangItalian.Location = new System.Drawing.Point(3, 403);
-            this.textLangItalian.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangItalian.Multiline = true;
             this.textLangItalian.Name = "textLangItalian";
             this.textLangItalian.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangItalian.Size = new System.Drawing.Size(497, 66);
-            this.textLangItalian.TabIndex = 6;
             // 
             // labelLangPolish
             // 
@@ -296,14 +404,9 @@
             // 
             // textLangPolish
             // 
-            this.textLangPolish.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangPolish.Location = new System.Drawing.Point(3, 498);
-            this.textLangPolish.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangPolish.Multiline = true;
             this.textLangPolish.Name = "textLangPolish";
             this.textLangPolish.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangPolish.Size = new System.Drawing.Size(497, 66);
-            this.textLangPolish.TabIndex = 7;
             // 
             // labelLangPortuguese
             // 
@@ -317,14 +420,9 @@
             // 
             // textLangPortuguese
             // 
-            this.textLangPortuguese.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangPortuguese.Location = new System.Drawing.Point(3, 593);
-            this.textLangPortuguese.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangPortuguese.Multiline = true;
             this.textLangPortuguese.Name = "textLangPortuguese";
             this.textLangPortuguese.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangPortuguese.Size = new System.Drawing.Size(497, 66);
-            this.textLangPortuguese.TabIndex = 8;
             // 
             // labelLangRussian
             // 
@@ -338,14 +436,9 @@
             // 
             // textLangRussian
             // 
-            this.textLangRussian.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangRussian.Location = new System.Drawing.Point(3, 688);
-            this.textLangRussian.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangRussian.Multiline = true;
             this.textLangRussian.Name = "textLangRussian";
             this.textLangRussian.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangRussian.Size = new System.Drawing.Size(497, 66);
-            this.textLangRussian.TabIndex = 9;
             // 
             // labelLangSpanish
             // 
@@ -359,14 +452,9 @@
             // 
             // textLangSpanish
             // 
-            this.textLangSpanish.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textLangSpanish.Location = new System.Drawing.Point(3, 783);
-            this.textLangSpanish.Margin = new System.Windows.Forms.Padding(3, 0, 3, 6);
             this.textLangSpanish.Multiline = true;
             this.textLangSpanish.Name = "textLangSpanish";
             this.textLangSpanish.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textLangSpanish.Size = new System.Drawing.Size(497, 66);
-            this.textLangSpanish.TabIndex = 10;
             // 
             // flowLayoutButtons
             // 
@@ -410,11 +498,19 @@
             // AddLocalisedStringDialog
             // 
             this.AcceptButton = this.buttonOK;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(540, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.buttonCancel;
-            this.ClientSize = new System.Drawing.Size(540, 520);
+            this.ClientSize = new System.Drawing.Size(540, 556);
             this.Controls.Add(this.tableLayoutRoot);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -432,15 +528,49 @@
             this.tableLayoutLang.PerformLayout();
             this.flowLayoutButtons.ResumeLayout(false);
             this.flowLayoutButtons.PerformLayout();
+            this.comboMissionFrame.ResumeLayout(false);
+            this.comboMissionFrame.PerformLayout();
+            this.textStringIdFrame.ResumeLayout(false);
+            this.textStringIdFrame.PerformLayout();
+            this.textLangCzechFrame.ResumeLayout(false);
+            this.textLangCzechFrame.PerformLayout();
+            this.textLangEnglishFrame.ResumeLayout(false);
+            this.textLangEnglishFrame.PerformLayout();
+            this.textLangFrenchFrame.ResumeLayout(false);
+            this.textLangFrenchFrame.PerformLayout();
+            this.textLangGermanFrame.ResumeLayout(false);
+            this.textLangGermanFrame.PerformLayout();
+            this.textLangItalianFrame.ResumeLayout(false);
+            this.textLangItalianFrame.PerformLayout();
+            this.textLangPolishFrame.ResumeLayout(false);
+            this.textLangPolishFrame.PerformLayout();
+            this.textLangPortugueseFrame.ResumeLayout(false);
+            this.textLangPortugueseFrame.PerformLayout();
+            this.textLangRussianFrame.ResumeLayout(false);
+            this.textLangRussianFrame.PerformLayout();
+            this.textLangSpanishFrame.ResumeLayout(false);
+            this.textLangSpanishFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame comboMissionFrame;
+        private OpenCAGE.Theming.OCInputFrame textStringIdFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangCzechFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangEnglishFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangFrenchFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangGermanFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangItalianFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangPolishFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangPortugueseFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangRussianFrame;
+        private OpenCAGE.Theming.OCInputFrame textLangSpanishFrame;
 
         private System.Windows.Forms.TableLayoutPanel tableLayoutRoot;
         private System.Windows.Forms.Label labelMission;
-        private System.Windows.Forms.ComboBox comboMission;
+        private OpenCAGE.Theming.OCComboBox comboMission;
         private System.Windows.Forms.Label labelStringId;
         private System.Windows.Forms.TextBox textStringId;
         private System.Windows.Forms.Panel panelLangScroll;
@@ -464,8 +594,8 @@
         private System.Windows.Forms.Label labelLangSpanish;
         private System.Windows.Forms.TextBox textLangSpanish;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutButtons;
-        private System.Windows.Forms.Button buttonOK;
-        private System.Windows.Forms.Button buttonCancel;
+        private OpenCAGE.Theming.OCButton buttonOK;
+        private OpenCAGE.Theming.OCButton buttonCancel;
     }
 }
 

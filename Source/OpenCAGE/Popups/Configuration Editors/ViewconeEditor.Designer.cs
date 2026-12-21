@@ -28,22 +28,25 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.viewconeSetsFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ViewconeEditor));
             this.label22 = new System.Windows.Forms.Label();
-            this.viewconeSets = new System.Windows.Forms.ComboBox();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.viewconeSets = new OpenCAGE.Theming.OCComboBox();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.viewCone1 = new ViewCone();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.liveStatus = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            this.viewconeSetsFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label22
             // 
             this.label22.AutoSize = true;
-            this.label22.Location = new System.Drawing.Point(288, 541);
+            this.label22.Location = new System.Drawing.Point(288, 577);
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(0, 13);
             this.label22.TabIndex = 411;
@@ -52,17 +55,14 @@
             // 
             this.viewconeSets.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.viewconeSets.FormattingEnabled = true;
-            this.viewconeSets.Location = new System.Drawing.Point(12, 13);
             this.viewconeSets.Name = "viewconeSets";
-            this.viewconeSets.Size = new System.Drawing.Size(446, 21);
-            this.viewconeSets.TabIndex = 409;
             this.viewconeSets.SelectedIndexChanged += new System.EventHandler(this.viewconeSets_SelectedIndexChanged);
             // 
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Location = new System.Drawing.Point(12, 40);
+            this.tabControl1.Location = new System.Drawing.Point(12, 76);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(449, 380);
@@ -97,20 +97,35 @@
             this.tabPage2.UseVisualStyleBackColor = true;            // 
             // liveStatus
             // 
-            this.liveStatus.Location = new System.Drawing.Point(12, 424);
+            this.liveStatus.Location = new System.Drawing.Point(12, 460);
             this.liveStatus.Name = "liveStatus";
             this.liveStatus.Size = new System.Drawing.Size(446, 39);
             this.liveStatus.TabIndex = 467;
             // 
             // ViewconeEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(468, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(468, 467);
+            this.ClientSize = new System.Drawing.Size(468, 503);
             this.Controls.Add(this.liveStatus);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.label22);
-            this.Controls.Add(this.viewconeSets);
+            // viewconeSetsFrame
+            this.viewconeSetsFrame.Name = "viewconeSetsFrame";
+            this.viewconeSetsFrame.Location = new System.Drawing.Point(12, 47);
+            this.viewconeSetsFrame.Size = new System.Drawing.Size(446, 25);
+            this.viewconeSetsFrame.TabIndex = 409;
+            this.viewconeSets.Size = new System.Drawing.Size(446, 21);
+            this.viewconeSetsFrame.Controls.Add(this.viewconeSets);
+            this.Controls.Add(this.viewconeSetsFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -120,15 +135,19 @@
             this.Load += new System.EventHandler(this.ViewconeEditor_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
+            this.viewconeSetsFrame.ResumeLayout(false);
+            this.viewconeSetsFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame viewconeSetsFrame;
         private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.ComboBox viewconeSets;
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCComboBox viewconeSets;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.Label liveStatus;

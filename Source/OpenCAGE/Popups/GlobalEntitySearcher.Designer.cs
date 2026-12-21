@@ -28,6 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.entityVariantFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.entityListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.nameSearchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.ListViewGroup listViewGroup1 = new System.Windows.Forms.ListViewGroup("Parameters", System.Windows.Forms.HorizontalAlignment.Left);
             System.Windows.Forms.ListViewGroup listViewGroup2 = new System.Windows.Forms.ListViewGroup("Functions", System.Windows.Forms.HorizontalAlignment.Left);
@@ -36,19 +40,22 @@
             System.Windows.Forms.ListViewGroup listViewGroup5 = new System.Windows.Forms.ListViewGroup("Aliases", System.Windows.Forms.HorizontalAlignment.Left);
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GlobalEntitySearcher));
             this.label = new System.Windows.Forms.Label();
-            this.jumpToEntity = new System.Windows.Forms.Button();
-            this.entityVariant = new System.Windows.Forms.ComboBox();
-            this.searchFunctionTypes = new System.Windows.Forms.Button();
+            this.jumpToEntity = new OpenCAGE.Theming.OCButton();
+            this.entityVariant = new OpenCAGE.Theming.OCComboBox();
+            this.searchFunctionTypes = new OpenCAGE.Theming.OCButton();
             this.entityList = new System.Windows.Forms.ListView();
             this.EntityName = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.EntityType = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.nameSearchBox = new System.Windows.Forms.TextBox();
+            this.entityVariantFrame.SuspendLayout();
+            this.entityListFrame.SuspendLayout();
+            this.nameSearchBoxFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // label
             // 
             this.label.AutoSize = true;
-            this.label.Location = new System.Drawing.Point(12, 15);
+            this.label.Location = new System.Drawing.Point(12, 51);
             this.label.Name = "label";
             this.label.Size = new System.Drawing.Size(111, 13);
             this.label.TabIndex = 148;
@@ -57,7 +64,7 @@
             // jumpToEntity
             // 
             this.jumpToEntity.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.jumpToEntity.Location = new System.Drawing.Point(602, 464);
+            this.jumpToEntity.Location = new System.Drawing.Point(602, 500);
             this.jumpToEntity.Name = "jumpToEntity";
             this.jumpToEntity.Size = new System.Drawing.Size(147, 23);
             this.jumpToEntity.TabIndex = 150;
@@ -67,20 +74,15 @@
             // 
             // entityVariant
             // 
-            this.entityVariant.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.entityVariant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.entityVariant.FormattingEnabled = true;
-            this.entityVariant.Location = new System.Drawing.Point(129, 12);
             this.entityVariant.Name = "entityVariant";
-            this.entityVariant.Size = new System.Drawing.Size(486, 21);
-            this.entityVariant.TabIndex = 151;
             this.entityVariant.SelectedIndexChanged += new System.EventHandler(this.entityVariant_SelectedIndexChanged);
             // 
             // searchFunctionTypes
             // 
             this.searchFunctionTypes.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchFunctionTypes.Location = new System.Drawing.Point(621, 11);
+            this.searchFunctionTypes.Location = new System.Drawing.Point(621, 47);
             this.searchFunctionTypes.Name = "searchFunctionTypes";
             this.searchFunctionTypes.Size = new System.Drawing.Size(128, 23);
             this.searchFunctionTypes.TabIndex = 153;
@@ -90,9 +92,6 @@
             // 
             // entityList
             // 
-            this.entityList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.entityList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.EntityName,
             this.EntityType});
@@ -115,11 +114,8 @@
             listViewGroup5});
             this.entityList.HideSelection = false;
             this.entityList.LabelWrap = false;
-            this.entityList.Location = new System.Drawing.Point(15, 40);
             this.entityList.MultiSelect = false;
             this.entityList.Name = "entityList";
-            this.entityList.Size = new System.Drawing.Size(734, 418);
-            this.entityList.TabIndex = 177;
             this.entityList.UseCompatibleStateImageBehavior = false;
             this.entityList.View = System.Windows.Forms.View.Details;
             // 
@@ -135,38 +131,82 @@
             // 
             // nameSearchBox
             // 
-            this.nameSearchBox.Location = new System.Drawing.Point(15, 12);
             this.nameSearchBox.Name = "nameSearchBox";
-            this.nameSearchBox.Size = new System.Drawing.Size(600, 20);
-            this.nameSearchBox.TabIndex = 178;
             this.nameSearchBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CreateEntityOnEnterKey);
             // 
             // GlobalEntitySearcher
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(761, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(761, 499);
-            this.Controls.Add(this.nameSearchBox);
-            this.Controls.Add(this.entityList);
+            this.ClientSize = new System.Drawing.Size(761, 535);
+            // nameSearchBoxFrame
+            this.nameSearchBoxFrame.Name = "nameSearchBoxFrame";
+            this.nameSearchBoxFrame.Location = new System.Drawing.Point(15, 48);
+            this.nameSearchBoxFrame.Size = new System.Drawing.Size(600, 20);
+            this.nameSearchBoxFrame.TabIndex = 178;
+            this.nameSearchBox.Size = new System.Drawing.Size(600, 20);
+            this.nameSearchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.nameSearchBoxFrame.Controls.Add(this.nameSearchBox);
+            this.Controls.Add(this.nameSearchBoxFrame);
+            // entityListFrame
+            this.entityListFrame.Name = "entityListFrame";
+            this.entityListFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entityListFrame.Location = new System.Drawing.Point(15, 76);
+            this.entityListFrame.Size = new System.Drawing.Size(734, 418);
+            this.entityListFrame.TabIndex = 177;
+            this.entityListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.entityList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entityList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entityListFrame.Controls.Add(this.entityList);
+            this.Controls.Add(this.entityListFrame);
             this.Controls.Add(this.searchFunctionTypes);
-            this.Controls.Add(this.entityVariant);
+            // entityVariantFrame
+            this.entityVariantFrame.Name = "entityVariantFrame";
+            this.entityVariantFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entityVariantFrame.Location = new System.Drawing.Point(129, 48);
+            this.entityVariantFrame.Size = new System.Drawing.Size(486, 21);
+            this.entityVariantFrame.TabIndex = 151;
+            this.entityVariant.Size = new System.Drawing.Size(486, 21);
+            this.entityVariantFrame.Controls.Add(this.entityVariant);
+            this.Controls.Add(this.entityVariantFrame);
             this.Controls.Add(this.jumpToEntity);
             this.Controls.Add(this.label);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "GlobalEntitySearcher";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Function Uses";
             this.Load += new System.EventHandler(this.GlobalEntitySearcher_Load);
+            this.entityVariantFrame.ResumeLayout(false);
+            this.entityVariantFrame.PerformLayout();
+            this.entityListFrame.ResumeLayout(false);
+            this.entityListFrame.PerformLayout();
+            this.nameSearchBoxFrame.ResumeLayout(false);
+            this.nameSearchBoxFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame entityVariantFrame;
+        private OpenCAGE.Theming.OCInputFrame entityListFrame;
+        private OpenCAGE.Theming.OCInputFrame nameSearchBoxFrame;
         private System.Windows.Forms.Label label;
-        private System.Windows.Forms.Button jumpToEntity;
-        private System.Windows.Forms.ComboBox entityVariant;
-        private System.Windows.Forms.Button searchFunctionTypes;
+        private OpenCAGE.Theming.OCButton jumpToEntity;
+        private OpenCAGE.Theming.OCComboBox entityVariant;
+        private OpenCAGE.Theming.OCButton searchFunctionTypes;
         private System.Windows.Forms.ListView entityList;
         private System.Windows.Forms.ColumnHeader EntityName;
         private System.Windows.Forms.ColumnHeader EntityType;

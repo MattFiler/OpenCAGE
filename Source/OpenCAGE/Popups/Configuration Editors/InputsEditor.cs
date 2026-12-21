@@ -21,7 +21,7 @@ namespace OpenCAGE.ConfigEditors
     /// The action names are fixed - the engine asks for them by name - so this edits bindings and adds or
     /// removes bindings for existing actions rather than inventing new ones.
     /// </summary>
-    public partial class InputsEditor : BaseWindow
+    public partial class InputsEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private const string ConfigFile = "/DATA/INPUT.XML";
         private static readonly string[] BindingKinds = { "button", "axis", "slider" };
@@ -42,6 +42,7 @@ namespace OpenCAGE.ConfigEditors
         public InputsEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/inputs/");
 
             string path = Singleton.PathToAI + ConfigFile;

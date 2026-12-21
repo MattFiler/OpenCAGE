@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.tabs = new System.Windows.Forms.TabControl();
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.tabs = new OpenCAGE.Theming.OCTabControl();
             this.skyTab = new System.Windows.Forms.TabPage();
             this._skySplit = new System.Windows.Forms.SplitContainer();
             this.skyOptions = new System.Windows.Forms.FlowLayoutPanel();
@@ -36,22 +37,22 @@
             this.pictureRow = new System.Windows.Forms.FlowLayoutPanel();
             this.pictureLabel = new System.Windows.Forms.Label();
             this._picture = new System.Windows.Forms.TextBox();
-            this._browse = new System.Windows.Forms.Button();
-            this._faces = new System.Windows.Forms.Button();
+            this._browse = new OpenCAGE.Theming.OCButton();
+            this._faces = new OpenCAGE.Theming.OCButton();
             this.layoutRow = new System.Windows.Forms.FlowLayoutPanel();
             this.layoutLabel = new System.Windows.Forms.Label();
-            this._layout = new System.Windows.Forms.ComboBox();
+            this._layout = new OpenCAGE.Theming.OCComboBox();
             this.widthLabel = new System.Windows.Forms.Label();
-            this._resolution = new System.Windows.Forms.ComboBox();
+            this._resolution = new OpenCAGE.Theming.OCComboBox();
             this.centreRow = new System.Windows.Forms.FlowLayoutPanel();
             this.centreLabel = new System.Windows.Forms.Label();
-            this._autoCentre = new System.Windows.Forms.CheckBox();
+            this._autoCentre = new OpenCAGE.Theming.OCCheckBox();
             this._cx = new System.Windows.Forms.NumericUpDown();
             this._cy = new System.Windows.Forms.NumericUpDown();
             this._cz = new System.Windows.Forms.NumericUpDown();
             this.radiusRow = new System.Windows.Forms.FlowLayoutPanel();
             this.radiusLabel = new System.Windows.Forms.Label();
-            this._autoRadius = new System.Windows.Forms.CheckBox();
+            this._autoRadius = new OpenCAGE.Theming.OCCheckBox();
             this._radius = new System.Windows.Forms.NumericUpDown();
             this.farPlaneNote = new System.Windows.Forms.Label();
             this.turnRow = new System.Windows.Forms.FlowLayoutPanel();
@@ -65,17 +66,17 @@
             this._tint = new System.Windows.Forms.Button();
             this.belowRow = new System.Windows.Forms.FlowLayoutPanel();
             this.belowLabel = new System.Windows.Forms.Label();
-            this._below = new System.Windows.Forms.ComboBox();
+            this._below = new OpenCAGE.Theming.OCComboBox();
             this.domeReflectionsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._domeReflections = new System.Windows.Forms.CheckBox();
+            this._domeReflections = new OpenCAGE.Theming.OCCheckBox();
             this.unlitRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._unlit = new System.Windows.Forms.CheckBox();
+            this._unlit = new OpenCAGE.Theming.OCCheckBox();
             this.removeFogRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._removeFog = new System.Windows.Forms.CheckBox();
+            this._removeFog = new OpenCAGE.Theming.OCCheckBox();
             this.domeButtonsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._check = new System.Windows.Forms.Button();
-            this._addDome = new System.Windows.Forms.Button();
-            this._removeDome = new System.Windows.Forms.Button();
+            this._check = new OpenCAGE.Theming.OCButton();
+            this._addDome = new OpenCAGE.Theming.OCButton();
+            this._removeDome = new OpenCAGE.Theming.OCButton();
             this._preview = new System.Windows.Forms.PictureBox();
             this._domeReport = new OpenCAGE.Popups.ToolReportView();
             this.lightTab = new System.Windows.Forms.TabPage();
@@ -87,7 +88,7 @@
             this.nameLabel = new System.Windows.Forms.Label();
             this._name = new System.Windows.Forms.TextBox();
             this.areaLabel = new System.Windows.Forms.Label();
-            this._area = new System.Windows.Forms.ComboBox();
+            this._area = new OpenCAGE.Theming.OCComboBox();
             this.boxRow = new System.Windows.Forms.FlowLayoutPanel();
             this.boxMinLabel = new System.Windows.Forms.Label();
             this._x0 = new System.Windows.Forms.NumericUpDown();
@@ -99,7 +100,7 @@
             this._z1 = new System.Windows.Forms.NumericUpDown();
             this.sunRow = new System.Windows.Forms.FlowLayoutPanel();
             this.sunLabel = new System.Windows.Forms.Label();
-            this._sunFromSky = new System.Windows.Forms.CheckBox();
+            this._sunFromSky = new OpenCAGE.Theming.OCCheckBox();
             this.azimuthLabel = new System.Windows.Forms.Label();
             this._azimuth = new System.Windows.Forms.NumericUpDown();
             this.elevationLabel = new System.Windows.Forms.Label();
@@ -107,16 +108,16 @@
             this.sunColourRow = new System.Windows.Forms.FlowLayoutPanel();
             this.sunColourSpacer = new System.Windows.Forms.Label();
             this._sunColour = new System.Windows.Forms.Button();
-            this._sunColourFromSky = new System.Windows.Forms.CheckBox();
+            this._sunColourFromSky = new OpenCAGE.Theming.OCCheckBox();
             this.sunIntensityLabel = new System.Windows.Forms.Label();
             this._sunIntensity = new System.Windows.Forms.NumericUpDown();
             this.sunModeRow = new System.Windows.Forms.FlowLayoutPanel();
             this.sunModeLabel = new System.Windows.Forms.Label();
-            this._sunMode = new System.Windows.Forms.ComboBox();
+            this._sunMode = new OpenCAGE.Theming.OCComboBox();
             this.skyFillRow = new System.Windows.Forms.FlowLayoutPanel();
             this.skyFillLabel = new System.Windows.Forms.Label();
             this._skyColour = new System.Windows.Forms.Button();
-            this._skyColourFromSky = new System.Windows.Forms.CheckBox();
+            this._skyColourFromSky = new OpenCAGE.Theming.OCCheckBox();
             this.skyIntensityLabel = new System.Windows.Forms.Label();
             this._skyIntensity = new System.Windows.Forms.NumericUpDown();
             this.fillRow = new System.Windows.Forms.FlowLayoutPanel();
@@ -133,11 +134,11 @@
             this._bounce = new System.Windows.Forms.NumericUpDown();
             this.bounceHint = new System.Windows.Forms.Label();
             this.lightReflectionsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._lightReflections = new System.Windows.Forms.CheckBox();
+            this._lightReflections = new OpenCAGE.Theming.OCCheckBox();
             this.lightButtonsRow = new System.Windows.Forms.FlowLayoutPanel();
-            this._plan = new System.Windows.Forms.Button();
-            this._applyLights = new System.Windows.Forms.Button();
-            this._removeLights = new System.Windows.Forms.Button();
+            this._plan = new OpenCAGE.Theming.OCButton();
+            this._applyLights = new OpenCAGE.Theming.OCButton();
+            this._removeLights = new OpenCAGE.Theming.OCButton();
             this.mapNote = new System.Windows.Forms.Label();
             this._map = new System.Windows.Forms.PictureBox();
             this._lightReport = new OpenCAGE.Popups.ToolReportView();
@@ -1821,12 +1822,20 @@
             //
             // SkyAndSunWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1104, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1104, 861);
+            this.ClientSize = new System.Drawing.Size(1104, 897);
             this.Controls.Add(this.tabs);
             this.Controls.Add(this._status);
-            this.MinimumSize = new System.Drawing.Size(820, 640);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(820, 645);
             this.Name = "SkyAndSunWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sky and Outdoor Lighting";
@@ -1922,8 +1931,9 @@
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
-        private System.Windows.Forms.TabControl tabs;
+        private OpenCAGE.Theming.OCTabControl tabs;
         private System.Windows.Forms.TabPage skyTab;
         private System.Windows.Forms.SplitContainer _skySplit;
         private System.Windows.Forms.FlowLayoutPanel skyOptions;
@@ -1931,22 +1941,22 @@
         private System.Windows.Forms.FlowLayoutPanel pictureRow;
         private System.Windows.Forms.Label pictureLabel;
         private System.Windows.Forms.TextBox _picture;
-        private System.Windows.Forms.Button _browse;
-        private System.Windows.Forms.Button _faces;
+        private OpenCAGE.Theming.OCButton _browse;
+        private OpenCAGE.Theming.OCButton _faces;
         private System.Windows.Forms.FlowLayoutPanel layoutRow;
         private System.Windows.Forms.Label layoutLabel;
-        private System.Windows.Forms.ComboBox _layout;
+        private OpenCAGE.Theming.OCComboBox _layout;
         private System.Windows.Forms.Label widthLabel;
-        private System.Windows.Forms.ComboBox _resolution;
+        private OpenCAGE.Theming.OCComboBox _resolution;
         private System.Windows.Forms.FlowLayoutPanel centreRow;
         private System.Windows.Forms.Label centreLabel;
-        private System.Windows.Forms.CheckBox _autoCentre;
+        private OpenCAGE.Theming.OCCheckBox _autoCentre;
         private System.Windows.Forms.NumericUpDown _cx;
         private System.Windows.Forms.NumericUpDown _cy;
         private System.Windows.Forms.NumericUpDown _cz;
         private System.Windows.Forms.FlowLayoutPanel radiusRow;
         private System.Windows.Forms.Label radiusLabel;
-        private System.Windows.Forms.CheckBox _autoRadius;
+        private OpenCAGE.Theming.OCCheckBox _autoRadius;
         private System.Windows.Forms.NumericUpDown _radius;
         private System.Windows.Forms.Label farPlaneNote;
         private System.Windows.Forms.FlowLayoutPanel turnRow;
@@ -1960,17 +1970,17 @@
         private System.Windows.Forms.Button _tint;
         private System.Windows.Forms.FlowLayoutPanel belowRow;
         private System.Windows.Forms.Label belowLabel;
-        private System.Windows.Forms.ComboBox _below;
+        private OpenCAGE.Theming.OCComboBox _below;
         private System.Windows.Forms.FlowLayoutPanel domeReflectionsRow;
-        private System.Windows.Forms.CheckBox _domeReflections;
+        private OpenCAGE.Theming.OCCheckBox _domeReflections;
         private System.Windows.Forms.FlowLayoutPanel unlitRow;
-        private System.Windows.Forms.CheckBox _unlit;
+        private OpenCAGE.Theming.OCCheckBox _unlit;
         private System.Windows.Forms.FlowLayoutPanel removeFogRow;
-        private System.Windows.Forms.CheckBox _removeFog;
+        private OpenCAGE.Theming.OCCheckBox _removeFog;
         private System.Windows.Forms.FlowLayoutPanel domeButtonsRow;
-        private System.Windows.Forms.Button _check;
-        private System.Windows.Forms.Button _addDome;
-        private System.Windows.Forms.Button _removeDome;
+        private OpenCAGE.Theming.OCButton _check;
+        private OpenCAGE.Theming.OCButton _addDome;
+        private OpenCAGE.Theming.OCButton _removeDome;
         private System.Windows.Forms.PictureBox _preview;
         private OpenCAGE.Popups.ToolReportView _domeReport;
         private System.Windows.Forms.TabPage lightTab;
@@ -1982,7 +1992,7 @@
         private System.Windows.Forms.Label nameLabel;
         private System.Windows.Forms.TextBox _name;
         private System.Windows.Forms.Label areaLabel;
-        private System.Windows.Forms.ComboBox _area;
+        private OpenCAGE.Theming.OCComboBox _area;
         private System.Windows.Forms.FlowLayoutPanel boxRow;
         private System.Windows.Forms.Label boxMinLabel;
         private System.Windows.Forms.NumericUpDown _x0;
@@ -1994,7 +2004,7 @@
         private System.Windows.Forms.NumericUpDown _z1;
         private System.Windows.Forms.FlowLayoutPanel sunRow;
         private System.Windows.Forms.Label sunLabel;
-        private System.Windows.Forms.CheckBox _sunFromSky;
+        private OpenCAGE.Theming.OCCheckBox _sunFromSky;
         private System.Windows.Forms.Label azimuthLabel;
         private System.Windows.Forms.NumericUpDown _azimuth;
         private System.Windows.Forms.Label elevationLabel;
@@ -2002,16 +2012,16 @@
         private System.Windows.Forms.FlowLayoutPanel sunColourRow;
         private System.Windows.Forms.Label sunColourSpacer;
         private System.Windows.Forms.Button _sunColour;
-        private System.Windows.Forms.CheckBox _sunColourFromSky;
+        private OpenCAGE.Theming.OCCheckBox _sunColourFromSky;
         private System.Windows.Forms.Label sunIntensityLabel;
         private System.Windows.Forms.NumericUpDown _sunIntensity;
         private System.Windows.Forms.FlowLayoutPanel sunModeRow;
         private System.Windows.Forms.Label sunModeLabel;
-        private System.Windows.Forms.ComboBox _sunMode;
+        private OpenCAGE.Theming.OCComboBox _sunMode;
         private System.Windows.Forms.FlowLayoutPanel skyFillRow;
         private System.Windows.Forms.Label skyFillLabel;
         private System.Windows.Forms.Button _skyColour;
-        private System.Windows.Forms.CheckBox _skyColourFromSky;
+        private OpenCAGE.Theming.OCCheckBox _skyColourFromSky;
         private System.Windows.Forms.Label skyIntensityLabel;
         private System.Windows.Forms.NumericUpDown _skyIntensity;
         private System.Windows.Forms.FlowLayoutPanel fillRow;
@@ -2028,11 +2038,11 @@
         private System.Windows.Forms.NumericUpDown _bounce;
         private System.Windows.Forms.Label bounceHint;
         private System.Windows.Forms.FlowLayoutPanel lightReflectionsRow;
-        private System.Windows.Forms.CheckBox _lightReflections;
+        private OpenCAGE.Theming.OCCheckBox _lightReflections;
         private System.Windows.Forms.FlowLayoutPanel lightButtonsRow;
-        private System.Windows.Forms.Button _plan;
-        private System.Windows.Forms.Button _applyLights;
-        private System.Windows.Forms.Button _removeLights;
+        private OpenCAGE.Theming.OCButton _plan;
+        private OpenCAGE.Theming.OCButton _applyLights;
+        private OpenCAGE.Theming.OCButton _removeLights;
         private System.Windows.Forms.Label mapNote;
         private System.Windows.Forms.PictureBox _map;
         private OpenCAGE.Popups.ToolReportView _lightReport;

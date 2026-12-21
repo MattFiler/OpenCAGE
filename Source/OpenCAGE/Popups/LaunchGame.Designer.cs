@@ -28,48 +28,61 @@ namespace OpenCAGE
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.levelListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.debugMenuKeyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.hotReloadKeyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.capFpsRateFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.unlockMouseKeyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.possessKeyFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LaunchGame));
-            this.OpenGame = new System.Windows.Forms.Button();
+            this.OpenGame = new OpenCAGE.Theming.OCButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.loadToLevel = new System.Windows.Forms.CheckBox();
-            this.levelList = new System.Windows.Forms.ComboBox();
-            this.enableDebugMenu = new System.Windows.Forms.CheckBox();
-            this.debugMenuKey = new System.Windows.Forms.ComboBox();
-            this.dontWriteSaves = new System.Windows.Forms.CheckBox();
-            this.enableDebugEntities = new System.Windows.Forms.CheckBox();
-            this.enableHotReload = new System.Windows.Forms.CheckBox();
-            this.hotReloadKey = new System.Windows.Forms.ComboBox();
-            this.enableLiveLink = new System.Windows.Forms.CheckBox();
-            this.enableErrorLog = new System.Windows.Forms.CheckBox();
-            this.renderConstantAmbient = new System.Windows.Forms.CheckBox();
-            this.disableUI = new System.Windows.Forms.CheckBox();
-            this.patchCurrentGen = new System.Windows.Forms.CheckBox();
-            this.allowLargerAnimMemory = new System.Windows.Forms.CheckBox();
-            this.enableCapFps = new System.Windows.Forms.CheckBox();
-            this.capFpsRate = new System.Windows.Forms.ComboBox();
-            this.enableUnlockMouse = new System.Windows.Forms.CheckBox();
-            this.unlockMouseKey = new System.Windows.Forms.ComboBox();
-            this.enablePossess = new System.Windows.Forms.CheckBox();
-            this.possessKey = new System.Windows.Forms.ComboBox();
-            this.debugCheckpoints = new System.Windows.Forms.CheckBox();
-            this.levelSelect = new System.Windows.Forms.CheckBox();
-            this.quitToMenuOnDeath = new System.Windows.Forms.CheckBox();
-            this.debugLoadingScreen = new System.Windows.Forms.CheckBox();
+            this.loadToLevel = new OpenCAGE.Theming.OCCheckBox();
+            this.levelList = new OpenCAGE.Theming.OCComboBox();
+            this.enableDebugMenu = new OpenCAGE.Theming.OCCheckBox();
+            this.debugMenuKey = new OpenCAGE.Theming.OCComboBox();
+            this.dontWriteSaves = new OpenCAGE.Theming.OCCheckBox();
+            this.enableDebugEntities = new OpenCAGE.Theming.OCCheckBox();
+            this.enableHotReload = new OpenCAGE.Theming.OCCheckBox();
+            this.hotReloadKey = new OpenCAGE.Theming.OCComboBox();
+            this.enableLiveLink = new OpenCAGE.Theming.OCCheckBox();
+            this.enableErrorLog = new OpenCAGE.Theming.OCCheckBox();
+            this.renderConstantAmbient = new OpenCAGE.Theming.OCCheckBox();
+            this.disableUI = new OpenCAGE.Theming.OCCheckBox();
+            this.patchCurrentGen = new OpenCAGE.Theming.OCCheckBox();
+            this.allowLargerAnimMemory = new OpenCAGE.Theming.OCCheckBox();
+            this.enableCapFps = new OpenCAGE.Theming.OCCheckBox();
+            this.capFpsRate = new OpenCAGE.Theming.OCComboBox();
+            this.enableUnlockMouse = new OpenCAGE.Theming.OCCheckBox();
+            this.unlockMouseKey = new OpenCAGE.Theming.OCComboBox();
+            this.enablePossess = new OpenCAGE.Theming.OCCheckBox();
+            this.possessKey = new OpenCAGE.Theming.OCComboBox();
+            this.debugCheckpoints = new OpenCAGE.Theming.OCCheckBox();
+            this.levelSelect = new OpenCAGE.Theming.OCCheckBox();
+            this.quitToMenuOnDeath = new OpenCAGE.Theming.OCCheckBox();
+            this.debugLoadingScreen = new OpenCAGE.Theming.OCCheckBox();
             this.debugToolsGroup = new System.Windows.Forms.GroupBox();
             this.gameOptionsGroup = new System.Windows.Forms.GroupBox();
             this.uiTweaksGroup = new System.Windows.Forms.GroupBox();
             this.debugToolsGroup.SuspendLayout();
             this.gameOptionsGroup.SuspendLayout();
             this.uiTweaksGroup.SuspendLayout();
+            this.levelListFrame.SuspendLayout();
+            this.debugMenuKeyFrame.SuspendLayout();
+            this.hotReloadKeyFrame.SuspendLayout();
+            this.capFpsRateFrame.SuspendLayout();
+            this.unlockMouseKeyFrame.SuspendLayout();
+            this.possessKeyFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // OpenGame
             //
-            this.OpenGame.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.OpenGame.Location = new System.Drawing.Point(12, 337);
+            this.OpenGame.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.OpenGame.Location = new System.Drawing.Point(14, 468);
             this.OpenGame.Name = "OpenGame";
-            this.OpenGame.Size = new System.Drawing.Size(436, 40);
+            this.OpenGame.Size = new System.Drawing.Size(440, 42);
             this.OpenGame.TabIndex = 5;
             this.OpenGame.Text = "Start Alien: Isolation";
             this.toolTip1.SetToolTip(this.OpenGame, "Start the game with the options above. It loads levels as they are saved on disk: unsaved changes are offere" +
@@ -83,7 +96,7 @@ namespace OpenCAGE
             // loadToLevel
             //
             this.loadToLevel.AutoSize = true;
-            this.loadToLevel.Location = new System.Drawing.Point(12, 14);
+            this.loadToLevel.Location = new System.Drawing.Point(14, 54);
             this.loadToLevel.Name = "loadToLevel";
             this.loadToLevel.Size = new System.Drawing.Size(110, 17);
             this.loadToLevel.TabIndex = 0;
@@ -98,10 +111,7 @@ namespace OpenCAGE
             this.levelList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.levelList.Enabled = false;
             this.levelList.FormattingEnabled = true;
-            this.levelList.Location = new System.Drawing.Point(126, 12);
             this.levelList.Name = "levelList";
-            this.levelList.Size = new System.Drawing.Size(322, 21);
-            this.levelList.TabIndex = 1;
             this.toolTip1.SetToolTip(this.levelList, "The level the game boots straight into.");
             this.levelList.SelectedIndexChanged += new System.EventHandler(this.levelList_SelectedIndexChanged);
             //
@@ -109,7 +119,7 @@ namespace OpenCAGE
             //
             this.enableDebugMenu.AutoSize = true;
             this.enableDebugMenu.Enabled = false;
-            this.enableDebugMenu.Location = new System.Drawing.Point(10, 19);
+            this.enableDebugMenu.Location = new System.Drawing.Point(12, 26);
             this.enableDebugMenu.Name = "enableDebugMenu";
             this.enableDebugMenu.Size = new System.Drawing.Size(88, 17);
             this.enableDebugMenu.TabIndex = 0;
@@ -127,10 +137,7 @@ namespace OpenCAGE
             this.debugMenuKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.debugMenuKey.Enabled = false;
             this.debugMenuKey.FormattingEnabled = true;
-            this.debugMenuKey.Location = new System.Drawing.Point(102, 17);
             this.debugMenuKey.Name = "debugMenuKey";
-            this.debugMenuKey.Size = new System.Drawing.Size(86, 21);
-            this.debugMenuKey.TabIndex = 1;
             this.toolTip1.SetToolTip(this.debugMenuKey, "The key that opens and closes the in-game debug menu.");
             this.debugMenuKey.SelectedIndexChanged += new System.EventHandler(this.debugMenuKey_SelectedIndexChanged);
             //
@@ -138,7 +145,7 @@ namespace OpenCAGE
             //
             this.dontWriteSaves.AutoSize = true;
             this.dontWriteSaves.Enabled = false;
-            this.dontWriteSaves.Location = new System.Drawing.Point(26, 42);
+            this.dontWriteSaves.Location = new System.Drawing.Point(28, 55);
             this.dontWriteSaves.Name = "dontWriteSaves";
             this.dontWriteSaves.Size = new System.Drawing.Size(109, 17);
             this.dontWriteSaves.TabIndex = 2;
@@ -153,7 +160,7 @@ namespace OpenCAGE
             //
             this.enableDebugEntities.AutoSize = true;
             this.enableDebugEntities.Enabled = false;
-            this.enableDebugEntities.Location = new System.Drawing.Point(236, 19);
+            this.enableDebugEntities.Location = new System.Drawing.Point(238, 26);
             this.enableDebugEntities.Name = "enableDebugEntities";
             this.enableDebugEntities.Size = new System.Drawing.Size(96, 17);
             this.enableDebugEntities.TabIndex = 5;
@@ -169,7 +176,7 @@ namespace OpenCAGE
             //
             this.enableHotReload.AutoSize = true;
             this.enableHotReload.Enabled = false;
-            this.enableHotReload.Location = new System.Drawing.Point(10, 65);
+            this.enableHotReload.Location = new System.Drawing.Point(12, 85);
             this.enableHotReload.Name = "enableHotReload";
             this.enableHotReload.Size = new System.Drawing.Size(75, 17);
             this.enableHotReload.TabIndex = 3;
@@ -183,10 +190,7 @@ namespace OpenCAGE
             this.hotReloadKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.hotReloadKey.Enabled = false;
             this.hotReloadKey.FormattingEnabled = true;
-            this.hotReloadKey.Location = new System.Drawing.Point(102, 63);
             this.hotReloadKey.Name = "hotReloadKey";
-            this.hotReloadKey.Size = new System.Drawing.Size(86, 21);
-            this.hotReloadKey.TabIndex = 4;
             this.toolTip1.SetToolTip(this.hotReloadKey, "The key that reloads the current level.");
             this.hotReloadKey.SelectedIndexChanged += new System.EventHandler(this.hotReloadKey_SelectedIndexChanged);
             //
@@ -194,7 +198,7 @@ namespace OpenCAGE
             //
             this.enableLiveLink.AutoSize = true;
             this.enableLiveLink.Enabled = false;
-            this.enableLiveLink.Location = new System.Drawing.Point(236, 42);
+            this.enableLiveLink.Location = new System.Drawing.Point(238, 55);
             this.enableLiveLink.Name = "enableLiveLink";
             this.enableLiveLink.Size = new System.Drawing.Size(68, 17);
             this.enableLiveLink.TabIndex = 6;
@@ -210,7 +214,7 @@ namespace OpenCAGE
             //
             this.enableErrorLog.AutoSize = true;
             this.enableErrorLog.Enabled = false;
-            this.enableErrorLog.Location = new System.Drawing.Point(252, 65);
+            this.enableErrorLog.Location = new System.Drawing.Point(254, 85);
             this.enableErrorLog.Name = "enableErrorLog";
             this.enableErrorLog.Size = new System.Drawing.Size(68, 17);
             this.enableErrorLog.TabIndex = 7;
@@ -223,7 +227,7 @@ namespace OpenCAGE
             // renderConstantAmbient
             //
             this.renderConstantAmbient.AutoSize = true;
-            this.renderConstantAmbient.Location = new System.Drawing.Point(236, 19);
+            this.renderConstantAmbient.Location = new System.Drawing.Point(238, 26);
             this.renderConstantAmbient.Name = "renderConstantAmbient";
             this.renderConstantAmbient.Size = new System.Drawing.Size(151, 17);
             this.renderConstantAmbient.TabIndex = 6;
@@ -235,7 +239,7 @@ namespace OpenCAGE
             // disableUI
             //
             this.disableUI.AutoSize = true;
-            this.disableUI.Location = new System.Drawing.Point(236, 42);
+            this.disableUI.Location = new System.Drawing.Point(238, 58);
             this.disableUI.Name = "disableUI";
             this.disableUI.Size = new System.Drawing.Size(65, 17);
             this.disableUI.TabIndex = 7;
@@ -247,7 +251,7 @@ namespace OpenCAGE
             // patchCurrentGen
             //
             this.patchCurrentGen.AutoSize = true;
-            this.patchCurrentGen.Location = new System.Drawing.Point(236, 65);
+            this.patchCurrentGen.Location = new System.Drawing.Point(238, 90);
             this.patchCurrentGen.Name = "patchCurrentGen";
             this.patchCurrentGen.Size = new System.Drawing.Size(140, 17);
             this.patchCurrentGen.TabIndex = 8;
@@ -260,7 +264,7 @@ namespace OpenCAGE
             // allowLargerAnimMemory
             //
             this.allowLargerAnimMemory.AutoSize = true;
-            this.allowLargerAnimMemory.Location = new System.Drawing.Point(236, 88);
+            this.allowLargerAnimMemory.Location = new System.Drawing.Point(238, 120);
             this.allowLargerAnimMemory.Name = "allowLargerAnimMemory";
             this.allowLargerAnimMemory.Size = new System.Drawing.Size(174, 17);
             this.allowLargerAnimMemory.TabIndex = 9;
@@ -273,7 +277,7 @@ namespace OpenCAGE
             //
             this.enableCapFps.AutoSize = true;
             this.enableCapFps.Enabled = false;
-            this.enableCapFps.Location = new System.Drawing.Point(10, 19);
+            this.enableCapFps.Location = new System.Drawing.Point(12, 26);
             this.enableCapFps.Name = "enableCapFps";
             this.enableCapFps.Size = new System.Drawing.Size(69, 17);
             this.enableCapFps.TabIndex = 0;
@@ -288,10 +292,7 @@ namespace OpenCAGE
             this.capFpsRate.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.capFpsRate.Enabled = false;
             this.capFpsRate.FormattingEnabled = true;
-            this.capFpsRate.Location = new System.Drawing.Point(138, 17);
             this.capFpsRate.Name = "capFpsRate";
-            this.capFpsRate.Size = new System.Drawing.Size(86, 21);
-            this.capFpsRate.TabIndex = 1;
             this.toolTip1.SetToolTip(this.capFpsRate, "The most frames a second the game runs at.");
             this.capFpsRate.SelectedIndexChanged += new System.EventHandler(this.capFpsRate_SelectedIndexChanged);
             //
@@ -299,7 +300,7 @@ namespace OpenCAGE
             //
             this.enableUnlockMouse.AutoSize = true;
             this.enableUnlockMouse.Enabled = false;
-            this.enableUnlockMouse.Location = new System.Drawing.Point(10, 42);
+            this.enableUnlockMouse.Location = new System.Drawing.Point(12, 58);
             this.enableUnlockMouse.Name = "enableUnlockMouse";
             this.enableUnlockMouse.Size = new System.Drawing.Size(95, 17);
             this.enableUnlockMouse.TabIndex = 2;
@@ -315,10 +316,7 @@ namespace OpenCAGE
             this.unlockMouseKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.unlockMouseKey.Enabled = false;
             this.unlockMouseKey.FormattingEnabled = true;
-            this.unlockMouseKey.Location = new System.Drawing.Point(138, 40);
             this.unlockMouseKey.Name = "unlockMouseKey";
-            this.unlockMouseKey.Size = new System.Drawing.Size(86, 21);
-            this.unlockMouseKey.TabIndex = 3;
             this.toolTip1.SetToolTip(this.unlockMouseKey, "The key that gives the game the mouse to look around with, and frees the cursor again.");
             this.unlockMouseKey.SelectedIndexChanged += new System.EventHandler(this.unlockMouseKey_SelectedIndexChanged);
             //
@@ -326,7 +324,7 @@ namespace OpenCAGE
             //
             this.enablePossess.AutoSize = true;
             this.enablePossess.Enabled = false;
-            this.enablePossess.Location = new System.Drawing.Point(10, 65);
+            this.enablePossess.Location = new System.Drawing.Point(12, 90);
             this.enablePossess.Name = "enablePossess";
             this.enablePossess.Size = new System.Drawing.Size(122, 17);
             this.enablePossess.TabIndex = 4;
@@ -341,17 +339,14 @@ namespace OpenCAGE
             this.possessKey.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.possessKey.Enabled = false;
             this.possessKey.FormattingEnabled = true;
-            this.possessKey.Location = new System.Drawing.Point(138, 63);
             this.possessKey.Name = "possessKey";
-            this.possessKey.Size = new System.Drawing.Size(86, 21);
-            this.possessKey.TabIndex = 5;
             this.toolTip1.SetToolTip(this.possessKey, "The key that opens and closes the in-game menu of characters to possess.");
             this.possessKey.SelectedIndexChanged += new System.EventHandler(this.possessKey_SelectedIndexChanged);
             //
             // debugCheckpoints
             //
             this.debugCheckpoints.AutoSize = true;
-            this.debugCheckpoints.Location = new System.Drawing.Point(10, 19);
+            this.debugCheckpoints.Location = new System.Drawing.Point(12, 22);
             this.debugCheckpoints.Name = "debugCheckpoints";
             this.debugCheckpoints.Size = new System.Drawing.Size(196, 17);
             this.debugCheckpoints.TabIndex = 0;
@@ -364,7 +359,7 @@ namespace OpenCAGE
             // levelSelect
             //
             this.levelSelect.AutoSize = true;
-            this.levelSelect.Location = new System.Drawing.Point(236, 19);
+            this.levelSelect.Location = new System.Drawing.Point(238, 22);
             this.levelSelect.Name = "levelSelect";
             this.levelSelect.Size = new System.Drawing.Size(158, 17);
             this.levelSelect.TabIndex = 1;
@@ -377,7 +372,7 @@ namespace OpenCAGE
             // debugLoadingScreen
             //
             this.debugLoadingScreen.AutoSize = true;
-            this.debugLoadingScreen.Location = new System.Drawing.Point(10, 42);
+            this.debugLoadingScreen.Location = new System.Drawing.Point(12, 48);
             this.debugLoadingScreen.Name = "debugLoadingScreen";
             this.debugLoadingScreen.Size = new System.Drawing.Size(119, 17);
             this.debugLoadingScreen.TabIndex = 2;
@@ -389,7 +384,7 @@ namespace OpenCAGE
             // quitToMenuOnDeath
             //
             this.quitToMenuOnDeath.AutoSize = true;
-            this.quitToMenuOnDeath.Location = new System.Drawing.Point(236, 42);
+            this.quitToMenuOnDeath.Location = new System.Drawing.Point(238, 48);
             this.quitToMenuOnDeath.Name = "quitToMenuOnDeath";
             this.quitToMenuOnDeath.Size = new System.Drawing.Size(160, 17);
             this.quitToMenuOnDeath.TabIndex = 3;
@@ -401,16 +396,30 @@ namespace OpenCAGE
             // debugToolsGroup
             //
             this.debugToolsGroup.Controls.Add(this.enableDebugMenu);
-            this.debugToolsGroup.Controls.Add(this.debugMenuKey);
+            // debugMenuKeyFrame
+            this.debugMenuKeyFrame.Name = "debugMenuKeyFrame";
+            this.debugMenuKeyFrame.Location = new System.Drawing.Point(122, 20);
+            this.debugMenuKeyFrame.Size = new System.Drawing.Size(92, 28);
+            this.debugMenuKeyFrame.TabIndex = 1;
+            this.debugMenuKey.Size = new System.Drawing.Size(86, 21);
+            this.debugMenuKeyFrame.Controls.Add(this.debugMenuKey);
+            this.debugToolsGroup.Controls.Add(this.debugMenuKeyFrame);
             this.debugToolsGroup.Controls.Add(this.dontWriteSaves);
             this.debugToolsGroup.Controls.Add(this.enableDebugEntities);
             this.debugToolsGroup.Controls.Add(this.enableHotReload);
-            this.debugToolsGroup.Controls.Add(this.hotReloadKey);
+            // hotReloadKeyFrame
+            this.hotReloadKeyFrame.Name = "hotReloadKeyFrame";
+            this.hotReloadKeyFrame.Location = new System.Drawing.Point(122, 79);
+            this.hotReloadKeyFrame.Size = new System.Drawing.Size(92, 28);
+            this.hotReloadKeyFrame.TabIndex = 4;
+            this.hotReloadKey.Size = new System.Drawing.Size(86, 21);
+            this.hotReloadKeyFrame.Controls.Add(this.hotReloadKey);
+            this.debugToolsGroup.Controls.Add(this.hotReloadKeyFrame);
             this.debugToolsGroup.Controls.Add(this.enableLiveLink);
             this.debugToolsGroup.Controls.Add(this.enableErrorLog);
-            this.debugToolsGroup.Location = new System.Drawing.Point(12, 41);
+            this.debugToolsGroup.Location = new System.Drawing.Point(14, 88);
             this.debugToolsGroup.Name = "debugToolsGroup";
-            this.debugToolsGroup.Size = new System.Drawing.Size(436, 92);
+            this.debugToolsGroup.Size = new System.Drawing.Size(440, 118);
             this.debugToolsGroup.TabIndex = 2;
             this.debugToolsGroup.TabStop = false;
             this.debugToolsGroup.Text = "Debug tools";
@@ -422,14 +431,35 @@ namespace OpenCAGE
             this.gameOptionsGroup.Controls.Add(this.patchCurrentGen);
             this.gameOptionsGroup.Controls.Add(this.allowLargerAnimMemory);
             this.gameOptionsGroup.Controls.Add(this.enableCapFps);
-            this.gameOptionsGroup.Controls.Add(this.capFpsRate);
+            // capFpsRateFrame
+            this.capFpsRateFrame.Name = "capFpsRateFrame";
+            this.capFpsRateFrame.Location = new System.Drawing.Point(138, 20);
+            this.capFpsRateFrame.Size = new System.Drawing.Size(84, 28);
+            this.capFpsRateFrame.TabIndex = 1;
+            this.capFpsRate.Size = new System.Drawing.Size(78, 21);
+            this.capFpsRateFrame.Controls.Add(this.capFpsRate);
+            this.gameOptionsGroup.Controls.Add(this.capFpsRateFrame);
             this.gameOptionsGroup.Controls.Add(this.enableUnlockMouse);
-            this.gameOptionsGroup.Controls.Add(this.unlockMouseKey);
+            // unlockMouseKeyFrame
+            this.unlockMouseKeyFrame.Name = "unlockMouseKeyFrame";
+            this.unlockMouseKeyFrame.Location = new System.Drawing.Point(138, 52);
+            this.unlockMouseKeyFrame.Size = new System.Drawing.Size(84, 28);
+            this.unlockMouseKeyFrame.TabIndex = 3;
+            this.unlockMouseKey.Size = new System.Drawing.Size(78, 21);
+            this.unlockMouseKeyFrame.Controls.Add(this.unlockMouseKey);
+            this.gameOptionsGroup.Controls.Add(this.unlockMouseKeyFrame);
             this.gameOptionsGroup.Controls.Add(this.enablePossess);
-            this.gameOptionsGroup.Controls.Add(this.possessKey);
-            this.gameOptionsGroup.Location = new System.Drawing.Point(12, 139);
+            // possessKeyFrame
+            this.possessKeyFrame.Name = "possessKeyFrame";
+            this.possessKeyFrame.Location = new System.Drawing.Point(138, 84);
+            this.possessKeyFrame.Size = new System.Drawing.Size(84, 28);
+            this.possessKeyFrame.TabIndex = 5;
+            this.possessKey.Size = new System.Drawing.Size(78, 21);
+            this.possessKeyFrame.Controls.Add(this.possessKey);
+            this.gameOptionsGroup.Controls.Add(this.possessKeyFrame);
+            this.gameOptionsGroup.Location = new System.Drawing.Point(14, 218);
             this.gameOptionsGroup.Name = "gameOptionsGroup";
-            this.gameOptionsGroup.Size = new System.Drawing.Size(436, 115);
+            this.gameOptionsGroup.Size = new System.Drawing.Size(440, 148);
             this.gameOptionsGroup.TabIndex = 3;
             this.gameOptionsGroup.TabStop = false;
             this.gameOptionsGroup.Text = "Game options";
@@ -440,24 +470,39 @@ namespace OpenCAGE
             this.uiTweaksGroup.Controls.Add(this.levelSelect);
             this.uiTweaksGroup.Controls.Add(this.debugLoadingScreen);
             this.uiTweaksGroup.Controls.Add(this.quitToMenuOnDeath);
-            this.uiTweaksGroup.Location = new System.Drawing.Point(12, 260);
+            this.uiTweaksGroup.Location = new System.Drawing.Point(14, 378);
             this.uiTweaksGroup.Name = "uiTweaksGroup";
-            this.uiTweaksGroup.Size = new System.Drawing.Size(436, 69);
+            this.uiTweaksGroup.Size = new System.Drawing.Size(440, 78);
             this.uiTweaksGroup.TabIndex = 4;
             this.uiTweaksGroup.TabStop = false;
             this.uiTweaksGroup.Text = "UI tweaks";
             //
             // LaunchGame
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(468, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(460, 389);
+            this.ClientSize = new System.Drawing.Size(468, 524);
             this.Controls.Add(this.loadToLevel);
-            this.Controls.Add(this.levelList);
+            // levelListFrame
+            this.levelListFrame.Name = "levelListFrame";
+            this.levelListFrame.Location = new System.Drawing.Point(130, 48);
+            this.levelListFrame.Size = new System.Drawing.Size(324, 28);
+            this.levelListFrame.TabIndex = 1;
+            this.levelList.Size = new System.Drawing.Size(318, 21);
+            this.levelListFrame.Controls.Add(this.levelList);
+            this.Controls.Add(this.levelListFrame);
             this.Controls.Add(this.debugToolsGroup);
             this.Controls.Add(this.gameOptionsGroup);
             this.Controls.Add(this.uiTweaksGroup);
             this.Controls.Add(this.OpenGame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.HelpButton = true;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
@@ -473,40 +518,59 @@ namespace OpenCAGE
             this.gameOptionsGroup.PerformLayout();
             this.uiTweaksGroup.ResumeLayout(false);
             this.uiTweaksGroup.PerformLayout();
+            this.levelListFrame.ResumeLayout(false);
+            this.levelListFrame.PerformLayout();
+            this.debugMenuKeyFrame.ResumeLayout(false);
+            this.debugMenuKeyFrame.PerformLayout();
+            this.hotReloadKeyFrame.ResumeLayout(false);
+            this.hotReloadKeyFrame.PerformLayout();
+            this.capFpsRateFrame.ResumeLayout(false);
+            this.capFpsRateFrame.PerformLayout();
+            this.unlockMouseKeyFrame.ResumeLayout(false);
+            this.unlockMouseKeyFrame.PerformLayout();
+            this.possessKeyFrame.ResumeLayout(false);
+            this.possessKeyFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.Button OpenGame;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame levelListFrame;
+        private OpenCAGE.Theming.OCInputFrame debugMenuKeyFrame;
+        private OpenCAGE.Theming.OCInputFrame hotReloadKeyFrame;
+        private OpenCAGE.Theming.OCInputFrame capFpsRateFrame;
+        private OpenCAGE.Theming.OCInputFrame unlockMouseKeyFrame;
+        private OpenCAGE.Theming.OCInputFrame possessKeyFrame;
+        private OpenCAGE.Theming.OCButton OpenGame;
         private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.CheckBox loadToLevel;
-        private System.Windows.Forms.ComboBox levelList;
+        private OpenCAGE.Theming.OCCheckBox loadToLevel;
+        private OpenCAGE.Theming.OCComboBox levelList;
         private System.Windows.Forms.GroupBox debugToolsGroup;
-        private System.Windows.Forms.CheckBox enableDebugMenu;
-        private System.Windows.Forms.ComboBox debugMenuKey;
-        private System.Windows.Forms.CheckBox dontWriteSaves;
-        private System.Windows.Forms.CheckBox enableDebugEntities;
-        private System.Windows.Forms.CheckBox enableHotReload;
-        private System.Windows.Forms.ComboBox hotReloadKey;
-        private System.Windows.Forms.CheckBox enableLiveLink;
-        private System.Windows.Forms.CheckBox enableErrorLog;
+        private OpenCAGE.Theming.OCCheckBox enableDebugMenu;
+        private OpenCAGE.Theming.OCComboBox debugMenuKey;
+        private OpenCAGE.Theming.OCCheckBox dontWriteSaves;
+        private OpenCAGE.Theming.OCCheckBox enableDebugEntities;
+        private OpenCAGE.Theming.OCCheckBox enableHotReload;
+        private OpenCAGE.Theming.OCComboBox hotReloadKey;
+        private OpenCAGE.Theming.OCCheckBox enableLiveLink;
+        private OpenCAGE.Theming.OCCheckBox enableErrorLog;
         private System.Windows.Forms.GroupBox gameOptionsGroup;
-        private System.Windows.Forms.CheckBox renderConstantAmbient;
-        private System.Windows.Forms.CheckBox disableUI;
-        private System.Windows.Forms.CheckBox patchCurrentGen;
-        private System.Windows.Forms.CheckBox allowLargerAnimMemory;
-        private System.Windows.Forms.CheckBox enableCapFps;
-        private System.Windows.Forms.ComboBox capFpsRate;
-        private System.Windows.Forms.CheckBox enableUnlockMouse;
-        private System.Windows.Forms.ComboBox unlockMouseKey;
-        private System.Windows.Forms.CheckBox enablePossess;
-        private System.Windows.Forms.ComboBox possessKey;
+        private OpenCAGE.Theming.OCCheckBox renderConstantAmbient;
+        private OpenCAGE.Theming.OCCheckBox disableUI;
+        private OpenCAGE.Theming.OCCheckBox patchCurrentGen;
+        private OpenCAGE.Theming.OCCheckBox allowLargerAnimMemory;
+        private OpenCAGE.Theming.OCCheckBox enableCapFps;
+        private OpenCAGE.Theming.OCComboBox capFpsRate;
+        private OpenCAGE.Theming.OCCheckBox enableUnlockMouse;
+        private OpenCAGE.Theming.OCComboBox unlockMouseKey;
+        private OpenCAGE.Theming.OCCheckBox enablePossess;
+        private OpenCAGE.Theming.OCComboBox possessKey;
         private System.Windows.Forms.GroupBox uiTweaksGroup;
-        private System.Windows.Forms.CheckBox debugCheckpoints;
-        private System.Windows.Forms.CheckBox levelSelect;
-        private System.Windows.Forms.CheckBox quitToMenuOnDeath;
-        private System.Windows.Forms.CheckBox debugLoadingScreen;
+        private OpenCAGE.Theming.OCCheckBox debugCheckpoints;
+        private OpenCAGE.Theming.OCCheckBox levelSelect;
+        private OpenCAGE.Theming.OCCheckBox quitToMenuOnDeath;
+        private OpenCAGE.Theming.OCCheckBox debugLoadingScreen;
     }
 }

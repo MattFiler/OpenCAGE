@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class EditMaterialMapping : BaseWindow
+    public partial class EditMaterialMapping : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<MaterialMappings.MaterialMapping> OnMaterialMappingSelected;
 
@@ -23,6 +23,7 @@ namespace OpenCAGE
         public EditMaterialMapping(MaterialMappings.MaterialMapping currentMapping = null, bool showSelectBtn = true) : base(EditorOrPicker(showSelectBtn))
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/material-mapping-editor/");
             _currentMapping = currentMapping;
 

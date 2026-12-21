@@ -28,46 +28,54 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.assetSetListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.tertiaryColourListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.secondaryColourListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.primaryColourListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.decalListFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CharacterAssetEditor));
-            this.assetSetList = new System.Windows.Forms.ComboBox();
+            this.assetSetList = new OpenCAGE.Theming.OCComboBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.removeSelectedTertiary = new System.Windows.Forms.Button();
-            this.addNewTertiary = new System.Windows.Forms.Button();
+            this.removeSelectedTertiary = new OpenCAGE.Theming.OCButton();
+            this.addNewTertiary = new OpenCAGE.Theming.OCButton();
             this.tertiaryColourList = new System.Windows.Forms.ListView();
             this.tertiaryColourImageList = new System.Windows.Forms.ImageList(this.components);
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.removeSelectedSecondary = new System.Windows.Forms.Button();
+            this.removeSelectedSecondary = new OpenCAGE.Theming.OCButton();
             this.secondaryColourList = new System.Windows.Forms.ListView();
             this.secondaryColourImageList = new System.Windows.Forms.ImageList(this.components);
-            this.addNewSecondary = new System.Windows.Forms.Button();
+            this.addNewSecondary = new OpenCAGE.Theming.OCButton();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.removeSelectedPrimary = new System.Windows.Forms.Button();
+            this.removeSelectedPrimary = new OpenCAGE.Theming.OCButton();
             this.primaryColourList = new System.Windows.Forms.ListView();
             this.primaryColourImageList = new System.Windows.Forms.ImageList(this.components);
-            this.addNewPrimary = new System.Windows.Forms.Button();
+            this.addNewPrimary = new OpenCAGE.Theming.OCButton();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
-            this.removeSelectedDecal = new System.Windows.Forms.Button();
-            this.addNewDecal = new System.Windows.Forms.Button();
+            this.removeSelectedDecal = new OpenCAGE.Theming.OCButton();
+            this.addNewDecal = new OpenCAGE.Theming.OCButton();
             this.decalList = new System.Windows.Forms.ListView();
             this.decalImageList = new System.Windows.Forms.ImageList(this.components);
-            this.saveBtn = new System.Windows.Forms.Button();
+            this.saveBtn = new OpenCAGE.Theming.OCButton();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox4.SuspendLayout();
             this.groupBox5.SuspendLayout();
+            this.assetSetListFrame.SuspendLayout();
+            this.tertiaryColourListFrame.SuspendLayout();
+            this.secondaryColourListFrame.SuspendLayout();
+            this.primaryColourListFrame.SuspendLayout();
+            this.decalListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // assetSetList
             // 
             this.assetSetList.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.assetSetList.FormattingEnabled = true;
-            this.assetSetList.Location = new System.Drawing.Point(12, 12);
             this.assetSetList.Name = "assetSetList";
-            this.assetSetList.Size = new System.Drawing.Size(645, 21);
-            this.assetSetList.TabIndex = 0;
             this.assetSetList.SelectedIndexChanged += new System.EventHandler(this.assetSetList_SelectedIndexChanged);
             // 
             // groupBox1
@@ -76,7 +84,7 @@
             this.groupBox1.Controls.Add(this.groupBox2);
             this.groupBox1.Controls.Add(this.groupBox4);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(12, 39);
+            this.groupBox1.Location = new System.Drawing.Point(12, 75);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(232, 413);
             this.groupBox1.TabIndex = 1;
@@ -87,7 +95,16 @@
             // 
             this.groupBox3.Controls.Add(this.removeSelectedTertiary);
             this.groupBox3.Controls.Add(this.addNewTertiary);
-            this.groupBox3.Controls.Add(this.tertiaryColourList);
+            // tertiaryColourListFrame
+            this.tertiaryColourListFrame.Name = "tertiaryColourListFrame";
+            this.tertiaryColourListFrame.Location = new System.Drawing.Point(6, 19);
+            this.tertiaryColourListFrame.Size = new System.Drawing.Size(206, 73);
+            this.tertiaryColourListFrame.TabIndex = 10;
+            this.tertiaryColourListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.tertiaryColourList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tertiaryColourList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tertiaryColourListFrame.Controls.Add(this.tertiaryColourList);
+            this.groupBox3.Controls.Add(this.tertiaryColourListFrame);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox3.Location = new System.Drawing.Point(6, 278);
             this.groupBox3.Name = "groupBox3";
@@ -120,10 +137,7 @@
             // 
             this.tertiaryColourList.HideSelection = false;
             this.tertiaryColourList.LargeImageList = this.tertiaryColourImageList;
-            this.tertiaryColourList.Location = new System.Drawing.Point(6, 19);
             this.tertiaryColourList.Name = "tertiaryColourList";
-            this.tertiaryColourList.Size = new System.Drawing.Size(206, 73);
-            this.tertiaryColourList.TabIndex = 10;
             this.tertiaryColourList.UseCompatibleStateImageBehavior = false;
             // 
             // tertiaryColourImageList
@@ -135,7 +149,16 @@
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.removeSelectedSecondary);
-            this.groupBox2.Controls.Add(this.secondaryColourList);
+            // secondaryColourListFrame
+            this.secondaryColourListFrame.Name = "secondaryColourListFrame";
+            this.secondaryColourListFrame.Location = new System.Drawing.Point(6, 19);
+            this.secondaryColourListFrame.Size = new System.Drawing.Size(205, 73);
+            this.secondaryColourListFrame.TabIndex = 9;
+            this.secondaryColourListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.secondaryColourList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.secondaryColourList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.secondaryColourListFrame.Controls.Add(this.secondaryColourList);
+            this.groupBox2.Controls.Add(this.secondaryColourListFrame);
             this.groupBox2.Controls.Add(this.addNewSecondary);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(6, 147);
@@ -159,10 +182,7 @@
             // 
             this.secondaryColourList.HideSelection = false;
             this.secondaryColourList.LargeImageList = this.secondaryColourImageList;
-            this.secondaryColourList.Location = new System.Drawing.Point(6, 19);
             this.secondaryColourList.Name = "secondaryColourList";
-            this.secondaryColourList.Size = new System.Drawing.Size(205, 73);
-            this.secondaryColourList.TabIndex = 9;
             this.secondaryColourList.UseCompatibleStateImageBehavior = false;
             // 
             // secondaryColourImageList
@@ -184,7 +204,16 @@
             // groupBox4
             // 
             this.groupBox4.Controls.Add(this.removeSelectedPrimary);
-            this.groupBox4.Controls.Add(this.primaryColourList);
+            // primaryColourListFrame
+            this.primaryColourListFrame.Name = "primaryColourListFrame";
+            this.primaryColourListFrame.Location = new System.Drawing.Point(6, 19);
+            this.primaryColourListFrame.Size = new System.Drawing.Size(204, 73);
+            this.primaryColourListFrame.TabIndex = 8;
+            this.primaryColourListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.primaryColourList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.primaryColourList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.primaryColourListFrame.Controls.Add(this.primaryColourList);
+            this.groupBox4.Controls.Add(this.primaryColourListFrame);
             this.groupBox4.Controls.Add(this.addNewPrimary);
             this.groupBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox4.Location = new System.Drawing.Point(7, 16);
@@ -208,10 +237,7 @@
             // 
             this.primaryColourList.HideSelection = false;
             this.primaryColourList.LargeImageList = this.primaryColourImageList;
-            this.primaryColourList.Location = new System.Drawing.Point(6, 19);
             this.primaryColourList.Name = "primaryColourList";
-            this.primaryColourList.Size = new System.Drawing.Size(204, 73);
-            this.primaryColourList.TabIndex = 8;
             this.primaryColourList.UseCompatibleStateImageBehavior = false;
             // 
             // primaryColourImageList
@@ -234,9 +260,18 @@
             // 
             this.groupBox5.Controls.Add(this.removeSelectedDecal);
             this.groupBox5.Controls.Add(this.addNewDecal);
-            this.groupBox5.Controls.Add(this.decalList);
+            // decalListFrame
+            this.decalListFrame.Name = "decalListFrame";
+            this.decalListFrame.Location = new System.Drawing.Point(6, 19);
+            this.decalListFrame.Size = new System.Drawing.Size(395, 351);
+            this.decalListFrame.TabIndex = 0;
+            this.decalListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.decalList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.decalList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.decalListFrame.Controls.Add(this.decalList);
+            this.groupBox5.Controls.Add(this.decalListFrame);
             this.groupBox5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox5.Location = new System.Drawing.Point(250, 39);
+            this.groupBox5.Location = new System.Drawing.Point(250, 75);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Size = new System.Drawing.Size(407, 413);
             this.groupBox5.TabIndex = 4;
@@ -267,10 +302,7 @@
             // 
             this.decalList.HideSelection = false;
             this.decalList.LargeImageList = this.decalImageList;
-            this.decalList.Location = new System.Drawing.Point(6, 19);
             this.decalList.Name = "decalList";
-            this.decalList.Size = new System.Drawing.Size(395, 351);
-            this.decalList.TabIndex = 0;
             this.decalList.UseCompatibleStateImageBehavior = false;
             // 
             // decalImageList
@@ -281,7 +313,7 @@
             // 
             // saveBtn
             // 
-            this.saveBtn.Location = new System.Drawing.Point(521, 458);
+            this.saveBtn.Location = new System.Drawing.Point(521, 494);
             this.saveBtn.Name = "saveBtn";
             this.saveBtn.Size = new System.Drawing.Size(136, 33);
             this.saveBtn.TabIndex = 5;
@@ -291,13 +323,28 @@
             // 
             // CharacterAssetEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(669, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(669, 501);
+            this.ClientSize = new System.Drawing.Size(669, 537);
             this.Controls.Add(this.saveBtn);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.assetSetList);
+            // assetSetListFrame
+            this.assetSetListFrame.Name = "assetSetListFrame";
+            this.assetSetListFrame.Location = new System.Drawing.Point(12, 46);
+            this.assetSetListFrame.Size = new System.Drawing.Size(645, 25);
+            this.assetSetListFrame.TabIndex = 0;
+            this.assetSetList.Size = new System.Drawing.Size(645, 21);
+            this.assetSetListFrame.Controls.Add(this.assetSetList);
+            this.Controls.Add(this.assetSetListFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -309,20 +356,36 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox4.ResumeLayout(false);
             this.groupBox5.ResumeLayout(false);
+            this.assetSetListFrame.ResumeLayout(false);
+            this.assetSetListFrame.PerformLayout();
+            this.tertiaryColourListFrame.ResumeLayout(false);
+            this.tertiaryColourListFrame.PerformLayout();
+            this.secondaryColourListFrame.ResumeLayout(false);
+            this.secondaryColourListFrame.PerformLayout();
+            this.primaryColourListFrame.ResumeLayout(false);
+            this.primaryColourListFrame.PerformLayout();
+            this.decalListFrame.ResumeLayout(false);
+            this.decalListFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame assetSetListFrame;
+        private OpenCAGE.Theming.OCInputFrame tertiaryColourListFrame;
+        private OpenCAGE.Theming.OCInputFrame secondaryColourListFrame;
+        private OpenCAGE.Theming.OCInputFrame primaryColourListFrame;
+        private OpenCAGE.Theming.OCInputFrame decalListFrame;
 
-        private System.Windows.Forms.ComboBox assetSetList;
+        private OpenCAGE.Theming.OCComboBox assetSetList;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.GroupBox groupBox5;
-        private System.Windows.Forms.Button saveBtn;
+        private OpenCAGE.Theming.OCButton saveBtn;
         private System.Windows.Forms.ListView decalList;
-        private System.Windows.Forms.Button removeSelectedDecal;
-        private System.Windows.Forms.Button addNewDecal;
+        private OpenCAGE.Theming.OCButton removeSelectedDecal;
+        private OpenCAGE.Theming.OCButton addNewDecal;
         private System.Windows.Forms.ImageList decalImageList;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.GroupBox groupBox2;
@@ -332,11 +395,11 @@
         private System.Windows.Forms.ImageList tertiaryColourImageList;
         private System.Windows.Forms.ListView secondaryColourList;
         private System.Windows.Forms.ImageList secondaryColourImageList;
-        private System.Windows.Forms.Button removeSelectedPrimary;
-        private System.Windows.Forms.Button addNewPrimary;
-        private System.Windows.Forms.Button removeSelectedTertiary;
-        private System.Windows.Forms.Button addNewTertiary;
-        private System.Windows.Forms.Button removeSelectedSecondary;
-        private System.Windows.Forms.Button addNewSecondary;
+        private OpenCAGE.Theming.OCButton removeSelectedPrimary;
+        private OpenCAGE.Theming.OCButton addNewPrimary;
+        private OpenCAGE.Theming.OCButton removeSelectedTertiary;
+        private OpenCAGE.Theming.OCButton addNewTertiary;
+        private OpenCAGE.Theming.OCButton removeSelectedSecondary;
+        private OpenCAGE.Theming.OCButton addNewSecondary;
     }
 }

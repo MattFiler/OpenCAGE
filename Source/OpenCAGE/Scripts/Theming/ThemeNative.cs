@@ -63,6 +63,13 @@ namespace OpenCAGE.Theming
         //20 from Windows 11 and late Windows 10; 19 on the 20H1-era builds that shipped it as an experiment
         private const int DwmUseImmersiveDarkMode = 20;
         private const int DwmUseImmersiveDarkModeLegacy = 19;
+        //Windows 11 DWM attributes for rounded window corners and a 1px outer hairline border
+        private const int DwmWindowCornerPreference = 33;
+        private const int DwmBorderColor = 34;
+        private const int DwmWcpDefault = 0;
+        private const int DwmWcpDoNotRound = 1;
+        private const int DwmWcpRound = 2;
+        private const int DwmColorDefault = -1;
 
         private static SetPreferredAppModeDelegate _setPreferredAppMode;
         private static AllowDarkModeForAppDelegate _allowDarkModeForApp;
@@ -241,6 +248,76 @@ namespace OpenCAGE.Theming
                 SetWindowPos(handle, IntPtr.Zero, 0, 0, 0, 0,
                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
                 RedrawWindow(handle, IntPtr.Zero, IntPtr.Zero, RDW_FRAME | RDW_INVALIDATE | RDW_UPDATENOW);
+            }
+            catch { }
+        }
+
+        /// <summary>
+        /// Round a top-level window's corners and apply a thin 1px border colour through DWM (Windows 11+).
+        /// Returns true when DWM accepted both attributes; older Windows versions return false so custom-chrome
+        /// windows can fall back to client-side rounding and border painting.
+        /// </summary>
+        public static bool ApplyWindowFrame(IntPtr handle, Color borderColor, bool? round = null)
+        {
+            if (handle == IntPtr.Zero)
+                return false;
+
+            try
+            {
+                int corner = round.HasValue ? (round.Value ? DwmWcpRound : DwmWcpDoNotRound) : DwmWcpDefault;
+                int cornerResult = DwmSetWindowAttribute(handle, DwmWindowCornerPreference, ref corner, sizeof(int));
+
+                int color = SystemInformation.HighContrast
+                    ? DwmColorDefault
+                    : ColorTranslator.ToWin32(borderColor);
+                int borderResult = DwmSetWindowAttribute(handle, DwmBorderColor, ref color, sizeof(int));
+
+                return cornerResult == 0 && borderResult == 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static void SetWindowCornerRounded(IntPtr handle, bool rounded)
+        {
+            if (handle == IntPtr.Zero)
+                return;
+            try
+            {
+                int corner = rounded ? DwmWcpRound : DwmWcpDoNotRound;
+                DwmSetWindowAttribute(handle, DwmWindowCornerPreference, ref corner, sizeof(int));
+            }
+            catch { }
+        }
+
+        [DllImport("user32.dll")]
+        public static extern bool IsZoomed(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int index);
+
+        private const int SM_CXSIZEFRAME = 32;
+        private const int SM_CYSIZEFRAME = 33;
+        private const int SM_CXPADDEDBORDER = 92;
+
+        /// <summary>Thickness of the off-screen sizing frame Windows applies to a maximized WS_THICKFRAME window.</summary>
+        public static Size GetMaximizedFrameInset()
+        {
+            int pad = GetSystemMetrics(SM_CXPADDEDBORDER);
+            return new Size(GetSystemMetrics(SM_CXSIZEFRAME) + pad, GetSystemMetrics(SM_CYSIZEFRAME) + pad);
+        }
+
+        /// <summary>Trigger a WM_NCCALCSIZE pass without moving, resizing, repainting GDI frame, or activating.</summary>
+        public static void NotifyFrameChanged(IntPtr handle)
+        {
+            if (handle == IntPtr.Zero)
+                return;
+            try
+            {
+                SetWindowPos(handle, IntPtr.Zero, 0, 0, 0, 0,
+                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
             }
             catch { }
         }

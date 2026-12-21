@@ -16,6 +16,7 @@ namespace OpenCAGE.Theming
     public static class ThemeManager
     {
         private static readonly HashSet<Form> _themedForms = new HashSet<Form>();
+        private static readonly HashSet<Form> _framedForms = new HashSet<Form>();
         private static readonly List<DockPanel> _dockPanels = new List<DockPanel>();
         private static bool _initialised;
 
@@ -93,7 +94,7 @@ namespace OpenCAGE.Theming
 
             public bool PreFilterMessage(ref Message m)
             {
-                if (m.Msg != WM_PAINT || !IsDark)
+                if (m.Msg != WM_PAINT)
                     return false;
 
                 if (_settled.Contains(m.HWnd))
@@ -111,7 +112,10 @@ namespace OpenCAGE.Theming
                 if (form == null)
                     return false;
 
-                if (!_themedForms.Contains(form))
+                if (!_framedForms.Contains(form))
+                    ApplyFrameToForm(form);
+
+                if (IsDark && !_themedForms.Contains(form))
                 {
                     ApplyToForm(form);
                     return false;
@@ -169,7 +173,9 @@ namespace OpenCAGE.Theming
                 return;
 
             ThemeNative.AllowDarkModeForWindow(form.Handle, false);
-            ThemeNative.SetTitleBarDarkMode(form.Handle, false);
+            if (!(form is Popups.OCGalleryWindow))
+                ThemeNative.SetTitleBarDarkMode(form.Handle, false);
+            ApplyFrameToForm(form);
 
             ReleaseStrips(form, null);
         }
@@ -213,10 +219,6 @@ namespace OpenCAGE.Theming
 
         private static void OnApplicationIdle(object sender, EventArgs e)
         {
-            //Light mode is the app with no theming applied at all, so there is nothing to sweep for
-            if (!IsDark)
-                return;
-
             //A handful of set lookups per idle. Deliberately not short-circuited on the form count: one
             //window closing as another opens leaves the count unchanged and would skip the new one.
             SweepOpenForms();
@@ -227,11 +229,61 @@ namespace OpenCAGE.Theming
             for (int i = 0; i < Application.OpenForms.Count; i++)
             {
                 Form form = Application.OpenForms[i];
-                if (form == null || form.IsDisposed || _themedForms.Contains(form))
+                if (form == null || form.IsDisposed)
                     continue;
 
-                ApplyToForm(form);
+                if (!_framedForms.Contains(form))
+                    ApplyFrameToForm(form);
+
+                if (IsDark && !_themedForms.Contains(form))
+                    ApplyToForm(form);
             }
+        }
+
+        internal static bool ShouldFrameForm(Form form)
+        {
+            if (form == null || form.IsDisposed || !form.TopLevel || form.IsMdiChild)
+                return false;
+            if (form is Popups.OCGalleryWindow)
+                return true;
+            if (form.FormBorderStyle == FormBorderStyle.None)
+                return false;
+            string ns = form.GetType().Namespace;
+            if (ns != null && ns.StartsWith("WeifenLuo.WinFormsUI", StringComparison.Ordinal)
+                && !(form is FloatWindow))
+                return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Apply rounded corners and a thin border to a top-level form so overlapping windows stay distinct.
+        /// Works in both light and dark modes without altering any child controls.
+        /// </summary>
+        internal static bool ApplyFrameToForm(Form form)
+        {
+            if (!ShouldFrameForm(form))
+                return false;
+
+            if (_framedForms.Add(form))
+            {
+                form.HandleCreated += OnFramedFormHandleCreated;
+                form.Disposed += OnFormDisposed;
+            }
+
+            if (!form.IsHandleCreated)
+                return false;
+
+            // Sizable forms use DWMWCP_DEFAULT so Windows 11 rounds floating windows and squares snapped/maximized ones.
+            bool sizable = form.FormBorderStyle == FormBorderStyle.Sizable ||
+                           form.FormBorderStyle == FormBorderStyle.SizableToolWindow;
+            bool? round = sizable ? (bool?)null : true;
+            return ThemeNative.ApplyWindowFrame(form.Handle, OCStyle.WindowBorder, round);
+        }
+
+        private static void OnFramedFormHandleCreated(object sender, EventArgs e)
+        {
+            if (sender is Form form && !form.IsDisposed && form.IsHandleCreated)
+                ApplyFrameToForm(form);
         }
 
         /// <summary>
@@ -242,6 +294,8 @@ namespace OpenCAGE.Theming
         {
             if (form == null || form.IsDisposed)
                 return;
+
+            ApplyFrameToForm(form);
 
             //In light mode there is nothing to do and nothing to track: a window that was never themed
             //needs no restoring, and leaving it alone is what guarantees light mode is untouched
@@ -292,8 +346,10 @@ namespace OpenCAGE.Theming
             if (form == null)
                 return;
 
+            form.HandleCreated -= OnFramedFormHandleCreated;
             form.Disposed -= OnFormDisposed;
             _themedForms.Remove(form);
+            _framedForms.Remove(form);
 
             //A closing window frees handles that Windows will hand out again
             if (_paintFilter != null)
@@ -341,7 +397,8 @@ namespace OpenCAGE.Theming
                 dockPanel.Disposed += OnDockPanelDisposed;
             }
 
-            ThemeBase target = DockTheme;
+            var editorPanel = dockPanel as OCDockPanel;
+            ThemeBase target = editorPanel?.EditorTheme ?? DockTheme;
             if (dockPanel.Theme != null && dockPanel.Theme.GetType() == target.GetType())
                 return true;
 
@@ -353,6 +410,7 @@ namespace OpenCAGE.Theming
                 return false;
 
             dockPanel.Theme = target;
+            editorPanel?.ApplyStyle();
             return true;
         }
 
@@ -450,6 +508,9 @@ namespace OpenCAGE.Theming
                 for (int i = 0; i < open.Count; i++)
                     if (!IsLeft(open[i], leave))
                         ForceLightChrome(open[i]);
+
+            for (int i = 0; i < open.Count; i++)
+                ApplyFrameToForm(open[i]);
 
             Action handler = ThemeChanged;
             if (handler != null)

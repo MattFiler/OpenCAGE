@@ -12,13 +12,14 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class HackingEditor : BaseWindow
+    public partial class HackingEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly BML _gblItem;
 
         public HackingEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/hack-tool-difficulties/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

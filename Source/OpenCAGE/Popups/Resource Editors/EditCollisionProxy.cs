@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class EditCollisionProxy : BaseWindow
+    public partial class EditCollisionProxy : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<HavokPackfile.StaticCompoundShape> OnCollisionProxySelected;
 
@@ -36,6 +36,7 @@ namespace OpenCAGE
             : base(EditorOrPicker(showSelectBtn))
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             EnableDocumentation("https://opencage.co.uk/docs/collision-editor/");
             _current = current;
             selectButton.Visible = showSelectBtn;

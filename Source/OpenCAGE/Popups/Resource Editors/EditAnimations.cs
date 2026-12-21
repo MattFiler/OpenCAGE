@@ -20,7 +20,7 @@ namespace OpenCAGE
     /// enum-string list - here you can see what a clip is called, how long it runs and what it fires
     /// before committing to it.
     /// </summary>
-    public partial class EditAnimations : BaseWindow
+    public partial class EditAnimations : OpenCAGE.Popups.OCGalleryWindow
     {
         /// <summary>What the window is being used to choose, if anything.</summary>
         public enum PickMode
@@ -72,6 +72,7 @@ namespace OpenCAGE
             _startingSet = startingSet;
             _startingAnimation = startingAnimation;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/animation-editor/");
             Icon = SharedFormIcon.Icon;
 

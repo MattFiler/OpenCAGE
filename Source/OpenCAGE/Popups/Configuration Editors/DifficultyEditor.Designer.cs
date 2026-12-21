@@ -28,6 +28,52 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.Vent_Attract_Time_MinFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.Vent_Attract_Time_MaxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.decrease_sweep_duration_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.sweep_box_half_width_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.sweep_box_half_length_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.increase_sweep_duration_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.menace_gauge_decrease_time_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.meance_deemed_time_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_menaces_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.menace_gauge_seconds_to_fill_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_min_idle_time_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_max_idle_time_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_min_distance_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_max_distance_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_role_timeout_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_ambush_timeout_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.backstage_area_sweep_killtrap_time_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.viewconeSetsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.characterTypesSenseFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.classSelectionFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.max_hearing_distance_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.flash_light_combined_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.flash_light_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.movement_sound_combined_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.movement_sound_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.weapon_sound_combined_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.weapon_sound_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.visual_combined_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.visual_sense_activation_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.shooting_in_cover_duration_modifierFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.suspicious_item_loop_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.damage_received_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.time_between_shots_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.attack_pace_modifier_per_npcFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.attack_pace_modifier_maxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.damage_dealt_scalarFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.characterTypesAttributeFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DifficultyEditor));
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.groupBox11 = new System.Windows.Forms.GroupBox();
@@ -93,10 +139,10 @@
             this.label22 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
-            this.viewconeSets = new System.Windows.Forms.ComboBox();
-            this.characterTypesSense = new System.Windows.Forms.ComboBox();
-            this.classSelection = new System.Windows.Forms.ComboBox();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.viewconeSets = new OpenCAGE.Theming.OCComboBox();
+            this.characterTypesSense = new OpenCAGE.Theming.OCComboBox();
+            this.classSelection = new OpenCAGE.Theming.OCComboBox();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.max_hearing_distance_modifier = new System.Windows.Forms.NumericUpDown();
@@ -128,7 +174,7 @@
             this.attack_pace_modifier_max = new System.Windows.Forms.NumericUpDown();
             this.label13 = new System.Windows.Forms.Label();
             this.damage_dealt_scalar = new System.Windows.Forms.NumericUpDown();
-            this.characterTypesAttribute = new System.Windows.Forms.ComboBox();
+            this.characterTypesAttribute = new OpenCAGE.Theming.OCComboBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -197,6 +243,51 @@
             ((System.ComponentModel.ISupportInitialize)(this.attack_pace_modifier_max)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.damage_dealt_scalar)).BeginInit();
             this.tabPage3.SuspendLayout();
+            this.Vent_Attract_Time_MinFrame.SuspendLayout();
+            this.Vent_Attract_Time_MaxFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.SuspendLayout();
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.SuspendLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.SuspendLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.SuspendLayout();
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.SuspendLayout();
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.SuspendLayout();
+            this.decrease_sweep_duration_modifierFrame.SuspendLayout();
+            this.sweep_box_half_width_modifierFrame.SuspendLayout();
+            this.sweep_box_half_length_modifierFrame.SuspendLayout();
+            this.increase_sweep_duration_modifierFrame.SuspendLayout();
+            this.menace_gauge_decrease_time_modifierFrame.SuspendLayout();
+            this.meance_deemed_time_modifierFrame.SuspendLayout();
+            this.max_menaces_modifierFrame.SuspendLayout();
+            this.menace_gauge_seconds_to_fill_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_min_idle_time_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_max_idle_time_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_min_distance_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_max_distance_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_role_timeout_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.SuspendLayout();
+            this.backstage_area_sweep_killtrap_time_modifierFrame.SuspendLayout();
+            this.viewconeSetsFrame.SuspendLayout();
+            this.characterTypesSenseFrame.SuspendLayout();
+            this.classSelectionFrame.SuspendLayout();
+            this.max_hearing_distance_modifierFrame.SuspendLayout();
+            this.flash_light_combined_sense_activation_modifierFrame.SuspendLayout();
+            this.flash_light_sense_activation_modifierFrame.SuspendLayout();
+            this.movement_sound_combined_sense_activation_modifierFrame.SuspendLayout();
+            this.movement_sound_sense_activation_modifierFrame.SuspendLayout();
+            this.weapon_sound_combined_sense_activation_modifierFrame.SuspendLayout();
+            this.weapon_sound_sense_activation_modifierFrame.SuspendLayout();
+            this.visual_combined_sense_activation_modifierFrame.SuspendLayout();
+            this.visual_sense_activation_modifierFrame.SuspendLayout();
+            this.shooting_in_cover_duration_modifierFrame.SuspendLayout();
+            this.suspicious_item_loop_scalarFrame.SuspendLayout();
+            this.damage_received_scalarFrame.SuspendLayout();
+            this.time_between_shots_scalarFrame.SuspendLayout();
+            this.attack_pace_modifier_per_npcFrame.SuspendLayout();
+            this.attack_pace_modifier_maxFrame.SuspendLayout();
+            this.damage_dealt_scalarFrame.SuspendLayout();
+            this.characterTypesAttributeFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox2
@@ -214,10 +305,26 @@
             // 
             // groupBox11
             // 
-            this.groupBox11.Controls.Add(this.Vent_Attract_Time_Min);
+            // Vent_Attract_Time_MinFrame
+            this.Vent_Attract_Time_MinFrame.Name = "Vent_Attract_Time_MinFrame";
+            this.Vent_Attract_Time_MinFrame.Location = new System.Drawing.Point(21, 34);
+            this.Vent_Attract_Time_MinFrame.Size = new System.Drawing.Size(49, 24);
+            this.Vent_Attract_Time_MinFrame.TabIndex = 450;
+            this.Vent_Attract_Time_Min.Size = new System.Drawing.Size(49, 20);
+            this.Vent_Attract_Time_Min.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Vent_Attract_Time_MinFrame.Controls.Add(this.Vent_Attract_Time_Min);
+            this.groupBox11.Controls.Add(this.Vent_Attract_Time_MinFrame);
             this.groupBox11.Controls.Add(this.label39);
             this.groupBox11.Controls.Add(this.label40);
-            this.groupBox11.Controls.Add(this.Vent_Attract_Time_Max);
+            // Vent_Attract_Time_MaxFrame
+            this.Vent_Attract_Time_MaxFrame.Name = "Vent_Attract_Time_MaxFrame";
+            this.Vent_Attract_Time_MaxFrame.Location = new System.Drawing.Point(159, 34);
+            this.Vent_Attract_Time_MaxFrame.Size = new System.Drawing.Size(49, 24);
+            this.Vent_Attract_Time_MaxFrame.TabIndex = 421;
+            this.Vent_Attract_Time_Max.Size = new System.Drawing.Size(49, 20);
+            this.Vent_Attract_Time_Max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.Vent_Attract_Time_MaxFrame.Controls.Add(this.Vent_Attract_Time_Max);
+            this.groupBox11.Controls.Add(this.Vent_Attract_Time_MaxFrame);
             this.groupBox11.Location = new System.Drawing.Point(230, 273);
             this.groupBox11.Name = "groupBox11";
             this.groupBox11.Size = new System.Drawing.Size(231, 68);
@@ -228,7 +335,6 @@
             // Vent_Attract_Time_Min
             // 
             this.Vent_Attract_Time_Min.DecimalPlaces = 2;
-            this.Vent_Attract_Time_Min.Location = new System.Drawing.Point(21, 36);
             this.Vent_Attract_Time_Min.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -240,8 +346,6 @@
             0,
             -2147483648});
             this.Vent_Attract_Time_Min.Name = "Vent_Attract_Time_Min";
-            this.Vent_Attract_Time_Min.Size = new System.Drawing.Size(49, 20);
-            this.Vent_Attract_Time_Min.TabIndex = 450;
             // 
             // label39
             // 
@@ -264,7 +368,6 @@
             // Vent_Attract_Time_Max
             // 
             this.Vent_Attract_Time_Max.DecimalPlaces = 2;
-            this.Vent_Attract_Time_Max.Location = new System.Drawing.Point(159, 36);
             this.Vent_Attract_Time_Max.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -276,8 +379,6 @@
             0,
             -2147483648});
             this.Vent_Attract_Time_Max.Name = "Vent_Attract_Time_Max";
-            this.Vent_Attract_Time_Max.Size = new System.Drawing.Size(49, 20);
-            this.Vent_Attract_Time_Max.TabIndex = 421;
             // 
             // groupBox8
             // 
@@ -296,10 +397,42 @@
             this.groupBox10.Controls.Add(this.label62);
             this.groupBox10.Controls.Add(this.label63);
             this.groupBox10.Controls.Add(this.label64);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_min_modifier);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_max_modifier);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_min_modifier);
-            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_max_modifier);
+            // near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.Name = "near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame";
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.Location = new System.Drawing.Point(15, 75);
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.TabIndex = 420;
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_min_modifier);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame);
+            // near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.Name = "near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame";
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.Location = new System.Drawing.Point(153, 76);
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.TabIndex = 419;
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_max_modifier);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame);
+            // near_objective_exclusion_radius_first_stalk_min_modifierFrame
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.Name = "near_objective_exclusion_radius_first_stalk_min_modifierFrame";
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.Location = new System.Drawing.Point(15, 36);
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.TabIndex = 418;
+            this.near_objective_exclusion_radius_first_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_first_stalk_min_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.Controls.Add(this.near_objective_exclusion_radius_first_stalk_min_modifier);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_min_modifierFrame);
+            // near_objective_exclusion_radius_first_stalk_max_modifierFrame
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.Name = "near_objective_exclusion_radius_first_stalk_max_modifierFrame";
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.Location = new System.Drawing.Point(153, 36);
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.TabIndex = 417;
+            this.near_objective_exclusion_radius_first_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_objective_exclusion_radius_first_stalk_max_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.Controls.Add(this.near_objective_exclusion_radius_first_stalk_max_modifier);
+            this.groupBox10.Controls.Add(this.near_objective_exclusion_radius_first_stalk_max_modifierFrame);
             this.groupBox10.Location = new System.Drawing.Point(6, 131);
             this.groupBox10.Name = "groupBox10";
             this.groupBox10.Size = new System.Drawing.Size(218, 107);
@@ -346,7 +479,6 @@
             // near_objective_exclusion_radius_subsequent_stalk_min_modifier
             // 
             this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.Location = new System.Drawing.Point(15, 77);
             this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -358,13 +490,10 @@
             0,
             -2147483648});
             this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.Name = "near_objective_exclusion_radius_subsequent_stalk_min_modifier";
-            this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_subsequent_stalk_min_modifier.TabIndex = 420;
             // 
             // near_objective_exclusion_radius_subsequent_stalk_max_modifier
             // 
             this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.Location = new System.Drawing.Point(153, 78);
             this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -376,13 +505,10 @@
             0,
             -2147483648});
             this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.Name = "near_objective_exclusion_radius_subsequent_stalk_max_modifier";
-            this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_subsequent_stalk_max_modifier.TabIndex = 419;
             // 
             // near_objective_exclusion_radius_first_stalk_min_modifier
             // 
             this.near_objective_exclusion_radius_first_stalk_min_modifier.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_first_stalk_min_modifier.Location = new System.Drawing.Point(15, 38);
             this.near_objective_exclusion_radius_first_stalk_min_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -394,13 +520,10 @@
             0,
             -2147483648});
             this.near_objective_exclusion_radius_first_stalk_min_modifier.Name = "near_objective_exclusion_radius_first_stalk_min_modifier";
-            this.near_objective_exclusion_radius_first_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_first_stalk_min_modifier.TabIndex = 418;
             // 
             // near_objective_exclusion_radius_first_stalk_max_modifier
             // 
             this.near_objective_exclusion_radius_first_stalk_max_modifier.DecimalPlaces = 2;
-            this.near_objective_exclusion_radius_first_stalk_max_modifier.Location = new System.Drawing.Point(153, 38);
             this.near_objective_exclusion_radius_first_stalk_max_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -412,8 +535,6 @@
             0,
             -2147483648});
             this.near_objective_exclusion_radius_first_stalk_max_modifier.Name = "near_objective_exclusion_radius_first_stalk_max_modifier";
-            this.near_objective_exclusion_radius_first_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_objective_exclusion_radius_first_stalk_max_modifier.TabIndex = 417;
             // 
             // groupBox9
             // 
@@ -421,10 +542,42 @@
             this.groupBox9.Controls.Add(this.label66);
             this.groupBox9.Controls.Add(this.label67);
             this.groupBox9.Controls.Add(this.label68);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_min_modifier);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_max_modifier);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_min_modifier);
-            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_max_modifier);
+            // near_target_exclusion_radius_subsequent_stalk_min_modifierFrame
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.Name = "near_target_exclusion_radius_subsequent_stalk_min_modifierFrame";
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.Location = new System.Drawing.Point(14, 73);
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.TabIndex = 416;
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_min_modifier);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame);
+            // near_target_exclusion_radius_subsequent_stalk_max_modifierFrame
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.Name = "near_target_exclusion_radius_subsequent_stalk_max_modifierFrame";
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.Location = new System.Drawing.Point(153, 74);
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.TabIndex = 412;
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_max_modifier);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame);
+            // near_target_exclusion_radius_first_stalk_min_modifierFrame
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.Name = "near_target_exclusion_radius_first_stalk_min_modifierFrame";
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.Location = new System.Drawing.Point(14, 34);
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.TabIndex = 415;
+            this.near_target_exclusion_radius_first_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_first_stalk_min_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.Controls.Add(this.near_target_exclusion_radius_first_stalk_min_modifier);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_min_modifierFrame);
+            // near_target_exclusion_radius_first_stalk_max_modifierFrame
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.Name = "near_target_exclusion_radius_first_stalk_max_modifierFrame";
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.Location = new System.Drawing.Point(153, 34);
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.TabIndex = 414;
+            this.near_target_exclusion_radius_first_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
+            this.near_target_exclusion_radius_first_stalk_max_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.Controls.Add(this.near_target_exclusion_radius_first_stalk_max_modifier);
+            this.groupBox9.Controls.Add(this.near_target_exclusion_radius_first_stalk_max_modifierFrame);
             this.groupBox9.Location = new System.Drawing.Point(6, 18);
             this.groupBox9.Name = "groupBox9";
             this.groupBox9.Size = new System.Drawing.Size(218, 107);
@@ -471,7 +624,6 @@
             // near_target_exclusion_radius_subsequent_stalk_min_modifier
             // 
             this.near_target_exclusion_radius_subsequent_stalk_min_modifier.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_subsequent_stalk_min_modifier.Location = new System.Drawing.Point(14, 75);
             this.near_target_exclusion_radius_subsequent_stalk_min_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -483,13 +635,10 @@
             0,
             -2147483648});
             this.near_target_exclusion_radius_subsequent_stalk_min_modifier.Name = "near_target_exclusion_radius_subsequent_stalk_min_modifier";
-            this.near_target_exclusion_radius_subsequent_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_subsequent_stalk_min_modifier.TabIndex = 416;
             // 
             // near_target_exclusion_radius_subsequent_stalk_max_modifier
             // 
             this.near_target_exclusion_radius_subsequent_stalk_max_modifier.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_subsequent_stalk_max_modifier.Location = new System.Drawing.Point(153, 76);
             this.near_target_exclusion_radius_subsequent_stalk_max_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -501,13 +650,10 @@
             0,
             -2147483648});
             this.near_target_exclusion_radius_subsequent_stalk_max_modifier.Name = "near_target_exclusion_radius_subsequent_stalk_max_modifier";
-            this.near_target_exclusion_radius_subsequent_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_subsequent_stalk_max_modifier.TabIndex = 412;
             // 
             // near_target_exclusion_radius_first_stalk_min_modifier
             // 
             this.near_target_exclusion_radius_first_stalk_min_modifier.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_first_stalk_min_modifier.Location = new System.Drawing.Point(14, 36);
             this.near_target_exclusion_radius_first_stalk_min_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -519,13 +665,10 @@
             0,
             -2147483648});
             this.near_target_exclusion_radius_first_stalk_min_modifier.Name = "near_target_exclusion_radius_first_stalk_min_modifier";
-            this.near_target_exclusion_radius_first_stalk_min_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_first_stalk_min_modifier.TabIndex = 415;
             // 
             // near_target_exclusion_radius_first_stalk_max_modifier
             // 
             this.near_target_exclusion_radius_first_stalk_max_modifier.DecimalPlaces = 2;
-            this.near_target_exclusion_radius_first_stalk_max_modifier.Location = new System.Drawing.Point(153, 36);
             this.near_target_exclusion_radius_first_stalk_max_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -537,19 +680,49 @@
             0,
             -2147483648});
             this.near_target_exclusion_radius_first_stalk_max_modifier.Name = "near_target_exclusion_radius_first_stalk_max_modifier";
-            this.near_target_exclusion_radius_first_stalk_max_modifier.Size = new System.Drawing.Size(49, 20);
-            this.near_target_exclusion_radius_first_stalk_max_modifier.TabIndex = 414;
             // 
             // groupBox7
             // 
-            this.groupBox7.Controls.Add(this.decrease_sweep_duration_modifier);
-            this.groupBox7.Controls.Add(this.sweep_box_half_width_modifier);
-            this.groupBox7.Controls.Add(this.sweep_box_half_length_modifier);
+            // decrease_sweep_duration_modifierFrame
+            this.decrease_sweep_duration_modifierFrame.Name = "decrease_sweep_duration_modifierFrame";
+            this.decrease_sweep_duration_modifierFrame.Location = new System.Drawing.Point(15, 76);
+            this.decrease_sweep_duration_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.decrease_sweep_duration_modifierFrame.TabIndex = 438;
+            this.decrease_sweep_duration_modifier.Size = new System.Drawing.Size(187, 20);
+            this.decrease_sweep_duration_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.decrease_sweep_duration_modifierFrame.Controls.Add(this.decrease_sweep_duration_modifier);
+            this.groupBox7.Controls.Add(this.decrease_sweep_duration_modifierFrame);
+            // sweep_box_half_width_modifierFrame
+            this.sweep_box_half_width_modifierFrame.Name = "sweep_box_half_width_modifierFrame";
+            this.sweep_box_half_width_modifierFrame.Location = new System.Drawing.Point(15, 116);
+            this.sweep_box_half_width_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.sweep_box_half_width_modifierFrame.TabIndex = 439;
+            this.sweep_box_half_width_modifier.Size = new System.Drawing.Size(187, 20);
+            this.sweep_box_half_width_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.sweep_box_half_width_modifierFrame.Controls.Add(this.sweep_box_half_width_modifier);
+            this.groupBox7.Controls.Add(this.sweep_box_half_width_modifierFrame);
+            // sweep_box_half_length_modifierFrame
+            this.sweep_box_half_length_modifierFrame.Name = "sweep_box_half_length_modifierFrame";
+            this.sweep_box_half_length_modifierFrame.Location = new System.Drawing.Point(15, 155);
+            this.sweep_box_half_length_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.sweep_box_half_length_modifierFrame.TabIndex = 440;
+            this.sweep_box_half_length_modifier.Size = new System.Drawing.Size(187, 20);
+            this.sweep_box_half_length_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.sweep_box_half_length_modifierFrame.Controls.Add(this.sweep_box_half_length_modifier);
+            this.groupBox7.Controls.Add(this.sweep_box_half_length_modifierFrame);
             this.groupBox7.Controls.Add(this.label69);
             this.groupBox7.Controls.Add(this.label70);
             this.groupBox7.Controls.Add(this.label71);
             this.groupBox7.Controls.Add(this.label72);
-            this.groupBox7.Controls.Add(this.increase_sweep_duration_modifier);
+            // increase_sweep_duration_modifierFrame
+            this.increase_sweep_duration_modifierFrame.Name = "increase_sweep_duration_modifierFrame";
+            this.increase_sweep_duration_modifierFrame.Location = new System.Drawing.Point(15, 38);
+            this.increase_sweep_duration_modifierFrame.Size = new System.Drawing.Size(187, 20);
+            this.increase_sweep_duration_modifierFrame.TabIndex = 413;
+            this.increase_sweep_duration_modifier.Size = new System.Drawing.Size(187, 20);
+            this.increase_sweep_duration_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.increase_sweep_duration_modifierFrame.Controls.Add(this.increase_sweep_duration_modifier);
+            this.groupBox7.Controls.Add(this.increase_sweep_duration_modifierFrame);
             this.groupBox7.Location = new System.Drawing.Point(6, 214);
             this.groupBox7.Name = "groupBox7";
             this.groupBox7.Size = new System.Drawing.Size(218, 192);
@@ -560,7 +733,6 @@
             // decrease_sweep_duration_modifier
             // 
             this.decrease_sweep_duration_modifier.DecimalPlaces = 3;
-            this.decrease_sweep_duration_modifier.Location = new System.Drawing.Point(15, 78);
             this.decrease_sweep_duration_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -572,13 +744,10 @@
             0,
             -2147483648});
             this.decrease_sweep_duration_modifier.Name = "decrease_sweep_duration_modifier";
-            this.decrease_sweep_duration_modifier.Size = new System.Drawing.Size(187, 20);
-            this.decrease_sweep_duration_modifier.TabIndex = 438;
             // 
             // sweep_box_half_width_modifier
             // 
             this.sweep_box_half_width_modifier.DecimalPlaces = 3;
-            this.sweep_box_half_width_modifier.Location = new System.Drawing.Point(15, 118);
             this.sweep_box_half_width_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -590,13 +759,10 @@
             0,
             -2147483648});
             this.sweep_box_half_width_modifier.Name = "sweep_box_half_width_modifier";
-            this.sweep_box_half_width_modifier.Size = new System.Drawing.Size(187, 20);
-            this.sweep_box_half_width_modifier.TabIndex = 439;
             // 
             // sweep_box_half_length_modifier
             // 
             this.sweep_box_half_length_modifier.DecimalPlaces = 3;
-            this.sweep_box_half_length_modifier.Location = new System.Drawing.Point(15, 157);
             this.sweep_box_half_length_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -608,8 +774,6 @@
             0,
             -2147483648});
             this.sweep_box_half_length_modifier.Name = "sweep_box_half_length_modifier";
-            this.sweep_box_half_length_modifier.Size = new System.Drawing.Size(187, 20);
-            this.sweep_box_half_length_modifier.TabIndex = 440;
             // 
             // label69
             // 
@@ -650,7 +814,6 @@
             // increase_sweep_duration_modifier
             // 
             this.increase_sweep_duration_modifier.DecimalPlaces = 3;
-            this.increase_sweep_duration_modifier.Location = new System.Drawing.Point(15, 38);
             this.increase_sweep_duration_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -662,15 +825,45 @@
             0,
             -2147483648});
             this.increase_sweep_duration_modifier.Name = "increase_sweep_duration_modifier";
-            this.increase_sweep_duration_modifier.Size = new System.Drawing.Size(187, 20);
-            this.increase_sweep_duration_modifier.TabIndex = 413;
             // 
             // groupBox12
             // 
-            this.groupBox12.Controls.Add(this.menace_gauge_decrease_time_modifier);
-            this.groupBox12.Controls.Add(this.meance_deemed_time_modifier);
-            this.groupBox12.Controls.Add(this.max_menaces_modifier);
-            this.groupBox12.Controls.Add(this.menace_gauge_seconds_to_fill_modifier);
+            // menace_gauge_decrease_time_modifierFrame
+            this.menace_gauge_decrease_time_modifierFrame.Name = "menace_gauge_decrease_time_modifierFrame";
+            this.menace_gauge_decrease_time_modifierFrame.Location = new System.Drawing.Point(15, 36);
+            this.menace_gauge_decrease_time_modifierFrame.Size = new System.Drawing.Size(187, 20);
+            this.menace_gauge_decrease_time_modifierFrame.TabIndex = 434;
+            this.menace_gauge_decrease_time_modifier.Size = new System.Drawing.Size(187, 20);
+            this.menace_gauge_decrease_time_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.menace_gauge_decrease_time_modifierFrame.Controls.Add(this.menace_gauge_decrease_time_modifier);
+            this.groupBox12.Controls.Add(this.menace_gauge_decrease_time_modifierFrame);
+            // meance_deemed_time_modifierFrame
+            this.meance_deemed_time_modifierFrame.Name = "meance_deemed_time_modifierFrame";
+            this.meance_deemed_time_modifierFrame.Location = new System.Drawing.Point(15, 75);
+            this.meance_deemed_time_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.meance_deemed_time_modifierFrame.TabIndex = 435;
+            this.meance_deemed_time_modifier.Size = new System.Drawing.Size(187, 20);
+            this.meance_deemed_time_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.meance_deemed_time_modifierFrame.Controls.Add(this.meance_deemed_time_modifier);
+            this.groupBox12.Controls.Add(this.meance_deemed_time_modifierFrame);
+            // max_menaces_modifierFrame
+            this.max_menaces_modifierFrame.Name = "max_menaces_modifierFrame";
+            this.max_menaces_modifierFrame.Location = new System.Drawing.Point(15, 114);
+            this.max_menaces_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.max_menaces_modifierFrame.TabIndex = 436;
+            this.max_menaces_modifier.Size = new System.Drawing.Size(187, 20);
+            this.max_menaces_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_menaces_modifierFrame.Controls.Add(this.max_menaces_modifier);
+            this.groupBox12.Controls.Add(this.max_menaces_modifierFrame);
+            // menace_gauge_seconds_to_fill_modifierFrame
+            this.menace_gauge_seconds_to_fill_modifierFrame.Name = "menace_gauge_seconds_to_fill_modifierFrame";
+            this.menace_gauge_seconds_to_fill_modifierFrame.Location = new System.Drawing.Point(15, 153);
+            this.menace_gauge_seconds_to_fill_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.menace_gauge_seconds_to_fill_modifierFrame.TabIndex = 437;
+            this.menace_gauge_seconds_to_fill_modifier.Size = new System.Drawing.Size(187, 20);
+            this.menace_gauge_seconds_to_fill_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.menace_gauge_seconds_to_fill_modifierFrame.Controls.Add(this.menace_gauge_seconds_to_fill_modifier);
+            this.groupBox12.Controls.Add(this.menace_gauge_seconds_to_fill_modifierFrame);
             this.groupBox12.Controls.Add(this.label73);
             this.groupBox12.Controls.Add(this.label74);
             this.groupBox12.Controls.Add(this.label75);
@@ -685,7 +878,6 @@
             // menace_gauge_decrease_time_modifier
             // 
             this.menace_gauge_decrease_time_modifier.DecimalPlaces = 3;
-            this.menace_gauge_decrease_time_modifier.Location = new System.Drawing.Point(15, 36);
             this.menace_gauge_decrease_time_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -697,13 +889,10 @@
             0,
             -2147483648});
             this.menace_gauge_decrease_time_modifier.Name = "menace_gauge_decrease_time_modifier";
-            this.menace_gauge_decrease_time_modifier.Size = new System.Drawing.Size(187, 20);
-            this.menace_gauge_decrease_time_modifier.TabIndex = 434;
             // 
             // meance_deemed_time_modifier
             // 
             this.meance_deemed_time_modifier.DecimalPlaces = 3;
-            this.meance_deemed_time_modifier.Location = new System.Drawing.Point(15, 77);
             this.meance_deemed_time_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -715,13 +904,10 @@
             0,
             -2147483648});
             this.meance_deemed_time_modifier.Name = "meance_deemed_time_modifier";
-            this.meance_deemed_time_modifier.Size = new System.Drawing.Size(187, 20);
-            this.meance_deemed_time_modifier.TabIndex = 435;
             // 
             // max_menaces_modifier
             // 
             this.max_menaces_modifier.DecimalPlaces = 3;
-            this.max_menaces_modifier.Location = new System.Drawing.Point(15, 116);
             this.max_menaces_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -733,13 +919,10 @@
             0,
             -2147483648});
             this.max_menaces_modifier.Name = "max_menaces_modifier";
-            this.max_menaces_modifier.Size = new System.Drawing.Size(187, 20);
-            this.max_menaces_modifier.TabIndex = 436;
             // 
             // menace_gauge_seconds_to_fill_modifier
             // 
             this.menace_gauge_seconds_to_fill_modifier.DecimalPlaces = 3;
-            this.menace_gauge_seconds_to_fill_modifier.Location = new System.Drawing.Point(15, 155);
             this.menace_gauge_seconds_to_fill_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -751,8 +934,6 @@
             0,
             -2147483648});
             this.menace_gauge_seconds_to_fill_modifier.Name = "menace_gauge_seconds_to_fill_modifier";
-            this.menace_gauge_seconds_to_fill_modifier.Size = new System.Drawing.Size(187, 20);
-            this.menace_gauge_seconds_to_fill_modifier.TabIndex = 437;
             // 
             // label73
             // 
@@ -808,11 +989,51 @@
             this.groupBox14.Controls.Add(this.label79);
             this.groupBox14.Controls.Add(this.label81);
             this.groupBox14.Controls.Add(this.label82);
-            this.groupBox14.Controls.Add(this.backstage_area_sweep_min_idle_time_modifier);
-            this.groupBox14.Controls.Add(this.backstage_area_sweep_max_idle_time_modifier);
-            this.groupBox14.Controls.Add(this.backstage_area_sweep_min_distance_modifier);
-            this.groupBox14.Controls.Add(this.backstage_area_sweep_max_distance_modifier);
-            this.groupBox14.Controls.Add(this.backstage_area_sweep_role_timeout_modifier);
+            // backstage_area_sweep_min_idle_time_modifierFrame
+            this.backstage_area_sweep_min_idle_time_modifierFrame.Name = "backstage_area_sweep_min_idle_time_modifierFrame";
+            this.backstage_area_sweep_min_idle_time_modifierFrame.Location = new System.Drawing.Point(16, 117);
+            this.backstage_area_sweep_min_idle_time_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.backstage_area_sweep_min_idle_time_modifierFrame.TabIndex = 427;
+            this.backstage_area_sweep_min_idle_time_modifier.Size = new System.Drawing.Size(49, 20);
+            this.backstage_area_sweep_min_idle_time_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_min_idle_time_modifierFrame.Controls.Add(this.backstage_area_sweep_min_idle_time_modifier);
+            this.groupBox14.Controls.Add(this.backstage_area_sweep_min_idle_time_modifierFrame);
+            // backstage_area_sweep_max_idle_time_modifierFrame
+            this.backstage_area_sweep_max_idle_time_modifierFrame.Name = "backstage_area_sweep_max_idle_time_modifierFrame";
+            this.backstage_area_sweep_max_idle_time_modifierFrame.Location = new System.Drawing.Point(154, 118);
+            this.backstage_area_sweep_max_idle_time_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.backstage_area_sweep_max_idle_time_modifierFrame.TabIndex = 426;
+            this.backstage_area_sweep_max_idle_time_modifier.Size = new System.Drawing.Size(49, 20);
+            this.backstage_area_sweep_max_idle_time_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_max_idle_time_modifierFrame.Controls.Add(this.backstage_area_sweep_max_idle_time_modifier);
+            this.groupBox14.Controls.Add(this.backstage_area_sweep_max_idle_time_modifierFrame);
+            // backstage_area_sweep_min_distance_modifierFrame
+            this.backstage_area_sweep_min_distance_modifierFrame.Name = "backstage_area_sweep_min_distance_modifierFrame";
+            this.backstage_area_sweep_min_distance_modifierFrame.Location = new System.Drawing.Point(16, 75);
+            this.backstage_area_sweep_min_distance_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.backstage_area_sweep_min_distance_modifierFrame.TabIndex = 425;
+            this.backstage_area_sweep_min_distance_modifier.Size = new System.Drawing.Size(49, 20);
+            this.backstage_area_sweep_min_distance_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_min_distance_modifierFrame.Controls.Add(this.backstage_area_sweep_min_distance_modifier);
+            this.groupBox14.Controls.Add(this.backstage_area_sweep_min_distance_modifierFrame);
+            // backstage_area_sweep_max_distance_modifierFrame
+            this.backstage_area_sweep_max_distance_modifierFrame.Name = "backstage_area_sweep_max_distance_modifierFrame";
+            this.backstage_area_sweep_max_distance_modifierFrame.Location = new System.Drawing.Point(154, 76);
+            this.backstage_area_sweep_max_distance_modifierFrame.Size = new System.Drawing.Size(49, 24);
+            this.backstage_area_sweep_max_distance_modifierFrame.TabIndex = 424;
+            this.backstage_area_sweep_max_distance_modifier.Size = new System.Drawing.Size(49, 20);
+            this.backstage_area_sweep_max_distance_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_max_distance_modifierFrame.Controls.Add(this.backstage_area_sweep_max_distance_modifier);
+            this.groupBox14.Controls.Add(this.backstage_area_sweep_max_distance_modifierFrame);
+            // backstage_area_sweep_role_timeout_modifierFrame
+            this.backstage_area_sweep_role_timeout_modifierFrame.Name = "backstage_area_sweep_role_timeout_modifierFrame";
+            this.backstage_area_sweep_role_timeout_modifierFrame.Location = new System.Drawing.Point(16, 34);
+            this.backstage_area_sweep_role_timeout_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.backstage_area_sweep_role_timeout_modifierFrame.TabIndex = 423;
+            this.backstage_area_sweep_role_timeout_modifier.Size = new System.Drawing.Size(187, 20);
+            this.backstage_area_sweep_role_timeout_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_role_timeout_modifierFrame.Controls.Add(this.backstage_area_sweep_role_timeout_modifier);
+            this.groupBox14.Controls.Add(this.backstage_area_sweep_role_timeout_modifierFrame);
             this.groupBox14.Location = new System.Drawing.Point(6, 133);
             this.groupBox14.Name = "groupBox14";
             this.groupBox14.Size = new System.Drawing.Size(218, 153);
@@ -868,7 +1089,6 @@
             // backstage_area_sweep_min_idle_time_modifier
             // 
             this.backstage_area_sweep_min_idle_time_modifier.DecimalPlaces = 2;
-            this.backstage_area_sweep_min_idle_time_modifier.Location = new System.Drawing.Point(16, 119);
             this.backstage_area_sweep_min_idle_time_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -880,13 +1100,10 @@
             0,
             -2147483648});
             this.backstage_area_sweep_min_idle_time_modifier.Name = "backstage_area_sweep_min_idle_time_modifier";
-            this.backstage_area_sweep_min_idle_time_modifier.Size = new System.Drawing.Size(49, 20);
-            this.backstage_area_sweep_min_idle_time_modifier.TabIndex = 427;
             // 
             // backstage_area_sweep_max_idle_time_modifier
             // 
             this.backstage_area_sweep_max_idle_time_modifier.DecimalPlaces = 2;
-            this.backstage_area_sweep_max_idle_time_modifier.Location = new System.Drawing.Point(154, 120);
             this.backstage_area_sweep_max_idle_time_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -898,13 +1115,10 @@
             0,
             -2147483648});
             this.backstage_area_sweep_max_idle_time_modifier.Name = "backstage_area_sweep_max_idle_time_modifier";
-            this.backstage_area_sweep_max_idle_time_modifier.Size = new System.Drawing.Size(49, 20);
-            this.backstage_area_sweep_max_idle_time_modifier.TabIndex = 426;
             // 
             // backstage_area_sweep_min_distance_modifier
             // 
             this.backstage_area_sweep_min_distance_modifier.DecimalPlaces = 2;
-            this.backstage_area_sweep_min_distance_modifier.Location = new System.Drawing.Point(16, 77);
             this.backstage_area_sweep_min_distance_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -916,13 +1130,10 @@
             0,
             -2147483648});
             this.backstage_area_sweep_min_distance_modifier.Name = "backstage_area_sweep_min_distance_modifier";
-            this.backstage_area_sweep_min_distance_modifier.Size = new System.Drawing.Size(49, 20);
-            this.backstage_area_sweep_min_distance_modifier.TabIndex = 425;
             // 
             // backstage_area_sweep_max_distance_modifier
             // 
             this.backstage_area_sweep_max_distance_modifier.DecimalPlaces = 2;
-            this.backstage_area_sweep_max_distance_modifier.Location = new System.Drawing.Point(154, 78);
             this.backstage_area_sweep_max_distance_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -934,13 +1145,10 @@
             0,
             -2147483648});
             this.backstage_area_sweep_max_distance_modifier.Name = "backstage_area_sweep_max_distance_modifier";
-            this.backstage_area_sweep_max_distance_modifier.Size = new System.Drawing.Size(49, 20);
-            this.backstage_area_sweep_max_distance_modifier.TabIndex = 424;
             // 
             // backstage_area_sweep_role_timeout_modifier
             // 
             this.backstage_area_sweep_role_timeout_modifier.DecimalPlaces = 2;
-            this.backstage_area_sweep_role_timeout_modifier.Location = new System.Drawing.Point(16, 36);
             this.backstage_area_sweep_role_timeout_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -952,13 +1160,27 @@
             0,
             -2147483648});
             this.backstage_area_sweep_role_timeout_modifier.Name = "backstage_area_sweep_role_timeout_modifier";
-            this.backstage_area_sweep_role_timeout_modifier.Size = new System.Drawing.Size(187, 20);
-            this.backstage_area_sweep_role_timeout_modifier.TabIndex = 423;
             // 
             // groupBox15
             // 
-            this.groupBox15.Controls.Add(this.backstage_area_sweep_ambush_timeout_modifier);
-            this.groupBox15.Controls.Add(this.backstage_area_sweep_killtrap_time_modifier);
+            // backstage_area_sweep_ambush_timeout_modifierFrame
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.Name = "backstage_area_sweep_ambush_timeout_modifierFrame";
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.Location = new System.Drawing.Point(15, 73);
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.TabIndex = 441;
+            this.backstage_area_sweep_ambush_timeout_modifier.Size = new System.Drawing.Size(187, 20);
+            this.backstage_area_sweep_ambush_timeout_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.Controls.Add(this.backstage_area_sweep_ambush_timeout_modifier);
+            this.groupBox15.Controls.Add(this.backstage_area_sweep_ambush_timeout_modifierFrame);
+            // backstage_area_sweep_killtrap_time_modifierFrame
+            this.backstage_area_sweep_killtrap_time_modifierFrame.Name = "backstage_area_sweep_killtrap_time_modifierFrame";
+            this.backstage_area_sweep_killtrap_time_modifierFrame.Location = new System.Drawing.Point(15, 34);
+            this.backstage_area_sweep_killtrap_time_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.backstage_area_sweep_killtrap_time_modifierFrame.TabIndex = 442;
+            this.backstage_area_sweep_killtrap_time_modifier.Size = new System.Drawing.Size(187, 20);
+            this.backstage_area_sweep_killtrap_time_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.backstage_area_sweep_killtrap_time_modifierFrame.Controls.Add(this.backstage_area_sweep_killtrap_time_modifier);
+            this.groupBox15.Controls.Add(this.backstage_area_sweep_killtrap_time_modifierFrame);
             this.groupBox15.Controls.Add(this.label83);
             this.groupBox15.Controls.Add(this.label84);
             this.groupBox15.Location = new System.Drawing.Point(6, 19);
@@ -971,7 +1193,6 @@
             // backstage_area_sweep_ambush_timeout_modifier
             // 
             this.backstage_area_sweep_ambush_timeout_modifier.DecimalPlaces = 3;
-            this.backstage_area_sweep_ambush_timeout_modifier.Location = new System.Drawing.Point(15, 75);
             this.backstage_area_sweep_ambush_timeout_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -983,13 +1204,10 @@
             0,
             -2147483648});
             this.backstage_area_sweep_ambush_timeout_modifier.Name = "backstage_area_sweep_ambush_timeout_modifier";
-            this.backstage_area_sweep_ambush_timeout_modifier.Size = new System.Drawing.Size(187, 20);
-            this.backstage_area_sweep_ambush_timeout_modifier.TabIndex = 441;
             // 
             // backstage_area_sweep_killtrap_time_modifier
             // 
             this.backstage_area_sweep_killtrap_time_modifier.DecimalPlaces = 3;
-            this.backstage_area_sweep_killtrap_time_modifier.Location = new System.Drawing.Point(15, 36);
             this.backstage_area_sweep_killtrap_time_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1001,8 +1219,6 @@
             0,
             -2147483648});
             this.backstage_area_sweep_killtrap_time_modifier.Name = "backstage_area_sweep_killtrap_time_modifier";
-            this.backstage_area_sweep_killtrap_time_modifier.Size = new System.Drawing.Size(187, 20);
-            this.backstage_area_sweep_killtrap_time_modifier.TabIndex = 442;
             // 
             // label83
             // 
@@ -1025,7 +1241,7 @@
             // label85
             // 
             this.label85.AutoSize = true;
-            this.label85.Location = new System.Drawing.Point(1321, 226);
+            this.label85.Location = new System.Drawing.Point(1321, 262);
             this.label85.Name = "label85";
             this.label85.Size = new System.Drawing.Size(0, 13);
             this.label85.TabIndex = 423;
@@ -1061,30 +1277,21 @@
             // 
             this.viewconeSets.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.viewconeSets.FormattingEnabled = true;
-            this.viewconeSets.Location = new System.Drawing.Point(140, 137);
             this.viewconeSets.Name = "viewconeSets";
-            this.viewconeSets.Size = new System.Drawing.Size(428, 21);
-            this.viewconeSets.TabIndex = 417;
             this.viewconeSets.SelectedIndexChanged += new System.EventHandler(this.viewconeSet_SelectedIndexChanged);
             // 
             // characterTypesSense
             // 
             this.characterTypesSense.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.characterTypesSense.FormattingEnabled = true;
-            this.characterTypesSense.Location = new System.Drawing.Point(134, 30);
             this.characterTypesSense.Name = "characterTypesSense";
-            this.characterTypesSense.Size = new System.Drawing.Size(424, 21);
-            this.characterTypesSense.TabIndex = 415;
             this.characterTypesSense.SelectedIndexChanged += new System.EventHandler(this.characterTypesSense_SelectedIndexChanged);
             // 
             // classSelection
             // 
             this.classSelection.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.classSelection.FormattingEnabled = true;
-            this.classSelection.Location = new System.Drawing.Point(12, 13);
             this.classSelection.Name = "classSelection";
-            this.classSelection.Size = new System.Drawing.Size(721, 21);
-            this.classSelection.TabIndex = 409;
             this.classSelection.SelectedIndexChanged += new System.EventHandler(this.classSelection_SelectedIndexChanged);
             // 
             // tabControl1
@@ -1093,7 +1300,7 @@
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage4);
             this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Location = new System.Drawing.Point(12, 40);
+            this.tabControl1.Location = new System.Drawing.Point(12, 76);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(725, 451);
@@ -1113,13 +1320,28 @@
             // 
             // tabPage2
             // 
-            this.tabPage2.Controls.Add(this.max_hearing_distance_modifier);
+            // max_hearing_distance_modifierFrame
+            this.max_hearing_distance_modifierFrame.Name = "max_hearing_distance_modifierFrame";
+            this.max_hearing_distance_modifierFrame.Location = new System.Drawing.Point(149, 365);
+            this.max_hearing_distance_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.max_hearing_distance_modifierFrame.TabIndex = 451;
+            this.max_hearing_distance_modifier.Size = new System.Drawing.Size(187, 20);
+            this.max_hearing_distance_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.max_hearing_distance_modifierFrame.Controls.Add(this.max_hearing_distance_modifier);
+            this.tabPage2.Controls.Add(this.max_hearing_distance_modifierFrame);
             this.tabPage2.Controls.Add(this.groupBox1);
             this.tabPage2.Controls.Add(this.groupBox6);
             this.tabPage2.Controls.Add(this.groupBox5);
             this.tabPage2.Controls.Add(this.label22);
             this.tabPage2.Controls.Add(this.groupBox4);
-            this.tabPage2.Controls.Add(this.characterTypesSense);
+            // characterTypesSenseFrame
+            this.characterTypesSenseFrame.Name = "characterTypesSenseFrame";
+            this.characterTypesSenseFrame.Location = new System.Drawing.Point(134, 28);
+            this.characterTypesSenseFrame.Size = new System.Drawing.Size(424, 25);
+            this.characterTypesSenseFrame.TabIndex = 415;
+            this.characterTypesSense.Size = new System.Drawing.Size(424, 21);
+            this.characterTypesSenseFrame.Controls.Add(this.characterTypesSense);
+            this.tabPage2.Controls.Add(this.characterTypesSenseFrame);
             this.tabPage2.Location = new System.Drawing.Point(4, 22);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
@@ -1131,7 +1353,6 @@
             // max_hearing_distance_modifier
             // 
             this.max_hearing_distance_modifier.DecimalPlaces = 3;
-            this.max_hearing_distance_modifier.Location = new System.Drawing.Point(149, 367);
             this.max_hearing_distance_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1143,13 +1364,27 @@
             0,
             -2147483648});
             this.max_hearing_distance_modifier.Name = "max_hearing_distance_modifier";
-            this.max_hearing_distance_modifier.Size = new System.Drawing.Size(187, 20);
-            this.max_hearing_distance_modifier.TabIndex = 451;
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.flash_light_combined_sense_activation_modifier);
-            this.groupBox1.Controls.Add(this.flash_light_sense_activation_modifier);
+            // flash_light_combined_sense_activation_modifierFrame
+            this.flash_light_combined_sense_activation_modifierFrame.Name = "flash_light_combined_sense_activation_modifierFrame";
+            this.flash_light_combined_sense_activation_modifierFrame.Location = new System.Drawing.Point(224, 34);
+            this.flash_light_combined_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.flash_light_combined_sense_activation_modifierFrame.TabIndex = 436;
+            this.flash_light_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.flash_light_combined_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.flash_light_combined_sense_activation_modifierFrame.Controls.Add(this.flash_light_combined_sense_activation_modifier);
+            this.groupBox1.Controls.Add(this.flash_light_combined_sense_activation_modifierFrame);
+            // flash_light_sense_activation_modifierFrame
+            this.flash_light_sense_activation_modifierFrame.Name = "flash_light_sense_activation_modifierFrame";
+            this.flash_light_sense_activation_modifierFrame.Location = new System.Drawing.Point(15, 34);
+            this.flash_light_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.flash_light_sense_activation_modifierFrame.TabIndex = 435;
+            this.flash_light_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.flash_light_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.flash_light_sense_activation_modifierFrame.Controls.Add(this.flash_light_sense_activation_modifier);
+            this.groupBox1.Controls.Add(this.flash_light_sense_activation_modifierFrame);
             this.groupBox1.Controls.Add(this.label7);
             this.groupBox1.Controls.Add(this.label9);
             this.groupBox1.Location = new System.Drawing.Point(134, 276);
@@ -1162,7 +1397,6 @@
             // flash_light_combined_sense_activation_modifier
             // 
             this.flash_light_combined_sense_activation_modifier.DecimalPlaces = 3;
-            this.flash_light_combined_sense_activation_modifier.Location = new System.Drawing.Point(224, 36);
             this.flash_light_combined_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1174,13 +1408,10 @@
             0,
             -2147483648});
             this.flash_light_combined_sense_activation_modifier.Name = "flash_light_combined_sense_activation_modifier";
-            this.flash_light_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.flash_light_combined_sense_activation_modifier.TabIndex = 436;
             // 
             // flash_light_sense_activation_modifier
             // 
             this.flash_light_sense_activation_modifier.DecimalPlaces = 3;
-            this.flash_light_sense_activation_modifier.Location = new System.Drawing.Point(15, 36);
             this.flash_light_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1192,8 +1423,6 @@
             0,
             -2147483648});
             this.flash_light_sense_activation_modifier.Name = "flash_light_sense_activation_modifier";
-            this.flash_light_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.flash_light_sense_activation_modifier.TabIndex = 435;
             // 
             // label7
             // 
@@ -1215,8 +1444,24 @@
             // 
             // groupBox6
             // 
-            this.groupBox6.Controls.Add(this.movement_sound_combined_sense_activation_modifier);
-            this.groupBox6.Controls.Add(this.movement_sound_sense_activation_modifier);
+            // movement_sound_combined_sense_activation_modifierFrame
+            this.movement_sound_combined_sense_activation_modifierFrame.Name = "movement_sound_combined_sense_activation_modifierFrame";
+            this.movement_sound_combined_sense_activation_modifierFrame.Location = new System.Drawing.Point(224, 34);
+            this.movement_sound_combined_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.movement_sound_combined_sense_activation_modifierFrame.TabIndex = 436;
+            this.movement_sound_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.movement_sound_combined_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.movement_sound_combined_sense_activation_modifierFrame.Controls.Add(this.movement_sound_combined_sense_activation_modifier);
+            this.groupBox6.Controls.Add(this.movement_sound_combined_sense_activation_modifierFrame);
+            // movement_sound_sense_activation_modifierFrame
+            this.movement_sound_sense_activation_modifierFrame.Name = "movement_sound_sense_activation_modifierFrame";
+            this.movement_sound_sense_activation_modifierFrame.Location = new System.Drawing.Point(15, 34);
+            this.movement_sound_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.movement_sound_sense_activation_modifierFrame.TabIndex = 435;
+            this.movement_sound_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.movement_sound_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.movement_sound_sense_activation_modifierFrame.Controls.Add(this.movement_sound_sense_activation_modifier);
+            this.groupBox6.Controls.Add(this.movement_sound_sense_activation_modifierFrame);
             this.groupBox6.Controls.Add(this.label3);
             this.groupBox6.Controls.Add(this.label4);
             this.groupBox6.Location = new System.Drawing.Point(134, 203);
@@ -1229,7 +1474,6 @@
             // movement_sound_combined_sense_activation_modifier
             // 
             this.movement_sound_combined_sense_activation_modifier.DecimalPlaces = 3;
-            this.movement_sound_combined_sense_activation_modifier.Location = new System.Drawing.Point(224, 36);
             this.movement_sound_combined_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1241,13 +1485,10 @@
             0,
             -2147483648});
             this.movement_sound_combined_sense_activation_modifier.Name = "movement_sound_combined_sense_activation_modifier";
-            this.movement_sound_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.movement_sound_combined_sense_activation_modifier.TabIndex = 436;
             // 
             // movement_sound_sense_activation_modifier
             // 
             this.movement_sound_sense_activation_modifier.DecimalPlaces = 3;
-            this.movement_sound_sense_activation_modifier.Location = new System.Drawing.Point(15, 36);
             this.movement_sound_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1259,8 +1500,6 @@
             0,
             -2147483648});
             this.movement_sound_sense_activation_modifier.Name = "movement_sound_sense_activation_modifier";
-            this.movement_sound_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.movement_sound_sense_activation_modifier.TabIndex = 435;
             // 
             // label3
             // 
@@ -1282,8 +1521,24 @@
             // 
             // groupBox5
             // 
-            this.groupBox5.Controls.Add(this.weapon_sound_combined_sense_activation_modifier);
-            this.groupBox5.Controls.Add(this.weapon_sound_sense_activation_modifier);
+            // weapon_sound_combined_sense_activation_modifierFrame
+            this.weapon_sound_combined_sense_activation_modifierFrame.Name = "weapon_sound_combined_sense_activation_modifierFrame";
+            this.weapon_sound_combined_sense_activation_modifierFrame.Location = new System.Drawing.Point(224, 34);
+            this.weapon_sound_combined_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.weapon_sound_combined_sense_activation_modifierFrame.TabIndex = 436;
+            this.weapon_sound_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.weapon_sound_combined_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.weapon_sound_combined_sense_activation_modifierFrame.Controls.Add(this.weapon_sound_combined_sense_activation_modifier);
+            this.groupBox5.Controls.Add(this.weapon_sound_combined_sense_activation_modifierFrame);
+            // weapon_sound_sense_activation_modifierFrame
+            this.weapon_sound_sense_activation_modifierFrame.Name = "weapon_sound_sense_activation_modifierFrame";
+            this.weapon_sound_sense_activation_modifierFrame.Location = new System.Drawing.Point(15, 34);
+            this.weapon_sound_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.weapon_sound_sense_activation_modifierFrame.TabIndex = 435;
+            this.weapon_sound_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.weapon_sound_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.weapon_sound_sense_activation_modifierFrame.Controls.Add(this.weapon_sound_sense_activation_modifier);
+            this.groupBox5.Controls.Add(this.weapon_sound_sense_activation_modifierFrame);
             this.groupBox5.Controls.Add(this.label1);
             this.groupBox5.Controls.Add(this.label2);
             this.groupBox5.Location = new System.Drawing.Point(134, 130);
@@ -1296,7 +1551,6 @@
             // weapon_sound_combined_sense_activation_modifier
             // 
             this.weapon_sound_combined_sense_activation_modifier.DecimalPlaces = 3;
-            this.weapon_sound_combined_sense_activation_modifier.Location = new System.Drawing.Point(224, 36);
             this.weapon_sound_combined_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1308,13 +1562,10 @@
             0,
             -2147483648});
             this.weapon_sound_combined_sense_activation_modifier.Name = "weapon_sound_combined_sense_activation_modifier";
-            this.weapon_sound_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.weapon_sound_combined_sense_activation_modifier.TabIndex = 436;
             // 
             // weapon_sound_sense_activation_modifier
             // 
             this.weapon_sound_sense_activation_modifier.DecimalPlaces = 3;
-            this.weapon_sound_sense_activation_modifier.Location = new System.Drawing.Point(15, 36);
             this.weapon_sound_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1326,8 +1577,6 @@
             0,
             -2147483648});
             this.weapon_sound_sense_activation_modifier.Name = "weapon_sound_sense_activation_modifier";
-            this.weapon_sound_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.weapon_sound_sense_activation_modifier.TabIndex = 435;
             // 
             // label1
             // 
@@ -1349,8 +1598,24 @@
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.visual_combined_sense_activation_modifier);
-            this.groupBox4.Controls.Add(this.visual_sense_activation_modifier);
+            // visual_combined_sense_activation_modifierFrame
+            this.visual_combined_sense_activation_modifierFrame.Name = "visual_combined_sense_activation_modifierFrame";
+            this.visual_combined_sense_activation_modifierFrame.Location = new System.Drawing.Point(224, 34);
+            this.visual_combined_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.visual_combined_sense_activation_modifierFrame.TabIndex = 436;
+            this.visual_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.visual_combined_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.visual_combined_sense_activation_modifierFrame.Controls.Add(this.visual_combined_sense_activation_modifier);
+            this.groupBox4.Controls.Add(this.visual_combined_sense_activation_modifierFrame);
+            // visual_sense_activation_modifierFrame
+            this.visual_sense_activation_modifierFrame.Name = "visual_sense_activation_modifierFrame";
+            this.visual_sense_activation_modifierFrame.Location = new System.Drawing.Point(15, 34);
+            this.visual_sense_activation_modifierFrame.Size = new System.Drawing.Size(187, 24);
+            this.visual_sense_activation_modifierFrame.TabIndex = 435;
+            this.visual_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
+            this.visual_sense_activation_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.visual_sense_activation_modifierFrame.Controls.Add(this.visual_sense_activation_modifier);
+            this.groupBox4.Controls.Add(this.visual_sense_activation_modifierFrame);
             this.groupBox4.Controls.Add(this.label12);
             this.groupBox4.Controls.Add(this.label10);
             this.groupBox4.Location = new System.Drawing.Point(134, 57);
@@ -1363,7 +1628,6 @@
             // visual_combined_sense_activation_modifier
             // 
             this.visual_combined_sense_activation_modifier.DecimalPlaces = 3;
-            this.visual_combined_sense_activation_modifier.Location = new System.Drawing.Point(224, 36);
             this.visual_combined_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1375,13 +1639,10 @@
             0,
             -2147483648});
             this.visual_combined_sense_activation_modifier.Name = "visual_combined_sense_activation_modifier";
-            this.visual_combined_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.visual_combined_sense_activation_modifier.TabIndex = 436;
             // 
             // visual_sense_activation_modifier
             // 
             this.visual_sense_activation_modifier.DecimalPlaces = 3;
-            this.visual_sense_activation_modifier.Location = new System.Drawing.Point(15, 36);
             this.visual_sense_activation_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1393,21 +1654,82 @@
             0,
             -2147483648});
             this.visual_sense_activation_modifier.Name = "visual_sense_activation_modifier";
-            this.visual_sense_activation_modifier.Size = new System.Drawing.Size(187, 20);
-            this.visual_sense_activation_modifier.TabIndex = 435;
             // 
             // tabPage4
             // 
-            this.tabPage4.Controls.Add(this.shooting_in_cover_duration_modifier);
-            this.tabPage4.Controls.Add(this.suspicious_item_loop_scalar);
-            this.tabPage4.Controls.Add(this.damage_received_scalar);
-            this.tabPage4.Controls.Add(this.time_between_shots_scalar);
+            // shooting_in_cover_duration_modifierFrame
+            this.shooting_in_cover_duration_modifierFrame.Name = "shooting_in_cover_duration_modifierFrame";
+            this.shooting_in_cover_duration_modifierFrame.Location = new System.Drawing.Point(144, 256);
+            this.shooting_in_cover_duration_modifierFrame.Size = new System.Drawing.Size(185, 20);
+            this.shooting_in_cover_duration_modifierFrame.TabIndex = 478;
+            this.shooting_in_cover_duration_modifier.Size = new System.Drawing.Size(185, 20);
+            this.shooting_in_cover_duration_modifier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.shooting_in_cover_duration_modifierFrame.Controls.Add(this.shooting_in_cover_duration_modifier);
+            this.tabPage4.Controls.Add(this.shooting_in_cover_duration_modifierFrame);
+            // suspicious_item_loop_scalarFrame
+            this.suspicious_item_loop_scalarFrame.Name = "suspicious_item_loop_scalarFrame";
+            this.suspicious_item_loop_scalarFrame.Location = new System.Drawing.Point(144, 215);
+            this.suspicious_item_loop_scalarFrame.Size = new System.Drawing.Size(185, 24);
+            this.suspicious_item_loop_scalarFrame.TabIndex = 477;
+            this.suspicious_item_loop_scalar.Size = new System.Drawing.Size(185, 20);
+            this.suspicious_item_loop_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.suspicious_item_loop_scalarFrame.Controls.Add(this.suspicious_item_loop_scalar);
+            this.tabPage4.Controls.Add(this.suspicious_item_loop_scalarFrame);
+            // damage_received_scalarFrame
+            this.damage_received_scalarFrame.Name = "damage_received_scalarFrame";
+            this.damage_received_scalarFrame.Location = new System.Drawing.Point(144, 176);
+            this.damage_received_scalarFrame.Size = new System.Drawing.Size(185, 24);
+            this.damage_received_scalarFrame.TabIndex = 476;
+            this.damage_received_scalar.Size = new System.Drawing.Size(185, 20);
+            this.damage_received_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.damage_received_scalarFrame.Controls.Add(this.damage_received_scalar);
+            this.tabPage4.Controls.Add(this.damage_received_scalarFrame);
+            // time_between_shots_scalarFrame
+            this.time_between_shots_scalarFrame.Name = "time_between_shots_scalarFrame";
+            this.time_between_shots_scalarFrame.Location = new System.Drawing.Point(345, 215);
+            this.time_between_shots_scalarFrame.Size = new System.Drawing.Size(185, 24);
+            this.time_between_shots_scalarFrame.TabIndex = 475;
+            this.time_between_shots_scalar.Size = new System.Drawing.Size(185, 20);
+            this.time_between_shots_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.time_between_shots_scalarFrame.Controls.Add(this.time_between_shots_scalar);
+            this.tabPage4.Controls.Add(this.time_between_shots_scalarFrame);
             this.tabPage4.Controls.Add(this.label11);
-            this.tabPage4.Controls.Add(this.attack_pace_modifier_per_npc);
-            this.tabPage4.Controls.Add(this.attack_pace_modifier_max);
+            // attack_pace_modifier_per_npcFrame
+            this.attack_pace_modifier_per_npcFrame.Name = "attack_pace_modifier_per_npcFrame";
+            this.attack_pace_modifier_per_npcFrame.Location = new System.Drawing.Point(347, 254);
+            this.attack_pace_modifier_per_npcFrame.Size = new System.Drawing.Size(48, 24);
+            this.attack_pace_modifier_per_npcFrame.TabIndex = 473;
+            this.attack_pace_modifier_per_npc.Size = new System.Drawing.Size(48, 20);
+            this.attack_pace_modifier_per_npc.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.attack_pace_modifier_per_npcFrame.Controls.Add(this.attack_pace_modifier_per_npc);
+            this.tabPage4.Controls.Add(this.attack_pace_modifier_per_npcFrame);
+            // attack_pace_modifier_maxFrame
+            this.attack_pace_modifier_maxFrame.Name = "attack_pace_modifier_maxFrame";
+            this.attack_pace_modifier_maxFrame.Location = new System.Drawing.Point(484, 254);
+            this.attack_pace_modifier_maxFrame.Size = new System.Drawing.Size(48, 24);
+            this.attack_pace_modifier_maxFrame.TabIndex = 474;
+            this.attack_pace_modifier_max.Size = new System.Drawing.Size(48, 20);
+            this.attack_pace_modifier_max.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.attack_pace_modifier_maxFrame.Controls.Add(this.attack_pace_modifier_max);
+            this.tabPage4.Controls.Add(this.attack_pace_modifier_maxFrame);
             this.tabPage4.Controls.Add(this.label13);
-            this.tabPage4.Controls.Add(this.damage_dealt_scalar);
-            this.tabPage4.Controls.Add(this.characterTypesAttribute);
+            // damage_dealt_scalarFrame
+            this.damage_dealt_scalarFrame.Name = "damage_dealt_scalarFrame";
+            this.damage_dealt_scalarFrame.Location = new System.Drawing.Point(345, 176);
+            this.damage_dealt_scalarFrame.Size = new System.Drawing.Size(185, 24);
+            this.damage_dealt_scalarFrame.TabIndex = 436;
+            this.damage_dealt_scalar.Size = new System.Drawing.Size(185, 20);
+            this.damage_dealt_scalar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.damage_dealt_scalarFrame.Controls.Add(this.damage_dealt_scalar);
+            this.tabPage4.Controls.Add(this.damage_dealt_scalarFrame);
+            // characterTypesAttributeFrame
+            this.characterTypesAttributeFrame.Name = "characterTypesAttributeFrame";
+            this.characterTypesAttributeFrame.Location = new System.Drawing.Point(144, 126);
+            this.characterTypesAttributeFrame.Size = new System.Drawing.Size(386, 25);
+            this.characterTypesAttributeFrame.TabIndex = 416;
+            this.characterTypesAttribute.Size = new System.Drawing.Size(386, 21);
+            this.characterTypesAttributeFrame.Controls.Add(this.characterTypesAttribute);
+            this.tabPage4.Controls.Add(this.characterTypesAttributeFrame);
             this.tabPage4.Controls.Add(this.label5);
             this.tabPage4.Controls.Add(this.label18);
             this.tabPage4.Controls.Add(this.label6);
@@ -1423,7 +1745,6 @@
             // shooting_in_cover_duration_modifier
             // 
             this.shooting_in_cover_duration_modifier.DecimalPlaces = 3;
-            this.shooting_in_cover_duration_modifier.Location = new System.Drawing.Point(144, 256);
             this.shooting_in_cover_duration_modifier.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1435,13 +1756,10 @@
             0,
             -2147483648});
             this.shooting_in_cover_duration_modifier.Name = "shooting_in_cover_duration_modifier";
-            this.shooting_in_cover_duration_modifier.Size = new System.Drawing.Size(185, 20);
-            this.shooting_in_cover_duration_modifier.TabIndex = 478;
             // 
             // suspicious_item_loop_scalar
             // 
             this.suspicious_item_loop_scalar.DecimalPlaces = 3;
-            this.suspicious_item_loop_scalar.Location = new System.Drawing.Point(144, 217);
             this.suspicious_item_loop_scalar.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1453,13 +1771,10 @@
             0,
             -2147483648});
             this.suspicious_item_loop_scalar.Name = "suspicious_item_loop_scalar";
-            this.suspicious_item_loop_scalar.Size = new System.Drawing.Size(185, 20);
-            this.suspicious_item_loop_scalar.TabIndex = 477;
             // 
             // damage_received_scalar
             // 
             this.damage_received_scalar.DecimalPlaces = 3;
-            this.damage_received_scalar.Location = new System.Drawing.Point(144, 178);
             this.damage_received_scalar.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1471,13 +1786,10 @@
             0,
             -2147483648});
             this.damage_received_scalar.Name = "damage_received_scalar";
-            this.damage_received_scalar.Size = new System.Drawing.Size(185, 20);
-            this.damage_received_scalar.TabIndex = 476;
             // 
             // time_between_shots_scalar
             // 
             this.time_between_shots_scalar.DecimalPlaces = 3;
-            this.time_between_shots_scalar.Location = new System.Drawing.Point(345, 217);
             this.time_between_shots_scalar.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1489,8 +1801,6 @@
             0,
             -2147483648});
             this.time_between_shots_scalar.Name = "time_between_shots_scalar";
-            this.time_between_shots_scalar.Size = new System.Drawing.Size(185, 20);
-            this.time_between_shots_scalar.TabIndex = 475;
             // 
             // label11
             // 
@@ -1504,28 +1814,22 @@
             // attack_pace_modifier_per_npc
             // 
             this.attack_pace_modifier_per_npc.DecimalPlaces = 3;
-            this.attack_pace_modifier_per_npc.Location = new System.Drawing.Point(347, 256);
             this.attack_pace_modifier_per_npc.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.attack_pace_modifier_per_npc.Name = "attack_pace_modifier_per_npc";
-            this.attack_pace_modifier_per_npc.Size = new System.Drawing.Size(48, 20);
-            this.attack_pace_modifier_per_npc.TabIndex = 473;
             // 
             // attack_pace_modifier_max
             // 
             this.attack_pace_modifier_max.DecimalPlaces = 3;
-            this.attack_pace_modifier_max.Location = new System.Drawing.Point(484, 256);
             this.attack_pace_modifier_max.Maximum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
             this.attack_pace_modifier_max.Name = "attack_pace_modifier_max";
-            this.attack_pace_modifier_max.Size = new System.Drawing.Size(48, 20);
-            this.attack_pace_modifier_max.TabIndex = 474;
             // 
             // label13
             // 
@@ -1539,7 +1843,6 @@
             // damage_dealt_scalar
             // 
             this.damage_dealt_scalar.DecimalPlaces = 3;
-            this.damage_dealt_scalar.Location = new System.Drawing.Point(345, 178);
             this.damage_dealt_scalar.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1551,17 +1854,12 @@
             0,
             -2147483648});
             this.damage_dealt_scalar.Name = "damage_dealt_scalar";
-            this.damage_dealt_scalar.Size = new System.Drawing.Size(185, 20);
-            this.damage_dealt_scalar.TabIndex = 436;
             // 
             // characterTypesAttribute
             // 
             this.characterTypesAttribute.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.characterTypesAttribute.FormattingEnabled = true;
-            this.characterTypesAttribute.Location = new System.Drawing.Point(144, 128);
             this.characterTypesAttribute.Name = "characterTypesAttribute";
-            this.characterTypesAttribute.Size = new System.Drawing.Size(386, 21);
-            this.characterTypesAttribute.TabIndex = 416;
             this.characterTypesAttribute.SelectedIndexChanged += new System.EventHandler(this.characterTypesAttribute_SelectedIndexChanged);
             // 
             // label5
@@ -1612,7 +1910,14 @@
             // tabPage3
             // 
             this.tabPage3.Controls.Add(this.viewconeDifficultySet1);
-            this.tabPage3.Controls.Add(this.viewconeSets);
+            // viewconeSetsFrame
+            this.viewconeSetsFrame.Name = "viewconeSetsFrame";
+            this.viewconeSetsFrame.Location = new System.Drawing.Point(140, 135);
+            this.viewconeSetsFrame.Size = new System.Drawing.Size(428, 25);
+            this.viewconeSetsFrame.TabIndex = 417;
+            this.viewconeSets.Size = new System.Drawing.Size(428, 21);
+            this.viewconeSetsFrame.Controls.Add(this.viewconeSets);
+            this.tabPage3.Controls.Add(this.viewconeSetsFrame);
             this.tabPage3.Location = new System.Drawing.Point(4, 22);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(717, 425);
@@ -1628,20 +1933,35 @@
             this.viewconeDifficultySet1.TabIndex = 418;            // 
             // liveStatus
             // 
-            this.liveStatus.Location = new System.Drawing.Point(12, 497);
+            this.liveStatus.Location = new System.Drawing.Point(12, 533);
             this.liveStatus.Name = "liveStatus";
             this.liveStatus.Size = new System.Drawing.Size(721, 26);
             this.liveStatus.TabIndex = 479;
             // 
             // DifficultyEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(746, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(746, 527);
+            this.ClientSize = new System.Drawing.Size(746, 563);
             this.Controls.Add(this.liveStatus);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.label85);
-            this.Controls.Add(this.classSelection);
+            // classSelectionFrame
+            this.classSelectionFrame.Name = "classSelectionFrame";
+            this.classSelectionFrame.Location = new System.Drawing.Point(12, 47);
+            this.classSelectionFrame.Size = new System.Drawing.Size(721, 25);
+            this.classSelectionFrame.TabIndex = 409;
+            this.classSelection.Size = new System.Drawing.Size(721, 21);
+            this.classSelectionFrame.Controls.Add(this.classSelection);
+            this.Controls.Add(this.classSelectionFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -1722,15 +2042,151 @@
             ((System.ComponentModel.ISupportInitialize)(this.attack_pace_modifier_max)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.damage_dealt_scalar)).EndInit();
             this.tabPage3.ResumeLayout(false);
+            this.Vent_Attract_Time_MinFrame.ResumeLayout(false);
+            this.Vent_Attract_Time_MinFrame.PerformLayout();
+            this.Vent_Attract_Time_MaxFrame.ResumeLayout(false);
+            this.Vent_Attract_Time_MaxFrame.PerformLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame.PerformLayout();
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame.PerformLayout();
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_first_stalk_min_modifierFrame.PerformLayout();
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.ResumeLayout(false);
+            this.near_objective_exclusion_radius_first_stalk_max_modifierFrame.PerformLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_subsequent_stalk_min_modifierFrame.PerformLayout();
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_subsequent_stalk_max_modifierFrame.PerformLayout();
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_first_stalk_min_modifierFrame.PerformLayout();
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.ResumeLayout(false);
+            this.near_target_exclusion_radius_first_stalk_max_modifierFrame.PerformLayout();
+            this.decrease_sweep_duration_modifierFrame.ResumeLayout(false);
+            this.decrease_sweep_duration_modifierFrame.PerformLayout();
+            this.sweep_box_half_width_modifierFrame.ResumeLayout(false);
+            this.sweep_box_half_width_modifierFrame.PerformLayout();
+            this.sweep_box_half_length_modifierFrame.ResumeLayout(false);
+            this.sweep_box_half_length_modifierFrame.PerformLayout();
+            this.increase_sweep_duration_modifierFrame.ResumeLayout(false);
+            this.increase_sweep_duration_modifierFrame.PerformLayout();
+            this.menace_gauge_decrease_time_modifierFrame.ResumeLayout(false);
+            this.menace_gauge_decrease_time_modifierFrame.PerformLayout();
+            this.meance_deemed_time_modifierFrame.ResumeLayout(false);
+            this.meance_deemed_time_modifierFrame.PerformLayout();
+            this.max_menaces_modifierFrame.ResumeLayout(false);
+            this.max_menaces_modifierFrame.PerformLayout();
+            this.menace_gauge_seconds_to_fill_modifierFrame.ResumeLayout(false);
+            this.menace_gauge_seconds_to_fill_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_min_idle_time_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_min_idle_time_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_max_idle_time_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_max_idle_time_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_min_distance_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_min_distance_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_max_distance_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_max_distance_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_role_timeout_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_role_timeout_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_ambush_timeout_modifierFrame.PerformLayout();
+            this.backstage_area_sweep_killtrap_time_modifierFrame.ResumeLayout(false);
+            this.backstage_area_sweep_killtrap_time_modifierFrame.PerformLayout();
+            this.viewconeSetsFrame.ResumeLayout(false);
+            this.viewconeSetsFrame.PerformLayout();
+            this.characterTypesSenseFrame.ResumeLayout(false);
+            this.characterTypesSenseFrame.PerformLayout();
+            this.classSelectionFrame.ResumeLayout(false);
+            this.classSelectionFrame.PerformLayout();
+            this.max_hearing_distance_modifierFrame.ResumeLayout(false);
+            this.max_hearing_distance_modifierFrame.PerformLayout();
+            this.flash_light_combined_sense_activation_modifierFrame.ResumeLayout(false);
+            this.flash_light_combined_sense_activation_modifierFrame.PerformLayout();
+            this.flash_light_sense_activation_modifierFrame.ResumeLayout(false);
+            this.flash_light_sense_activation_modifierFrame.PerformLayout();
+            this.movement_sound_combined_sense_activation_modifierFrame.ResumeLayout(false);
+            this.movement_sound_combined_sense_activation_modifierFrame.PerformLayout();
+            this.movement_sound_sense_activation_modifierFrame.ResumeLayout(false);
+            this.movement_sound_sense_activation_modifierFrame.PerformLayout();
+            this.weapon_sound_combined_sense_activation_modifierFrame.ResumeLayout(false);
+            this.weapon_sound_combined_sense_activation_modifierFrame.PerformLayout();
+            this.weapon_sound_sense_activation_modifierFrame.ResumeLayout(false);
+            this.weapon_sound_sense_activation_modifierFrame.PerformLayout();
+            this.visual_combined_sense_activation_modifierFrame.ResumeLayout(false);
+            this.visual_combined_sense_activation_modifierFrame.PerformLayout();
+            this.visual_sense_activation_modifierFrame.ResumeLayout(false);
+            this.visual_sense_activation_modifierFrame.PerformLayout();
+            this.shooting_in_cover_duration_modifierFrame.ResumeLayout(false);
+            this.shooting_in_cover_duration_modifierFrame.PerformLayout();
+            this.suspicious_item_loop_scalarFrame.ResumeLayout(false);
+            this.suspicious_item_loop_scalarFrame.PerformLayout();
+            this.damage_received_scalarFrame.ResumeLayout(false);
+            this.damage_received_scalarFrame.PerformLayout();
+            this.time_between_shots_scalarFrame.ResumeLayout(false);
+            this.time_between_shots_scalarFrame.PerformLayout();
+            this.attack_pace_modifier_per_npcFrame.ResumeLayout(false);
+            this.attack_pace_modifier_per_npcFrame.PerformLayout();
+            this.attack_pace_modifier_maxFrame.ResumeLayout(false);
+            this.attack_pace_modifier_maxFrame.PerformLayout();
+            this.damage_dealt_scalarFrame.ResumeLayout(false);
+            this.damage_dealt_scalarFrame.PerformLayout();
+            this.characterTypesAttributeFrame.ResumeLayout(false);
+            this.characterTypesAttributeFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.ComboBox classSelection;
-        private System.Windows.Forms.ComboBox characterTypesSense;
-        private System.Windows.Forms.ComboBox viewconeSets;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame Vent_Attract_Time_MinFrame;
+        private OpenCAGE.Theming.OCInputFrame Vent_Attract_Time_MaxFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_subsequent_stalk_min_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_subsequent_stalk_max_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_first_stalk_min_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_objective_exclusion_radius_first_stalk_max_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_subsequent_stalk_min_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_subsequent_stalk_max_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_first_stalk_min_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame near_target_exclusion_radius_first_stalk_max_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame decrease_sweep_duration_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame sweep_box_half_width_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame sweep_box_half_length_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame increase_sweep_duration_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame menace_gauge_decrease_time_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame meance_deemed_time_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame max_menaces_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame menace_gauge_seconds_to_fill_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_min_idle_time_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_max_idle_time_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_min_distance_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_max_distance_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_role_timeout_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_ambush_timeout_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame backstage_area_sweep_killtrap_time_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame viewconeSetsFrame;
+        private OpenCAGE.Theming.OCInputFrame characterTypesSenseFrame;
+        private OpenCAGE.Theming.OCInputFrame classSelectionFrame;
+        private OpenCAGE.Theming.OCInputFrame max_hearing_distance_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame flash_light_combined_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame flash_light_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame movement_sound_combined_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame movement_sound_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame weapon_sound_combined_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame weapon_sound_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame visual_combined_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame visual_sense_activation_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame shooting_in_cover_duration_modifierFrame;
+        private OpenCAGE.Theming.OCInputFrame suspicious_item_loop_scalarFrame;
+        private OpenCAGE.Theming.OCInputFrame damage_received_scalarFrame;
+        private OpenCAGE.Theming.OCInputFrame time_between_shots_scalarFrame;
+        private OpenCAGE.Theming.OCInputFrame attack_pace_modifier_per_npcFrame;
+        private OpenCAGE.Theming.OCInputFrame attack_pace_modifier_maxFrame;
+        private OpenCAGE.Theming.OCInputFrame damage_dealt_scalarFrame;
+        private OpenCAGE.Theming.OCInputFrame characterTypesAttributeFrame;
+        private OpenCAGE.Theming.OCComboBox classSelection;
+        private OpenCAGE.Theming.OCComboBox characterTypesSense;
+        private OpenCAGE.Theming.OCComboBox viewconeSets;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label10;
@@ -1795,13 +2251,13 @@
         private System.Windows.Forms.Label label83;
         private System.Windows.Forms.Label label84;
         private System.Windows.Forms.Label label85;
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TabPage tabPage3;
         private Popups.Configuration_Editors.User_Controls.ViewconeDifficultySet viewconeDifficultySet1;
         private System.Windows.Forms.TabPage tabPage4;
-        private System.Windows.Forms.ComboBox characterTypesAttribute;
+        private OpenCAGE.Theming.OCComboBox characterTypesAttribute;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label label20;
         private System.Windows.Forms.Label label8;

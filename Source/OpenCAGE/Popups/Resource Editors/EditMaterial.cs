@@ -32,7 +32,7 @@ using AssetKind = CathodeLib.AssetModificationInfoTable.AssetKind;
 
 namespace OpenCAGE
 {
-    public partial class EditMaterial : BaseWindow
+    public partial class EditMaterial : OpenCAGE.Popups.OCGalleryWindow
     {
         List<Materials.Material> _sortedMaterials = new List<Materials.Material>();
 
@@ -49,6 +49,7 @@ namespace OpenCAGE
         public EditMaterial(Materials.Material material = null, bool showSelectBtn = true) : base(EditorOrPicker(showSelectBtn))
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/material-editor/");
 
             this.Text = "Material Editor";

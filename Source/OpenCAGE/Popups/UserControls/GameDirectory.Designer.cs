@@ -28,15 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.gameInstallDirFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
-            this.setAsDefault = new System.Windows.Forms.Button();
-            this.openInEditor = new System.Windows.Forms.Button();
+            this.setAsDefault = new OpenCAGE.Theming.OCButton();
+            this.openInEditor = new OpenCAGE.Theming.OCButton();
             this.gameInstallDir = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.gameVersion = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.groupBox1.SuspendLayout();
+            this.gameInstallDirFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // setAsDefault
@@ -65,13 +67,8 @@
             // 
             // gameInstallDir
             // 
-            this.gameInstallDir.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.gameInstallDir.Location = new System.Drawing.Point(13, 21);
             this.gameInstallDir.Name = "gameInstallDir";
             this.gameInstallDir.ReadOnly = true;
-            this.gameInstallDir.Size = new System.Drawing.Size(582, 20);
-            this.gameInstallDir.TabIndex = 3;
             // 
             // label1
             // 
@@ -94,7 +91,17 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.gameInstallDir);
+            // gameInstallDirFrame
+            this.gameInstallDirFrame.Name = "gameInstallDirFrame";
+            this.gameInstallDirFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.gameInstallDirFrame.Location = new System.Drawing.Point(13, 19);
+            this.gameInstallDirFrame.Size = new System.Drawing.Size(582, 24);
+            this.gameInstallDirFrame.TabIndex = 3;
+            this.gameInstallDir.Size = new System.Drawing.Size(582, 20);
+            this.gameInstallDir.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.gameInstallDirFrame.Controls.Add(this.gameInstallDir);
+            this.groupBox1.Controls.Add(this.gameInstallDirFrame);
             this.groupBox1.Controls.Add(this.gameVersion);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.setAsDefault);
@@ -114,13 +121,16 @@
             this.Size = new System.Drawing.Size(861, 83);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.gameInstallDirFrame.ResumeLayout(false);
+            this.gameInstallDirFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Button setAsDefault;
-        private System.Windows.Forms.Button openInEditor;
+        private OpenCAGE.Theming.OCInputFrame gameInstallDirFrame;
+        private OpenCAGE.Theming.OCButton setAsDefault;
+        private OpenCAGE.Theming.OCButton openInEditor;
         private System.Windows.Forms.TextBox gameInstallDir;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label gameVersion;

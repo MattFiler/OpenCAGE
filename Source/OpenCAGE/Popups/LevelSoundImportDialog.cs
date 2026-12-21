@@ -24,7 +24,7 @@ namespace OpenCAGE
     /// package change - is worked out as the choices change, and both the original and the new audio can be played first
     /// (the new one decoded from the very .wem that will go in).
     /// </summary>
-    public partial class LevelSoundImportDialog : BaseWindow
+    public partial class LevelSoundImportDialog : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _package;
         private uint? _preselect;
@@ -60,6 +60,7 @@ namespace OpenCAGE
         public LevelSoundImportDialog(string package, uint? preselect, IEnumerable<uint> bankMedia, string bankName)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             _package = package;
             _preselect = preselect;
             _bankMedia = bankMedia == null ? null : new HashSet<uint>(bankMedia);

@@ -12,13 +12,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class MovieSelectorPopup : BaseWindow
+    public partial class MovieSelectorPopup : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<string> OnMovieSelected;
 
         public MovieSelectorPopup() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             comboBox1.BeginUpdate();
             string[] files = Directory.GetFiles(Singleton.PathToAI + @"\DATA\UI\MOVIES\", "*.*");

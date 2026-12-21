@@ -11,11 +11,12 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class About : BaseWindow
+    public partial class About : OCGalleryWindow
     {
         public About() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/");
 
             aboutHost.Child = new AboutWPF();

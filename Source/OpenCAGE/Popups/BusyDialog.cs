@@ -12,7 +12,7 @@ using System.Windows.Forms;
 namespace OpenCAGE.Popups
 {
     /* A modal "working..." window: runs Work on a thread, shows each step it reports, closes itself when done */
-    public partial class BusyDialog : Form
+    public partial class BusyDialog : OCGalleryWindow
     {
         /// <summary>The work. It's handed a way to report what it's doing now.</summary>
         public Action<Action<string>> Work;
@@ -22,6 +22,7 @@ namespace OpenCAGE.Popups
         public BusyDialog(string message)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             _label.Text = message;
 

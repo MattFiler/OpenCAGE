@@ -12,11 +12,12 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class ShowCompositeInstanceOverrides : BaseWindow
+    public partial class ShowCompositeInstanceOverrides : OpenCAGE.Popups.OCGalleryWindow
     {
         public ShowCompositeInstanceOverrides(EntityInspector entityDisplay) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
         }
     }
 }

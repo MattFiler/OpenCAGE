@@ -21,7 +21,7 @@ namespace OpenCAGE
     /// unpacked until the user imports. A package is imported as it is - the tree shows its contents,
     /// there is nothing to pick.
     /// </summary>
-    public partial class ImportCompositeArchive : BaseWindow
+    public partial class ImportCompositeArchive : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly string _archivePath;
         private readonly CompositeArchive.Manifest _manifest;
@@ -42,6 +42,7 @@ namespace OpenCAGE
             _contentAtOpen = Content;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/composite-porting/");
 
             nameLabel.Font = new Font(Font, FontStyle.Bold);
@@ -88,7 +89,7 @@ namespace OpenCAGE
             _editedLabel = new Label() { AutoSize = false, ForeColor = Color.DarkOrange };
             _editedLabel.HandleCreated += (s, e) => _editedLabel.ForeColor = Color.DarkOrange;
             _editedList = new CheckedListBox() { CheckOnClick = true, IntegralHeight = false, HorizontalScrollbar = true };
-            _replaceAnyway = new CheckBox() { AutoSize = true, Text = "Replace them anyway" };
+            _replaceAnyway = new Theming.OCCheckBox() { AutoSize = true, Text = "Replace them anyway" };
             toolTip1.SetToolTip(_editedList, "Composites you have changed here that the package also holds. Unticked: your version stays (the import still brings in what it adds around it). Ticked: the package's copy replaces yours.");
             toolTip1.SetToolTip(_replaceAnyway, "Tick to let the package replace every composite listed, losing your changes to them.");
             toolTip1.SetToolTip(overwriteComposites, "If checked: a composite the level already holds under the same ID is replaced by the imported copy - except ones you have changed here, which are listed below it to choose from. If unchecked, every existing one is kept.");
@@ -303,7 +304,7 @@ namespace OpenCAGE
             int margin = Scale(12), inset = Scale(3), gap = Scale(6), block = Scale(10);
             int left = margin + inset;
             int right = ClientSize.Width - margin;
-            int y = margin;
+            int y = (_titleBar?.Bottom ?? 0) + margin;
 
             //Name on the left, the info button on the right, on one row
             infoButton.Location = new Point(right - infoButton.Width, y);

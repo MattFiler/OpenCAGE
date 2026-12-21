@@ -17,7 +17,7 @@ namespace OpenCAGE
     /// A brush's settings: its size, how each face is textured (material, scale, offset, rotation) and its collision. Edits go to a
     /// working copy; Apply commits them as one undo step that rebuilds the brush's model and collision.
     /// </summary>
-    public partial class BrushEditor : BaseWindow
+    public partial class BrushEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly ShortGuid _compositeId, _entityId;
         private BrushDefinition _working;
@@ -31,6 +31,7 @@ namespace OpenCAGE
             _compositeId = composite.shortGUID;
             _entityId = entity.shortGUID;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             _collision.Items.AddRange(BrushCollision.Modes);

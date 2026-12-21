@@ -14,7 +14,7 @@ namespace OpenCAGE.Popups
     /// Utilities > Record Edits: records undo steps into a recipe, and replays a recipe (dry run first, then Apply as one undo step).
     /// Recording carries on with the window closed.
     /// </summary>
-    public partial class RecordEditsWindow : BaseWindow
+    public partial class RecordEditsWindow : OCGalleryWindow
     {
         private static RecordEditsWindow _open;
 
@@ -26,6 +26,7 @@ namespace OpenCAGE.Popups
         public RecordEditsWindow() : base(WindowClosesOn.NONE)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/record-edits/");
 

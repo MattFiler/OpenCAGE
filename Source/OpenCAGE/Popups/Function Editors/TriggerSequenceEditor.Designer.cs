@@ -28,6 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.trigger_listFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.entity_listFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.entitySearchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.entityTriggerDelayFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.entityHierarchyFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.triggerStartParamFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TriggerSequenceEditor));
             System.Windows.Forms.ListViewGroup listViewGroup1 = new System.Windows.Forms.ListViewGroup("Target", System.Windows.Forms.HorizontalAlignment.Left);
@@ -40,33 +47,33 @@
             System.Windows.Forms.ListViewGroup listViewGroup8 = new System.Windows.Forms.ListViewGroup("Method", System.Windows.Forms.HorizontalAlignment.Left);
             System.Windows.Forms.ListViewGroup listViewGroup9 = new System.Windows.Forms.ListViewGroup("Finished", System.Windows.Forms.HorizontalAlignment.Left);
             System.Windows.Forms.ListViewGroup listViewGroup10 = new System.Windows.Forms.ListViewGroup("Relay", System.Windows.Forms.HorizontalAlignment.Left);
-            this.trigger_list = new System.Windows.Forms.ListBox();
+            this.trigger_list = new OpenCAGE.Theming.OCListBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.button2 = new System.Windows.Forms.Button();
-            this.moveDown = new System.Windows.Forms.Button();
+            this.button2 = new OpenCAGE.Theming.OCButton();
+            this.moveDown = new OpenCAGE.Theming.OCButton();
             this.entity_list = new System.Windows.Forms.ListView();
             this.entitySearchBox = new System.Windows.Forms.TextBox();
-            this.clearEntitySearchBtn = new System.Windows.Forms.Button();
+            this.clearEntitySearchBtn = new OpenCAGE.Theming.OCButton();
             this.funcHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.inheritHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.addNewTrigger = new System.Windows.Forms.Button();
-            this.moveUp = new System.Windows.Forms.Button();
+            this.addNewTrigger = new OpenCAGE.Theming.OCButton();
+            this.moveUp = new OpenCAGE.Theming.OCButton();
             this.selectedEntityDetails = new System.Windows.Forms.GroupBox();
-            this.button3 = new System.Windows.Forms.Button();
+            this.button3 = new OpenCAGE.Theming.OCButton();
             this.entityTriggerDelay = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.entityHierarchy = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.selectEntToPointTo = new System.Windows.Forms.Button();
+            this.selectEntToPointTo = new OpenCAGE.Theming.OCButton();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.selectedTriggerDetails = new System.Windows.Forms.GroupBox();
-            this.saveTrigger = new System.Windows.Forms.Button();
+            this.saveTrigger = new OpenCAGE.Theming.OCButton();
             this.triggerStartParam = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.deleteParamTrigger = new System.Windows.Forms.Button();
-            this.addNewParamTrigger = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.deleteParamTrigger = new OpenCAGE.Theming.OCButton();
+            this.addNewParamTrigger = new OpenCAGE.Theming.OCButton();
+            this.button1 = new OpenCAGE.Theming.OCButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.groupBox1.SuspendLayout();
@@ -77,27 +84,49 @@
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            this.trigger_listFrame.SuspendLayout();
+            this.entity_listFrame.SuspendLayout();
+            this.entitySearchBoxFrame.SuspendLayout();
+            this.entityTriggerDelayFrame.SuspendLayout();
+            this.entityHierarchyFrame.SuspendLayout();
+            this.triggerStartParamFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // trigger_list
             // 
-            this.trigger_list.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.trigger_list.FormattingEnabled = true;
             this.trigger_list.HorizontalScrollbar = true;
-            this.trigger_list.Location = new System.Drawing.Point(6, 19);
             this.trigger_list.Name = "trigger_list";
-            this.trigger_list.Size = new System.Drawing.Size(695, 290);
-            this.trigger_list.TabIndex = 2;
             this.trigger_list.SelectedIndexChanged += new System.EventHandler(this.trigger_list_SelectedIndexChanged);
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.button2);
             this.groupBox1.Controls.Add(this.moveDown);
-            this.groupBox1.Controls.Add(this.entity_list);
-            this.groupBox1.Controls.Add(this.entitySearchBox);
+            // entity_listFrame
+            this.entity_listFrame.Name = "entity_listFrame";
+            this.entity_listFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entity_listFrame.Location = new System.Drawing.Point(6, 45);
+            this.entity_listFrame.Size = new System.Drawing.Size(695, 267);
+            this.entity_listFrame.TabIndex = 181;
+            this.entity_listFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.entity_list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entity_list.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entity_listFrame.Controls.Add(this.entity_list);
+            this.groupBox1.Controls.Add(this.entity_listFrame);
+            // entitySearchBoxFrame
+            this.entitySearchBoxFrame.Name = "entitySearchBoxFrame";
+            this.entitySearchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.entitySearchBoxFrame.Location = new System.Drawing.Point(6, 17);
+            this.entitySearchBoxFrame.Size = new System.Drawing.Size(669, 24);
+            this.entitySearchBoxFrame.TabIndex = 182;
+            this.entitySearchBox.Size = new System.Drawing.Size(669, 20);
+            this.entitySearchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entitySearchBoxFrame.Controls.Add(this.entitySearchBox);
+            this.groupBox1.Controls.Add(this.entitySearchBoxFrame);
             this.groupBox1.Controls.Add(this.clearEntitySearchBtn);
             this.groupBox1.Controls.Add(this.addNewTrigger);
             this.groupBox1.Controls.Add(this.moveUp);
@@ -136,9 +165,6 @@
             // 
             // entity_list
             // 
-            this.entity_list.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.entity_list.CheckBoxes = true;
             this.entity_list.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
             this.funcHeader,
@@ -177,23 +203,15 @@
             listViewGroup10});
             this.entity_list.HideSelection = false;
             this.entity_list.ShowGroups = false;
-            this.entity_list.Location = new System.Drawing.Point(6, 45);
             this.entity_list.MultiSelect = true;
             this.entity_list.Name = "entity_list";
-            this.entity_list.Size = new System.Drawing.Size(695, 267);
-            this.entity_list.TabIndex = 181;
             this.entity_list.UseCompatibleStateImageBehavior = false;
             this.entity_list.View = System.Windows.Forms.View.Details;
             this.entity_list.SelectedIndexChanged += new System.EventHandler(this.entity_list_SelectedIndexChanged);
             // 
             // entitySearchBox
             // 
-            this.entitySearchBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.entitySearchBox.Location = new System.Drawing.Point(6, 19);
             this.entitySearchBox.Name = "entitySearchBox";
-            this.entitySearchBox.Size = new System.Drawing.Size(669, 20);
-            this.entitySearchBox.TabIndex = 182;
             this.entitySearchBox.TextChanged += new System.EventHandler(this.entitySearchBox_TextChanged);
             // 
             // clearEntitySearchBtn
@@ -247,9 +265,27 @@
             // 
             this.selectedEntityDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.selectedEntityDetails.Controls.Add(this.button3);
-            this.selectedEntityDetails.Controls.Add(this.entityTriggerDelay);
+            // entityTriggerDelayFrame
+            this.entityTriggerDelayFrame.Name = "entityTriggerDelayFrame";
+            this.entityTriggerDelayFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.entityTriggerDelayFrame.Location = new System.Drawing.Point(17, 85);
+            this.entityTriggerDelayFrame.Size = new System.Drawing.Size(444, 24);
+            this.entityTriggerDelayFrame.TabIndex = 6;
+            this.entityTriggerDelay.Size = new System.Drawing.Size(444, 20);
+            this.entityTriggerDelay.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entityTriggerDelayFrame.Controls.Add(this.entityTriggerDelay);
+            this.selectedEntityDetails.Controls.Add(this.entityTriggerDelayFrame);
             this.selectedEntityDetails.Controls.Add(this.label2);
-            this.selectedEntityDetails.Controls.Add(this.entityHierarchy);
+            // entityHierarchyFrame
+            this.entityHierarchyFrame.Name = "entityHierarchyFrame";
+            this.entityHierarchyFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.entityHierarchyFrame.Location = new System.Drawing.Point(17, 40);
+            this.entityHierarchyFrame.Size = new System.Drawing.Size(264, 24);
+            this.entityHierarchyFrame.TabIndex = 3;
+            this.entityHierarchy.Size = new System.Drawing.Size(264, 20);
+            this.entityHierarchy.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.entityHierarchyFrame.Controls.Add(this.entityHierarchy);
+            this.selectedEntityDetails.Controls.Add(this.entityHierarchyFrame);
             this.selectedEntityDetails.Controls.Add(this.label1);
             this.selectedEntityDetails.Controls.Add(this.selectEntToPointTo);
             this.selectedEntityDetails.Location = new System.Drawing.Point(707, 13);
@@ -272,11 +308,7 @@
             // 
             // entityTriggerDelay
             // 
-            this.entityTriggerDelay.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.entityTriggerDelay.Location = new System.Drawing.Point(17, 87);
             this.entityTriggerDelay.Name = "entityTriggerDelay";
-            this.entityTriggerDelay.Size = new System.Drawing.Size(444, 20);
-            this.entityTriggerDelay.TabIndex = 6;
             this.entityTriggerDelay.TextChanged += new System.EventHandler(this.triggerDelay_TextChanged);
             // 
             // label2
@@ -290,12 +322,8 @@
             // 
             // entityHierarchy
             // 
-            this.entityHierarchy.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.entityHierarchy.Location = new System.Drawing.Point(17, 42);
             this.entityHierarchy.Name = "entityHierarchy";
             this.entityHierarchy.ReadOnly = true;
-            this.entityHierarchy.Size = new System.Drawing.Size(264, 20);
-            this.entityHierarchy.TabIndex = 3;
             // 
             // label1
             // 
@@ -322,7 +350,19 @@
             this.groupBox2.Controls.Add(this.selectedTriggerDetails);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.deleteParamTrigger);
-            this.groupBox2.Controls.Add(this.trigger_list);
+            // trigger_listFrame
+            this.trigger_listFrame.Name = "trigger_listFrame";
+            this.trigger_listFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.trigger_listFrame.Location = new System.Drawing.Point(6, 19);
+            this.trigger_listFrame.Size = new System.Drawing.Size(695, 290);
+            this.trigger_listFrame.TabIndex = 2;
+            this.trigger_listFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.trigger_list.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.trigger_list.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.trigger_listFrame.Controls.Add(this.trigger_list);
+            this.groupBox2.Controls.Add(this.trigger_listFrame);
             this.groupBox2.Controls.Add(this.addNewParamTrigger);
             this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.groupBox2.Location = new System.Drawing.Point(0, 0);
@@ -336,7 +376,15 @@
             // 
             this.selectedTriggerDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.selectedTriggerDetails.Controls.Add(this.saveTrigger);
-            this.selectedTriggerDetails.Controls.Add(this.triggerStartParam);
+            // triggerStartParamFrame
+            this.triggerStartParamFrame.Name = "triggerStartParamFrame";
+            this.triggerStartParamFrame.Location = new System.Drawing.Point(17, 40);
+            this.triggerStartParamFrame.Size = new System.Drawing.Size(444, 24);
+            this.triggerStartParamFrame.TabIndex = 3;
+            this.triggerStartParam.Size = new System.Drawing.Size(444, 20);
+            this.triggerStartParam.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.triggerStartParamFrame.Controls.Add(this.triggerStartParam);
+            this.selectedTriggerDetails.Controls.Add(this.triggerStartParamFrame);
             this.selectedTriggerDetails.Controls.Add(this.label5);
             this.selectedTriggerDetails.Location = new System.Drawing.Point(707, 13);
             this.selectedTriggerDetails.Name = "selectedTriggerDetails";
@@ -357,10 +405,7 @@
             // 
             // triggerStartParam
             // 
-            this.triggerStartParam.Location = new System.Drawing.Point(17, 42);
             this.triggerStartParam.Name = "triggerStartParam";
-            this.triggerStartParam.Size = new System.Drawing.Size(444, 20);
-            this.triggerStartParam.TabIndex = 3;
             // 
             // label5
             // 
@@ -407,7 +452,7 @@
             // button1
             // 
             this.button1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.button1.Location = new System.Drawing.Point(1063, 654);
+            this.button1.Location = new System.Drawing.Point(1063, 690);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(143, 32);
             this.button1.TabIndex = 6;
@@ -420,7 +465,7 @@
             this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainer1.Location = new System.Drawing.Point(11, 11);
+            this.splitContainer1.Location = new System.Drawing.Point(11, 47);
             this.splitContainer1.Name = "splitContainer1";
             this.splitContainer1.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -437,15 +482,23 @@
             // 
             // TriggerSequenceEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1217, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1217, 695);
+            this.ClientSize = new System.Drawing.Size(1217, 731);
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.button1);
+            this.Controls.Add(this._titleBar);
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(2000, 2000);
-            this.MinimumSize = new System.Drawing.Size(700, 690);
+            this.MaximumSize = new System.Drawing.Size(2000, 2005);
+            this.MinimumSize = new System.Drawing.Size(700, 695);
             this.Name = "TriggerSequenceEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "TriggerSequence Editor";
@@ -460,39 +513,58 @@
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            this.trigger_listFrame.ResumeLayout(false);
+            this.trigger_listFrame.PerformLayout();
+            this.entity_listFrame.ResumeLayout(false);
+            this.entity_listFrame.PerformLayout();
+            this.entitySearchBoxFrame.ResumeLayout(false);
+            this.entitySearchBoxFrame.PerformLayout();
+            this.entityTriggerDelayFrame.ResumeLayout(false);
+            this.entityTriggerDelayFrame.PerformLayout();
+            this.entityHierarchyFrame.ResumeLayout(false);
+            this.entityHierarchyFrame.PerformLayout();
+            this.triggerStartParamFrame.ResumeLayout(false);
+            this.triggerStartParamFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.ListBox trigger_list;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame trigger_listFrame;
+        private OpenCAGE.Theming.OCInputFrame entity_listFrame;
+        private OpenCAGE.Theming.OCInputFrame entitySearchBoxFrame;
+        private OpenCAGE.Theming.OCInputFrame entityTriggerDelayFrame;
+        private OpenCAGE.Theming.OCInputFrame entityHierarchyFrame;
+        private OpenCAGE.Theming.OCInputFrame triggerStartParamFrame;
+        private OpenCAGE.Theming.OCListBox trigger_list;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Button button1;
+        private OpenCAGE.Theming.OCButton button1;
         private System.Windows.Forms.GroupBox selectedEntityDetails;
         private System.Windows.Forms.TextBox entityHierarchy;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button selectEntToPointTo;
-        private System.Windows.Forms.Button addNewTrigger;
+        private OpenCAGE.Theming.OCButton selectEntToPointTo;
+        private OpenCAGE.Theming.OCButton addNewTrigger;
         private System.Windows.Forms.TextBox entityTriggerDelay;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.GroupBox selectedTriggerDetails;
         private System.Windows.Forms.TextBox triggerStartParam;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button deleteParamTrigger;
-        private System.Windows.Forms.Button addNewParamTrigger;
-        private System.Windows.Forms.Button saveTrigger;
-        private System.Windows.Forms.Button moveDown;
-        private System.Windows.Forms.Button moveUp;
+        private OpenCAGE.Theming.OCButton deleteParamTrigger;
+        private OpenCAGE.Theming.OCButton addNewParamTrigger;
+        private OpenCAGE.Theming.OCButton saveTrigger;
+        private OpenCAGE.Theming.OCButton moveDown;
+        private OpenCAGE.Theming.OCButton moveUp;
         private System.Windows.Forms.ListView entity_list;
         private System.Windows.Forms.TextBox entitySearchBox;
-        private System.Windows.Forms.Button clearEntitySearchBtn;
+        private OpenCAGE.Theming.OCButton clearEntitySearchBtn;
         private System.Windows.Forms.ColumnHeader funcHeader;
         private System.Windows.Forms.ColumnHeader inheritHeader;
-        private System.Windows.Forms.Button button2;
+        private OpenCAGE.Theming.OCButton button2;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.SplitContainer splitContainer1;
-        private System.Windows.Forms.Button button3;
+        private OpenCAGE.Theming.OCButton button3;
     }
 }

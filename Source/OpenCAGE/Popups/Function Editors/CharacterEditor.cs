@@ -13,7 +13,7 @@ using System.Linq;
 
 namespace OpenCAGE
 {
-    public partial class CharacterEditor : BaseWindow
+    public partial class CharacterEditor : OCGalleryWindow
     {
         [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
         private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
@@ -28,6 +28,7 @@ namespace OpenCAGE
         {
             _entityDisplay = editor;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             characterInstances.DropDown += (s, e) =>
             {
                 int extent = characterInstances.Items.Cast<string>()

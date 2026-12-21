@@ -11,13 +11,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.Popups
 {
-    public partial class SelectFunctionType : Form
+    public partial class SelectFunctionType : OCGalleryWindow
     {
         public Action<FunctionType> OnTypeSelected;
 
         public SelectFunctionType()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Theming.ThemeManager.ApplyToForm(this);
 
             functionTypeList1.Setup();

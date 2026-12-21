@@ -17,7 +17,7 @@ using OpenCAGE;
 
 namespace OpenCAGE
 {
-    public partial class SelectHierarchy : BaseWindow
+    public partial class SelectHierarchy : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<Entity> OnFinalEntitySelected;
         public Action<List<Entity>> OnFinalEntitiesSelected;
@@ -40,6 +40,7 @@ namespace OpenCAGE
         public SelectHierarchy(Composite startingComposite, CompositeEntityList.DisplayOptions displayOptions, bool allowFollowThrough = true) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             StayAboveEditor = true; //picker dialog
 
             _multiselect = displayOptions.ShowCheckboxes;

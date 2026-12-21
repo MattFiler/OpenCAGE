@@ -18,7 +18,7 @@ namespace OpenCAGE.Breakables
     /// "Make Breakable...": a placed model that breaks into physics debris when shot, hit or its Break pin is triggered. From the Model
     /// Editor, "Fracture into Debris..." makes only the pieces, as spawnable physics assets. Make runs <see cref="BreakableBuilder"/>.
     /// </summary>
-    public partial class FractureWindow : BaseWindow
+    public partial class FractureWindow : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly ShortGuid _compositeId, _entityId;
         private readonly Models.CS2 _model;
@@ -37,6 +37,7 @@ namespace OpenCAGE.Breakables
             if (composite != null) _compositeId = composite.shortGUID;
             if (entity != null) _entityId = entity.shortGUID;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             StayAboveEditor = true;
             EnableDocumentation("https://opencage.co.uk/docs/breakables/");

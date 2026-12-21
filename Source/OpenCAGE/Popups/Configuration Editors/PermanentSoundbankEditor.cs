@@ -13,11 +13,12 @@ using System.Windows.Forms;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class PermanentSoundbankEditor : BaseWindow
+    public partial class PermanentSoundbankEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         public PermanentSoundbankEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/perma-soundbanks/");
             ConfigEditorUtils.ShowAutoSaveTipOnce();
 

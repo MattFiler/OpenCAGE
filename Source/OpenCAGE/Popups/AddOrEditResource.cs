@@ -20,7 +20,7 @@ namespace OpenCAGE
 {
     //TODO: this whole resource editor needs a bit of a rework & improvement as it's not good enough.
 
-    public partial class AddOrEditResource : BaseWindow
+    public partial class AddOrEditResource : OpenCAGE.Popups.OCGalleryWindow
     {
         private ShortGuid guid_parent;
         private int current_ui_offset = 7;
@@ -37,6 +37,7 @@ namespace OpenCAGE
             guid_parent = entDisplay.Entity.shortGUID;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/");
 
             this.Text += " - " + Content.EditorUtils.GenerateEntityName(entDisplay.Entity, entDisplay.Composite);
@@ -53,6 +54,7 @@ namespace OpenCAGE
             guid_parent = parameter.shortGUID;
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/");
 
             this.Text += " - " + windowTitle;

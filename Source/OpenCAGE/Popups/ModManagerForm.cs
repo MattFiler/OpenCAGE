@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups
      * game files and the ticked mods, in list order: mods changing the same file are combined, and where two
      * change the very same thing the one lower in the list wins. So turning a mod off, reordering, and removing
      * one are all the same safe operation, and turning everything off gives back the original game. */
-    public partial class ModManagerForm : Form
+    public partial class ModManagerForm : OCGalleryWindow
     {
         private ScanResult _scan;
         private bool _scanning;
@@ -43,6 +43,7 @@ namespace OpenCAGE.Popups
         public ModManagerForm()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             //Launch Mod follows the selected mod (ModManagerForm.LaunchMod.cs)
             HookLaunchButton();

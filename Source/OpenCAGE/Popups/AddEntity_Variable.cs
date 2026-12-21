@@ -19,13 +19,14 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class AddEntity_Variable : BaseWindow
+    public partial class AddEntity_Variable : OpenCAGE.Popups.OCGalleryWindow
     {
         private Composite _composite;
 
         public AddEntity_Variable(Composite composite, bool flowgraphMode) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/#parameter-entities");
             StayAboveEditor = true; //small dialog - keep it above the editor window
 
@@ -133,7 +134,7 @@ namespace OpenCAGE
             bool isEnum = type == CompositePinType.CompositeInputEnumVariablePin || type == CompositePinType.CompositeOutputEnumVariablePin;
             variableEnumType.Enabled = isEnum;
             bool isEnumString = type == CompositePinType.CompositeInputEnumStringVariablePin || type == CompositePinType.CompositeOutputEnumStringVariablePin;
-            variableEnumStringType.Visible = isEnumString;
+            variableEnumStringTypeFrame.Visible = isEnumString;
             variableEnumStringType.Enabled = isEnumString;
             SettingsManager.SetInteger(Settings.PrevVariableType, variableType.SelectedIndex);
         }

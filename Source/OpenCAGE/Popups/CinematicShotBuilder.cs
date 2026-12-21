@@ -19,7 +19,7 @@ namespace OpenCAGE.Popups
     /// cutscene. Each button runs the MCP tool for the same job (build_cinematic, get_cinematic, preview_cage_animation). Shot lists are
     /// kept per level.
     /// </summary>
-    public partial class CinematicShotBuilder : BaseWindow
+    public partial class CinematicShotBuilder : OCGalleryWindow
     {
         private static CinematicShotBuilder _open;
 
@@ -210,6 +210,7 @@ namespace OpenCAGE.Popups
         public CinematicShotBuilder() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             EnableDocumentation("https://opencage.co.uk/docs/cinematic-shot-builder/");
 

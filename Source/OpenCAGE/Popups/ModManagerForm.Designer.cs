@@ -29,6 +29,9 @@ namespace OpenCAGE.Popups
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.modListFrame = new OpenCAGE.Theming.OCInputFrame();
+            this._detailsFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             this._header = new System.Windows.Forms.Panel();
             this._copiesNote = new System.Windows.Forms.Label();
@@ -54,15 +57,15 @@ namespace OpenCAGE.Popups
             this._statusLabel = new System.Windows.Forms.Label();
             this._buttonBar = new System.Windows.Forms.Panel();
             this._leftButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this._addButton = new System.Windows.Forms.Button();
-            this._removeButton = new System.Windows.Forms.Button();
-            this._upButton = new System.Windows.Forms.Button();
-            this._downButton = new System.Windows.Forms.Button();
+            this._addButton = new OpenCAGE.Theming.OCButton();
+            this._removeButton = new OpenCAGE.Theming.OCButton();
+            this._upButton = new OpenCAGE.Theming.OCButton();
+            this._downButton = new OpenCAGE.Theming.OCButton();
             this._rightButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this._applyButton = new System.Windows.Forms.Button();
-            this.launchModButton = new System.Windows.Forms.Button();
-            this._repairButton = new System.Windows.Forms.Button();
-            this._createButton = new System.Windows.Forms.Button();
+            this._applyButton = new OpenCAGE.Theming.OCButton();
+            this.launchModButton = new OpenCAGE.Theming.OCButton();
+            this._repairButton = new OpenCAGE.Theming.OCButton();
+            this._createButton = new OpenCAGE.Theming.OCButton();
             this._copiesNoteTip = new System.Windows.Forms.ToolTip(this.components);
             this._launchTips = new System.Windows.Forms.ToolTip(this.components);
             this._header.SuspendLayout();
@@ -77,6 +80,8 @@ namespace OpenCAGE.Popups
             this._buttonBar.SuspendLayout();
             this._leftButtons.SuspendLayout();
             this._rightButtons.SuspendLayout();
+            this.modListFrame.SuspendLayout();
+            this._detailsFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // _header
@@ -177,7 +182,17 @@ namespace OpenCAGE.Popups
             // 
             // _listPanel
             // 
-            this._listPanel.Controls.Add(this.modList);
+            // modListFrame
+            this.modListFrame.Name = "modListFrame";
+            this.modListFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.modListFrame.Location = new System.Drawing.Point(0, 0);
+            this.modListFrame.Size = new System.Drawing.Size(604, 455);
+            this.modListFrame.TabIndex = 0;
+            this.modListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.modList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.modList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.modListFrame.Controls.Add(this.modList);
+            this._listPanel.Controls.Add(this.modListFrame);
             this._listPanel.Controls.Add(this._orderTip);
             this._listPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this._listPanel.Location = new System.Drawing.Point(0, 0);
@@ -195,14 +210,10 @@ namespace OpenCAGE.Popups
             this._authorColumn,
             this._typeColumn,
             this._statusColumn});
-            this.modList.Dock = System.Windows.Forms.DockStyle.Fill;
             this.modList.FullRowSelect = true;
             this.modList.HideSelection = false;
-            this.modList.Location = new System.Drawing.Point(0, 0);
             this.modList.MultiSelect = false;
             this.modList.Name = "modList";
-            this.modList.Size = new System.Drawing.Size(604, 455);
-            this.modList.TabIndex = 0;
             this.modList.View = System.Windows.Forms.View.Details;
             this.modList.ItemChecked += new System.Windows.Forms.ItemCheckedEventHandler(this.modList_ItemChecked);
             this.modList.ItemDrag += new System.Windows.Forms.ItemDragEventHandler(this.modList_ItemDrag);
@@ -248,7 +259,17 @@ namespace OpenCAGE.Popups
             // 
             // _detailPanel
             // 
-            this._detailPanel.Controls.Add(this._details);
+            // _detailsFrame
+            this._detailsFrame.Name = "_detailsFrame";
+            this._detailsFrame.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._detailsFrame.Location = new System.Drawing.Point(10, 52);
+            this._detailsFrame.Size = new System.Drawing.Size(400, 433);
+            this._detailsFrame.TabIndex = 0;
+            this._detailsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this._details.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._details.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._detailsFrame.Controls.Add(this._details);
+            this._detailPanel.Controls.Add(this._detailsFrame);
             this._detailPanel.Controls.Add(this._detailByline);
             this._detailPanel.Controls.Add(this._detailTitle);
             this._detailPanel.Controls.Add(this._preview);
@@ -261,15 +282,10 @@ namespace OpenCAGE.Popups
             // 
             // _details
             // 
-            this._details.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this._details.Dock = System.Windows.Forms.DockStyle.Fill;
-            this._details.Location = new System.Drawing.Point(10, 52);
             this._details.Multiline = true;
             this._details.Name = "_details";
             this._details.ReadOnly = true;
             this._details.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this._details.Size = new System.Drawing.Size(400, 433);
-            this._details.TabIndex = 0;
             // 
             // _detailByline
             // 
@@ -454,14 +470,22 @@ namespace OpenCAGE.Popups
             // ModManagerForm
             // 
             this.AllowDrop = true;
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(1024, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1024, 621);
+            this.ClientSize = new System.Drawing.Size(1024, 657);
             this.Controls.Add(this._split);
             this.Controls.Add(this._statusLabel);
             this.Controls.Add(this._buttonBar);
             this.Controls.Add(this._header);
-            this.MinimumSize = new System.Drawing.Size(820, 500);
+            this.Controls.Add(this._titleBar);
+            this.MinimumSize = new System.Drawing.Size(820, 505);
             this.Name = "ModManagerForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mod Manager";
@@ -486,11 +510,18 @@ namespace OpenCAGE.Popups
             this._leftButtons.PerformLayout();
             this._rightButtons.ResumeLayout(false);
             this._rightButtons.PerformLayout();
+            this.modListFrame.ResumeLayout(false);
+            this.modListFrame.PerformLayout();
+            this._detailsFrame.ResumeLayout(false);
+            this._detailsFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame modListFrame;
+        private OpenCAGE.Theming.OCInputFrame _detailsFrame;
 
         private System.Windows.Forms.Panel _header;
         private System.Windows.Forms.Label _copiesNote;
@@ -516,15 +547,15 @@ namespace OpenCAGE.Popups
         private System.Windows.Forms.Label _statusLabel;
         private System.Windows.Forms.Panel _buttonBar;
         private System.Windows.Forms.FlowLayoutPanel _leftButtons;
-        private System.Windows.Forms.Button _addButton;
-        private System.Windows.Forms.Button _removeButton;
-        private System.Windows.Forms.Button _upButton;
-        private System.Windows.Forms.Button _downButton;
+        private OpenCAGE.Theming.OCButton _addButton;
+        private OpenCAGE.Theming.OCButton _removeButton;
+        private OpenCAGE.Theming.OCButton _upButton;
+        private OpenCAGE.Theming.OCButton _downButton;
         private System.Windows.Forms.FlowLayoutPanel _rightButtons;
-        private System.Windows.Forms.Button _applyButton;
-        private System.Windows.Forms.Button launchModButton;
-        private System.Windows.Forms.Button _repairButton;
-        private System.Windows.Forms.Button _createButton;
+        private OpenCAGE.Theming.OCButton _applyButton;
+        private OpenCAGE.Theming.OCButton launchModButton;
+        private OpenCAGE.Theming.OCButton _repairButton;
+        private OpenCAGE.Theming.OCButton _createButton;
         private System.Windows.Forms.ToolTip _copiesNoteTip;
         private System.Windows.Forms.ToolTip _launchTips;
     }

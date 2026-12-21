@@ -16,7 +16,7 @@ namespace OpenCAGE.Popups
     /// Utilities > Check Level: what the Level Check (Scripts\LevelCheck) finds in the open level, crashes first, with Fix where the fix is
     /// mechanical and Dismiss (kept per level on this PC). Modeless, because the script editor's tools refuse to run under a modal window.
     /// </summary>
-    public partial class LevelCheckWindow : BaseWindow
+    public partial class LevelCheckWindow : OCGalleryWindow
     {
         private static LevelCheckWindow _open;
 
@@ -25,6 +25,7 @@ namespace OpenCAGE.Popups
         public LevelCheckWindow() : base(WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/level-check/");
 

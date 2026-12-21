@@ -11,7 +11,7 @@ namespace OpenCAGE
     /// The choices for a new physics system, asked once its hull is built: the names, the body's mass and surface,
     /// and whether it sits where the composite's model does.
     /// </summary>
-    public partial class PhysicsImportSettings : Form
+    public partial class PhysicsImportSettings : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly PhysicsSystemImporter.HostDefaults _defaults;
 
@@ -20,6 +20,7 @@ namespace OpenCAGE
             _defaults = defaults ?? new PhysicsSystemImporter.HostDefaults();
 
             InitializeComponent();
+            UseTitleBar(_titleBar);
 
             Icon = SharedFormIcon.Icon;
 

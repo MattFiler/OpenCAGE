@@ -29,7 +29,8 @@ namespace OpenCAGE.Popups
         /// </summary>
         private void InitializeComponent()
         {
-            this._bar = new System.Windows.Forms.ProgressBar();
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._bar = new OpenCAGE.Theming.OCProgressBar();
             this._label = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
@@ -56,11 +57,19 @@ namespace OpenCAGE.Popups
             // 
             // BusyDialog
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(454, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(454, 101);
+            this.ClientSize = new System.Drawing.Size(454, 137);
             this.Controls.Add(this._bar);
             this.Controls.Add(this._label);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -75,8 +84,9 @@ namespace OpenCAGE.Popups
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
 
-        private System.Windows.Forms.ProgressBar _bar;
+        private OpenCAGE.Theming.OCProgressBar _bar;
         private System.Windows.Forms.Label _label;
     }
 }

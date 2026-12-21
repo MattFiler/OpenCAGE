@@ -28,26 +28,31 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.FileTreeFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.searchBoxFrame = new OpenCAGE.Theming.OCInputFrame();
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SelectComposite));
-            this.selectComp = new System.Windows.Forms.Button();
+            this.selectComp = new OpenCAGE.Theming.OCButton();
             this.FileTree = new System.Windows.Forms.TreeView();
             this.searchBox = new System.Windows.Forms.TextBox();
-            this.searchButton = new System.Windows.Forms.Button();
-            this.clearSearchBtn = new System.Windows.Forms.Button();
+            this.searchButton = new OpenCAGE.Theming.OCButton();
+            this.clearSearchBtn = new OpenCAGE.Theming.OCButton();
             this.previewSplit = new System.Windows.Forms.SplitContainer();
             this.compositePreview = new OpenCAGE.Popups.UserControls.CompositePreviewPane();
-            this.showPreview = new System.Windows.Forms.CheckBox();
+            this.showPreview = new OpenCAGE.Theming.OCCheckBox();
             ((System.ComponentModel.ISupportInitialize)(this.previewSplit)).BeginInit();
             this.previewSplit.Panel1.SuspendLayout();
             this.previewSplit.Panel2.SuspendLayout();
             this.previewSplit.SuspendLayout();
+            this.FileTreeFrame.SuspendLayout();
+            this.searchBoxFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // selectComp
             // 
             this.selectComp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.selectComp.Location = new System.Drawing.Point(577, 633);
+            this.selectComp.Location = new System.Drawing.Point(577, 669);
             this.selectComp.Name = "selectComp";
             this.selectComp.Size = new System.Drawing.Size(171, 23);
             this.selectComp.TabIndex = 2;
@@ -57,28 +62,16 @@
             // 
             // FileTree
             // 
-            this.FileTree.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.FileTree.FullRowSelect = true;
             this.FileTree.HideSelection = false;
             this.FileTree.ImageIndex = 0;
-            this.FileTree.Location = new System.Drawing.Point(0, 24);
             this.FileTree.Name = "FileTree";
             this.FileTree.SelectedImageIndex = 0;
-            this.FileTree.Size = new System.Drawing.Size(450, 587);
-            this.FileTree.TabIndex = 3;
             this.FileTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.FileTree_AfterSelect);
             // 
             // searchBox
             // 
-            this.searchBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.searchBox.Location = new System.Drawing.Point(0, 1);
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(353, 20);
-            this.searchBox.TabIndex = 0;
             this.searchBox.TextChanged += new System.EventHandler(this.searchBox_TextChanged);
             this.searchBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.searchBox_KeyDown);
             // 
@@ -112,15 +105,37 @@
             this.previewSplit.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.previewSplit.Location = new System.Drawing.Point(12, 12);
+            this.previewSplit.Location = new System.Drawing.Point(12, 48);
             this.previewSplit.Name = "previewSplit";
             // 
             // previewSplit.Panel1
             // 
-            this.previewSplit.Panel1.Controls.Add(this.searchBox);
+            // searchBoxFrame
+            this.searchBoxFrame.Name = "searchBoxFrame";
+            this.searchBoxFrame.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.searchBoxFrame.Location = new System.Drawing.Point(0, 1);
+            this.searchBoxFrame.Size = new System.Drawing.Size(353, 20);
+            this.searchBoxFrame.TabIndex = 0;
+            this.searchBox.Size = new System.Drawing.Size(353, 20);
+            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.searchBoxFrame.Controls.Add(this.searchBox);
+            this.previewSplit.Panel1.Controls.Add(this.searchBoxFrame);
             this.previewSplit.Panel1.Controls.Add(this.searchButton);
             this.previewSplit.Panel1.Controls.Add(this.clearSearchBtn);
-            this.previewSplit.Panel1.Controls.Add(this.FileTree);
+            // FileTreeFrame
+            this.FileTreeFrame.Name = "FileTreeFrame";
+            this.FileTreeFrame.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.FileTreeFrame.Location = new System.Drawing.Point(0, 24);
+            this.FileTreeFrame.Size = new System.Drawing.Size(450, 587);
+            this.FileTreeFrame.TabIndex = 3;
+            this.FileTreeFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.FileTree.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.FileTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.FileTreeFrame.Controls.Add(this.FileTree);
+            this.previewSplit.Panel1.Controls.Add(this.FileTreeFrame);
             // 
             // previewSplit.Panel2
             // 
@@ -148,7 +163,7 @@
             this.showPreview.AutoSize = true;
             this.showPreview.Checked = true;
             this.showPreview.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.showPreview.Location = new System.Drawing.Point(12, 636);
+            this.showPreview.Location = new System.Drawing.Point(12, 672);
             this.showPreview.Name = "showPreview";
             this.showPreview.Size = new System.Drawing.Size(93, 17);
             this.showPreview.TabIndex = 1;
@@ -158,16 +173,24 @@
             // 
             // SelectComposite
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(760, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(760, 664);
+            this.ClientSize = new System.Drawing.Size(760, 700);
             this.Controls.Add(this.previewSplit);
             this.Controls.Add(this.showPreview);
             this.Controls.Add(this.selectComp);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(528, 300);
+            this.MinimumSize = new System.Drawing.Size(528, 305);
             this.Name = "SelectComposite";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Select Composite";
@@ -176,19 +199,26 @@
             this.previewSplit.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.previewSplit)).EndInit();
             this.previewSplit.ResumeLayout(false);
+            this.FileTreeFrame.ResumeLayout(false);
+            this.FileTreeFrame.PerformLayout();
+            this.searchBoxFrame.ResumeLayout(false);
+            this.searchBoxFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.Button selectComp;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame FileTreeFrame;
+        private OpenCAGE.Theming.OCInputFrame searchBoxFrame;
+        private OpenCAGE.Theming.OCButton selectComp;
         private System.Windows.Forms.TreeView FileTree;
         private System.Windows.Forms.TextBox searchBox;
-        private System.Windows.Forms.Button searchButton;
-        private System.Windows.Forms.Button clearSearchBtn;
+        private OpenCAGE.Theming.OCButton searchButton;
+        private OpenCAGE.Theming.OCButton clearSearchBtn;
         private System.Windows.Forms.SplitContainer previewSplit;
         private OpenCAGE.Popups.UserControls.CompositePreviewPane compositePreview;
-        private System.Windows.Forms.CheckBox showPreview;
+        private OpenCAGE.Theming.OCCheckBox showPreview;
     }
 }

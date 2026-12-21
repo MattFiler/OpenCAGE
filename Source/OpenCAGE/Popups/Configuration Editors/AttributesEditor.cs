@@ -16,13 +16,14 @@ using System.Xml;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class AttributesEditor : BaseWindow
+    public partial class AttributesEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         List<BML> _selectedCharacter;
 
         public AttributesEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/attributes/");
             ConfigEditorUtils.ExpandNumericRanges(this.Controls);
 

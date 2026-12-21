@@ -30,25 +30,25 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EntityInspector));
-            this.goToZone = new System.Windows.Forms.Button();
-            this.showOverridesAndProxies = new System.Windows.Forms.Button();
-            this.editEntityResources = new System.Windows.Forms.Button();
+            this.goToZone = new OpenCAGE.Theming.OCButton();
+            this.showOverridesAndProxies = new OpenCAGE.Theming.OCButton();
+            this.editEntityResources = new OpenCAGE.Theming.OCButton();
             this.entityInfoGroup = new System.Windows.Forms.GroupBox();
             this.hierarchyDisplay = new System.Windows.Forms.TextBox();
-            this.jumpToComposite = new System.Windows.Forms.Button();
+            this.jumpToComposite = new OpenCAGE.Theming.OCButton();
             this.selected_entity_name = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.selected_entity_type_description = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.editFunction = new System.Windows.Forms.Button();
+            this.editFunction = new OpenCAGE.Theming.OCButton();
             this.entityParamGroup = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            this.addLinkOut = new System.Windows.Forms.Button();
+            this.addLinkOut = new OpenCAGE.Theming.OCButton();
             this.entity_params = new System.Windows.Forms.Panel();
             this.contextMenuStrip2 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.createLinkToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.toolStrip1 = new OpenCAGE.Theming.OCToolStrip();
             this.deleteEntity = new System.Windows.Forms.ToolStripButton();
             this.changeProxyTarget = new System.Windows.Forms.ToolStripButton();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
@@ -98,7 +98,7 @@
             // 
             // entityInfoGroup
             // 
-            this.entityInfoGroup.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.entityInfoGroup.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.entityInfoGroup.Controls.Add(this.hierarchyDisplay);
             this.entityInfoGroup.Controls.Add(this.jumpToComposite);
@@ -127,7 +127,7 @@
             // 
             // jumpToComposite
             // 
-            this.jumpToComposite.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.jumpToComposite.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.jumpToComposite.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.jumpToComposite.Location = new System.Drawing.Point(334, 6);
@@ -191,8 +191,8 @@
             // 
             // entityParamGroup
             // 
-            this.entityParamGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.entityParamGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.entityParamGroup.Controls.Add(this.tableLayoutPanel2);
             this.entityParamGroup.Controls.Add(this.entity_params);
@@ -205,7 +205,7 @@
             // 
             // tableLayoutPanel2
             // 
-            this.tableLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            this.tableLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel2.ColumnCount = 2;
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
@@ -233,8 +233,8 @@
             //
             // entity_params
             // 
-            this.entity_params.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.entity_params.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.entity_params.AutoScroll = true;
             this.entity_params.ContextMenuStrip = this.contextMenuStrip2;
@@ -261,7 +261,7 @@
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -338,19 +338,19 @@
 
         #endregion
 
-        private System.Windows.Forms.Button goToZone;
-        private System.Windows.Forms.Button showOverridesAndProxies;
-        private System.Windows.Forms.Button editEntityResources;
+        private OpenCAGE.Theming.OCButton goToZone;
+        private OpenCAGE.Theming.OCButton showOverridesAndProxies;
+        private OpenCAGE.Theming.OCButton editEntityResources;
         private System.Windows.Forms.GroupBox entityInfoGroup;
         private System.Windows.Forms.TextBox hierarchyDisplay;
-        private System.Windows.Forms.Button jumpToComposite;
+        private OpenCAGE.Theming.OCButton jumpToComposite;
         private System.Windows.Forms.Label selected_entity_name;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label selected_entity_type_description;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button editFunction;
+        private OpenCAGE.Theming.OCButton editFunction;
         private System.Windows.Forms.GroupBox entityParamGroup;
-        private System.Windows.Forms.Button addLinkOut;
+        private OpenCAGE.Theming.OCButton addLinkOut;
         private System.Windows.Forms.Panel entity_params;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;

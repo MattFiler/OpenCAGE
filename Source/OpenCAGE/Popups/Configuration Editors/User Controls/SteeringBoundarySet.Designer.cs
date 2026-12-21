@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabControl1 = new OpenCAGE.Theming.OCTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.steeringBoundary1 = new SteeringBoundary();
             this.tabPage2 = new System.Windows.Forms.TabPage();
@@ -144,7 +144,7 @@
 
         #endregion
 
-        private System.Windows.Forms.TabControl tabControl1;
+        private OpenCAGE.Theming.OCTabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private SteeringBoundary steeringBoundary1;
         private System.Windows.Forms.TabPage tabPage2;

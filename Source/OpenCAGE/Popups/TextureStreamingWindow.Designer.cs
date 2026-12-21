@@ -28,19 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this._edgeFrame = new OpenCAGE.Theming.OCInputFrame();
             this._summary = new System.Windows.Forms.Label();
             this.keepLabel = new System.Windows.Forms.Label();
-            this._edge = new System.Windows.Forms.ComboBox();
+            this._edge = new OpenCAGE.Theming.OCComboBox();
             this.pxLabel = new System.Windows.Forms.Label();
             this._keepCost = new System.Windows.Forms.Label();
-            this._keep = new System.Windows.Forms.Button();
-            this._merge = new System.Windows.Forms.Button();
-            this.closeBtn = new System.Windows.Forms.Button();
+            this._keep = new OpenCAGE.Theming.OCButton();
+            this._merge = new OpenCAGE.Theming.OCButton();
+            this.closeBtn = new OpenCAGE.Theming.OCButton();
+            this._edgeFrame.SuspendLayout();
             this.SuspendLayout();
             //
             // _summary
             //
-            this._summary.Location = new System.Drawing.Point(12, 12);
+            this._summary.Location = new System.Drawing.Point(12, 48);
             this._summary.Name = "_summary";
             this._summary.Size = new System.Drawing.Size(536, 170);
             this._summary.TabIndex = 0;
@@ -48,7 +51,7 @@
             // keepLabel
             //
             this.keepLabel.AutoSize = true;
-            this.keepLabel.Location = new System.Drawing.Point(12, 196);
+            this.keepLabel.Location = new System.Drawing.Point(12, 232);
             this.keepLabel.Name = "keepLabel";
             this.keepLabel.Size = new System.Drawing.Size(108, 15);
             this.keepLabel.TabIndex = 1;
@@ -57,15 +60,12 @@
             // _edge
             //
             this._edge.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this._edge.Location = new System.Drawing.Point(130, 192);
             this._edge.Name = "_edge";
-            this._edge.Size = new System.Drawing.Size(70, 21);
-            this._edge.TabIndex = 2;
             //
             // pxLabel
             //
             this.pxLabel.AutoSize = true;
-            this.pxLabel.Location = new System.Drawing.Point(206, 196);
+            this.pxLabel.Location = new System.Drawing.Point(206, 232);
             this.pxLabel.Name = "pxLabel";
             this.pxLabel.Size = new System.Drawing.Size(58, 15);
             this.pxLabel.TabIndex = 3;
@@ -73,14 +73,14 @@
             //
             // _keepCost
             //
-            this._keepCost.Location = new System.Drawing.Point(12, 220);
+            this._keepCost.Location = new System.Drawing.Point(12, 256);
             this._keepCost.Name = "_keepCost";
             this._keepCost.Size = new System.Drawing.Size(400, 34);
             this._keepCost.TabIndex = 4;
             //
             // _keep
             //
-            this._keep.Location = new System.Drawing.Point(428, 191);
+            this._keep.Location = new System.Drawing.Point(428, 227);
             this._keep.Name = "_keep";
             this._keep.Size = new System.Drawing.Size(120, 24);
             this._keep.TabIndex = 5;
@@ -90,7 +90,7 @@
             //
             // _merge
             //
-            this._merge.Location = new System.Drawing.Point(12, 262);
+            this._merge.Location = new System.Drawing.Point(12, 298);
             this._merge.Name = "_merge";
             this._merge.Size = new System.Drawing.Size(536, 24);
             this._merge.TabIndex = 6;
@@ -100,7 +100,7 @@
             // closeBtn
             //
             this.closeBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.closeBtn.Location = new System.Drawing.Point(473, 296);
+            this.closeBtn.Location = new System.Drawing.Point(473, 332);
             this.closeBtn.Name = "closeBtn";
             this.closeBtn.Size = new System.Drawing.Size(75, 23);
             this.closeBtn.TabIndex = 7;
@@ -109,18 +109,33 @@
             //
             // TextureStreamingWindow
             //
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(560, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.closeBtn;
-            this.ClientSize = new System.Drawing.Size(560, 330);
+            this.ClientSize = new System.Drawing.Size(560, 366);
             this.Controls.Add(this._summary);
             this.Controls.Add(this.keepLabel);
-            this.Controls.Add(this._edge);
+            // _edgeFrame
+            this._edgeFrame.Name = "_edgeFrame";
+            this._edgeFrame.Location = new System.Drawing.Point(130, 226);
+            this._edgeFrame.Size = new System.Drawing.Size(70, 25);
+            this._edgeFrame.TabIndex = 2;
+            this._edge.Size = new System.Drawing.Size(70, 21);
+            this._edgeFrame.Controls.Add(this._edge);
+            this.Controls.Add(this._edgeFrame);
             this.Controls.Add(this.pxLabel);
             this.Controls.Add(this._keepCost);
             this.Controls.Add(this._keep);
             this.Controls.Add(this._merge);
             this.Controls.Add(this.closeBtn);
+            this.Controls.Add(this._titleBar);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -130,20 +145,24 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Texture Streaming";
             this.Shown += new System.EventHandler(this.TextureStreamingWindow_Shown);
+            this._edgeFrame.ResumeLayout(false);
+            this._edgeFrame.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame _edgeFrame;
 
         private System.Windows.Forms.Label _summary;
         private System.Windows.Forms.Label keepLabel;
-        private System.Windows.Forms.ComboBox _edge;
+        private OpenCAGE.Theming.OCComboBox _edge;
         private System.Windows.Forms.Label pxLabel;
         private System.Windows.Forms.Label _keepCost;
-        private System.Windows.Forms.Button _keep;
-        private System.Windows.Forms.Button _merge;
-        private System.Windows.Forms.Button closeBtn;
+        private OpenCAGE.Theming.OCButton _keep;
+        private OpenCAGE.Theming.OCButton _merge;
+        private OpenCAGE.Theming.OCButton closeBtn;
     }
 }

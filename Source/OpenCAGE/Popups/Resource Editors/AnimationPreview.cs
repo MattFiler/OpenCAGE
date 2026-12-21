@@ -21,7 +21,7 @@ namespace OpenCAGE
     /// with which set anywhere we can read, and re-picking a character every time you look at one
     /// of its animations gets old quickly.
     /// </summary>
-    public partial class AnimationPreview : BaseWindow
+    public partial class AnimationPreview : OpenCAGE.Popups.OCGalleryWindow
     {
         private readonly CathodeLib.Animation _animations;
         private GUI_AnimationViewer _viewer;
@@ -43,6 +43,7 @@ namespace OpenCAGE
         {
             _animations = animations;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Icon = SharedFormIcon.Icon;
 
             _viewer = new GUI_AnimationViewer();

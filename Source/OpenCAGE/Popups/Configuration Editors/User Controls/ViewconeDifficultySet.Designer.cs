@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.tabControlVC = new System.Windows.Forms.TabControl();
+            this.tabControlVC = new OpenCAGE.Theming.OCTabControl();
             this.tabPage4 = new System.Windows.Forms.TabPage();
             this.tabPage5 = new System.Windows.Forms.TabPage();
             this.tabPage6 = new System.Windows.Forms.TabPage();
@@ -144,7 +144,7 @@
 
         #endregion
 
-        private System.Windows.Forms.TabControl tabControlVC;
+        private OpenCAGE.Theming.OCTabControl tabControlVC;
         private System.Windows.Forms.TabPage tabPage4;
         private ConfigEditors.ViewconeDifficulty vc_Focused;
         private System.Windows.Forms.TabPage tabPage5;

@@ -7,13 +7,14 @@ using System.Xml;
 
 namespace OpenCAGE.ConfigEditors
 {
-    public partial class PhysicalMaterialEditor : BaseWindow
+    public partial class PhysicalMaterialEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         BML _materialTypes;
 
         public PhysicalMaterialEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/physical-materials/");
             ConfigEditorUtils.ShowAutoSaveTipOnce();
 

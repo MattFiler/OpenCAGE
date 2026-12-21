@@ -65,16 +65,38 @@ namespace OpenCAGE.AnimTrees
             stNodeEditor1.NodeIconProvider = EditorIcons.ForZoomedOutNode;
             EditorIcons.NodeIconsWhenZoomedOutChanged += OnNodeIconsWhenZoomedOutChanged;
             AnimTreeLayoutManager.Changed += OnLayoutChanged;
+            Theming.ThemeManager.ThemeChanged += ApplyCanvasTheme;
             //Closing the whole editor window disposes its graphs without closing them: the static events must let go then too
             this.Disposed += (s, e) =>
             {
                 AnimTreeLayoutManager.Changed -= OnLayoutChanged;
                 EditorIcons.NodeIconsWhenZoomedOutChanged -= OnNodeIconsWhenZoomedOutChanged;
+                Theming.ThemeManager.ThemeChanged -= ApplyCanvasTheme;
                 if (_editor != null)
                     _editor.NodeNameChanged -= OnNodeNameChanged;
             };
+            ApplyCanvasTheme();
 
             BuildAddNodeMenu();
+        }
+
+        private void ApplyCanvasTheme()
+        {
+            if (IsDisposed || stNodeEditor1 == null || stNodeEditor1.IsDisposed)
+                return;
+            if (Theming.ThemeManager.IsDark)
+            {
+                stNodeEditor1.BackColor = Color.FromArgb(34, 34, 34);
+                stNodeEditor1.GridColor = Color.Black;
+                stNodeEditor1.LocationBackColor = Color.FromArgb(120, 0, 0, 0);
+            }
+            else
+            {
+                stNodeEditor1.BackColor = Theming.OCStyle.Canvas;
+                stNodeEditor1.GridColor = Color.FromArgb(110, 120, 142);
+                stNodeEditor1.LocationBackColor = Color.FromArgb(190, Theming.OCStyle.Border);
+            }
+            stNodeEditor1.Invalidate();
         }
 
         private void OnNodeIconsWhenZoomedOutChanged()

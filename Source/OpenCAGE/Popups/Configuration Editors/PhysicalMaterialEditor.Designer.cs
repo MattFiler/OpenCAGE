@@ -28,23 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.materialListFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PhysicalMaterialEditor));
-            this.materialList = new System.Windows.Forms.ListBox();
-            this.addNew = new System.Windows.Forms.Button();
-            this.removeSelected = new System.Windows.Forms.Button();
+            this.materialList = new OpenCAGE.Theming.OCListBox();
+            this.addNew = new OpenCAGE.Theming.OCButton();
+            this.removeSelected = new OpenCAGE.Theming.OCButton();
+            this.materialListFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // materialList
             // 
             this.materialList.FormattingEnabled = true;
-            this.materialList.Location = new System.Drawing.Point(12, 12);
             this.materialList.Name = "materialList";
-            this.materialList.Size = new System.Drawing.Size(698, 498);
-            this.materialList.TabIndex = 1;
             // 
             // addNew
             // 
-            this.addNew.Location = new System.Drawing.Point(12, 516);
+            this.addNew.Location = new System.Drawing.Point(12, 552);
             this.addNew.Name = "addNew";
             this.addNew.Size = new System.Drawing.Size(128, 32);
             this.addNew.TabIndex = 2;
@@ -54,7 +54,7 @@
             // 
             // removeSelected
             // 
-            this.removeSelected.Location = new System.Drawing.Point(146, 516);
+            this.removeSelected.Location = new System.Drawing.Point(146, 552);
             this.removeSelected.Name = "removeSelected";
             this.removeSelected.Size = new System.Drawing.Size(128, 32);
             this.removeSelected.TabIndex = 3;
@@ -63,25 +63,46 @@
             this.removeSelected.Click += new System.EventHandler(this.removeSelected_Click);            // 
             // PhysicalMaterialEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(724, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(724, 558);
+            this.ClientSize = new System.Drawing.Size(724, 594);
             this.Controls.Add(this.removeSelected);
             this.Controls.Add(this.addNew);
-            this.Controls.Add(this.materialList);
+            // materialListFrame
+            this.materialListFrame.Name = "materialListFrame";
+            this.materialListFrame.Location = new System.Drawing.Point(12, 48);
+            this.materialListFrame.Size = new System.Drawing.Size(698, 498);
+            this.materialListFrame.TabIndex = 1;
+            this.materialListFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.materialList.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.materialList.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.materialListFrame.Controls.Add(this.materialList);
+            this.Controls.Add(this.materialListFrame);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
             this.Name = "PhysicalMaterialEditor";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Physical Materials Editor";
+            this.materialListFrame.ResumeLayout(false);
+            this.materialListFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.ListBox materialList;
-        private System.Windows.Forms.Button addNew;
-        private System.Windows.Forms.Button removeSelected;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame materialListFrame;
+        private OpenCAGE.Theming.OCListBox materialList;
+        private OpenCAGE.Theming.OCButton addNew;
+        private OpenCAGE.Theming.OCButton removeSelected;
     }
 }

@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class InstanceSelection : BaseWindow
+    public partial class InstanceSelection : OpenCAGE.Popups.OCGalleryWindow
     {
         public Action<ShortGuid> OnInstanceSelected;
 
@@ -25,7 +25,8 @@ namespace OpenCAGE
 
         public InstanceSelection(EntityInspector editor, List<ShortGuid> existing) : base(WindowClosesOn.COMMANDS_RELOAD | WindowClosesOn.NEW_ENTITY_SELECTION | WindowClosesOn.NEW_COMPOSITE_SELECTION)
         {
-            InitializeComponent(); 
+            InitializeComponent();
+            UseTitleBar(_titleBar); 
             
             List<EntityPath> hierarchies = editor.Content.EditorUtils.GetHierarchiesForEntity(editor.Composite, editor.Entity);
             for (int i = 0; i < hierarchies.Count; i++)

@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 namespace OpenCAGE
 {
-    public partial class AddEntity_CompositeInstance : BaseWindow
+    public partial class AddEntity_CompositeInstance : OpenCAGE.Popups.OCGalleryWindow
     {
         private TreeUtility _treeUtility;
         private Composite _composite;
@@ -27,6 +27,7 @@ namespace OpenCAGE
         public AddEntity_CompositeInstance(Composite composite, bool flowgraphMode) : base(WindowClosesOn.NEW_COMPOSITE_SELECTION | WindowClosesOn.COMMANDS_RELOAD)
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/scripting-intro/#compositeinstance-entities");
             compositeTree.ImageList = EditorIcons.CompositeTree;
             StayAboveEditor = true; //small dialog - keep it above the editor window

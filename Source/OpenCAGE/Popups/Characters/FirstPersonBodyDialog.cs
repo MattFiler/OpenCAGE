@@ -17,7 +17,7 @@ namespace OpenCAGE.Popups.Characters
     /// "Make First-Person Body": make_first_person_body with a preview - the body front and side with what the cut takes in red - the rule's
     /// options, the new display model's name, and whether the player wears it.
     /// </summary>
-    public partial class FirstPersonBodyDialog : Form
+    public partial class FirstPersonBodyDialog : OCGalleryWindow
     {
         private readonly string _displayModel, _model;
 
@@ -26,6 +26,7 @@ namespace OpenCAGE.Popups.Characters
             _displayModel = displayModel;
             _model = model;
             InitializeComponent();
+            UseTitleBar(_titleBar);
             Text = "Make a first-person body from " + (displayModel ?? model);
             Icon = SharedFormIcon.Icon;
             string leaf = displayModel != null ? displayModel.Substring(DisplayModelShape.Prefix.Length) : Path.GetFileNameWithoutExtension((model ?? "").Replace('\\', '/'));

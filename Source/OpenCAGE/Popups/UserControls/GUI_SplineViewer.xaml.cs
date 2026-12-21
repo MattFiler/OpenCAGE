@@ -24,6 +24,15 @@ namespace OpenCAGE.Popups.UserControls
             InitializeComponent();
             DataContext = this;
             ApplyTheme();
+            Action onThemeChanged = () => Dispatcher.BeginInvoke(new Action(ApplyTheme));
+            Theming.ThemeManager.ThemeChanged += onThemeChanged;
+            Unloaded += (s, e) => Theming.ThemeManager.ThemeChanged -= onThemeChanged;
+            Loaded += (s, e) =>
+            {
+                Theming.ThemeManager.ThemeChanged -= onThemeChanged;
+                Theming.ThemeManager.ThemeChanged += onThemeChanged;
+                ApplyTheme();
+            };
 
             //Y up, as the data is: the viewport's default camera is Z up whatever ModelUpDirection says, which stood the floor on its edge
             myView.Camera = new PerspectiveCamera

@@ -22,7 +22,7 @@ namespace OpenCAGE.ConfigEditors
     /// The XML keys a level by its folder name only ("BSP_Torrens"), not its path, so two levels with the
     /// same folder name in different subfolders would share an entry.
     /// </summary>
-    public partial class LevelTextDBEditor : BaseWindow
+    public partial class LevelTextDBEditor : OpenCAGE.Popups.OCGalleryWindow
     {
         private const string GlobalsEntry = "globals";
         private const string GlobalsDisplay = "(globals - every level)";
@@ -48,6 +48,7 @@ namespace OpenCAGE.ConfigEditors
         public LevelTextDBEditor() : base()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/level-text-dbs/");
 
             _configPath = ConfigPath;

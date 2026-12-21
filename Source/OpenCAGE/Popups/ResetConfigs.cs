@@ -15,13 +15,14 @@ using System.Xml;
 
 namespace OpenCAGE.Popups
 {
-    public partial class ResetConfigs : Form
+    public partial class ResetConfigs : OCGalleryWindow
     {
         PAK2 _backupFiles;
 
         public ResetConfigs()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             OpenCAGE.Popups.Base.BaseWindow.EnableDocumentation(this, "https://opencage.co.uk/docs/configs/");
             Theming.ThemeManager.ApplyToForm(this);
 

@@ -28,45 +28,51 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this._titleBar = new OpenCAGE.Theming.OCTitleBar();
+            this.fovPresetsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.windowedResolutionPresetsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.shadowMapResolutionPresetsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.shadowMapFilterQualityPresetsFrame = new OpenCAGE.Theming.OCInputFrame();
+            this.lodPresetsFrame = new OpenCAGE.Theming.OCInputFrame();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(GraphicsEditor));
-            this.btnSave = new System.Windows.Forms.Button();
+            this.btnSave = new OpenCAGE.Theming.OCButton();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.fovPresets = new System.Windows.Forms.ListView();
             this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.add_fov = new System.Windows.Forms.Button();
-            this.remove_fov = new System.Windows.Forms.Button();
+            this.add_fov = new OpenCAGE.Theming.OCButton();
+            this.remove_fov = new OpenCAGE.Theming.OCButton();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.windowedResolutionPresets = new System.Windows.Forms.ListView();
             this.Name = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.Width = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.Height = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.remove_res = new System.Windows.Forms.Button();
-            this.add_res = new System.Windows.Forms.Button();
+            this.remove_res = new OpenCAGE.Theming.OCButton();
+            this.add_res = new OpenCAGE.Theming.OCButton();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.shadowMapResolutionPresets = new System.Windows.Forms.ListView();
             this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.remove_shadowmap = new System.Windows.Forms.Button();
-            this.add_shadowmap = new System.Windows.Forms.Button();
+            this.remove_shadowmap = new OpenCAGE.Theming.OCButton();
+            this.add_shadowmap = new OpenCAGE.Theming.OCButton();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.shadowMapFilterQualityPresets = new System.Windows.Forms.ListView();
             this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.remove_filter = new System.Windows.Forms.Button();
-            this.add_filter = new System.Windows.Forms.Button();
+            this.remove_filter = new OpenCAGE.Theming.OCButton();
+            this.add_filter = new OpenCAGE.Theming.OCButton();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.lodPresets = new System.Windows.Forms.ListView();
             this.columnHeader7 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeader8 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.remove_lod = new System.Windows.Forms.Button();
-            this.add_lod = new System.Windows.Forms.Button();
+            this.remove_lod = new OpenCAGE.Theming.OCButton();
+            this.add_lod = new OpenCAGE.Theming.OCButton();
             this.groupBox6 = new System.Windows.Forms.GroupBox();
-            this.checkHighGloss = new System.Windows.Forms.CheckBox();
+            this.checkHighGloss = new OpenCAGE.Theming.OCCheckBox();
             this.groupBox8 = new System.Windows.Forms.GroupBox();
-            this.checkAnaglph = new System.Windows.Forms.CheckBox();
-            this.check3D = new System.Windows.Forms.CheckBox();
-            this.checkRift = new System.Windows.Forms.CheckBox();
+            this.checkAnaglph = new OpenCAGE.Theming.OCCheckBox();
+            this.check3D = new OpenCAGE.Theming.OCCheckBox();
+            this.checkRift = new OpenCAGE.Theming.OCCheckBox();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -74,11 +80,16 @@
             this.groupBox5.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.groupBox8.SuspendLayout();
+            this.fovPresetsFrame.SuspendLayout();
+            this.windowedResolutionPresetsFrame.SuspendLayout();
+            this.shadowMapResolutionPresetsFrame.SuspendLayout();
+            this.shadowMapFilterQualityPresetsFrame.SuspendLayout();
+            this.lodPresetsFrame.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnSave
             // 
-            this.btnSave.Location = new System.Drawing.Point(846, 637);
+            this.btnSave.Location = new System.Drawing.Point(846, 673);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(136, 33);
             this.btnSave.TabIndex = 354;
@@ -88,10 +99,19 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.fovPresets);
+            // fovPresetsFrame
+            this.fovPresetsFrame.Name = "fovPresetsFrame";
+            this.fovPresetsFrame.Location = new System.Drawing.Point(6, 19);
+            this.fovPresetsFrame.Size = new System.Drawing.Size(327, 355);
+            this.fovPresetsFrame.TabIndex = 365;
+            this.fovPresetsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.fovPresets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.fovPresets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.fovPresetsFrame.Controls.Add(this.fovPresets);
+            this.groupBox2.Controls.Add(this.fovPresetsFrame);
             this.groupBox2.Controls.Add(this.add_fov);
             this.groupBox2.Controls.Add(this.remove_fov);
-            this.groupBox2.Location = new System.Drawing.Point(450, 17);
+            this.groupBox2.Location = new System.Drawing.Point(450, 53);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(339, 411);
             this.groupBox2.TabIndex = 359;
@@ -105,11 +125,8 @@
             this.columnHeader2});
             this.fovPresets.FullRowSelect = true;
             this.fovPresets.HideSelection = false;
-            this.fovPresets.Location = new System.Drawing.Point(6, 19);
             this.fovPresets.MultiSelect = false;
             this.fovPresets.Name = "fovPresets";
-            this.fovPresets.Size = new System.Drawing.Size(327, 355);
-            this.fovPresets.TabIndex = 365;
             this.fovPresets.UseCompatibleStateImageBehavior = false;
             this.fovPresets.View = System.Windows.Forms.View.Details;
             // 
@@ -145,10 +162,19 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.windowedResolutionPresets);
+            // windowedResolutionPresetsFrame
+            this.windowedResolutionPresetsFrame.Name = "windowedResolutionPresetsFrame";
+            this.windowedResolutionPresetsFrame.Location = new System.Drawing.Point(6, 19);
+            this.windowedResolutionPresetsFrame.Size = new System.Drawing.Size(420, 355);
+            this.windowedResolutionPresetsFrame.TabIndex = 364;
+            this.windowedResolutionPresetsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.windowedResolutionPresets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.windowedResolutionPresets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.windowedResolutionPresetsFrame.Controls.Add(this.windowedResolutionPresets);
+            this.groupBox1.Controls.Add(this.windowedResolutionPresetsFrame);
             this.groupBox1.Controls.Add(this.remove_res);
             this.groupBox1.Controls.Add(this.add_res);
-            this.groupBox1.Location = new System.Drawing.Point(12, 17);
+            this.groupBox1.Location = new System.Drawing.Point(12, 53);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(432, 411);
             this.groupBox1.TabIndex = 358;
@@ -163,11 +189,8 @@
             this.Height});
             this.windowedResolutionPresets.FullRowSelect = true;
             this.windowedResolutionPresets.HideSelection = false;
-            this.windowedResolutionPresets.Location = new System.Drawing.Point(6, 19);
             this.windowedResolutionPresets.MultiSelect = false;
             this.windowedResolutionPresets.Name = "windowedResolutionPresets";
-            this.windowedResolutionPresets.Size = new System.Drawing.Size(420, 355);
-            this.windowedResolutionPresets.TabIndex = 364;
             this.windowedResolutionPresets.UseCompatibleStateImageBehavior = false;
             this.windowedResolutionPresets.View = System.Windows.Forms.View.Details;
             // 
@@ -208,10 +231,19 @@
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.shadowMapResolutionPresets);
+            // shadowMapResolutionPresetsFrame
+            this.shadowMapResolutionPresetsFrame.Name = "shadowMapResolutionPresetsFrame";
+            this.shadowMapResolutionPresetsFrame.Location = new System.Drawing.Point(6, 19);
+            this.shadowMapResolutionPresetsFrame.Size = new System.Drawing.Size(245, 179);
+            this.shadowMapResolutionPresetsFrame.TabIndex = 366;
+            this.shadowMapResolutionPresetsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.shadowMapResolutionPresets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.shadowMapResolutionPresets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.shadowMapResolutionPresetsFrame.Controls.Add(this.shadowMapResolutionPresets);
+            this.groupBox3.Controls.Add(this.shadowMapResolutionPresetsFrame);
             this.groupBox3.Controls.Add(this.remove_shadowmap);
             this.groupBox3.Controls.Add(this.add_shadowmap);
-            this.groupBox3.Location = new System.Drawing.Point(12, 434);
+            this.groupBox3.Location = new System.Drawing.Point(12, 470);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(257, 236);
             this.groupBox3.TabIndex = 361;
@@ -225,11 +257,8 @@
             this.columnHeader4});
             this.shadowMapResolutionPresets.FullRowSelect = true;
             this.shadowMapResolutionPresets.HideSelection = false;
-            this.shadowMapResolutionPresets.Location = new System.Drawing.Point(6, 19);
             this.shadowMapResolutionPresets.MultiSelect = false;
             this.shadowMapResolutionPresets.Name = "shadowMapResolutionPresets";
-            this.shadowMapResolutionPresets.Size = new System.Drawing.Size(245, 179);
-            this.shadowMapResolutionPresets.TabIndex = 366;
             this.shadowMapResolutionPresets.UseCompatibleStateImageBehavior = false;
             this.shadowMapResolutionPresets.View = System.Windows.Forms.View.Details;
             // 
@@ -265,10 +294,19 @@
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.shadowMapFilterQualityPresets);
+            // shadowMapFilterQualityPresetsFrame
+            this.shadowMapFilterQualityPresetsFrame.Name = "shadowMapFilterQualityPresetsFrame";
+            this.shadowMapFilterQualityPresetsFrame.Location = new System.Drawing.Point(6, 19);
+            this.shadowMapFilterQualityPresetsFrame.Size = new System.Drawing.Size(245, 179);
+            this.shadowMapFilterQualityPresetsFrame.TabIndex = 367;
+            this.shadowMapFilterQualityPresetsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.shadowMapFilterQualityPresets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.shadowMapFilterQualityPresets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.shadowMapFilterQualityPresetsFrame.Controls.Add(this.shadowMapFilterQualityPresets);
+            this.groupBox4.Controls.Add(this.shadowMapFilterQualityPresetsFrame);
             this.groupBox4.Controls.Add(this.remove_filter);
             this.groupBox4.Controls.Add(this.add_filter);
-            this.groupBox4.Location = new System.Drawing.Point(275, 434);
+            this.groupBox4.Location = new System.Drawing.Point(275, 470);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(257, 236);
             this.groupBox4.TabIndex = 362;
@@ -282,11 +320,8 @@
             this.columnHeader6});
             this.shadowMapFilterQualityPresets.FullRowSelect = true;
             this.shadowMapFilterQualityPresets.HideSelection = false;
-            this.shadowMapFilterQualityPresets.Location = new System.Drawing.Point(6, 19);
             this.shadowMapFilterQualityPresets.MultiSelect = false;
             this.shadowMapFilterQualityPresets.Name = "shadowMapFilterQualityPresets";
-            this.shadowMapFilterQualityPresets.Size = new System.Drawing.Size(245, 179);
-            this.shadowMapFilterQualityPresets.TabIndex = 367;
             this.shadowMapFilterQualityPresets.UseCompatibleStateImageBehavior = false;
             this.shadowMapFilterQualityPresets.View = System.Windows.Forms.View.Details;
             // 
@@ -322,10 +357,19 @@
             // 
             // groupBox5
             // 
-            this.groupBox5.Controls.Add(this.lodPresets);
+            // lodPresetsFrame
+            this.lodPresetsFrame.Name = "lodPresetsFrame";
+            this.lodPresetsFrame.Location = new System.Drawing.Point(6, 19);
+            this.lodPresetsFrame.Size = new System.Drawing.Size(245, 179);
+            this.lodPresetsFrame.TabIndex = 368;
+            this.lodPresetsFrame.Padding = new System.Windows.Forms.Padding(5);
+            this.lodPresets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lodPresets.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.lodPresetsFrame.Controls.Add(this.lodPresets);
+            this.groupBox5.Controls.Add(this.lodPresetsFrame);
             this.groupBox5.Controls.Add(this.remove_lod);
             this.groupBox5.Controls.Add(this.add_lod);
-            this.groupBox5.Location = new System.Drawing.Point(538, 434);
+            this.groupBox5.Location = new System.Drawing.Point(538, 470);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Size = new System.Drawing.Size(257, 236);
             this.groupBox5.TabIndex = 363;
@@ -339,11 +383,8 @@
             this.columnHeader8});
             this.lodPresets.FullRowSelect = true;
             this.lodPresets.HideSelection = false;
-            this.lodPresets.Location = new System.Drawing.Point(6, 19);
             this.lodPresets.MultiSelect = false;
             this.lodPresets.Name = "lodPresets";
-            this.lodPresets.Size = new System.Drawing.Size(245, 179);
-            this.lodPresets.TabIndex = 368;
             this.lodPresets.UseCompatibleStateImageBehavior = false;
             this.lodPresets.View = System.Windows.Forms.View.Details;
             // 
@@ -380,7 +421,7 @@
             // groupBox6
             // 
             this.groupBox6.Controls.Add(this.checkHighGloss);
-            this.groupBox6.Location = new System.Drawing.Point(800, 17);
+            this.groupBox6.Location = new System.Drawing.Point(800, 53);
             this.groupBox6.Name = "groupBox6";
             this.groupBox6.Size = new System.Drawing.Size(182, 53);
             this.groupBox6.TabIndex = 360;
@@ -402,7 +443,7 @@
             this.groupBox8.Controls.Add(this.checkAnaglph);
             this.groupBox8.Controls.Add(this.check3D);
             this.groupBox8.Controls.Add(this.checkRift);
-            this.groupBox8.Location = new System.Drawing.Point(800, 86);
+            this.groupBox8.Location = new System.Drawing.Point(800, 122);
             this.groupBox8.Name = "groupBox8";
             this.groupBox8.Size = new System.Drawing.Size(182, 116);
             this.groupBox8.TabIndex = 361;
@@ -441,9 +482,16 @@
             // 
             // GraphicsEditor
             // 
+            // 
+            // _titleBar
+            // 
+            this._titleBar.Dock = System.Windows.Forms.DockStyle.Top;
+            this._titleBar.Name = "_titleBar";
+            this._titleBar.Size = new System.Drawing.Size(994, 36);
+            this._titleBar.TabStop = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(994, 682);
+            this.ClientSize = new System.Drawing.Size(994, 718);
             this.Controls.Add(this.groupBox8);
             this.Controls.Add(this.groupBox6);
             this.Controls.Add(this.groupBox5);
@@ -452,6 +500,7 @@
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnSave);
+            this.Controls.Add(this._titleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.MaximizeBox = false;
@@ -466,33 +515,49 @@
             this.groupBox6.PerformLayout();
             this.groupBox8.ResumeLayout(false);
             this.groupBox8.PerformLayout();
+            this.fovPresetsFrame.ResumeLayout(false);
+            this.fovPresetsFrame.PerformLayout();
+            this.windowedResolutionPresetsFrame.ResumeLayout(false);
+            this.windowedResolutionPresetsFrame.PerformLayout();
+            this.shadowMapResolutionPresetsFrame.ResumeLayout(false);
+            this.shadowMapResolutionPresetsFrame.PerformLayout();
+            this.shadowMapFilterQualityPresetsFrame.ResumeLayout(false);
+            this.shadowMapFilterQualityPresetsFrame.PerformLayout();
+            this.lodPresetsFrame.ResumeLayout(false);
+            this.lodPresetsFrame.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Button btnSave;
+        private OpenCAGE.Theming.OCTitleBar _titleBar;
+        private OpenCAGE.Theming.OCInputFrame fovPresetsFrame;
+        private OpenCAGE.Theming.OCInputFrame windowedResolutionPresetsFrame;
+        private OpenCAGE.Theming.OCInputFrame shadowMapResolutionPresetsFrame;
+        private OpenCAGE.Theming.OCInputFrame shadowMapFilterQualityPresetsFrame;
+        private OpenCAGE.Theming.OCInputFrame lodPresetsFrame;
+        private OpenCAGE.Theming.OCButton btnSave;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Button remove_fov;
-        private System.Windows.Forms.Button add_fov;
+        private OpenCAGE.Theming.OCButton remove_fov;
+        private OpenCAGE.Theming.OCButton add_fov;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Button remove_res;
-        private System.Windows.Forms.Button add_res;
+        private OpenCAGE.Theming.OCButton remove_res;
+        private OpenCAGE.Theming.OCButton add_res;
         private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.Button remove_shadowmap;
-        private System.Windows.Forms.Button add_shadowmap;
+        private OpenCAGE.Theming.OCButton remove_shadowmap;
+        private OpenCAGE.Theming.OCButton add_shadowmap;
         private System.Windows.Forms.GroupBox groupBox4;
-        private System.Windows.Forms.Button remove_filter;
-        private System.Windows.Forms.Button add_filter;
+        private OpenCAGE.Theming.OCButton remove_filter;
+        private OpenCAGE.Theming.OCButton add_filter;
         private System.Windows.Forms.GroupBox groupBox5;
-        private System.Windows.Forms.Button remove_lod;
-        private System.Windows.Forms.Button add_lod;
+        private OpenCAGE.Theming.OCButton remove_lod;
+        private OpenCAGE.Theming.OCButton add_lod;
         private System.Windows.Forms.GroupBox groupBox6;
-        private System.Windows.Forms.CheckBox checkHighGloss;
+        private OpenCAGE.Theming.OCCheckBox checkHighGloss;
         private System.Windows.Forms.GroupBox groupBox8;
-        private System.Windows.Forms.CheckBox checkAnaglph;
-        private System.Windows.Forms.CheckBox check3D;
-        private System.Windows.Forms.CheckBox checkRift;
+        private OpenCAGE.Theming.OCCheckBox checkAnaglph;
+        private OpenCAGE.Theming.OCCheckBox check3D;
+        private OpenCAGE.Theming.OCCheckBox checkRift;
         private System.Windows.Forms.ListView windowedResolutionPresets;
         private System.Windows.Forms.ColumnHeader Name;
         private System.Windows.Forms.ColumnHeader Width;

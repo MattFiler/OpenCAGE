@@ -15,7 +15,7 @@ namespace OpenCAGE
 {
     // imported from backup tool
 
-    public partial class LevelBackupManager : Form
+    public partial class LevelBackupManager : OCGalleryWindow
     {
         AlienLevel level = null;
 
@@ -27,8 +27,9 @@ namespace OpenCAGE
         public LevelBackupManager()
         {
             InitializeComponent();
+            UseTitleBar(_titleBar);
             //Compare the selected backup with the level as saved now (Utilities > Compare Levels)
-            Button compareBackup = new Button() { Text = "Compare With Level", Location = new System.Drawing.Point(384, 482), Size = new System.Drawing.Size(134, 23), Anchor = removeSelectedBackup.Anchor, UseVisualStyleBackColor = true };
+            Button compareBackup = new Theming.OCButton() { Text = "Compare With Level", Location = new System.Drawing.Point(384, removeSelectedBackup.Top), Size = new System.Drawing.Size(134, 23), Anchor = removeSelectedBackup.Anchor, UseVisualStyleBackColor = true };
             compareBackup.Click += (s, e) =>
             {
                 if (level == null || backupList.SelectedItems.Count != 1)
