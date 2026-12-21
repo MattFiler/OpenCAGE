@@ -92,6 +92,8 @@ namespace OpenCAGE.Theming
         /// </summary>
         public static bool IsAppDark { get; private set; }
 
+        internal static bool SupportsWindowCorners => BuildNumber >= 22000;
+
         private static int BuildNumber
         {
             get

@@ -28,6 +28,14 @@ namespace OpenCAGE.Popups
             FormBorderStyle == FormBorderStyle.Sizable ||
             FormBorderStyle == FormBorderStyle.SizableToolWindow;
 
+        private static Size GetSizingInset()
+        {
+            Size inset = ThemeNative.GetMaximizedFrameInset();
+            // WS_CAPTION includes WS_BORDER. Without it the native sizing frame
+            // is one system border narrower on each side and along the bottom.
+            return ThemeNative.SupportsWindowCorners ? inset : inset - SystemInformation.BorderSize;
+        }
+
         protected override void SetClientSizeCore(int x, int y)
         {
             if (DesignMode)
@@ -44,7 +52,7 @@ namespace OpenCAGE.Popups
                 return;
             }
 
-            Size inset = ThemeNative.GetMaximizedFrameInset();
+            Size inset = GetSizingInset();
             int w = x + inset.Width * 2;
             int h = y + inset.Height;
             SetBoundsCore(Left, Top, w, h, BoundsSpecified.Size);
@@ -59,7 +67,7 @@ namespace OpenCAGE.Popups
             if (!IsSizable)
                 return clientSize;
 
-            Size inset = ThemeNative.GetMaximizedFrameInset();
+            Size inset = GetSizingInset();
             return new Size(clientSize.Width + inset.Width * 2, clientSize.Height + inset.Height);
         }
 
@@ -207,7 +215,7 @@ namespace OpenCAGE.Popups
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
-            if (DesignMode || _dwmFramed || WindowState == FormWindowState.Maximized || SystemInformation.HighContrast)
+            if (DesignMode || IsSizable || _dwmFramed || WindowState == FormWindowState.Maximized || SystemInformation.HighContrast)
                 return;
             if (ClientSize.Width < 2 || ClientSize.Height < 2)
                 return;
@@ -229,7 +237,10 @@ namespace OpenCAGE.Popups
                 return;
 
             var old = Region;
-            if (_dwmFramed || WindowState == FormWindowState.Maximized || ClientSize.Width < 2 || ClientSize.Height < 2)
+            // A region uses window coordinates. On resizable forms the client area
+            // excludes the native sizing frame, so clipping to it crops the right and
+            // bottom edges and disables DWM's invisible resize borders on Windows 10.
+            if (IsSizable || _dwmFramed || WindowState == FormWindowState.Maximized || ClientSize.Width < 2 || ClientSize.Height < 2)
             {
                 if (old != null)
                 {
@@ -249,7 +260,15 @@ namespace OpenCAGE.Popups
             get
             {
                 CreateParams cp = base.CreateParams;
-                if (!DesignMode && (cp.Style & WS_THICKFRAME) == 0)
+                if (!DesignMode && !ThemeNative.SupportsWindowCorners)
+                {
+                    // On Windows 10 a custom region can expose the classic caption over
+                    // our title bar. Keep the sizing frame and system menu, but no caption.
+                    const int WS_EX_DLGMODALFRAME = 0x00000001, WS_EX_CONTEXTHELP = 0x00000400;
+                    cp.Style &= ~WS_CAPTION;
+                    cp.ExStyle &= ~(WS_EX_DLGMODALFRAME | WS_EX_CONTEXTHELP);
+                }
+                else if (!DesignMode && (cp.Style & WS_THICKFRAME) == 0)
                 {
                     // Non-sizable dialogs strip WS_CAPTION while keeping WS_BORDER so DWM draws the 1px rounded border.
                     // Sizable windows keep WS_CAPTION so Windows 11 DWM handles Aero Snap, Snap Layouts, maximized
@@ -272,7 +291,7 @@ namespace OpenCAGE.Popups
                         // DWMWA_EXTENDED_FRAME_BOUNDS aligned for Aero Snap; only reclaim the top caption.
                         int origTop = Marshal.ReadInt32(m.LParam, 4);
                         base.WndProc(ref m);
-                        int topInset = ThemeNative.IsZoomed(Handle) ? ThemeNative.GetMaximizedFrameInset().Height : 0;
+                        int topInset = ThemeNative.IsZoomed(Handle) ? GetSizingInset().Height : 0;
                         Marshal.WriteInt32(m.LParam, 4, origTop + topInset);
                         return;
                     }
