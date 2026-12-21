@@ -281,6 +281,27 @@ namespace OpenCAGE.Popups
 
         protected override void WndProc(ref Message m)
         {
+            const int WM_GETMINMAXINFO = 0x0024;
+            if (m.Msg == WM_GETMINMAXINFO && m.LParam != IntPtr.Zero && !DesignMode &&
+                !ThemeNative.SupportsWindowCorners && TopLevel && IsSizable && MaximizedBounds.IsEmpty)
+            {
+                // Without WS_CAPTION Windows 10 can maximise across the taskbar.
+                // Preserve WinForms' tracking limits and adjust only the maximised frame.
+                base.WndProc(ref m);
+                Screen screen = Screen.FromHandle(m.HWnd);
+                Rectangle frame = screen.WorkingArea;
+                frame.Offset(-screen.Bounds.X, -screen.Bounds.Y);
+                frame.Inflate(GetSizingInset());
+
+                // MINMAXINFO.ptMaxSize and ptMaxPosition (relative to the monitor).
+                Marshal.WriteInt32(m.LParam, 8, frame.Width);
+                Marshal.WriteInt32(m.LParam, 12, frame.Height);
+                Marshal.WriteInt32(m.LParam, 16, frame.X);
+                Marshal.WriteInt32(m.LParam, 20, frame.Y);
+                m.Result = IntPtr.Zero;
+                return;
+            }
+
             if (m.Msg == WM_NCCALCSIZE && !DesignMode)
             {
                 if (IsSizable)
