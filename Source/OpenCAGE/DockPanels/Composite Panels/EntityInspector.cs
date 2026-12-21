@@ -705,7 +705,7 @@ namespace OpenCAGE.DockPanels
                         FunctionType function = ((FunctionEntity)_entity).function.AsFunctionType;
                         description = function.ToString();
                         editFunction.Enabled = function == FunctionType.CAGEAnimation || function == FunctionType.TriggerSequence || function == FunctionType.Character
-                            || (function == FunctionType.EnvironmentMap && CanCaptureCubemap)
+                            || function == FunctionType.EnvironmentMap || function == FunctionType.SplinePath
                             || (function == FunctionType.ModelReference && Brushwork.BrushService.IsBrush(Content.Level, Composite, _entity));
 
                         bool supportsResources = EntitySupportsResources((FunctionEntity)_entity, function);
@@ -1699,8 +1699,7 @@ namespace OpenCAGE.DockPanels
 
         /// <summary>
         /// Names the Function button after what it does for the entity shown, as it stands now: Edit Tracks for a
-        /// CAGEAnimation, Edit Sequence for a TriggerSequence (or a proxy to one), Edit Character, Capture for an
-        /// EnvironmentMap (Capturing... while a capture runs) - and plain Function whenever it does nothing.
+        /// CAGEAnimation, Edit Sequence for a TriggerSequence (or a proxy to one), or the relevant parameter editor.
         /// </summary>
         private void LabelFunctionButton()
         {
@@ -1726,12 +1725,17 @@ namespace OpenCAGE.DockPanels
                         text = "Edit Character";
                         tip = "Edit this character's appearance";
                         break;
+                    case FunctionType.SplinePath:
+                        text = "Edit Points";
+                        tip = "Edit the points along this spline";
+                        break;
                     case FunctionType.EnvironmentMap:
-                        if (EnvironmentMapCapture.Busy)
-                            text = "Capturing...";
-                        else
-                            text = "Capture";
-                        tip = "Capture this environment map's cubemap in the running game, from where it is, and use it (Live Link)";
+                        _captureMode = RuntimeUtilsConnection.LiveLink.Connected;
+                        editFunction.Enabled = !IsMultiEditing && !EnvironmentMapCapture.Busy;
+                        text = EnvironmentMapCapture.Busy ? "Capturing..." : _captureMode ? "Capture Cubemap" : "Edit Cubemap";
+                        tip = _captureMode
+                            ? "Capture and assign a cubemap in the running game. Use the Texture row to pick an existing cubemap."
+                            : "Choose a cubemap texture";
                         break;
                     case FunctionType.ModelReference:
                         text = "Edit Brush";
@@ -1743,6 +1747,12 @@ namespace OpenCAGE.DockPanels
                 text = "Function";
             editFunction.Text = text;
             toolTip1.SetToolTip(editFunction, editFunction.Enabled ? tip : null);
+        }
+
+        private void ExplainUnavailableParameter(string name)
+        {
+            MessageBox.Show(this, $"The '{name}' parameter is missing or read-only. If an alias overrides it, right-click the parameter to jump to the alias.",
+                editFunction.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         ShowCompositeInstanceOverrides _instanceOverridesDialog = null;
@@ -1798,8 +1808,19 @@ namespace OpenCAGE.DockPanels
                         _charEditorDialog = new CharacterEditor(this);
                         _charEditorDialog.Show();
                         break;
+                    case FunctionType.SplinePath:
+                        if (_gridPanel.EditableParameter("points") is SplineParameterDescriptor points)
+                            SplinePopupEditor.Open(points);
+                        else
+                            ExplainUnavailableParameter("points");
+                        break;
                     case FunctionType.EnvironmentMap:
-                        CaptureCubemapInGame();
+                        if (_captureMode)
+                            CaptureCubemapInGame();
+                        else if (_gridPanel.EditableParameter("Texture") is TexturePathParameterDescriptor texture)
+                            TexturePopupEditor.Open(new[] { texture });
+                        else
+                            ExplainUnavailableParameter("Texture");
                         break;
                     case FunctionType.ModelReference:
                         if (_brushDialog != null && !_brushDialog.IsDisposed)

@@ -65,13 +65,11 @@ namespace OpenCAGE.DockPanels
             }
             _liveLinkCall.Visible = methods.Count != 0;
 
-            //An EnvironmentMap's Function button captures its cubemap, so it follows the connection (and a capture running)
             if (!IsMultiEditing && EnvironmentMapCapture.IsEnvironmentMap(_entity) && _entityCompositePtr == null)
-            {
-                editFunction.Enabled = CanCaptureCubemap;
                 LabelFunctionButton();
-            }
         }
+
+        private bool _captureMode;
 
         /// <summary>Whether an EnvironmentMap's cubemap can be captured now: the game connected, and no capture running.</summary>
         private static bool CanCaptureCubemap => LiveLink.Connected && !EnvironmentMapCapture.Busy;
@@ -79,7 +77,7 @@ namespace OpenCAGE.DockPanels
         /// <summary>Capture the selected EnvironmentMap's cubemap in the running game, from where it is, and use it.</summary>
         private async void CaptureCubemapInGame()
         {
-            if (_entity == null || Composite == null || EnvironmentMapCapture.Busy)
+            if (!CanCaptureCubemap || IsMultiEditing || !EnvironmentMapCapture.IsEnvironmentMap(_entity) || Composite == null)
                 return;
             Level level = Content?.Level;
             if (level == null)
