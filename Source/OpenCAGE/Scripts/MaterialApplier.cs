@@ -52,7 +52,7 @@ namespace AlienPAK
             return GetSamplerTexture(material, GetSecondarySpecularMapSamplerIndex);
         }
 
-        private static Textures.TEX4 GetSamplerTexture(Materials.Material material, Func<Shaders.Shader, int> getSamplerIndex)
+        internal static Textures.TEX4 GetSamplerTexture(Materials.Material material, Func<Shaders.Shader, int> getSamplerIndex)
         {
             if (material == null || material.Shader == null) return null;
             int sampler = getSamplerIndex(material.Shader);
@@ -587,7 +587,13 @@ namespace AlienPAK
             return settings;
         }
 
-        private static float GetDiffuseUvScale(Materials.Material material)
+        internal static float GetNormalUvScale(Materials.Material material, float fallback)
+        {
+            int? index = ShaderUtility.GetShaderFunctionalityIndex(material.Shader.Ubershader, ShaderIndexType.PARAMETERS, "NORMAL_UV_MULT");
+            return GetRemappedShaderFloat(material, index ?? -1, fallback);
+        }
+
+        internal static float GetDiffuseUvScale(Materials.Material material)
         {
             int diffuseUvMult = -1;
             switch (material.Shader.Ubershader)
@@ -642,7 +648,7 @@ namespace AlienPAK
             return 1.0f;
         }
 
-        private static System.Windows.Media.Color GetDiffuseTint(Materials.Material material)
+        internal static System.Windows.Media.Color GetDiffuseTint(Materials.Material material)
         {
             int diffuseTint = -1;
             switch (material.Shader.Ubershader)
@@ -792,7 +798,7 @@ namespace AlienPAK
                 Math.Max(0.05f, Math.Min(1f, WpfSpecularPreviewIntensity * SpecularLevel * Math.Max(0.1f, SpecularGloss) * RoughnessAttenuation));
         }
 
-        private static float GetRemappedShaderFloat(Materials.Material material, int parameterIndex, float defaultValue)
+        internal static float GetRemappedShaderFloat(Materials.Material material, int parameterIndex, float defaultValue)
         {
             if (material?.Shader == null || parameterIndex == -1 || parameterIndex >= material.Shader.PixelShaderParameterRemaps.Count)
                 return defaultValue;
@@ -1292,7 +1298,7 @@ namespace AlienPAK
         private static bool HasSecondarySpecularBlendMultiplyEnabled(Shaders.Shader shader) =>
             HasShaderFeature(shader, "SECONDARY_SPECULAR_BLEND_MULTIPLY");
 
-        private static bool HasAlphaBlendingEnabled(Shaders.Shader shader)
+        internal static bool HasAlphaBlendingEnabled(Shaders.Shader shader)
         {
             if (shader == null)
                 return false;

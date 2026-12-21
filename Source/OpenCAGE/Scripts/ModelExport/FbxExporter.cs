@@ -319,6 +319,14 @@ namespace OpenCAGE.ModelExport
             #region GEOMETRY
             private void BuildGeometry(Mesh mesh, int meshIndex, long modelId)
             {
+                // Repeated static placements share the geometry, with a material link per model.
+                if (!mesh.HasBones && _geometryOf.TryGetValue(meshIndex, out long shared))
+                {
+                    Connect(shared, modelId);
+                    if (_materials.TryGetValue(mesh.MaterialIndex, out long sharedMaterial))
+                        Connect(sharedMaterial, modelId);
+                    return;
+                }
                 long id = NextId();
                 FbxNode geometry = Object("Geometry", id, mesh.Name, "Mesh");
                 _geometryOf[meshIndex] = id;
@@ -483,6 +491,8 @@ namespace OpenCAGE.ModelExport
                     FbxNode properties = material.Add("Properties70");
                     Color4D diffuse = source.HasColorDiffuse ? source.ColorDiffuse : new Color4D(0.8f, 0.8f, 0.8f, 1.0f);
                     properties.Property("DiffuseColor", "Color", "", "A", (double)diffuse.R, (double)diffuse.G, (double)diffuse.B);
+                    if (source.HasOpacity && source.Opacity < 1)
+                        properties.Property("TransparencyFactor", "Number", "", "A", 1.0 - source.Opacity);
                     properties.Property("SpecularColor", "Color", "", "A", 0.2, 0.2, 0.2);
                     properties.Property("ShininessExponent", "Number", "", "A", 20.0);
 
@@ -517,6 +527,8 @@ namespace OpenCAGE.ModelExport
 
                 Connect(videoId, textureId);
                 Connect(textureId, materialId, property);
+                if (type == TextureType.Diffuse && material.HasOpacity)
+                    Connect(textureId, materialId, "TransparentColor");
             }
             #endregion
 

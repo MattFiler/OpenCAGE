@@ -22,12 +22,14 @@ namespace OpenCAGE.ModelExport
         private const int Byte = 5120, UnsignedByte = 5121, Short = 5122, UnsignedShort = 5123, UnsignedInt = 5125, Float = 5126;
         private const int ArrayBuffer = 34962, ElementArrayBuffer = 34963;
 
-        public static void Export(Scene scene, string path, bool binary)
+        public static void Export(Scene scene, string path, bool binary) => Export(scene, path, binary, null, null);
+
+        internal static void Export(Scene scene, string path, bool binary, IReadOnlyDictionary<int, float> normalScales, IReadOnlyDictionary<int, float> cutoffs)
         {
             if (scene == null) throw new ArgumentNullException(nameof(scene));
 
             //glTF ignores the node a skinned mesh hangs off, so anything placing one has to be in its vertices
-            new Document(ModelExporter.WithSkinnedMeshesBaked(scene)).Write(path, binary);
+            new Document(ModelExporter.WithSkinnedMeshesBaked(scene), normalScales, cutoffs).Write(path, binary);
         }
 
         private class Document
@@ -47,9 +49,18 @@ namespace OpenCAGE.ModelExport
 
             //assimp node name to the index it was written at, so animations and skins can point at it
             private readonly Dictionary<string, int> _nodeIndex = new Dictionary<string, int>(StringComparer.Ordinal);
-            private readonly Dictionary<string, int> _imageIndex = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            private readonly Dictionary<string, int> _textureIndex = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
-            public Document(Scene scene) { _scene = scene; }
+            private readonly IReadOnlyDictionary<int, float> _normalScales;
+            private readonly IReadOnlyDictionary<int, float> _cutoffs;
+            private bool _usesTextureTransform;
+
+            public Document(Scene scene, IReadOnlyDictionary<int, float> normalScales, IReadOnlyDictionary<int, float> cutoffs)
+            {
+                _scene = scene;
+                _normalScales = normalScales;
+                _cutoffs = cutoffs;
+            }
 
             //nodes an animation drives, gathered before the tree is written because it changes how they are written
             private readonly HashSet<string> _animated = new HashSet<string>(StringComparer.Ordinal);
@@ -82,6 +93,7 @@ namespace OpenCAGE.ModelExport
                 if (_materials.Count != 0) gltf["materials"] = _materials;
                 if (_skins.Count != 0) gltf["skins"] = _skins;
                 if (_animations.Count != 0) gltf["animations"] = _animations;
+                if (_usesTextureTransform) gltf["extensionsUsed"] = new JArray("KHR_texture_transform");
                 if (_images.Count != 0)
                 {
                     gltf["images"] = _images;
@@ -512,9 +524,28 @@ namespace OpenCAGE.ModelExport
                         ["doubleSided"] = true,
                     };
 
+                    if (_cutoffs != null && _cutoffs.TryGetValue(_materials.Count, out float cutoff))
+                    {
+                        material["alphaMode"] = "MASK";
+                        material["alphaCutoff"] = cutoff;
+                    }
+                    else if (source.HasOpacity && (_cutoffs != null || source.Opacity < 1))
+                        material["alphaMode"] = "BLEND";
                     int normal = AddTexture(source, TextureType.Normals);
                     if (normal < 0) normal = AddTexture(source, TextureType.Height);
-                    if (normal >= 0) material["normalTexture"] = new JObject { ["index"] = normal };
+                    if (normal >= 0)
+                    {
+                        JObject info = new JObject { ["index"] = normal };
+                        if (_normalScales != null && _normalScales.TryGetValue(_materials.Count, out float scale))
+                        {
+                            info["extensions"] = new JObject
+                            {
+                                ["KHR_texture_transform"] = new JObject { ["scale"] = new JArray(scale, scale) }
+                            };
+                            _usesTextureTransform = true;
+                        }
+                        material["normalTexture"] = info;
+                    }
 
                     _materials.Add(material);
                 }
@@ -524,15 +555,14 @@ namespace OpenCAGE.ModelExport
             {
                 if (!material.GetMaterialTexture(type, 0, out TextureSlot slot) || string.IsNullOrEmpty(slot.FilePath)) return -1;
 
-                if (!_imageIndex.TryGetValue(slot.FilePath, out int image))
-                {
-                    _images.Add(new JObject { ["uri"] = RelativeUri(slot.FilePath) });
-                    image = _images.Count - 1;
-                    _imageIndex[slot.FilePath] = image;
+                if (_textureIndex.TryGetValue(slot.FilePath, out int index))
+                    return index;
 
-                    _textures.Add(new JObject { ["sampler"] = 0, ["source"] = image });
-                }
-                return _textures.Count - 1;
+                index = _textures.Count;
+                _images.Add(new JObject { ["uri"] = RelativeUri(slot.FilePath) });
+                _textures.Add(new JObject { ["sampler"] = 0, ["source"] = _images.Count - 1 });
+                _textureIndex.Add(slot.FilePath, index);
+                return index;
             }
 
             /* A glTF names its images relative to itself, and each path segment is escaped on its

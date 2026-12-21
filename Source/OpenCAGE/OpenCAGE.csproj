@@ -1586,6 +1586,8 @@
     <Compile Include="Popups\SkyAndSunWindow.Designer.cs">
       <DependentUpon>SkyAndSunWindow.cs</DependentUpon>
     </Compile>
+    <Compile Include="Scripts\ModelExport\SceneExporter.Alpha.cs" />
+    <Compile Include="Scripts\ModelExport\SceneExporter.cs" />
     <Compile Include="Scripts\SceneImport\ScenePlan.cs" />
     <Compile Include="Scripts\SceneImport\SceneImporter.cs" />
     <Compile Include="Scripts\MCP\McpSceneImportTools.cs" />
@@ -1599,6 +1601,12 @@
     </Compile>
     <Compile Include="Popups\ZFightWindow.Designer.cs">
       <DependentUpon>ZFightWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Popups\SceneExportWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Popups\SceneExportWindow.Designer.cs">
+      <DependentUpon>SceneExportWindow.cs</DependentUpon>
     </Compile>
     <Compile Include="Popups\SceneImportWindow.cs">
       <SubType>Form</SubType>

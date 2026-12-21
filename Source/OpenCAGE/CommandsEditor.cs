@@ -961,8 +961,17 @@ namespace OpenCAGE
             return false;
         }
 
+        private void ExportScene_Click(object sender, EventArgs e)
+        {
+            Level level = _compositeBrowser?.Content?.Level;
+            if (level?.Commands == null || IsLevelLoadInProgress) return;
+            using (var dialog = new Popups.SceneExportWindow(level))
+                dialog.ShowDialog(this);
+        }
+
         private void FileMenu_DropDownOpening(object sender, EventArgs e)
         {
+            exportSceneMenu.Enabled = _compositeBrowser?.Content?.Level?.Commands != null && !IsLevelLoadInProgress;
             List<string> levels;
             try
             {

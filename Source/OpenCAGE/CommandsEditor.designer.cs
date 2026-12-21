@@ -39,6 +39,7 @@ namespace OpenCAGE
             this.saveLevel = new System.Windows.Forms.ToolStripMenuItem();
             this.saveAndBuildLevelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.exportSceneMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.importCompositesMenu = new System.Windows.Forms.ToolStripMenuItem();
             this.importCompositesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.importCompositesFromDiskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -261,7 +262,8 @@ namespace OpenCAGE
             this.saveAndBuildLevelToolStripMenuItem,
             this.toolStripSeparator1,
             this.importCompositesMenu,
-            this.exportCompositesMenu});
+            this.exportCompositesMenu,
+            this.exportSceneMenu});
             this.toolStripButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton1.Image")));
             this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.toolStripButton1.Name = "toolStripButton1";
@@ -310,6 +312,13 @@ namespace OpenCAGE
             this.toolStripSeparator1.Name = "toolStripSeparator1";
             this.toolStripSeparator1.Size = new System.Drawing.Size(178, 6);
             // 
+            // exportSceneMenu
+            //
+            this.exportSceneMenu.Name = "exportSceneMenu";
+            this.exportSceneMenu.Text = "Export Scene...";
+            this.exportSceneMenu.ToolTipText = "Export the open level's placed models, textures, lights and collision";
+            this.exportSceneMenu.Click += new System.EventHandler(this.ExportScene_Click);
+            //
             // importCompositesMenu
             // 
             this.importCompositesMenu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -1826,6 +1835,7 @@ namespace OpenCAGE
         private System.Windows.Forms.ToolStripMenuItem importCompositesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem portCompositesToolStripMenuItem;        private System.Windows.Forms.ToolStripMenuItem importCompositesFromDiskToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem exportCompositesToDiskToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem exportSceneMenu;
         private System.Windows.Forms.ToolStripMenuItem importCompositesMenu;
         private System.Windows.Forms.ToolStripMenuItem exportCompositesMenu;
         private System.Windows.Forms.ToolStripDropDownButton utilitiesMenu;
