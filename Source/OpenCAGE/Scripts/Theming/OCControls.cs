@@ -210,7 +210,26 @@ namespace OpenCAGE.Theming
         public OCComboBox()
         {
             DropDownStyle = ComboBoxStyle.DropDownList;
+            DrawMode = DrawMode.OwnerDrawFixed;
+            ItemHeight = Font.Height + 3;
             SetStyle(ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+        }
+
+        protected override void OnFontChanged(System.EventArgs e)
+        {
+            base.OnFontChanged(e);
+            ItemHeight = Font.Height + 3;
+        }
+
+        protected override void OnDrawItem(DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= Items.Count) return;
+            e.DrawBackground();
+            TextRenderer.DrawText(e.Graphics, GetItemText(Items[e.Index]), Font, e.Bounds, e.ForeColor,
+                TextFormatFlags.SingleLine | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix |
+                TextFormatFlags.EndEllipsis | TextFormatFlags.PreserveGraphicsClipping);
+            e.DrawFocusRectangle();
+            base.OnDrawItem(e);
         }
 
         protected override void OnSelectedIndexChanged(System.EventArgs e)

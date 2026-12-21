@@ -178,6 +178,12 @@ namespace OpenCAGE.Theming
                     _flushMenuThemes();
 
                 IsAppDark = dark && (_setPreferredAppMode != null || _allowDarkModeForApp != null) && _allowDarkModeForWindow != null;
+
+                // Changing app mode doesn't notify WinForms like a Windows theme change does.
+                // Refresh its cached theme handles so PropertyGrid expanders follow the new mode.
+                typeof(System.Windows.Forms.VisualStyles.VisualStyleRenderer)
+                    .GetMethod("RefreshCache", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
+                    ?.Invoke(null, null);
             }
             catch { }
         }

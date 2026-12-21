@@ -1270,6 +1270,13 @@ namespace OpenCAGE
             return ActiveGroup?.Proxies.FirstOrDefault()?.GetParameterDescriptor(name);
         }
 
+        internal ParameterGridDescriptor EditableParameter(string name)
+        {
+            if (IsMultiEditing) return null;
+            var descriptor = ActiveGroup?.Proxies.FirstOrDefault()?.GetParameterDescriptor(name);
+            return descriptor?.IsReadOnly == false ? descriptor : null;
+        }
+
         private void Menu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
         {
             ParameterGridDescriptor descriptor = GetSelectedParameterDescriptor();

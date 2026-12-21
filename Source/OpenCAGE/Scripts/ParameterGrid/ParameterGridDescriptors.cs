@@ -1059,9 +1059,13 @@ namespace OpenCAGE
         public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context) => UITypeEditorEditStyle.Modal;
         public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
         {
-            List<TexturePathParameterDescriptor> targets = ParameterGridTargets.Get<TexturePathParameterDescriptor>(context);
-            if (targets.Count == 0)
-                return value;
+            Open(ParameterGridTargets.Get<TexturePathParameterDescriptor>(context));
+            return value;
+        }
+
+        internal static void Open(IList<TexturePathParameterDescriptor> targets)
+        {
+            if (targets.Count == 0) return;
 
             if (_popup != null)
                 _popup.Close();
@@ -1086,7 +1090,6 @@ namespace OpenCAGE
                 ParameterGridPanel.Current?.RefreshValues();
             };
             _popup.Show();
-            return value;
         }
     }
 
@@ -1233,7 +1236,12 @@ namespace OpenCAGE
                 return value;
             }
 
-            SplineParameterDescriptor target = targets[0];
+            Open(targets[0]);
+            return value;
+        }
+
+        internal static void Open(SplineParameterDescriptor target)
+        {
             cSpline spline = (cSpline)target.Parameter.content;
 
             if (_popup != null)
@@ -1249,7 +1257,6 @@ namespace OpenCAGE
                 ParameterGridPanel.Current?.RefreshValues();
             };
             _popup.Show();
-            return value;
         }
     }
 
