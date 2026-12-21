@@ -209,13 +209,8 @@ namespace OpenCAGE
 
             //Populate level list
             List<string> levels = EditorUtils.GetEditableLevels();
-            for (int i = 0; i < levels.Count; i++)
-            {
-                ToolStripMenuItem levelItem = new ToolStripMenuItem(levels[i]);
-                levelItem.Click += OnLevelSelected;
-                loadLevel.DropDownItems.Add(levelItem);
-                _levelMenuItems.Add(levels[i], levelItem);
-            }
+            foreach (string name in levels)
+                EnsureLevelMenuItem(name);
 
             //If we have been launched to a level, load that. With the viewport on it waits for the window to be shown: the
             //viewer is embedded into a panel of this window, which has no handle to take it yet - the embed used to wait out
@@ -966,7 +961,32 @@ namespace OpenCAGE
             return false;
         }
 
-        //The level menu is built at startup, so a level created during this session has no entry yet
+        private void FileMenu_DropDownOpening(object sender, EventArgs e)
+        {
+            List<string> levels;
+            try
+            {
+                levels = EditorUtils.GetEditableLevels();
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // A folder may be moving. Keep the last list and retry on the next opening.
+                Debug.Log("File menu", ex.Message);
+                return;
+            }
+
+            if (levels.SequenceEqual(loadLevel.DropDownItems.Cast<ToolStripMenuItem>().Select(item => item.Text)))
+                return;
+
+            string current = _compositeBrowser?.Content?.Level?.Name;
+            foreach (ToolStripMenuItem item in _levelMenuItems.Values)
+                item.Dispose();
+            _levelMenuItems.Clear();
+            foreach (string name in levels)
+                EnsureLevelMenuItem(name).Checked = name == current;
+        }
+
+        // A newly created level can be opened before the File menu is refreshed.
         private ToolStripMenuItem EnsureLevelMenuItem(string level)
         {
             if (_levelMenuItems.TryGetValue(level, out ToolStripMenuItem item))

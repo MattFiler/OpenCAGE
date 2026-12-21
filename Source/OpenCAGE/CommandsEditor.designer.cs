@@ -267,6 +267,7 @@ namespace OpenCAGE
             this.toolStripButton1.Name = "toolStripButton1";
             this.toolStripButton1.Size = new System.Drawing.Size(38, 22);
             this.toolStripButton1.Text = "File";
+            this.toolStripButton1.DropDownOpening += new System.EventHandler(this.FileMenu_DropDownOpening);
             // 
             // createLevelToolStripMenuItem
             // 
