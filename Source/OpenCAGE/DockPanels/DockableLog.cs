@@ -301,6 +301,16 @@ namespace OpenCAGE
         }
         #endregion
 
+        // A layout remembers where an open log belongs without reopening a closed log.
+        internal static DockContent RestoreReleased(string id)
+        {
+            var log = _logs.FirstOrDefault(l => l._released && l.IsLogOpen && l.GetType().FullName == id);
+            if (log == null) return null;
+            log._panel = new LogPanel(log);
+            log._released = false;
+            return log._panel;
+        }
+
         #region HOSTS
         /* A pane or window the log has left closes, without closing the log */
         private void CloseHost(Form host)
@@ -367,14 +377,15 @@ namespace OpenCAGE
         {
             public DockableLog Log;
 
+            protected override string GetPersistString() => Log?.GetType().FullName ?? base.GetPersistString();
+
             public LogPanel(DockableLog log)
             {
                 Log = log;
                 Text = log._title;
                 Icon = SharedFormIcon.Icon;
-                DockAreas = DockAreas.DockLeft;
+                DockAreas = DockAreas.DockLeft | DockAreas.DockRight | DockAreas.DockTop | DockAreas.DockBottom | DockAreas.Float;
                 ShowHint = DockState.DockLeft;
-                AllowEndUserDocking = false;
                 CloseButton = true;
                 CloseButtonVisible = true;
                 HideOnClose = false;

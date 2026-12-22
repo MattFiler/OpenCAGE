@@ -22,6 +22,8 @@ namespace OpenCAGE
         public const string WindowWidth = "WindowWidth";
         public const string WindowHeight = "WindowHeight";
         public const string WindowState = "WindowState";
+        public const string CurrentDockLayout = "CurrentDockLayout";
+        public const string SavedDockLayouts = "SavedDockLayouts";
         public const string DockSplitterLeft = "DockSplitterLeft";
         public const string DockSplitterRight = "DockSplitterRight";
         public const string DockSplitterBottom = "DockSplitterBottom";

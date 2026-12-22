@@ -51,6 +51,9 @@ namespace OpenCAGE.DockPanels
         private LevelViewerPanel _levelViewerPanel;
         public LevelViewerPanel LevelViewerPanel => _levelViewerPanel;
 
+        internal Flowgraph ActiveFlowgraph => dockPanel.ActiveDocument is Flowgraph page && page.Visible
+            ? page : _flowgraphs.FirstOrDefault(o => o != null && !o.IsDisposed && o.Visible);
+
         public List<Flowgraph> Flowgraphs => _flowgraphs; //Really, I'd rather not expose this, but it's handy to be able to see flowgraph data that has been modified during the session. It should be treated as read only!
         private List<Flowgraph> _flowgraphs = new List<Flowgraph>();
 
@@ -310,6 +313,36 @@ namespace OpenCAGE.DockPanels
             _levelViewerPanel.UndockForLayoutReset();
         }
 
+        internal WeifenLuo.WinFormsUI.Docking.DockPanel WorkspaceDock => dockPanel;
+        private DockState _viewerPosition = DockState.DockTop;
+        private System.Drawing.Rectangle _viewerBounds;
+
+        internal DockState ViewerPosition => _levelViewerPanel.DockPanel == dockPanel && _levelViewerPanel.Pane != null
+            ? _levelViewerPanel.VisibleState : _viewerPosition;
+
+        internal void SetViewerPosition(DockState state, System.Drawing.Rectangle bounds)
+        {
+            _viewerPosition = _levelViewerPanel.IsDockStateValid(state) && state != DockState.Unknown &&
+                state != DockState.Hidden ? state : DockState.DockTop;
+            _viewerBounds = bounds;
+            if (_levelViewerPanel.DockPanel == dockPanel)
+            {
+                _levelViewerPanel.VisibleState = _viewerPosition;
+                if (_viewerPosition == DockState.Float && !bounds.IsEmpty)
+                    _levelViewerPanel.Pane.FloatWindow.Bounds = bounds;
+            }
+        }
+
+        private void ShowViewerAtSavedPosition()
+        {
+            if (_levelViewerPanel.DockPanel == dockPanel && _levelViewerPanel.Pane != null)
+                _levelViewerPanel.IsHidden = false;
+            else if (_viewerPosition == DockState.Float && !_viewerBounds.IsEmpty)
+                _levelViewerPanel.Show(dockPanel, _viewerBounds);
+            else
+                _levelViewerPanel.Show(dockPanel, _viewerPosition);
+        }
+
         public void RepositionLevelViewerForLayoutReset()
         {
             if (_levelViewerPanel == null || dockPanel == null || !_levelViewerPanel.IsRunning)
@@ -322,7 +355,7 @@ namespace OpenCAGE.DockPanels
             _levelViewerPanel.Resize -= LevelViewerPanel_Resize;
             _levelViewerPanel.DockStateChanged += LevelViewerPanel_DockStateChanged;
             _levelViewerPanel.Resize += LevelViewerPanel_Resize;
-            _levelViewerPanel.Show(dockPanel, DockState.DockTop);
+            ShowViewerAtSavedPosition();
             _levelViewerPanel.RefreshEmbeddedBounds();
             SaveInnerDockLayout();
         }
@@ -340,7 +373,7 @@ namespace OpenCAGE.DockPanels
 
                 if (!UnhideLevelViewerWithoutActivating()
                     && (_levelViewerPanel.DockPanel != dockPanel || _levelViewerPanel.DockState == DockState.Hidden))
-                    _levelViewerPanel.Show(dockPanel, DockState.DockTop);
+                    ShowViewerAtSavedPosition();
 
                 if (_levelViewerPanel.IsRunning)
                     _levelViewerPanel.RefreshEmbeddedBounds();
@@ -373,7 +406,7 @@ namespace OpenCAGE.DockPanels
                 SaveInnerDockLayout();
             else if (_levelViewerPanel.DockPanel != dockPanel || _levelViewerPanel.DockState == DockState.Hidden)
             {
-                ShowLevelViewerDockedTop();
+                ShowLevelViewerDocked();
                 SaveInnerDockLayout();
             }
 
@@ -385,18 +418,18 @@ namespace OpenCAGE.DockPanels
            the pane it was still building, which threw "ActiveContent must be one of the visible contents" - out through the
            level load that docked it. The library no longer does that; should it throw anyway, it is tried once more, and a
            second failure is logged rather than ending the load. */
-        private void ShowLevelViewerDockedTop()
+        private void ShowLevelViewerDocked()
         {
             try
             {
-                _levelViewerPanel.Show(dockPanel, DockState.DockTop);
+                ShowViewerAtSavedPosition();
             }
             catch (InvalidOperationException ex)
             {
                 Debug.Log("Composite Display", "Docking the level viewer panel failed, trying again: " + ex.Message);
                 try
                 {
-                    _levelViewerPanel.Show(dockPanel, DockState.DockTop);
+                    ShowViewerAtSavedPosition();
                 }
                 catch (InvalidOperationException again)
                 {
@@ -898,7 +931,7 @@ namespace OpenCAGE.DockPanels
                 }
 #endif
 
-                var visibleFlowgraph = _flowgraphs.FirstOrDefault(o => o.Visible);
+                var visibleFlowgraph = ActiveFlowgraph;
                 if (visibleFlowgraph != null)
                 {
                     FlowgraphLayoutManager.SetSelectedPage(Composite, visibleFlowgraph.FlowgraphName);
@@ -2281,7 +2314,7 @@ namespace OpenCAGE.DockPanels
                 return;
 
             //The one after the node of it selected alone on the page showing; else that page's first, else the first
-            Flowgraph showing = onlyPage ?? _flowgraphs.FirstOrDefault(o => o != null && !o.IsDisposed && o.Visible);
+            Flowgraph showing = onlyPage ?? ActiveFlowgraph;
             int current = from != null ? nodes.FindIndex(o => o.Node == from) : nodes.FindIndex(o => o.Page == showing && IsOnlySelectedNode(o.Page, o.Node));
             int next = current >= 0 ? (current + 1) % nodes.Count : Math.Max(0, nodes.FindIndex(o => o.Page == showing));
             (Flowgraph target, STNode framed) = nodes[next];
@@ -3397,7 +3430,7 @@ namespace OpenCAGE.DockPanels
             if (!SupportsFlowgraphs || entity == null)
                 return;
 
-            Flowgraph flowgraph = _flowgraphs.FirstOrDefault(o => o.Visible) ?? _flowgraphs.FirstOrDefault();
+            Flowgraph flowgraph = ActiveFlowgraph ?? _flowgraphs.FirstOrDefault();
             flowgraph?.PlaceEntityAt(entity, canvasPosition);
         }
 

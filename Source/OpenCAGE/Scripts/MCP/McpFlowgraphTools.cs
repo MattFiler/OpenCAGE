@@ -87,7 +87,7 @@ namespace OpenCAGE.MCP
 
             CompositeDisplay display = Singleton.Editor?.CompositeDisplay;
             bool onScreen = display != null && !display.IsDisposed && display.Populated && display.Composite == composite;
-            string visible = onScreen ? display.Flowgraphs.FirstOrDefault(o => o != null && !o.IsDisposed && o.Visible)?.FlowgraphName : null;
+            string visible = onScreen ? display.ActiveFlowgraph?.FlowgraphName : null;
             string remembered = FlowgraphLayoutManager.GetSelectedPage(composite);
 
             JArray pages = new JArray();

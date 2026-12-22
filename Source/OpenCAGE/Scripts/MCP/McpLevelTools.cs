@@ -769,6 +769,8 @@ namespace OpenCAGE.MCP
         private static readonly Dictionary<string, CompositeBrowserMode> BrowserModes = new Dictionary<string, CompositeBrowserMode>()
         {
             ["tree_only"] = CompositeBrowserMode.TreeOnly,
+            ["browser_only"] = CompositeBrowserMode.BrowserOnly,
+            ["preview_only"] = CompositeBrowserMode.PreviewOnly,
             ["tree_and_browser"] = CompositeBrowserMode.TreeAndBrowser,
             ["tree_and_preview"] = CompositeBrowserMode.TreeAndPreview,
         };

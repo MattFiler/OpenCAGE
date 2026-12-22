@@ -422,7 +422,6 @@ namespace OpenCAGE.DockPanels
             // 
             // CompositeBrowser
             // 
-            this.AllowEndUserDocking = false;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1513, 734);
@@ -430,7 +429,7 @@ namespace OpenCAGE.DockPanels
             this.CloseButtonVisible = false;
             this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.toolStrip1);
-            this.DockAreas = ((WeifenLuo.WinFormsUI.Docking.DockAreas)((WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft)));
+            this.DockAreas = WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft | WeifenLuo.WinFormsUI.Docking.DockAreas.DockRight | WeifenLuo.WinFormsUI.Docking.DockAreas.DockTop | WeifenLuo.WinFormsUI.Docking.DockAreas.DockBottom;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "CompositeBrowser";
             this.ShowHint = WeifenLuo.WinFormsUI.Docking.DockState.DockLeft;

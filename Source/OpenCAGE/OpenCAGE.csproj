@@ -1134,6 +1134,7 @@
     <Compile Include="Popups\HudOverlayBuilder.Designer.cs">
       <DependentUpon>HudOverlayBuilder.cs</DependentUpon>
     </Compile>
+    <Compile Include="CommandsEditor.Layout.cs"><DependentUpon>CommandsEditor.cs</DependentUpon></Compile>
     <Compile Include="CommandsEditor.Hud.cs">
       <DependentUpon>CommandsEditor.cs</DependentUpon>
       <SubType>Form</SubType>

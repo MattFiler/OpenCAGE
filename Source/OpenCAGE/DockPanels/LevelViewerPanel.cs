@@ -79,7 +79,6 @@ namespace OpenCAGE.DockPanels
 
             CloseButton = false;
             CloseButtonVisible = false;
-            AllowEndUserDocking = false;
             FormClosing += LevelViewerPanel_FormClosing;
             embeddedWindowHost.EmbedFailed += EmbeddedWindowHost_EmbedFailed;
         }

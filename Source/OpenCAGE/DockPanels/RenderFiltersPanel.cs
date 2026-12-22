@@ -25,7 +25,6 @@ namespace OpenCAGE.DockPanels
 
             CloseButton = false;
             CloseButtonVisible = false;
-            AllowEndUserDocking = false;
             FormClosing += RenderFiltersPanel_FormClosing;
             filterList.ItemChecked += FilterList_ItemChecked;
 

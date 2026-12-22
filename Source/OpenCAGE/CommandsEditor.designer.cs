@@ -97,6 +97,8 @@ namespace OpenCAGE
             this.optionsToolStripSeparatorAppearance = new System.Windows.Forms.ToolStripSeparator();
             this.compositeViewerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.compositeBrowserModeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.browserModePreviewOnlyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.browserModeBrowserOnlyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.browserModeTreeOnlyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.browserModeTreeAndBrowserToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.browserModeTreeAndPreviewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -170,6 +172,15 @@ namespace OpenCAGE
             this.allowAiAssistantsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.useTexturedModelViewExperimentalToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.keepFunctionUsesWindowOpenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.layoutMenu = new System.Windows.Forms.ToolStripMenuItem();
+            this.defaultLayout = new System.Windows.Forms.ToolStripMenuItem();
+            this.mirroredLayout = new System.Windows.Forms.ToolStripMenuItem();
+            this.sideBySideLayout = new System.Windows.Forms.ToolStripMenuItem();
+            this.layoutSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.saveLayout = new System.Windows.Forms.ToolStripMenuItem();
+            this.savedLayouts = new System.Windows.Forms.ToolStripMenuItem();
+            this.deleteLayout = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.resetUILayoutsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.setNumericStepToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openGameOnSaveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -754,6 +765,7 @@ namespace OpenCAGE
             this.toolStripButton2.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.darkModeToolStripMenuItem,
             this.optionsToolStripSeparatorAppearance,
+            this.layoutMenu,
             this.compositeViewerToolStripMenuItem,
             this.entityDisplayToolStripMenuItem,
             this.viewportOptionsToolStripMenuItem,
@@ -795,12 +807,14 @@ namespace OpenCAGE
             //
             this.compositeBrowserModeToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.browserModeTreeOnlyToolStripMenuItem,
+            this.browserModeBrowserOnlyToolStripMenuItem,
+            this.browserModePreviewOnlyToolStripMenuItem,
             this.browserModeTreeAndBrowserToolStripMenuItem,
             this.browserModeTreeAndPreviewToolStripMenuItem});
             this.compositeBrowserModeToolStripMenuItem.Name = "compositeBrowserModeToolStripMenuItem";
             this.compositeBrowserModeToolStripMenuItem.Size = new System.Drawing.Size(258, 22);
             this.compositeBrowserModeToolStripMenuItem.Text = "Composite Browser Mode";
-            this.compositeBrowserModeToolStripMenuItem.ToolTipText = "What the Composite Browser shows under its folder tree.";
+            this.compositeBrowserModeToolStripMenuItem.ToolTipText = "Choose how to browse and search composites.";
             //
             // browserModeTreeOnlyToolStripMenuItem
             //
@@ -809,6 +823,20 @@ namespace OpenCAGE
             this.browserModeTreeOnlyToolStripMenuItem.Text = "Tree Only";
             this.browserModeTreeOnlyToolStripMenuItem.ToolTipText = "Just the folder tree.";
             this.browserModeTreeOnlyToolStripMenuItem.Click += new System.EventHandler(this.browserModeToolStripMenuItem_Click);
+            //
+            // browserModeBrowserOnlyToolStripMenuItem
+            //
+            this.browserModeBrowserOnlyToolStripMenuItem.Name = "browserModeBrowserOnlyToolStripMenuItem";
+            this.browserModeBrowserOnlyToolStripMenuItem.Text = "Browser Only";
+            this.browserModeBrowserOnlyToolStripMenuItem.ToolTipText = "Browse folders without the tree, or search across the whole level.";
+            this.browserModeBrowserOnlyToolStripMenuItem.Click += new System.EventHandler(this.browserModeToolStripMenuItem_Click);
+            //
+            // browserModePreviewOnlyToolStripMenuItem
+            //
+            this.browserModePreviewOnlyToolStripMenuItem.Name = "browserModePreviewOnlyToolStripMenuItem";
+            this.browserModePreviewOnlyToolStripMenuItem.Text = "Grid Only";
+            this.browserModePreviewOnlyToolStripMenuItem.ToolTipText = "Search all composites in one grid without the folder tree.";
+            this.browserModePreviewOnlyToolStripMenuItem.Click += new System.EventHandler(this.browserModeToolStripMenuItem_Click);
             //
             // browserModeTreeAndBrowserToolStripMenuItem
             //
@@ -822,8 +850,8 @@ namespace OpenCAGE
             //
             this.browserModeTreeAndPreviewToolStripMenuItem.Name = "browserModeTreeAndPreviewToolStripMenuItem";
             this.browserModeTreeAndPreviewToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.browserModeTreeAndPreviewToolStripMenuItem.Text = "Tree And Preview";
-            this.browserModeTreeAndPreviewToolStripMenuItem.ToolTipText = "Every composite in the level in one list under the tree, each with its rendered preview, filtered by the search box.";
+            this.browserModeTreeAndPreviewToolStripMenuItem.Text = "Tree And Grid";
+            this.browserModeTreeAndPreviewToolStripMenuItem.ToolTipText = "Show all composites in a searchable grid beneath the folder tree.";
             this.browserModeTreeAndPreviewToolStripMenuItem.Click += new System.EventHandler(this.browserModeToolStripMenuItem_Click);
             //
             // searchOnlyCompositeNames
@@ -1436,7 +1464,6 @@ namespace OpenCAGE
             this.miscToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.useTexturedModelViewExperimentalToolStripMenuItem,
             this.keepFunctionUsesWindowOpenToolStripMenuItem,
-            this.resetUILayoutsToolStripMenuItem,
             this.setNumericStepToolStripMenuItem,
             this.showGamePlatformToolStripMenuItem,
             this.resetRenderFiltersOnLoadToolStripMenuItem,
@@ -1487,6 +1514,31 @@ namespace OpenCAGE
             this.keepFunctionUsesWindowOpenToolStripMenuItem.Text = "Keep Global Search Window Open";
             this.keepFunctionUsesWindowOpenToolStripMenuItem.Click += new System.EventHandler(this.keepFunctionUsesWindowOpenToolStripMenuItem_Click);
             // 
+            this.layoutMenu.Name = "layoutMenu";
+            this.layoutMenu.Text = "Layout";
+            this.defaultLayout.Name = "defaultLayout";
+            this.defaultLayout.Text = "Default";
+            this.defaultLayout.Click += new System.EventHandler(this.defaultLayout_Click);
+            this.mirroredLayout.Name = "mirroredLayout";
+            this.mirroredLayout.Text = "Mirrored";
+            this.mirroredLayout.Click += new System.EventHandler(this.mirroredLayout_Click);
+            this.sideBySideLayout.Name = "sideBySideLayout";
+            this.sideBySideLayout.Text = "Side by Side";
+            this.sideBySideLayout.Click += new System.EventHandler(this.sideBySideLayout_Click);
+            this.layoutSeparator.Name = "layoutSeparator";
+            this.saveLayout.Name = "saveLayout";
+            this.saveLayout.Text = "Save Layout As...";
+            this.saveLayout.Click += new System.EventHandler(this.saveLayout_Click);
+            this.savedLayouts.Name = "savedLayouts";
+            this.savedLayouts.Text = "Saved Layouts";
+            this.deleteLayout.Name = "deleteLayout";
+            this.deleteLayout.Text = "Delete Saved Layout";
+            this.resetSeparator.Name = "resetSeparator";
+            this.layoutMenu.DropDownOpening += new System.EventHandler(this.layoutMenu_DropDownOpening);
+            this.layoutMenu.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+                this.defaultLayout, this.mirroredLayout, this.sideBySideLayout,
+                this.layoutSeparator, this.saveLayout, this.savedLayouts, this.deleteLayout,
+                this.resetSeparator, this.resetUILayoutsToolStripMenuItem});
             // resetUILayoutsToolStripMenuItem
             // 
             this.resetUILayoutsToolStripMenuItem.Name = "resetUILayoutsToolStripMenuItem";
@@ -1944,6 +1996,8 @@ namespace OpenCAGE
         private System.Windows.Forms.ToolStripButton liveLinkBtn;
         private System.Windows.Forms.ToolStripMenuItem compositeViewerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem compositeBrowserModeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem browserModeBrowserOnlyToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem browserModePreviewOnlyToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem browserModeTreeOnlyToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem browserModeTreeAndBrowserToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem browserModeTreeAndPreviewToolStripMenuItem;
@@ -1972,6 +2026,15 @@ namespace OpenCAGE
         private System.Windows.Forms.ToolStripMenuItem allowAiAssistantsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem useTexturedModelViewExperimentalToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem keepFunctionUsesWindowOpenToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem layoutMenu;
+        private System.Windows.Forms.ToolStripMenuItem defaultLayout;
+        private System.Windows.Forms.ToolStripMenuItem mirroredLayout;
+        private System.Windows.Forms.ToolStripMenuItem sideBySideLayout;
+        private System.Windows.Forms.ToolStripSeparator layoutSeparator;
+        private System.Windows.Forms.ToolStripMenuItem saveLayout;
+        private System.Windows.Forms.ToolStripMenuItem savedLayouts;
+        private System.Windows.Forms.ToolStripMenuItem deleteLayout;
+        private System.Windows.Forms.ToolStripSeparator resetSeparator;
         private System.Windows.Forms.ToolStripMenuItem resetUILayoutsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem setNumericStepToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openGameOnSaveToolStripMenuItem;

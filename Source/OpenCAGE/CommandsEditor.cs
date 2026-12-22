@@ -419,6 +419,7 @@ namespace OpenCAGE
                 _levelLoadedHandler = null;
             }
 
+            RememberWorkspace();
             KillBehaviourTreeEditor();
             HideLoadProgressUI();
             KillLevelViewer();
@@ -586,7 +587,7 @@ namespace OpenCAGE
 
         private void SaveSplitterDistances()
         {
-            if (dockPanel == null)
+            if (_applyingLayout || dockPanel == null)
                 return;
 
             try
@@ -1475,6 +1476,7 @@ namespace OpenCAGE
             _compositeBrowser.FormClosed += _compositeBrowser_FormClosed;
 
             EnsureRequiredDockLayout();
+            var restoreTabs = CaptureActiveTabs();
 
             UpdateCompositeBrowserDockState();
 
@@ -1488,7 +1490,6 @@ namespace OpenCAGE
             _compositeBrowser.OnLevelDataReady();
             _compositeBrowser.LoadInitialComposite();
             _compositeDisplay.Show(dockPanel, DockState.Document);
-            _compositeBrowser.FocusPanel();
 
             BeginInvoke(new Action(() =>
             {
@@ -1500,7 +1501,9 @@ namespace OpenCAGE
 
                 _compositeBrowser.UpdateDockState();
                 _compositeBrowser.EnsureCompositeTreePopulated();
-                _compositeBrowser.FocusPanel();
+                restoreTabs();
+                if (_compositeBrowser.Pane?.ActiveContent == _compositeBrowser && !_compositeBrowser.IsAutoHide)
+                    _compositeBrowser.FocusPanel();
             }));
         }
 
@@ -1508,17 +1511,7 @@ namespace OpenCAGE
         {
             EnsureDockPanelsCreated();
 
-            // Always rebuild the fixed dock structure, then restore saved splitter ratios. Laid out once, when it's all in
-            // place: each panel hidden and shown again was otherwise a layout of the whole dock, a good part of a second.
-            dockPanel.SuspendLayout(true);
-            try
-            {
-                ApplyDefaultDockLayout();
-            }
-            finally
-            {
-                dockPanel.ResumeLayout(true, true);
-            }
+            RestoreWorkspace();
 
             _compositeDisplay.Show(dockPanel, DockState.Document);
             _compositeDisplay.EnsureInnerDockLayoutRestored();
@@ -1620,155 +1613,6 @@ namespace OpenCAGE
             _entityInspector.AttachCompositeDisplay(_compositeDisplay);
         }
 
-        private void ApplyDefaultDockLayout(bool resetInnerDock = true)
-        {
-            _compositeDisplay.Show(dockPanel, DockState.Document);
-            ApplyLeftDockLayout();
-            ApplyRightDockLayout();
-
-            if (resetInnerDock)
-            {
-                if (SettingsManager.IsSet(Settings.DockSplitterLevelViewer))
-                    _compositeDisplay?.EnsureInnerDockLayoutRestored();
-                else
-                    _compositeDisplay?.ApplyDefaultInnerDockLayout();
-            }
-
-            ApplyMainDockPortionsFromSettings();
-        }
-
-        private void ApplyLeftDockLayout()
-        {
-            EnsureDockPanelsCreated();
-
-            //Docked logs (the Error Log, the Crash Log) are taken out while the area is laid out, and go back under the browser's tabs
-            DockableLog.ReleaseDocked();
-            try
-            {
-                HideLeftDockPanelsForRelayout();
-
-                _entitySearch.Show(dockPanel, DockState.DockLeft);
-
-                if (Singleton.ViewportEnabled)
-                    _renderFiltersPanel.Show(_entitySearch.Pane, (IDockContent)null);
-
-                _compositeBrowser.Show(_entitySearch.Pane, DockAlignment.Bottom, 1.0 - DefaultLeftSearchPortion);
-                _entityBrowser.Show(_compositeBrowser.Pane, (IDockContent)null);
-                _entityList.Show(_compositeBrowser.Pane, (IDockContent)null);
-            }
-            finally
-            {
-                DockableLog.RedockReleased();
-            }
-
-            _compositeBrowser.Activate();
-        }
-
-        private void HideLeftDockPanelsForRelayout()
-        {
-            DockContent[] leftPanels =
-            {
-                _entityList,
-                _entityBrowser,
-                _compositeBrowser,
-                _entitySearch,
-                _renderFiltersPanel,
-            };
-
-            foreach (DockContent panel in leftPanels)
-            {
-                if (panel != null && panel.DockState != DockState.Hidden)
-                    panel.Hide();
-            }
-        }
-
-        private void ApplyRightDockLayout()
-        {
-            EnsureDockPanelsCreated();
-
-            HideRightDockPanelsForRelayout();
-
-            _entityInspector.Show(dockPanel, DockState.DockRight);
-        }
-
-        private void HideRightDockPanelsForRelayout()
-        {
-            DockContent[] rightPanels =
-            {
-                _entityInspector,
-            };
-
-            foreach (DockContent panel in rightPanels)
-            {
-                if (panel != null && panel.DockState != DockState.Hidden)
-                    panel.Hide();
-            }
-        }
-
-        private void EnsureRequiredDockLayout()
-        {
-            EnsureDockPanelsCreated();
-
-            if (_compositeDisplay.DockState != DockState.Document)
-                _compositeDisplay.Show(dockPanel, DockState.Document);
-
-            if (!IsRightDockLayoutValid())
-                ApplyRightDockLayout();
-
-            if (!IsLeftDockLayoutValid())
-                ApplyLeftDockLayout();
-
-            ApplyMainDockPortionsFromSettings();
-            _compositeDisplay?.EnsureInnerDockLayoutRestored();
-        }
-
-        private bool IsRightDockLayoutValid()
-        {
-            return IsPanelDocked(_entityInspector, DockState.DockRight);
-        }
-
-        private bool IsLeftDockLayoutValid()
-        {
-            if (!IsPanelDocked(_entitySearch, DockState.DockLeft)
-                || !IsPanelDocked(_compositeBrowser, DockState.DockLeft)
-                || !IsPanelDocked(_entityBrowser, DockState.DockLeft)
-                || !IsPanelDocked(_entityList, DockState.DockLeft))
-            {
-                return false;
-            }
-
-            if (Singleton.ViewportEnabled)
-            {
-                if (!IsPanelDocked(_renderFiltersPanel, DockState.DockLeft))
-                    return false;
-
-                if (_renderFiltersPanel.Pane != _entitySearch.Pane)
-                    return false;
-            }
-            else if (_renderFiltersPanel != null && _renderFiltersPanel.DockState != DockState.Hidden)
-            {
-                return false;
-            }
-
-            if (_entitySearch.Pane == null || _compositeBrowser.Pane == null)
-                return false;
-
-            if (_entityBrowser.Pane != _compositeBrowser.Pane || _entityList.Pane != _compositeBrowser.Pane)
-                return false;
-
-            if (_entitySearch.Pane == _compositeBrowser.Pane)
-                return false;
-
-            NestedDockingStatus browserStatus = _compositeBrowser.Pane.NestedDockingStatus;
-            return browserStatus.PreviousPane == _entitySearch.Pane
-                && browserStatus.Alignment == DockAlignment.Bottom;
-        }
-
-        private static bool IsPanelDocked(DockContent panel, DockState expectedState)
-        {
-            return panel != null && panel.DockState == expectedState;
-        }
-
         /// <param name="path">The path the user stepped down to the composite by, to open it there (see CompositeDisplay.PopulateUI).</param>
         public CompositeDisplay LoadComposite(Composite composite, bool newDisplay = false, CompositePath.Snapshot path = null)
         {
@@ -1804,6 +1648,7 @@ namespace OpenCAGE
 
         private void CloseLevelPanels()
         {
+            RememberWorkspace();
             bool preserveViewer = _levelViewerPanel?.IsRunning == true;
             if (preserveViewer)
                 _compositeDisplay?.HideLevelViewerPanelForLoad();
@@ -3731,6 +3576,8 @@ namespace OpenCAGE
 
         private void SetupCompositeBrowserModeMenu()
         {
+            browserModeBrowserOnlyToolStripMenuItem.Tag = CompositeBrowserMode.BrowserOnly;
+            browserModePreviewOnlyToolStripMenuItem.Tag = CompositeBrowserMode.PreviewOnly;
             browserModeTreeOnlyToolStripMenuItem.Tag = CompositeBrowserMode.TreeOnly;
             browserModeTreeAndBrowserToolStripMenuItem.Tag = CompositeBrowserMode.TreeAndBrowser;
             browserModeTreeAndPreviewToolStripMenuItem.Tag = CompositeBrowserMode.TreeAndPreview;
@@ -3746,7 +3593,7 @@ namespace OpenCAGE
             compositePreviewScaleToolStripMenuItem.DropDown.Closing += OptionsDropDown_Closing;
         }
 
-        /* Options > Composite Display > Composite Browser Mode. One of three, so the items read as a set of
+        /* Options > Composite Display > Composite Browser Mode. The items read as a set of
            choices rather than switches: the chosen one is ticked and clicking it again does nothing. */
         private void browserModeToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -3920,78 +3767,7 @@ namespace OpenCAGE
             Width = _defaultWidth;
             Height = _defaultHeight;
 
-            bool preserveLevelViewer = _levelViewerPanel?.IsRunning == true;
-
-            SettingsManager.SetFloat(Settings.DockSplitterLeft, DefaultSideDockPortion);
-            SettingsManager.SetFloat(Settings.DockSplitterRight, DefaultEntityInspectorPortion);
-            SettingsManager.SetFloat(Settings.DockSplitterBottom, _defaultSplitterDistance);
-            SettingsManager.SetFloat(Settings.DockSplitterLevelViewer, 0.35f);
-            SettingsManager.SetInteger(Settings.CompositeBrowserSplitter, 0);
-
-            Composite loadedComposite = _compositeDisplay?.Populated == true ? _compositeDisplay.Composite : null;
-            //The display is closed and made again, so where the user stands in it goes across too (see RebuildDockChromeForTheme)
-            CompositePath.Snapshot navigation = _compositeDisplay?.CaptureNavigationPath();
-            List<Entity> selected = _compositeDisplay?.CaptureSelection();
-            LevelContent loadedContent = _compositeBrowser?.Content;
-            bool levelDataLoaded = loadedContent?.IsLevelDataLoaded == true;
-
-            if (_compositeBrowser != null)
-            {
-                try
-                {
-                    _compositeBrowser.Hide();
-                    CloseDockPanelContents(preserveLevelViewer);
-                    EnsureDockPanelsCreated();
-                    ApplyDefaultDockLayout(resetInnerDock: !preserveLevelViewer);
-                    UpdateCompositeBrowserDockState();
-
-                    if (levelDataLoaded)
-                    {
-                        _entityBrowser.InitializeFromLevel();
-                        _entityList.UpdateTitle();
-                        _entitySearch.InitializeFromLevel();
-                        _renderFiltersPanel.RefreshFilters();
-                    }
-
-                    if (loadedComposite != null)
-                    {
-                        ReopenAfterRebuild(loadedComposite, navigation, selected);
-                        _entityList.FocusPanel();
-                    }
-                    else if (levelDataLoaded)
-                    {
-                        _compositeBrowser.LoadInitialComposite();
-                        _compositeBrowser.FocusPanel();
-                    }
-
-                    if (preserveLevelViewer)
-                    {
-                        _compositeDisplay.RepositionLevelViewerForLayoutReset();
-                        BeginInvoke(new Action(() =>
-                        {
-                            _levelViewerPanel?.RefreshEmbeddedBounds();
-                            _levelViewerPanel?.RestoreInputFocus();
-                        }));
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Debug.Log("UI Layout", "Reset UI layouts failed: " + ex);
-                    MessageBox.Show(
-                        "Reset UI layouts encountered an error.\n" + ex.Message,
-                        "Reset UI Layouts",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                }
-            }
-            else
-            {
-                dockPanel.DockLeftPortion = DefaultSideDockPortion;
-                dockPanel.DockRightPortion = DefaultEntityInspectorPortion;
-                dockPanel.DockBottomPortion = _defaultSplitterDistance;
-            }
-
-            _compositeBrowser?.ResetSplitter();
+            ChooseLayout(new WorkspaceLayout());
         }
 
         /// <summary>
@@ -3999,7 +3775,7 @@ namespace OpenCAGE
         ///
         /// DockPanelSuite builds every pane, caption and splitter from the theme's factories, so it
         /// refuses to swap a theme while anything is docked. Everything docked here can be closed and
-        /// recreated in place, though - which is what Reset UI Layouts already does - so the only real
+        /// recreated in place, so the only real
         /// obstacle is the composite browser, which owns the loaded level. It hands the level over to
         /// its replacement rather than being reloaded, so nothing is read off disk and the level, the
         /// open composite and the 3D viewer all survive.
@@ -4007,6 +3783,7 @@ namespace OpenCAGE
         /// <returns>False if the panels couldn't be rebuilt, in which case a restart is still needed.</returns>
         public bool RebuildDockChromeForTheme()
         {
+            RememberWorkspace();
             //Docked logs leave the panel while it is rebuilt, and dock again in the new theme after
             DockableLog.ReleaseDocked();
             try
@@ -4100,7 +3877,8 @@ namespace OpenCAGE
         private void RestoreDockLayoutAfterRebuild(Composite loadedComposite, CompositePath.Snapshot navigation, List<Entity> selected, bool levelDataLoaded, bool preserveLevelViewer)
         {
             EnsureDockPanelsCreated();
-            ApplyDefaultDockLayout(resetInnerDock: !preserveLevelViewer);
+            RestoreWorkspace();
+            var restoreTabs = CaptureActiveTabs();
             UpdateCompositeBrowserDockState();
 
             if (levelDataLoaded)
@@ -4132,7 +3910,7 @@ namespace OpenCAGE
                 }));
             }
 
-            _compositeBrowser?.ResetSplitter();
+            restoreTabs();
         }
 
         /* Open the composite a rebuild of the panels closed, where the user stood in it. The path goes in with it rather

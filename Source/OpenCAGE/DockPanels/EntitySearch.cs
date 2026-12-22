@@ -50,7 +50,6 @@ namespace OpenCAGE.DockPanels
 
             CloseButton = false;
             CloseButtonVisible = false;
-            AllowEndUserDocking = false;
             FormClosing += EntitySearch_FormClosing;
 
             foreach (string label in ModeLabels)
@@ -272,7 +271,7 @@ namespace OpenCAGE.DockPanels
 
         public void FocusSearch()
         {
-            if (Pane != null && DockState != DockState.Hidden && DockState != DockState.Float)
+            if (Pane != null && DockState != DockState.Hidden)
                 Activate();
             else
                 Show(Singleton.Editor.DockPanel, DockState.DockLeft);

@@ -2,17 +2,13 @@ using System;
 
 namespace OpenCAGE
 {
-    /// <summary>
-    /// What the Composite Browser shows under its tree: nothing, the folder browser, or one flat list of
-    /// every composite in the level with its preview. One setting rather than the pair it replaced (the
-    /// folder browser on or off, and previews in it or not), since neither could say "every composite,
-    /// captured, searchable".
-    /// </summary>
     public enum CompositeBrowserMode
     {
         TreeOnly,
         TreeAndBrowser,
         TreeAndPreview,
+        BrowserOnly,
+        PreviewOnly,
     }
 
     public static class CompositeBrowserModes

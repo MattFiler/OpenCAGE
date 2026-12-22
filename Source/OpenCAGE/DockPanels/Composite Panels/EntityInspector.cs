@@ -91,7 +91,6 @@ namespace OpenCAGE.DockPanels
 
             this.CloseButton = false;
             this.CloseButtonVisible = false;
-            this.AllowEndUserDocking = false;
         }
 
         public void AttachCompositeDisplay(CompositeDisplay compositeDisplay)
@@ -357,7 +356,7 @@ namespace OpenCAGE.DockPanels
             if (IsDisposed || Disposing)
                 return;
 
-            if (!Visible || DockState == DockState.Hidden || DockState == DockState.Float)
+            if (Pane == null || DockState == DockState.Hidden)
             {
                 if (Singleton.Editor?.DockPanel != null)
                     Show(Singleton.Editor.DockPanel, DockState.DockRight);
@@ -425,7 +424,7 @@ namespace OpenCAGE.DockPanels
             if (IsDisposed || Disposing)
                 return;
 
-            if (!Visible || DockState == DockState.Hidden || DockState == DockState.Float)
+            if (Pane == null || DockState == DockState.Hidden)
             {
                 if (Singleton.Editor?.DockPanel != null)
                     Show(Singleton.Editor.DockPanel, DockState.DockRight);

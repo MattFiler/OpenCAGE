@@ -191,7 +191,7 @@ namespace OpenCAGE.MCP
             List<FlowgraphMeta> pages = session.Layouts;
             if (pages.Count == 0)
                 throw new McpError(session.Composite.name + " has no flowgraph pages. Make one with edit_flowgraph_pages (action 'create').");
-            string visible = session.Display.Flowgraphs.FirstOrDefault(o => o != null && !o.IsDisposed && o.Visible)?.FlowgraphName;
+            string visible = session.Display.ActiveFlowgraph?.FlowgraphName;
             string remembered = FlowgraphLayoutManager.GetSelectedPage(session.Composite);
             return pages.FirstOrDefault(o => o.Name == visible) ?? pages.FirstOrDefault(o => o.Name == remembered) ?? pages[0];
         }

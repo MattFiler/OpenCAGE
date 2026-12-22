@@ -56,7 +56,6 @@ namespace OpenCAGE.DockPanels
             this.FormClosed += EntityList_FormClosed;
 
             this.CloseButtonVisible = false;
-            this.AllowEndUserDocking = false;
         }
 
         public void UpdateTitle()
@@ -80,7 +79,7 @@ namespace OpenCAGE.DockPanels
             if (IsDisposed || Singleton.Editor?.DockPanel == null)
                 return;
 
-            if (Pane != null && DockState != DockState.Hidden && DockState != DockState.Float)
+            if (Pane != null && DockState != DockState.Hidden)
                 Activate();
             else
                 Show(Singleton.Editor.DockPanel, DockState.DockLeft);

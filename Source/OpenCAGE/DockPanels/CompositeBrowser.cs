@@ -63,7 +63,7 @@ namespace OpenCAGE.DockPanels
         private const int MinTreePanelSize = 100;
         private const int DefaultTreePanelSize = 160;
 
-        //The flat list's stock icons: composite, folder, root, GLOBAL/PAUSEMENU, DisplayModel (StockImageIndexFor)
+        //The browser's stock icons: composite, folder, root, GLOBAL/PAUSEMENU, DisplayModel (StockImageIndexFor)
         private static ImageList FileBrowserImageListLarge => EditorIcons.CompositeTiles(75);
         private static ImageList FileBrowserImageListSmall => EditorIcons.CompositeTiles(50);
 
@@ -495,12 +495,13 @@ namespace OpenCAGE.DockPanels
             if (IsDisposed || Singleton.Editor?.DockPanel == null)
                 return;
 
-            if (Pane != null && DockState != DockState.Hidden && DockState != DockState.Float)
+            if (Pane != null && DockState != DockState.Hidden)
                 Activate();
             else
                 Show(Singleton.Editor.DockPanel, DockState.DockLeft);
 
-            treeView1?.Focus();
+            if (TreeHidden) listView1.Focus();
+            else treeView1?.Focus();
         }
 
         private void ClearCompositeTreeSearch()
@@ -715,7 +716,7 @@ namespace OpenCAGE.DockPanels
             _listReloads++;
 
             //The flat list holds every composite and is matched item by item; the folder browser lists one folder, quick to make again
-            if (_mode != CompositeBrowserMode.TreeAndPreview || !UpdateFlatListInPlace())
+            if (!ShowingFlatList || !UpdateFlatListInPlace())
                 RebuildList();
 
             if (!_suppressSelectionRestore)
@@ -724,7 +725,15 @@ namespace OpenCAGE.DockPanels
             _populatedSignature = PopulationSignature();
         }
 
-        /* The list under the tree, made again for the browser mode */
+        private bool TreeHidden => _mode == CompositeBrowserMode.BrowserOnly || _mode == CompositeBrowserMode.PreviewOnly;
+        private bool PreviewMode => _mode == CompositeBrowserMode.TreeAndPreview || _mode == CompositeBrowserMode.PreviewOnly;
+
+        // Without a tree, search results replace the folder contents until the search is cleared.
+        private bool ShowingFlatList => PreviewMode ||
+            (_mode == CompositeBrowserMode.BrowserOnly && !_currentSearch.IsEmpty);
+        private bool ShowingFolder => _mode == CompositeBrowserMode.TreeAndBrowser ||
+            (_mode == CompositeBrowserMode.BrowserOnly && _currentSearch.IsEmpty);
+
         private void RebuildList()
         {
             _flatItems = null;
@@ -733,16 +742,14 @@ namespace OpenCAGE.DockPanels
             {
                 listView1.Items.Clear();
                 ApplyBrowserPreviewList();
-                switch (_mode)
+                _pathPanel.Visible = ShowingFolder;
+                if (ShowingFolder)
                 {
-                    case CompositeBrowserMode.TreeAndBrowser:
-                        UpdatePathRow();
-                        BuildFolderList();
-                        break;
-                    case CompositeBrowserMode.TreeAndPreview:
-                        BuildFlatList();
-                        break;
+                    UpdatePathRow();
+                    BuildFolderList();
                 }
+                else if (ShowingFlatList)
+                    BuildFlatList();
             }
             finally
             {
@@ -1092,7 +1099,7 @@ namespace OpenCAGE.DockPanels
                 return;
 
             //The folder browser can only select what is in the folder it shows; the flat list has everything
-            if (_mode == CompositeBrowserMode.TreeAndBrowser && GetCompositeParentFolderPath(loadedComposite) != _currentDisplayFolderPath)
+            if (ShowingFolder && GetCompositeParentFolderPath(loadedComposite) != _currentDisplayFolderPath)
                 return;
 
             _suppressSelectionRestore = true;
@@ -1122,22 +1129,9 @@ namespace OpenCAGE.DockPanels
             }
         }
 
-        /* Dock the panel where it lives, and lay it out for the browser mode */
+        /* Apply the browser mode without moving the pane. */
         public void UpdateDockState()
         {
-            DockAreas = DockAreas.DockLeft;
-
-            if (DockState == DockState.DockLeftAutoHide)
-                Show(Singleton.Editor.DockPanel, DockState.DockLeft);
-
-            if (DockState == DockState.Hidden || DockState == DockState.Unknown || DockState == DockState.Float)
-            {
-                if (Pane == null)
-                    Show(Singleton.Editor.DockPanel, DockState.DockLeft);
-            }
-
-            DockAreas = DockAreas.DockLeft;
-
             ApplyBrowserMode();
             splitContainer1.FixedPanel = FixedPanel.None;
 
@@ -1146,23 +1140,30 @@ namespace OpenCAGE.DockPanels
             Singleton.Editor.DockPanel.ActiveAutoHideContent = null;
         }
 
-        /* The mode from the settings, applied: the lower panel collapsed for the tree alone, the path row
-           only for the folder browser, and the list rebuilt for whichever it now shows. Nothing needs a
-           restart - the tree stays as it is and the list is remade under it. */
         private void ApplyBrowserMode()
         {
             CompositeBrowserMode mode = CompositeBrowserModes.Current;
             bool changed = mode != _mode;
+            bool wasTreeHidden = TreeHidden;
             _mode = mode;
 
+            // Keep the same search control (including any current query) in the visible panel.
+            if (TreeHidden)
+            {
+                _treeSelectionDebounceTimer.Stop();
+                _pendingTreeSelection = null;
+            }
+            var searchHost = TreeHidden ? splitContainer1.Panel2 : splitContainer1.Panel1;
+            if (_treeSearchPanel.Parent != searchHost)
+                searchHost.Controls.Add(_treeSearchPanel);
+            splitContainer1.Panel1Collapsed = TreeHidden;
             splitContainer1.Panel2Collapsed = mode == CompositeBrowserMode.TreeOnly;
-            if (_pathPanel != null)
-                _pathPanel.Visible = mode == CompositeBrowserMode.TreeAndBrowser;
+            _pathPanel.Visible = ShowingFolder;
 
             if (changed)
-                ReloadList(false);
+                ReloadList(wasTreeHidden && !TreeHidden);
 
-            if (mode == CompositeBrowserMode.TreeAndPreview)
+            if (mode != CompositeBrowserMode.TreeOnly)
                 _previewFillTimer?.Start();
             else
                 _previewFillTimer?.Stop();
@@ -1170,7 +1171,7 @@ namespace OpenCAGE.DockPanels
 
         private void ApplySplitterDistance()
         {
-            if (splitContainer1 == null || splitContainer1.IsDisposed)
+            if (splitContainer1 == null || splitContainer1.IsDisposed || splitContainer1.Panel1Collapsed || splitContainer1.Panel2Collapsed)
                 return;
 
             int min = splitContainer1.Panel1MinSize;
@@ -1192,15 +1193,16 @@ namespace OpenCAGE.DockPanels
             splitContainer1.SplitterDistance = desired;
         }
 
-        public void ResetSplitter()
+        internal void RestoreSplitter(int distance)
         {
-            SettingsManager.SetInteger(Settings.CompositeBrowserSplitter, _defaultSplitterDistance);
+            SettingsManager.SetInteger(Settings.CompositeBrowserSplitter, distance > 0 ? distance : _defaultSplitterDistance);
             ApplySplitterDistance();
         }
 
         //UI: handle saving split container width between commands/runs 
         private void treeView1_Resize(object sender, EventArgs e)
         {
+            if (splitContainer1.Panel1Collapsed || splitContainer1.Panel2Collapsed) return;
             int distance = splitContainer1.SplitterDistance;
             if (distance >= MinTreePanelSize)
                 SettingsManager.SetInteger(Settings.CompositeBrowserSplitter, distance);
@@ -1239,7 +1241,7 @@ namespace OpenCAGE.DockPanels
         /* File list: select folder/composite */
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
-            if (treeView1.SelectedNode == null || _suppressTreeSelectionDebounce)
+            if (TreeHidden || treeView1.SelectedNode == null || _suppressTreeSelectionDebounce)
                 return;
 
             _pendingTreeSelection = e.Node;
@@ -1339,7 +1341,7 @@ namespace OpenCAGE.DockPanels
 
             //The folder browser opens the composite's folder; the flat list holds every composite already
             _currentDisplayFolderPath = GetCompositeParentFolderPath(composite);
-            if (_mode == CompositeBrowserMode.TreeAndBrowser)
+            if (ShowingFolder)
                 ReloadList(false);
             SelectCompositeInListView(composite);
         }
@@ -1370,7 +1372,7 @@ namespace OpenCAGE.DockPanels
             //The flat list gives every composite its own item, so one that is not there is hidden by the
             //search, and no other item stands in for it - a namesake from another folder least of all. The
             //folder browser lists one item per name, and there a namesake's item is the one to select.
-            if (_mode == CompositeBrowserMode.TreeAndPreview)
+            if (ShowingFlatList)
             {
                 listView1.SelectedItems.Clear();
                 return;
@@ -1609,11 +1611,17 @@ namespace OpenCAGE.DockPanels
 
         private void ShowSearchMatches()
         {
+            if (TreeHidden)
+            {
+                ReloadList(false);
+                return;
+            }
+
             //Just the matches, every folder open
             _treeUtility.UpdateFileTree(GetCompositeNamesForTree(), expandAll: true);
 
             //The flat list is the search's other result: the same composites, captured
-            if (_mode == CompositeBrowserMode.TreeAndPreview)
+            if (ShowingFlatList)
                 ReloadList(false);
         }
 
@@ -2504,8 +2512,8 @@ namespace OpenCAGE.DockPanels
                 ReloadList(false);
         }
 
-        /// <summary>The flat preview list is what the panel shows, and it is in a view that draws from the large image list.</summary>
-        private bool UsingPreviews => _mode == CompositeBrowserMode.TreeAndPreview && (listView1.View == View.LargeIcon || listView1.View == View.Tile);
+        /// <summary>Folder and flat lists share composite previews in the large-icon views.</summary>
+        private bool UsingPreviews => _mode != CompositeBrowserMode.TreeOnly && (listView1.View == View.LargeIcon || listView1.View == View.Tile);
 
         /* The list the large-icon views draw from: the stock icons, or a derived list of the same icons at
            preview size with the previews behind them. Called on every rebuild, which empties the derived
@@ -2610,7 +2618,7 @@ namespace OpenCAGE.DockPanels
             _previewFillPending = true;
         }
 
-        #region Flat list previews
+        #region Composite list previews
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern int GetScrollPos(IntPtr hWnd, int nBar);
         private const int SB_HORZ = 0;

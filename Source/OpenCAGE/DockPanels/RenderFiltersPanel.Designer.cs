@@ -93,7 +93,7 @@ namespace OpenCAGE.DockPanels
             this.filterListFrame.Controls.Add(this.filterList);
             this.Controls.Add(this.filterListFrame);
             this.Controls.Add(this.bottomPanel);
-            this.DockAreas = ((WeifenLuo.WinFormsUI.Docking.DockAreas)((WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft)));
+            this.DockAreas = WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft | WeifenLuo.WinFormsUI.Docking.DockAreas.DockRight | WeifenLuo.WinFormsUI.Docking.DockAreas.DockTop | WeifenLuo.WinFormsUI.Docking.DockAreas.DockBottom;
             this.Icon = global::OpenCAGE.SharedFormIcon.Icon;
             this.Name = "RenderFiltersPanel";
             this.Padding = new System.Windows.Forms.Padding(8);
