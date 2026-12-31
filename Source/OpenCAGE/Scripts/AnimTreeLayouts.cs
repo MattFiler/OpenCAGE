@@ -55,7 +55,7 @@ namespace OpenCAGE
         }
 
         #region FILE_IO
-        override protected bool LoadInternal(MemoryStream stream)
+        override protected bool LoadInternal(Stream stream)
         {
             List<TreeLayout> trees = new List<TreeLayout>();
             HashSet<(uint, uint)> automatic = new HashSet<(uint, uint)>();
