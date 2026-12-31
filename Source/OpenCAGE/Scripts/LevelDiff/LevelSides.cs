@@ -75,7 +75,7 @@ namespace OpenCAGE.LevelDiff
                     string rel = file.Key.Replace('/', '\\');
                     string target = rel.StartsWith("_PATCH\\", StringComparison.OrdinalIgnoreCase) ? folder + "_PATCH\\" + rel.Substring(7) : Path.Combine(folder, rel);
                     Directory.CreateDirectory(Path.GetDirectoryName(target));
-                    File.WriteAllBytes(target, archive.ReadRevision(file.Value));
+                    archive.ReadRevision(file.Value).CopyTo(File.OpenWrite(target));
                 }
             }
             catch

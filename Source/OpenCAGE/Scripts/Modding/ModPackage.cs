@@ -186,7 +186,7 @@ namespace OpenCAGE.Modding
                 }
             }
 
-            CATHODE.PAK2 pak = new CATHODE.PAK2(File.ReadAllBytes(filePath));
+            CATHODE.PAK2 pak = new CATHODE.PAK2(File.OpenRead(filePath));
             CATHODE.PAK2.File pakEntry = pak.Entries.FirstOrDefault(o => o.Filename == entryName);
             return pakEntry == null ? null : ModToolkit.Gunzip(pakEntry.Content);
         }
