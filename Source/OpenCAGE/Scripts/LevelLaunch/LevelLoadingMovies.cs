@@ -559,7 +559,7 @@ namespace OpenCAGE
                 {
                     if (!File.Exists(KeptHash(pathToAI)) || !File.Exists(KeptOriginal(pathToAI)))
                         return null;
-                    XmlElement playlist = new BML(File.ReadAllBytes(GblItem(pathToAI))).Content?["item_database"]?["movie_playlists"]?.ChildNodes.OfType<XmlElement>().FirstOrDefault(o => o.GetAttribute("playlist_name") == PlaylistName);
+                    XmlElement playlist = new BML(File.OpenRead(GblItem(pathToAI))).Content?["item_database"]?["movie_playlists"]?.ChildNodes.OfType<XmlElement>().FirstOrDefault(o => o.GetAttribute("playlist_name") == PlaylistName);
                     if (playlist == null)
                         return null;
                     List<string> clips = playlist.ChildNodes.OfType<XmlElement>().Select(o => o.GetAttribute("clip_name")).ToList();

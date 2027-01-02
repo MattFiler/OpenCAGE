@@ -1,5 +1,6 @@
 using Assimp;
 using CathodeLib;
+using CathodeLib.ObjectExtensions;
 using Newtonsoft.Json.Linq;
 using OpenCAGE;
 using OpenCAGE.DockPanels;
@@ -114,13 +115,11 @@ namespace OpenCAGE
             string dllPath = "runtimes\\win-x64\\native\\assimp.dll";
             if (!File.Exists(dllPath))
             {
-                using (MemoryStream stream = new MemoryStream())
                 using (GZipStream compressedStream = new GZipStream(new MemoryStream(Properties.Resources.assimp), CompressionMode.Decompress))
                 {
-                    compressedStream.CopyTo(stream);
                     Directory.CreateDirectory(Path.GetDirectoryName(dllPath));
-                    File.WriteAllBytes(dllPath, stream.ToArray());
-                }
+					compressedStream.CopyTo(File.OpenWrite(dllPath));
+				}
             }
 
 #if DEBUG

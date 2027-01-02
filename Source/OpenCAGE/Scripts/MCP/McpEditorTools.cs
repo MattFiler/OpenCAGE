@@ -2,6 +2,7 @@ using CATHODE;
 using CATHODE.Scripting;
 using CATHODE.Scripting.Internal;
 using CathodeLib;
+using CathodeLib.ObjectExtensions;
 using Newtonsoft.Json.Linq;
 using OpenCAGE.Backups;
 using OpenCAGE.DockPanels;
@@ -1267,7 +1268,7 @@ namespace OpenCAGE.MCP
                             : IsPatchFile(relative) && !paths.Keys.Any(IsPatchFile) ? "it was taken before backups held " + levelName + "_PATCH, where a Nostromo level's script lives, so its script can't be compared"
                             : "it was taken before the level had one") + ").");
                     temp = Path.Combine(Path.GetTempPath(), "OpenCAGE_diff_" + Guid.NewGuid().ToString("N") + Path.GetExtension(scriptPath));
-                    try { File.WriteAllBytes(temp, archive.ReadRevision(hash)); }
+                    try { archive.ReadRevision(hash).CopyTo(File.OpenWrite(temp)); }
                     catch (InvalidDataException e)
                     {
                         try { File.Delete(temp); } catch { }

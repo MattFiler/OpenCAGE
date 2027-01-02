@@ -104,8 +104,7 @@ namespace OpenCAGE.Backups
                 {
                     string fileName = files[i].Key;
                     //Read once: what is stored is exactly what its name (the MD5 of it) was worked out from
-                    byte[] content = File.ReadAllBytes(files[i].Value);
-                    string fileHash = GenerateHash(content);
+                    string fileHash = GenerateHash(File.OpenRead(files[i].Value));
 
                     AlienFile file = Files.FirstOrDefault(o => o.Name == fileName);
                     if (file == null)
@@ -116,7 +115,8 @@ namespace OpenCAGE.Backups
 
                     //A revision already stored is reused, unless an older OpenCAGE was cut off writing it: that one is written again
                     string revisionFile = BackupFolder + "/" + fileHash + ".gz";
-                    if (!RevisionLooksWhole(revisionFile, content.LongLength))
+                    Stream content = File.OpenRead(files[i].Value);
+					if (!RevisionLooksWhole(revisionFile, content.Length))
                         StoreRevision(revisionFile, content);
                     if (!file.Revisions.Contains(fileHash))
                         file.Revisions.Add(fileHash);
@@ -183,7 +183,7 @@ namespace OpenCAGE.Backups
 
         /* Store a revision: written aside, flushed to the disk, and only then given its name. A write cut off part way never
            leaves a short revision under the name every later backup reuses and every restore reads. */
-        private static void StoreRevision(string path, byte[] content)
+        private static void StoreRevision(string path, Stream content)
         {
             string partial = path + ".tmp";
             try
@@ -191,7 +191,7 @@ namespace OpenCAGE.Backups
                 using (FileStream stream = File.Create(partial))
                 {
                     using (GZipStream gzipStream = new GZipStream(stream, CompressionMode.Compress, true))
-                        gzipStream.Write(content, 0, content.Length);
+                        content.CopyTo(gzipStream);
                     stream.Flush(true);
                 }
                 MoveIntoPlace(partial, path);
@@ -497,26 +497,22 @@ namespace OpenCAGE.Backups
         }
 
         /* One stored revision's bytes (compressed, or a legacy uncompressed one). Throws if they are not what was stored. */
-        public byte[] ReadRevision(string hash)
+        public Stream ReadRevision(string hash)
         {
-            byte[] content;
-            using (Stream stored = OpenRevision(hash))
-            using (MemoryStream stream = new MemoryStream())
-            {
-                stored.CopyTo(stream);
-                content = stream.ToArray();
-            }
-            //A revision cut off while it was written reads back short without complaint: its name (the MD5 of it) shows it
-            if (IsContentHash(hash) && !string.Equals(GenerateHash(content), hash, StringComparison.OrdinalIgnoreCase))
+            Stream contentStream = OpenRevision(hash);
+			//A revision cut off while it was written reads back short without complaint: its name (the MD5 of it) shows it
+			if (IsContentHash(hash) && !string.Equals(GenerateHash(contentStream), hash, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("The backup's copy of this file (" + hash + ") is damaged: it was not stored completely.");
-            return content;
+            if (contentStream.CanSeek)
+                contentStream.Seek(0, SeekOrigin.Begin);
+            return contentStream.CanSeek ? contentStream : OpenRevision(hash);
         }
 
         private void WriteRevision(string name, string hash)
         {
             string target = PathOf(name);
             Directory.CreateDirectory(Path.GetDirectoryName(target));
-            File.WriteAllBytes(target, ReadRevision(hash));
+            ReadRevision(hash).CopyTo(File.OpenWrite(target));
         }
 
         /* Put back only some files: copied aside first, and put back from the copy if any of it fails */
@@ -947,9 +943,9 @@ namespace OpenCAGE.Backups
         /* Generate a hash for a given file */
         private string GenerateFileHash(string path)
         {
-            return GenerateHash(File.ReadAllBytes(path));
+            return GenerateHash(File.OpenRead(path));
         }
-        private static string GenerateHash(byte[] content)
+        private static string GenerateHash(Stream content)
         {
             using (MD5 md5 = MD5.Create())
                 return BitConverter.ToString(md5.ComputeHash(content)).Replace("-", "").ToLower();

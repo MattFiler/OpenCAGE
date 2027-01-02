@@ -55,7 +55,7 @@ namespace OpenCAGE
         }
 
         #region FILE_IO
-        override protected bool LoadInternal(MemoryStream stream)
+        override protected bool LoadInternal(Stream stream)
         {
             List<TreeLayout> trees = new List<TreeLayout>();
             HashSet<(uint, uint)> automatic = new HashSet<(uint, uint)>();
@@ -119,14 +119,14 @@ namespace OpenCAGE
 
         override protected bool SaveInternal()
         {
-            byte[] content = ToBytes();
             string directory = Path.GetDirectoryName(Path.GetFullPath(_filepath));
             if (!string.IsNullOrEmpty(directory))
                 Directory.CreateDirectory(directory);
 
             //Written beside and swapped in, so a failed write never leaves half a file
             string temp = _filepath + ".tmp";
-            File.WriteAllBytes(temp, content);
+            using (FileStream stream = File.OpenWrite(temp))
+                SerialiseToStream(stream);
             if (File.Exists(_filepath))
                 File.Replace(temp, _filepath, null);
             else
@@ -139,59 +139,65 @@ namespace OpenCAGE
         {
             using (MemoryStream stream = new MemoryStream())
             {
-                using (BinaryWriter writer = new BinaryWriter(stream, Encoding.UTF8, true))
+				SerialiseToStream(stream);
+				return stream.ToArray();
+			}
+        }
+
+        public bool SerialiseToStream(Stream stream)
+        {
+            using (BinaryWriter writer = new BinaryWriter(stream, Encoding.UTF8, true))
+            {
+                List<(uint, uint)> automatic = Automatic.Where(o => Find(o.SetHash, o.TreeHash) == null).OrderBy(o => o.SetHash).ThenBy(o => o.TreeHash).ToList();
+                writer.Write(Magic);
+                writer.Write(automatic.Count == 0 ? 1 : Version);
+                List<TreeLayout> trees = Trees.Where(o => o != null).OrderBy(o => o.SetHash).ThenBy(o => o.TreeHash).ToList();
+                writer.Write(trees.Count);
+                foreach (TreeLayout tree in trees)
                 {
-                    List<(uint, uint)> automatic = Automatic.Where(o => Find(o.SetHash, o.TreeHash) == null).OrderBy(o => o.SetHash).ThenBy(o => o.TreeHash).ToList();
-                    writer.Write(Magic);
-                    writer.Write(automatic.Count == 0 ? 1 : Version);
-                    List<TreeLayout> trees = Trees.Where(o => o != null).OrderBy(o => o.SetHash).ThenBy(o => o.TreeHash).ToList();
-                    writer.Write(trees.Count);
-                    foreach (TreeLayout tree in trees)
+                    writer.Write(tree.SetHash);
+                    writer.Write(tree.TreeHash);
+                    writer.Write(tree.Set ?? "");
+                    writer.Write(tree.Tree ?? "");
+                    writer.Write(tree.CanvasX);
+                    writer.Write(tree.CanvasY);
+                    writer.Write(tree.CanvasScale);
+
+                    List<NodeLayout> nodes = tree.Nodes.Where(o => o != null).OrderBy(o => o.Key).ThenBy(o => o.Ghost).ToList();
+                    writer.Write(nodes.Count);
+                    foreach (NodeLayout node in nodes)
                     {
-                        writer.Write(tree.SetHash);
-                        writer.Write(tree.TreeHash);
-                        writer.Write(tree.Set ?? "");
-                        writer.Write(tree.Tree ?? "");
-                        writer.Write(tree.CanvasX);
-                        writer.Write(tree.CanvasY);
-                        writer.Write(tree.CanvasScale);
-
-                        List<NodeLayout> nodes = tree.Nodes.Where(o => o != null).OrderBy(o => o.Key).ThenBy(o => o.Ghost).ToList();
-                        writer.Write(nodes.Count);
-                        foreach (NodeLayout node in nodes)
-                        {
-                            WriteKey(writer, node.Key);
-                            writer.Write(node.Ghost);
-                            writer.Write(node.X);
-                            writer.Write(node.Y);
-                        }
-
-                        List<LinkLayout> links = tree.Links.Where(o => o != null)
-                            .OrderBy(o => o.From).ThenBy(o => o.FromPin).ThenBy(o => o.To).ThenBy(o => o.ToPin).ThenBy(o => o.FromGhost).ThenBy(o => o.ToGhost).ToList();
-                        writer.Write(links.Count);
-                        foreach (LinkLayout link in links)
-                        {
-                            WriteKey(writer, link.From);
-                            writer.Write(link.FromGhost);
-                            writer.Write(link.FromPin);
-                            WriteKey(writer, link.To);
-                            writer.Write(link.ToGhost);
-                            writer.Write(link.ToPin);
-                        }
+                        WriteKey(writer, node.Key);
+                        writer.Write(node.Ghost);
+                        writer.Write(node.X);
+                        writer.Write(node.Y);
                     }
 
-                    if (automatic.Count != 0)
+                    List<LinkLayout> links = tree.Links.Where(o => o != null)
+                        .OrderBy(o => o.From).ThenBy(o => o.FromPin).ThenBy(o => o.To).ThenBy(o => o.ToPin).ThenBy(o => o.FromGhost).ThenBy(o => o.ToGhost).ToList();
+                    writer.Write(links.Count);
+                    foreach (LinkLayout link in links)
                     {
-                        writer.Write(automatic.Count);
-                        foreach ((uint set, uint tree) in automatic)
-                        {
-                            writer.Write(set);
-                            writer.Write(tree);
-                        }
+                        WriteKey(writer, link.From);
+                        writer.Write(link.FromGhost);
+                        writer.Write(link.FromPin);
+                        WriteKey(writer, link.To);
+                        writer.Write(link.ToGhost);
+                        writer.Write(link.ToPin);
                     }
                 }
-                return stream.ToArray();
+
+                if (automatic.Count != 0)
+                {
+                    writer.Write(automatic.Count);
+                    foreach ((uint set, uint tree) in automatic)
+                    {
+                        writer.Write(set);
+                        writer.Write(tree);
+                    }
+                }
             }
+            return true;
         }
 
         private static NodeKey ReadKey(BinaryReader reader)
