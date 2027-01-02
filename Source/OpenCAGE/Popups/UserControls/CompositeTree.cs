@@ -127,7 +127,7 @@ namespace OpenCAGE.Popups.UserControls
             if (items != null)
             {
                 foreach (Item item in items)
-                    if (item != null && !_items.ContainsKey(item.Id))
+                    if (item != null && !EditorUtils.IsCompositeFolder(item.Name) && !_items.ContainsKey(item.Id))
                         _items[item.Id] = item;
             }
             _nested = nested ?? (id => Enumerable.Empty<ShortGuid>());
@@ -379,7 +379,7 @@ namespace OpenCAGE.Popups.UserControls
                     string name = item.Name ?? "";
                     if (!query.Matches(name)) continue;
 
-                    string[] parts = name.Replace('/', '\\').Split(new[] { '\\' }, StringSplitOptions.RemoveEmptyEntries);
+                    string[] parts = EditorUtils.CompositePathParts(name);
                     if (parts.Length == 0)
                         parts = new[] { name };
 

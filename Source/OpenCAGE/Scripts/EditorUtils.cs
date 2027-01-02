@@ -555,6 +555,14 @@ namespace OpenCAGE
             dropdown.EndUpdate();
         }
 
+        // AddFolder stores a trailing separator. Check it before splitting the path,
+        // since dropping empty segments makes a folder look like a composite.
+        internal static bool IsCompositeFolder(string name) =>
+            !string.IsNullOrEmpty(name) && (name.EndsWith("\\", StringComparison.Ordinal) || name.EndsWith("/", StringComparison.Ordinal));
+
+        internal static string[] CompositePathParts(string name) =>
+            (name ?? "").Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries);
+
         /* Utility: get composite name */
         public static string GetCompositeName(Composite comp)
         {

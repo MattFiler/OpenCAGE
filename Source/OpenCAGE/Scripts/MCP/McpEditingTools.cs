@@ -966,7 +966,7 @@ namespace OpenCAGE.MCP
             return slash < 0 ? "" : normalised.Substring(0, slash);
         }
 
-        private static bool IsFolderPlaceholder(Composite composite) => (composite?.name ?? "").EndsWith("\\") || (composite?.name ?? "").EndsWith("/");
+        private static bool IsFolderPlaceholder(Composite composite) => EditorUtils.IsCompositeFolder(composite?.name);
 
         /// <summary>Whether a path is the folder itself or lies somewhere inside it (any case, either slash).</summary>
         private static bool IsInFolder(string path, string folder)

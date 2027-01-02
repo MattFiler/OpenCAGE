@@ -505,7 +505,7 @@ namespace OpenCAGE.MCP
         internal static List<string> ReadPath(JToken token) => McpScript.PathSteps(token);
 
         /// <summary>A folder placeholder manage_composites create_folder makes: a composite named with a trailing separator, holding nothing.</summary>
-        internal static bool IsFolderPlaceholder(Composite composite) => (composite?.name ?? "").EndsWith("\\") || (composite?.name ?? "").EndsWith("/");
+        internal static bool IsFolderPlaceholder(Composite composite) => EditorUtils.IsCompositeFolder(composite?.name);
 
         /// <summary>A composite to edit (as McpScript.FindComposite finds it); a folder placeholder is refused.</summary>
         private static Composite FindComposite(Commands commands, string reference)

@@ -122,9 +122,11 @@ namespace OpenCAGE
             Dictionary<TreeNode, Dictionary<string, TreeNode>> named = new Dictionary<TreeNode, Dictionary<string, TreeNode>>();
             for (int i = 0; i < FilesToList.Count; i++)
             {
-                string[] FileNameParts = FilesToList[i].Split('/');
-                if (FileNameParts.Length == 1) { FileNameParts = FilesToList[i].Split('\\'); }
-                AddFileToTree(FileNameParts, top, named, contextMenu, (tags == null) ? "" : tags[i], models == null ? null : models[i]);
+                string path = FilesToList[i];
+                bool scripts = _treeType == TreeType.SCRIPTS;
+                string[] parts = scripts ? EditorUtils.CompositePathParts(path) : path.Split(path.Contains("/") ? '/' : '\\');
+                AddFileToTree(parts, top, named, contextMenu, tags == null ? "" : tags[i],
+                    models == null ? null : models[i], scripts && EditorUtils.IsCompositeFolder(path));
             }
             SortNodes(top.Nodes, StringComparer.Create(Application.CurrentCulture, false));
 
@@ -338,7 +340,7 @@ namespace OpenCAGE
 
         /* Add a file to the GUI tree structure. named holds each node's children by text, so finding the
            folder a path goes on into is a lookup rather than a walk of its siblings. */
-        private void AddFileToTree(string[] FileNameParts, TreeNode root, Dictionary<TreeNode, Dictionary<string, TreeNode>> named, ContextMenuStrip contextMenu = null, string tag = "", Models.CS2.Component.LOD model = null)
+        private void AddFileToTree(string[] FileNameParts, TreeNode root, Dictionary<TreeNode, Dictionary<string, TreeNode>> named, ContextMenuStrip contextMenu = null, string tag = "", Models.CS2.Component.LOD model = null, bool folderOnly = false)
         {
             TreeNode LoopedNode = root;
             for (int index = 0; index < FileNameParts.Length; index++)
@@ -358,7 +360,7 @@ namespace OpenCAGE
 
                 TreeNode FileNode = new TreeNode(FileNameParts[index]);
                 TreeItem ThisTag = new TreeItem();
-                if (FileNameParts.Length - 1 == index)
+                if (!folderOnly && FileNameParts.Length - 1 == index)
                 {
                     //Node is a file
                     ThisTag.String_Value = tag != "" ? tag : string.Join("/", FileNameParts);

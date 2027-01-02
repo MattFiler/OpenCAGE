@@ -769,8 +769,7 @@ namespace OpenCAGE.DockPanels
             foreach (Composite composite in Content.Level.Commands.Entries)
             {
                 //Make sure this folder/composite should be visible at the current folder path
-                string name = composite.name.Replace('\\', '/');
-                string[] nameSplit = name.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] nameSplit = EditorUtils.CompositePathParts(composite.name);
                 if (nameSplit.Length == 0)
                 {
                     if (composite != rootComposite || !currentPathIsRoot)
@@ -802,7 +801,7 @@ namespace OpenCAGE.DockPanels
                 if (visibleSegmentIndex >= nameSplit.Length)
                     continue;
 
-                bool isFolder = nameSplit.Length > visibleSegmentIndex + 1;
+                bool isFolder = nameSplit.Length > visibleSegmentIndex + 1 || EditorUtils.IsCompositeFolder(composite.name);
                 string text = nameSplit[visibleSegmentIndex];
                 if (text == "") continue;
 
@@ -928,7 +927,7 @@ namespace OpenCAGE.DockPanels
             List<KeyValuePair<string, Composite>> composites = new List<KeyValuePair<string, Composite>>(Content.Level.Commands.Entries.Count);
             foreach (Composite composite in Content.Level.Commands.Entries)
             {
-                if (composite == null || IsFolderPlaceholder(composite))
+                if (composite == null || EditorUtils.IsCompositeFolder(composite.name))
                     continue;   //an empty folder's placeholder is not a composite to open
                 if (!MatchesSearch(composite, namesOnly))
                     continue;
@@ -1547,7 +1546,7 @@ namespace OpenCAGE.DockPanels
             }
 
             //Folder placeholders aren't real content, so don't count them in the warning
-            int compositeCount = toDelete.Count(o => !IsFolderPlaceholder(o));
+            int compositeCount = toDelete.Count(o => !EditorUtils.IsCompositeFolder(o.name));
             string message = compositeCount == 0
                 ? "Are you sure you want to delete the empty folder '" + folder.Replace('/', '\\') + "'?"
                 : "Are you sure you want to delete '" + folder.Replace('/', '\\') + "', including the "
@@ -1955,13 +1954,6 @@ namespace OpenCAGE.DockPanels
             return (path ?? "").Replace('\\', '/').Trim('/');
         }
 
-        /* Is this composite a placeholder representing an otherwise empty folder? */
-        private static bool IsFolderPlaceholder(Composite composite)
-        {
-            string name = composite?.name ?? "";
-            return name.EndsWith("\\") || name.EndsWith("/");
-        }
-
         /* True if 'path' is the folder itself or sits somewhere inside it */
         private static bool IsPathInFolder(string path, string folder)
         {
@@ -2073,7 +2065,7 @@ namespace OpenCAGE.DockPanels
             {
                 string normalised = NormalisePath(composite.name);
                 string newName = to + normalised.Substring(from.Length);
-                composite.name = newName.Replace('/', '\\') + (IsFolderPlaceholder(composite) ? "\\" : "");
+                composite.name = newName.Replace('/', '\\') + (EditorUtils.IsCompositeFolder(composite.name) ? "\\" : "");
             }
 
             RefreshCachedCompositeInstances(affected);
