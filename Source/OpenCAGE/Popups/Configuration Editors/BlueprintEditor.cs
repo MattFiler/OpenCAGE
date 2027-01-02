@@ -130,8 +130,7 @@ namespace OpenCAGE.ConfigEditors
                 AddRecipeParts(doc, "output", outputItems, recipe);
             }
 
-            _gblItem.Content = doc;
-            _gblItem.Save();
+            ConfigEditorUtils.SaveItemSections(_gblItem, doc, "recipes");
 
             Steam.UnlockAchievement(Steam.Achievements.CONFIG_MODIFIED);
         }

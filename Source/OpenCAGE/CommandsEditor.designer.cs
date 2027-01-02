@@ -66,6 +66,7 @@ namespace OpenCAGE
             this.collisionEditorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.physicsSystemEditorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.coreGameToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deathScreenTipsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.loadscreenMoviesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.hackToolDifficultiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.radiosityToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -549,6 +550,7 @@ namespace OpenCAGE
             // 
             this.coreGameToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.loadscreenMoviesToolStripMenuItem,
+            this.deathScreenTipsToolStripMenuItem,
             this.hackToolDifficultiesToolStripMenuItem,
             this.radiosityToolStripMenuItem,
             this.viewconesToolStripMenuItem,
@@ -567,6 +569,12 @@ namespace OpenCAGE
             this.coreGameToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
             this.coreGameToolStripMenuItem.Text = "Core Game";
             // 
+            // deathScreenTipsToolStripMenuItem
+            //
+            this.deathScreenTipsToolStripMenuItem.Name = "deathScreenTipsToolStripMenuItem";
+            this.deathScreenTipsToolStripMenuItem.Text = "Global Death Tips";
+            this.deathScreenTipsToolStripMenuItem.Click += new System.EventHandler(this.deathScreenTipsToolStripMenuItem_Click);
+            //
             // loadscreenMoviesToolStripMenuItem
             // 
             this.loadscreenMoviesToolStripMenuItem.Name = "loadscreenMoviesToolStripMenuItem";
@@ -1916,6 +1924,7 @@ namespace OpenCAGE
         private System.Windows.Forms.ToolStripMenuItem coreGameToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem charactersToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem inventoryToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem deathScreenTipsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem loadscreenMoviesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hackToolDifficultiesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem blueprintRecipesToolStripMenuItem;

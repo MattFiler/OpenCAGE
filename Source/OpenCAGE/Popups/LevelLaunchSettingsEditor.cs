@@ -59,6 +59,25 @@ namespace OpenCAGE
             heapMB.ValueChanged += Setting_Changed;
         }
 
+        internal void IncludePlaylist(string name)
+        {
+            if (!playlist.Items.Contains(name))
+                playlist.Items.Add(name);
+        }
+
+        internal void PlaylistRemoved(string name)
+        {
+            string current = playlist.Text;
+            _filling = true;
+            try
+            {
+                playlist.Items.Remove(name);
+                playlist.Text = current;
+            }
+            finally { _filling = false; }
+            Changed(saveBtn.Enabled);
+        }
+
         private void LevelLaunchSettingsEditor_Load(object sender, EventArgs e) => Fill();
         private void LevelLaunchSettingsEditor_FormClosed(object sender, FormClosedEventArgs e) => tips.Dispose();
 

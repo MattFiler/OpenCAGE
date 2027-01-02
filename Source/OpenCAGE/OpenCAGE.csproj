@@ -665,6 +665,12 @@
     <Compile Include="Popups\Configuration Editors\HackingEditor.Designer.cs">
       <DependentUpon>HackingEditor.cs</DependentUpon>
     </Compile>
+    <Compile Include="Popups\Configuration Editors\DeathScreenTipsEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Popups\Configuration Editors\DeathScreenTipsEditor.Designer.cs">
+      <DependentUpon>DeathScreenTipsEditor.cs</DependentUpon>
+    </Compile>
     <Compile Include="Popups\Configuration Editors\LoadMovieEditor.cs">
       <SubType>Form</SubType>
     </Compile>

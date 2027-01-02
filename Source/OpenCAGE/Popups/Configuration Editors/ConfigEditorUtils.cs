@@ -11,6 +11,25 @@ namespace OpenCAGE.ConfigEditors
 {
     static class ConfigEditorUtils
     {
+        // Several editors can have GBL_ITEM open. Merge only the sections this editor
+        // owns so a later save cannot put back an old tip list or other stale settings.
+        internal static void SaveItemSections(BML file, XmlDocument edits, params string[] sections)
+        {
+            XmlDocument latest = new BML(file.Filepath).Content;
+            XmlElement database = latest["item_database"];
+            foreach (string name in sections)
+            {
+                XmlElement current = database?[name];
+                XmlElement replacement = edits["item_database"]?[name];
+                if (current == null || replacement == null)
+                    throw new System.IO.InvalidDataException("Missing " + name + " in GBL_ITEM.BML.");
+                database.ReplaceChild(latest.ImportNode(replacement, true), current);
+            }
+            file.Content = latest;
+            if (!file.Save())
+                throw new System.IO.IOException("Could not save GBL_ITEM.BML.", file.LastSaveError);
+        }
+
         // Original Save handler → wrapped handler (so Unsubscribe still works with the same method group). Kept per editor
         // (the handler's target) and weakly: a plain dictionary of them held every config editor ever opened, and its file
         static readonly ConditionalWeakTable<object, Dictionary<EventHandler, EventHandler>> _wrappedAutoSaveHandlers = new ConditionalWeakTable<object, Dictionary<EventHandler, EventHandler>>();

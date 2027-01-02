@@ -346,8 +346,7 @@ namespace OpenCAGE.ConfigEditors
                 _ogName = name.Text;
             }
 
-            _gblItem.Content = doc;
-            _gblItem.Save();
+            ConfigEditorUtils.SaveItemSections(_gblItem, doc, "objects", "special_slots");
 
             Steam.UnlockAchievement(Steam.Achievements.CONFIG_MODIFIED);
         }

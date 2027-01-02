@@ -46,7 +46,9 @@
             this.loop = new OpenCAGE.Theming.OCCheckBox();
             this.allowSkip = new OpenCAGE.Theming.OCCheckBox();
             this.shuffle = new OpenCAGE.Theming.OCCheckBox();
+            this.removePlaylist = new OpenCAGE.Theming.OCButton();
             this.btnSave = new OpenCAGE.Theming.OCButton();
+            this.newPlaylist = new OpenCAGE.Theming.OCButton();
             this.moviePlaylists = new OpenCAGE.Theming.OCComboBox();
             this.groupBox3.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -227,12 +229,28 @@
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnSave);
+            this.removePlaylist.Location = new System.Drawing.Point(12, 387);
+            this.removePlaylist.Name = "removePlaylist";
+            this.removePlaylist.Size = new System.Drawing.Size(136, 33);
+            this.removePlaylist.TabIndex = 327;
+            this.removePlaylist.Text = "Remove Playlist...";
+            this.removePlaylist.Click += new System.EventHandler(this.removePlaylist_Click);
+            this.Controls.Add(this.removePlaylist);
+            // newPlaylist
+            //
+            this.newPlaylist.Location = new System.Drawing.Point(338, 45);
+            this.newPlaylist.Name = "newPlaylist";
+            this.newPlaylist.Size = new System.Drawing.Size(113, 27);
+            this.newPlaylist.TabIndex = 326;
+            this.newPlaylist.Text = "New Playlist...";
+            this.newPlaylist.Click += new System.EventHandler(this.newPlaylist_Click);
+            this.Controls.Add(this.newPlaylist);
             // moviePlaylistsFrame
             this.moviePlaylistsFrame.Name = "moviePlaylistsFrame";
             this.moviePlaylistsFrame.Location = new System.Drawing.Point(12, 46);
-            this.moviePlaylistsFrame.Size = new System.Drawing.Size(439, 25);
+            this.moviePlaylistsFrame.Size = new System.Drawing.Size(318, 25);
             this.moviePlaylistsFrame.TabIndex = 325;
-            this.moviePlaylists.Size = new System.Drawing.Size(439, 21);
+            this.moviePlaylists.Size = new System.Drawing.Size(318, 21);
             this.moviePlaylistsFrame.Controls.Add(this.moviePlaylists);
             this.Controls.Add(this.moviePlaylistsFrame);
             this.Controls.Add(this._titleBar);
@@ -257,6 +275,8 @@
         private OpenCAGE.Theming.OCTitleBar _titleBar;
         private OpenCAGE.Theming.OCInputFrame movieListFrame;
         private OpenCAGE.Theming.OCInputFrame moviePlaylistsFrame;
+        private OpenCAGE.Theming.OCButton newPlaylist;
+        private OpenCAGE.Theming.OCButton removePlaylist;
         private OpenCAGE.Theming.OCButton btnSave;
         private OpenCAGE.Theming.OCComboBox moviePlaylists;
         private System.Windows.Forms.GroupBox groupBox1;

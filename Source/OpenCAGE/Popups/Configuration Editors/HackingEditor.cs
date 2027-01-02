@@ -123,8 +123,7 @@ namespace OpenCAGE.ConfigEditors
                 difficulty.SetAttribute("timer_countdown_seconds", ConfigEditorUtils.NumberText(timer_countdown_seconds)); 
             }
 
-            _gblItem.Content = doc;
-            _gblItem.Save();
+            ConfigEditorUtils.SaveItemSections(_gblItem, doc, "hacking_gating_levels", "hacking_game_difficulties");
 
             Steam.UnlockAchievement(Steam.Achievements.CONFIG_MODIFIED);
         }

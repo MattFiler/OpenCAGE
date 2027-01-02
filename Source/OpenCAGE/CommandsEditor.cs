@@ -4390,6 +4390,18 @@ namespace OpenCAGE
             _hackToolEditor = null;
         }
 
+        private DeathScreenTipsEditor _deathScreenTipsEditor;
+        private void deathScreenTipsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_deathScreenTipsEditor == null || _deathScreenTipsEditor.IsDisposed)
+            {
+                _deathScreenTipsEditor = new DeathScreenTipsEditor();
+                _deathScreenTipsEditor.FormClosed += (s, args) => _deathScreenTipsEditor = null;
+                _deathScreenTipsEditor.Show();
+            }
+            else _deathScreenTipsEditor.Activate();
+        }
+
         LoadMovieEditor _loadMovieEditor = null;
         private void loadscreenMoviesToolStripMenuItem_Click(object sender, EventArgs e)
         {
